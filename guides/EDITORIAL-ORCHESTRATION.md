@@ -118,7 +118,7 @@ its own file rather than in code.
 | `skills` | Required skills from `.agents/skills/`, all delivered in order. |
 | `conditional_skills` | `trigger:skill` entries in priority order; at most one is selected per run from the request's flags. Only the analysis stage selects them. |
 | `inputs`, `output` | Packet inputs and the named result. They must match the stage the role runs in. |
-| `tools` | `none` (supplied packet only) or `web-read`. It travels in the packet and the prepared result for the parent to enforce. |
+| `tools` | `none` (supplied packet only) or `web-read`. It travels in the packet and the prepared result for the parent to enforce. The research, analysis and critique stages accept only `none`. |
 | `model_tier` | `deep`, `standard` or `fast`, chosen by the task's difficulty and cost. |
 | `diverse_from` | A role in the same route whose model this role must differ from, or `none`. Roles named `*-critic`, `*-editor` or `*-reviewer` must declare one. |
 
@@ -139,8 +139,11 @@ observed model and whether the runner `substituted` another model. The critic
 also retains `diversity`. Observed models are compared when both sides report
 them, otherwise accepted models; anything else is `unknown`. When diversity is
 not met or unknown, when no distinct model could be requested, or when a runner
-substituted a model, the blueprint's open editorial decisions carry a
-`Model check:` line for the author. These lines do not stop the run.
+substituted a model, the brief result's `modelChecks` lists a `Model check:`
+line for the author, also for a held verdict without a blueprint; a ready
+blueprint carries the same lines under open editorial decisions. Show them with
+the brief or the held critique. They do not stop the run. Model names are
+compared as strings, so an alias and a full model ID count as different models.
 
 ### Existing producers
 

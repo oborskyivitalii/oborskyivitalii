@@ -49,6 +49,8 @@ function stageRoles(roles) {
     if (!contract.conditional && role.conditional.length) {
       throw Error(`The ${stage} stage does not select conditional skills`);
     }
+    // These stages read only the supplied packet; web tools need their own contract.
+    if (role.tools !== 'none') throw Error(`The ${stage} stage supports only tools: none`);
     if (role.diverseFrom !== null && !Object.values(stages).includes(role.diverseFrom)) {
       throw Error(`Role ${name} must differ from a role that runs in this route`);
     }
@@ -394,7 +396,8 @@ function prepareBrief(
     choice: 'return',
   };
   evaluate(JSON.stringify({ ...pending, events: [...pending.events, capacityCheck] }));
-  return { candidate, event, review: brief.review };
+  // Shown to the author with the brief or the held critique alike.
+  return { candidate, event, review: brief.review, modelChecks: modelWarnings(briefDraft) };
 }
 
 function blueprint(candidate) {
@@ -598,4 +601,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { run };
+module.exports = { run, stageRoles };

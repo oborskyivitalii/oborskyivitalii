@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { run: runResearch } = require('../tools/orchestration/editorial-research.cjs');
+const { run: runResearch, stageRoles } = require('../tools/orchestration/editorial-research.cjs');
 const {
   loadRoles,
   loadModels,
@@ -1151,4 +1151,59 @@ test('editorial roles declare skills, inputs, output, tools and model tiers', ()
     substituted: 'unknown',
   });
   assert.throws(() => brief({ accepted: 'x' }), /model receipt/);
+
+  const held = call('brief', {
+    research,
+    analysis,
+    critique: receipt(
+      criticPacket,
+      '/root/c',
+      { ...base, thesis: '', outline: [], verdict: 'contradicts', reason: 'No support.' },
+      same
+    ),
+  });
+  assert.equal(held.candidate.blueprint, null);
+  assert.ok(held.modelChecks.some((line) => /same model as problem-analyst/.test(line)));
+  const inheritedBrief = runResearch({ ...request, runner: undefined, action: 'research' });
+  const r0 = receipt(inheritedBrief, '/root/r', base);
+  const a0 = receipt(
+    runResearch({ ...request, runner: undefined, action: 'analysis', research: r0 }),
+    '/root/a',
+    problem
+  );
+  const c0 = runResearch({
+    ...request,
+    runner: undefined,
+    action: 'critique',
+    research: r0,
+    analysis: a0,
+  });
+  assert.equal(c0.model.conflict, true);
+  const noRunner = runResearch({
+    ...request,
+    runner: undefined,
+    action: 'brief',
+    research: r0,
+    analysis: a0,
+    critique: receipt(c0, '/root/c', verdict),
+  });
+  assert.match(
+    noRunner.candidate.blueprint,
+    /no model distinct from problem-analyst could be requested/
+  );
+
+  const change = (name, patch) => ({ ...roles, [name]: { ...roles[name], ...patch } });
+  assert.equal(stageRoles(roles), roles);
+  for (const [patched, message] of [
+    [change('source-researcher', { inputs: ['article'] }), /do not match the research stage/],
+    [change('hypothesis-critic', { output: 'other' }), /do not match the critique stage/],
+    [
+      change('source-researcher', { conditional: [{ need: 'x', skill: 'cynefin' }] }),
+      /does not select conditional skills/,
+    ],
+    [change('hypothesis-critic', { tools: 'web-read' }), /supports only tools: none/],
+    [change('hypothesis-critic', { diverseFrom: 'writer' }), /role that runs in this route/],
+  ]) {
+    assert.throws(() => stageRoles(patched), message);
+  }
 });

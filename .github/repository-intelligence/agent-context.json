@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "4ce81bcd9b8f56e028095eb5e84f2d3367945fd790645f5c338ab4f7a554ed62",
+    "digest": "e5b9d68e53e95aa7acc167f7a97ceb807001e800171df72a7c5f6fb174e5d164",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1515,7 +1515,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "17cf91a887dda70cc5b04c01acd7ad41ac97ee8d71cc2f2707b9950a9e4175fc"
+        "sha256": "46230c45207d873b2de18ee791d0c76b681ebdc3d838989f64b2df6376064fbf"
       },
       {
         "path": "guides/README.md",
@@ -14345,7 +14345,7 @@
       {
         "path": "tests/orchestration.test.cjs",
         "identity_mode": "content",
-        "sha256": "5229949f4fed222ec4fb532392a97f5ff68e13eed6f7e3b32f7c3e204bdc4f3a"
+        "sha256": "91499570dc8708d81df714fccd01955a624d7884c99783962b83a79d7d5441b7"
       },
       {
         "path": "tests/pages-delivery.test.cjs",
@@ -14880,7 +14880,7 @@
       {
         "path": "tools/orchestration/editorial-research.cjs",
         "identity_mode": "content",
-        "sha256": "aa5774151ec76a03f20a0cc55e6ddb0ce5a8c78484ff7b3cbc218c67ea9a3444"
+        "sha256": "35fc4507394665c764bb8a9649efeac0332ba56694e378fed069daa1a3ff784f"
       },
       {
         "path": "tools/orchestration/editorial-roles.cjs",
