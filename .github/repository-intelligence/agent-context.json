@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "e52b79840504d29debdaab7a99e254cd84b61a809d459fc5941324c38a4c404f",
+    "digest": "c3e33b6d2f7f396cc1d368674b978524819e62bd6940afafcc31a31462ef3d2c",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -170,6 +170,11 @@
         "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
       {
+        "path": ".github/acceptance/issue-224.json",
+        "identity_mode": "content",
+        "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -296,12 +301,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "b03f84588860783ed8072305141cc0f98b01ed2cfaa8883582567ff683da7db2"
+        "sha256": "51e188d3bd20f8ea06c14424fb660d4b21ce0f52b7782cd4012842ea0315623c"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "861c3513db1330f2949b3ccee9591cf535085da5e3f368e731be2ae3d9c3db38"
+        "sha256": "90b989ac8fbd58ef9345e10c7f3d5df8b73a6e36851d191f046c8790f83f5de5"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -14605,7 +14610,7 @@
       {
         "path": "tests/test_repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "53dd8e7936d51f59ed54433c06921906d7806250ed889900956575e5520ae34f"
+        "sha256": "47bf9a835a28043f2aaf367b6fe786c2d3cf1d00423368842b2ac9808624be49"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -16579,6 +16584,17 @@
         "AGENTS.md"
       ],
       "title": "issue-219.json"
+    },
+    {
+      "path": ".github/acceptance/issue-224.json",
+      "kind": "file",
+      "purpose": "Issue224 acceptance policy mapping RI Git-blob identity and hash budget criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-224.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",

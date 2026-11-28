@@ -1208,6 +1208,18 @@ class NavigationSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsupported path entry"):
             ri.build(self.root, self.cfg)
 
+    def test_real_repository_hash_budget_keeps_headroom(self):
+        """Issue 224 AC02: real content-hash margin stays at least the advisory."""
+        config = ri.load_config(REPO, ".github/repository-intelligence-config.json")
+        report = ri.capacity(REPO, [config["output"], config["map_output"]])
+        self.assertTrue(report["within_hard_limits"])
+        self.assertGreater(report["blob_identified_files"], 0)
+        self.assertGreaterEqual(
+            report["metrics"]["hash_total_bytes"]["margin"], ri.HASH_HEADROOM_ADVISORY
+        )
+        self.assertEqual(ri.MAX_HASH_TOTAL_BYTES, 265_000_000)
+        self.assertEqual(ri.HASH_HEADROOM_ADVISORY, 10_000_000)
+
     def test_real_adapter_owners_and_cross_repo_isolation(self):
         configs = [
             REPO / "governance/repository-intelligence-config.json",

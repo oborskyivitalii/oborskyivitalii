@@ -185,7 +185,8 @@
         "tests/test_issue189_acceptance.py",
         ".github/acceptance/issue-213.json",
         ".github/acceptance/issue-219.json",
-        "tests/test_issue219_acceptance.py"
+        "tests/test_issue219_acceptance.py",
+        ".github/acceptance/issue-224.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -771,7 +772,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9178091fa5ae6c1e3b803e3157f00d68083fa44fa9f74d461d4b65c768daff4e",
+    "digest": "adbbbb390cd924663e1b46656c70c7ae8fbbaf175856716d6581db7a7c03324c",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -882,6 +883,10 @@
         "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
       {
+        "path": ".github/acceptance/issue-224.json",
+        "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
       },
@@ -971,7 +976,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "b03f84588860783ed8072305141cc0f98b01ed2cfaa8883582567ff683da7db2"
+        "sha256": "51e188d3bd20f8ea06c14424fb660d4b21ce0f52b7782cd4012842ea0315623c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1239,7 +1244,7 @@
       },
       {
         "path": "tests/test_repository_intelligence.py",
-        "sha256": "53dd8e7936d51f59ed54433c06921906d7806250ed889900956575e5520ae34f"
+        "sha256": "47bf9a835a28043f2aaf367b6fe786c2d3cf1d00423368842b2ac9808624be49"
       },
       {
         "path": "tests/test_repository_test_selection.py",
