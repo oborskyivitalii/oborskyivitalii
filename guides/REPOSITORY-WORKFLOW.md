@@ -117,8 +117,9 @@ A PR that changes workflows, reusable actions, harness rules or checks, authored
 Repository Intelligence, agent contracts, orchestration or delivery controls
 must review the affected sections of this guide. Include substantive corrections
 in the same PR. Navigation compares the immutable PR base and head. Protected
-[Change admission](../.github/workflows/change-admission.yml) repeats the check
-from current main, including its final evidence recheck. The scope covers
+[Change admission](../.github/workflows/change-admission.yml) runs the controller
+from protected main and repeats the check against the merge-base of main and the
+PR head, including its final evidence recheck. The scope covers
 additions, removals and both sides of renames. Generated RI refreshes, routine
 handoffs, ordinary issue-specific acceptance policies and site content use their
 existing checks. The shared [issue #122 acceptance policy](../.github/acceptance/issue-122.json)
@@ -139,7 +140,7 @@ For either decision, record the independent guide review against the exact
 candidate. Since issue 221 the committed record itself is the binding: protected
 Change admission recomputes the guide scope from the merge-base of main and the
 PR head and refuses a record whose `base_sha`, `scope_sha256` or `paths`
-differ. No dispatch input or PR-body edit is needed. The owner's own manual
+differ. The guide record needs no dispatch input or PR-body edit. The owner's own manual
 merge of the admitted head is the trust decision for the control change.
 Navigation validates the record for either disposition and checks that an
 update changes the parsed guide. Reviewers verify that the affected sections
@@ -197,29 +198,29 @@ verification. See the [source and engine contract](../site/README.md) and
 
 ```mermaid
 flowchart TD
-    Diff["Complete PR diff against protected main"] --> Route{"Protected route selection"}
-    Route -->|Repository only| Repo["Source, navigation and owning checks"]
+    Diff["Complete PR diff against the merge-base with protected main"] --> Output{"Public output equal and no protected input?"}
+    Output -->|Yes| Repo["Source, navigation and owning checks"]
+    Output -->|No| Route{"Protected route selection"}
+    Route -->|Repository only| Repo
     Route -->|Compatible content or media| Content["Exact baseline reuse and content gate"]
     Route -->|Platform or fallback| Full["Full website staging gate"]
     Content --> Stable["Verified stable staging"]
     Full --> Stable
-    Stable --> RefreshSite["Refresh PR staging admission"]
-    RefreshSite --> AdmitSite["Website change admission"]
-    AdmitSite --> MergeSite["Protected website merge"]
+    Stable --> AdmitSite["Automatic website change admission"]
+    AdmitSite --> MergeSite["Owner's manual merge"]
     MergeSite -->|Explicit release request| Release["Freeze, authorize, publish and verify"]
-    Repo --> AdmitRepo["Repository change admission"]
-    AdmitRepo --> Refresh["Refresh PR admission checks"]
-    Refresh --> Main["Protected repository merge"]
+    Repo --> AdmitRepo["Automatic repository change admission"]
+    AdmitRepo --> Main["Owner's manual merge"]
 ```
 
 | Example | What the route checks and who advances it |
 | --- | --- |
-| Root agent instructions and eligible navigation metadata | The repository route runs applicable source, navigation/RI and owning checks. Maintainer-authorized change admission precedes protected merge. Website builds and staging are inapplicable to this route. A new path under `guides/` can take the full route when the protected classifier has no complete disposition for it. |
-| `tools/repository_intelligence.py` plus an existing regular RI test edit, with no other changes | The protected selector can use the [R2 technical repository route](SITE-CHECK-PROFILES.md#r2-execution-selection). It retains affected source tests, security, RI and owning acceptance, and requires review of the exact PR head. A change to test-selection policy, the Change admission workflow or a lock takes the full route. |
+| Root agent instructions and eligible navigation metadata | The repository route runs applicable source, navigation/RI and owning checks. Automatic change admission precedes the owner's manual merge. Website builds and staging are inapplicable to this route. A new path under `guides/` can take the full route when the protected classifier has no complete disposition for it. |
+| `tools/repository_intelligence.py` plus an existing regular RI test edit, with no other changes | The protected selector can use the [R2 technical repository route](SITE-CHECK-PROFILES.md#r2-execution-selection). It retains affected source tests, security, RI and owning acceptance, and requires review of the exact PR head. A change to test-selection policy, the Change admission workflow or a lock takes the full route unless the issue 221 output comparison shows equal public output and no protected input changed. |
 | An article update with a compatible platform | The content/media route authenticates an accepted baseline and relevant history, then uses the same assembler to rebuild affected outputs and prove platform bytes stayed exact. The content gate runs current scanners, checks affected hosted bytes and desktop/mobile reading with JavaScript on and off, and records inherited platform evidence. |
 | The same article update with a missing or incompatible baseline | The selector falls back to full assembly and staging. A passing preview supplies neither baseline provenance nor platform acceptance. |
 | A shared template or engine change | The full route verifies shared behavior, with bounded browser, failure, navigation and performance cases in staging. Mixed or unknown effects also fall back to this route. |
-| This guide and its enforcement | At the documented base, the two guide paths lack a complete dependency disposition, and the owning policy, checker and admission workflow change controls. The full route applies: finish current-head checks, request owner staging and require exact-head control review before change admission and protected merge. |
+| This guide and its enforcement | At the documented base, the two guide paths lack a complete dependency disposition, and the owning policy, checker and admission workflow change controls. Since issue 221, equal public output with no protected input waives staging; otherwise the full route applies: finish current-head checks and owner staging. Change admission follows automatically and the owner's manual merge is the control decision. |
 
 Before advancing, review test impact against the full current diff. A failure
 stops advancement. Preserve the first failure and its source, diagnose the
@@ -237,7 +238,10 @@ the full staging route. For a website change, Ready and successful current-head
 source, navigation and owning checks precede the owner’s staging request, with
 visual approval where applicable. The dedicated GitHub App issues admission for
 the selected source. A PR behind main stays admissible as long as the staging
-controller lies between the merge-base and current main. The owner's own manual
+controller lies between the merge-base and current main. Until the merge-drift
+restage of issue 221 AC04 lands, the `strict` up-to-date rule stays on, so GitHub
+still asks for an update before merge, and the postmerge check requires the merged
+tree to equal the admitted head tree. The owner's own manual
 merge of the admitted head is the control trust decision; agents never merge or
 enable auto-merge, and the postmerge identity check refuses any other merge.
 

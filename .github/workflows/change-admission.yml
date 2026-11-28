@@ -23,7 +23,8 @@ permissions:
   checks: read
   pull-requests: read
 concurrency:
-  group: change-admission-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.display_title || inputs.pr_number }}
+  # One group per PR whether a PR workflow, its staging run or a retry starts it.
+  group: change-admission-${{ github.event.workflow_run.pull_requests[0] && format('Site staging PR #{0}', github.event.workflow_run.pull_requests[0].number) || github.event.workflow_run.display_title || format('Site staging PR #{0}', inputs.pr_number) }}
   cancel-in-progress: true
 jobs:
   configuration:
@@ -117,10 +118,11 @@ jobs:
             --repo candidate --base "$base" --head "$SOURCE" --out "$report" || status=$?
           if [ "$status" = 0 ]; then
             echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
+            node controller/tools/quality/output-digest.cjs summary "$report" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$status" = 124 ]; then
-            echo "selection timed out; the existing route is kept" >> "$GITHUB_STEP_SUMMARY"
+            echo "Selection timed out; no report, so the existing route is kept." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "selection failed (exit $status); the existing route is kept" >> "$GITHUB_STEP_SUMMARY"
+            echo "Selection failed (exit $status); no report, so the existing route is kept." >> "$GITHUB_STEP_SUMMARY"
           fi
   issuer:
     name: Dedicated admission issuer preparation

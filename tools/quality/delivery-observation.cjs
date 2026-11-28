@@ -200,11 +200,13 @@ function selection(root, base, head, comparison = null) {
       (!technical.rejected.length &&
         result.analysis.control === false &&
         result.analysis.proposedLane === 'repository'));
-  // With an output comparison, an unknown or protected input (rows 1 and 3)
-  // keeps staging even where the older technical route would skip it.
+  // With an output comparison the route table decides: an unknown path, a
+  // different or failed output, or a protected input (rows 1 to 3) keeps
+  // staging even where the older technical route would skip it. Without a
+  // comparison (no report reached the issuer) the existing route is kept.
   const outputRepository = outputRoute.route === 'repository';
   const repositoryOnly = output
-    ? outputRepository || (routedRepository && ![1, 3].includes(outputRoute.row))
+    ? outputRepository || (routedRepository && outputRoute.row === 4)
     : routedRepository;
   if (repositoryOnly) {
     // Equal-output repository work keeps the Python suite and scanners in Basic.

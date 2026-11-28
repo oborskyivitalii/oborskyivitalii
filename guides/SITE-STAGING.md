@@ -178,11 +178,11 @@ A green evaluation workflow is not a green admission check.
 
 #### R2: selected repository route and reviewed controls
 
-| Delta against current protected main | Work and operator action |
+| Delta against the merge-base with protected main | Work and operator action |
 | --- | --- |
 | Complete explicitly owned rules/review/RI metadata only | Basic formatting/lint/architecture and affected source tests; existing navigation/RI and owning acceptance. No website build/package/preview/staging/alias/publisher work. Admission follows automatically after these checks. |
 | Compatible authored content/media with an authenticated accepted baseline | Current content source/RI/owning checks, exact generation reconstruction and `compatible-content-v1` gate with current scanners, hosted bytes and affected content-browser observations. Owner `/stage` permits stable staging; `staging-regression` records isolated evidence only. |
-| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging; admission follows automatically. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
+| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging; the completed staging run starts admission. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
 | Executable tools/tests, workflows/actions/acceptance or declared controls outside the bounded technical class below | Same full route, plus explicit review of the complete diff. Issue 221 replaced the dispatch `reviewed_sha` with the owner's own manual merge of the admitted head, which the postmerge check verifies (merged by the owner, no auto-merge). It cannot waive any failed/missing full obligation. |
 | Any change whose built public output equals the merge-base output and touches no protected input (issue 221) | Site staging is waived with both digests recorded. Rights, staging, release, effects and test-oracle inputs, hosted test rows and unknown workflows keep the full route. Source, navigation, owning and security checks still run. |
 
@@ -646,12 +646,14 @@ staging admission. Failed/cancelled attempts remain failed; previous green check
 cannot admit a new attempt.
 
 GitHub does not accept Actions checks from `issue_comment` or `workflow_dispatch`
-as required PR checks. After the successful staging attempt, record its exact
-result in the PR body through the owner's normal GitHub session or connector.
-The existing workflow handles that `pull_request: edited` event with a separate,
-read-only `Staging admission` job. It authenticates the actual latest owner-main
-attempt, source admission, promotion, current protected main and identical
-prospective merge tree. It ignores ordinary same-name jobs as evidence and
+as required PR checks. Since issue 221, the completed staging run starts Change
+admission, whose issuer verifies the staging run directly and posts the
+`Staging admission` check on the PR head itself, so no PR-body edit is needed.
+The `pull_request: edited` job still exists as a fallback: a separate,
+read-only `Staging admission` job. It authenticates the App admission when one
+exists, otherwise the actual latest owner-main attempt, source admission and
+promotion. Since issue 221 it no longer requires current main or an identical
+prospective merge tree; `strict` still enforces an up-to-date head. It ignores ordinary same-name jobs as evidence and
 rejects a newer failed/incomplete attempt. A bounded wait covers an owning-policy
 run started by the same edit; missing or failed proof is never retried as success.
 This refresh does not build, publish, scan or rerun browser tests. It has its own

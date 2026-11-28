@@ -65,6 +65,18 @@ class Issue221AcceptanceTests(unittest.TestCase):
             re.findall(r"^  ([a-z_]+):$", triggers, re.M), ["workflow_run", "workflow_dispatch"]
         )
         self.assertNotRegex(workflow, r"reviewed_sha|guide_reviewed_sha|guide_review_evidence")
+        # Admission follows the staging run too, and one group serializes a PR.
+        self.assertIn("- Site PR preview and staging", workflow)
+        self.assertIn(
+            "format('Site staging PR #{0}', github.event.workflow_run.pull_requests[0].number)",
+            workflow,
+        )
+        self.assertRegex(workflow, r"issuer:\n(?:.*\n)*?    if: >-\n      !cancelled\(\)")
+        checks = (ROOT / ".github/workflows/site-checks.yml").read_text()
+        self.assertIn(
+            "github.event_name == 'pull_request' || steps.selection.outputs.technical_repository == 'true'",
+            checks,
+        )
 
     def test_secretless_output_jobs(self):
         for name in ("change-admission.yml", "site-staging-merge.yml"):
@@ -73,6 +85,9 @@ class Issue221AcceptanceTests(unittest.TestCase):
             self.assertIn("permissions:\n      contents: read\n", job, name)
             self.assertNotRegex(job, r"secrets\.|environment:|: write", name)
             self.assertIn("persist-credentials: false", job, name)
+            self.assertIn("timeout 780", job, name)
+            self.assertIn("summary \"$report\" >> \"$GITHUB_STEP_SUMMARY\"", job, name)
+            self.assertIn("Selection timed out", job, name)
 
 
 if __name__ == "__main__":

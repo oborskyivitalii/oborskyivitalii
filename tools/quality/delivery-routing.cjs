@@ -900,6 +900,10 @@ const protectedOutputInputs = Object.freeze({
     // bytes cannot be compared and its inputs are protected instead.
     'site/effects/**',
     'tools/site/effects.cjs',
+    // Issue 221 iteration 2: staging and production edition inputs applied after
+    // the compared build, so the digest never sees them.
+    'tools/site/edition*.cjs',
+    'site/content/production-social.json',
   ],
   // Fail closed: every quality tool is a hosted-oracle input unless it is
   // listed in repositoryQualityTools (routing, admission, formatting).

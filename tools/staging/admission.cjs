@@ -205,7 +205,9 @@ async function verifyOwnerMerge(github, context, pr) {
   });
   assert.ok(Array.isArray(events), 'unavailable PR timeline');
   assert.ok(
-    !events.some((event) => event.event === 'auto_merge_enabled'),
+    // GitHub records the merge method: auto_merge_enabled, auto_squash_enabled
+    // or auto_rebase_enabled. Any auto_*_enabled event is refused.
+    !events.some((event) => /^auto_[a-z]+_enabled$/.test(String(event.event))),
     'auto-merge was enabled; the owner merge must be manual'
   );
   return { mergedBy: pr.merged_by.login, autoMerge: false };

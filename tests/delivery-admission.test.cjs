@@ -582,13 +582,21 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
   const pullRequest = (number, headSha = source, repo = admission.repository) => ({
     number,
     head: { sha: headSha },
-    base: { repo: { full_name: repo } },
+    // The real workflow_run payload has no full_name in its repository objects.
+    base: {
+      repo: {
+        id: repo === admission.repository ? 7 : 8,
+        name: repo.split('/')[1],
+        url: 'https://api.github.com/repos/' + repo,
+      },
+    },
   });
   const automatic = (workflowRun) => ({
     ...context,
     eventName: 'workflow_run',
     actor: 'any-writer',
     payload: {
+      repository: { id: 7, full_name: admission.repository },
       workflow_run: {
         event: 'pull_request',
         head_sha: source,
@@ -612,6 +620,14 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
     admission.targets(github, automatic({ pull_requests: [pullRequest(79), pullRequest(80)] })),
     /exactly one/
   );
+  // A PR whose base is another repository is never selected, by id or by URL.
+  await assert.rejects(
+    admission.targets(github, automatic({ pull_requests: [pullRequest(79, source, 'fork/repo')] })),
+    /exactly one/
+  );
+  const urlOnly = pullRequest(79);
+  delete urlOnly.base.repo.id;
+  assert.deepEqual(await admission.targets(github, automatic({ pull_requests: [urlOnly] })), [79]);
   // A superseded head is not evaluated; the newer head's workflows start it.
   head.sha = 'c'.repeat(40);
   await assert.rejects(admission.targets(github, automatic({})), /stale workflow head/);
@@ -1023,8 +1039,12 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     assert.equal(reviewed.state, 'eligible-snapshot');
     assert.equal(reviewed.lane, 'current-full-route');
     assert.deepEqual(reviewed.policy.changed, ['tools/wrapper.cjs']);
-    assert.equal(reviewed.evidence.length, 5);
-    assert.equal(reviewed.evidence[4].controller, main);
+    assert.equal(
+      reviewed.evidence.length,
+      4,
+      'source, navigation, owning and the direct staging run'
+    );
+    assert.equal(reviewed.evidence[3].controller, main);
     // Issue 221: the secretless output job's report narrows the route only when
     // it binds the merge-base and the exact head and both builds are equal.
     const outputDigest = require('../tools/quality/output-digest.cjs');
@@ -1046,7 +1066,7 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     assert.equal(equal.evidence.length, 3, 'equal output requests no staging evidence');
     const different = await admission.collect(github, context, 122, root, report('different'));
     assert.equal(different.stagingInapplicable, false);
-    assert.equal(different.evidence.length, 5);
+    assert.equal(different.evidence.length, 4);
     await assert.rejects(
       admission.collect(github, context, 122, root, report('equal', head)),
       /head differs/

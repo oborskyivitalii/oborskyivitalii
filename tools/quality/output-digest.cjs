@@ -144,12 +144,48 @@ function validate(report, base, head) {
   return report;
 }
 
+// A short Markdown job summary that an owner can read on a phone.
+function summary(report) {
+  const reasons = [report.base?.reason, report.head?.reason].filter(Boolean);
+  const timedOut = reasons.some((reason) => /timed out/.test(reason));
+  const verdict =
+    report.status === 'equal'
+      ? 'Public output is equal: site staging can be waived unless a protected input changed.'
+      : report.status === 'different'
+        ? 'Public output differs: site staging is required.'
+        : timedOut
+          ? 'Selection timed out: site staging is required.'
+          : 'Public output could not be built: site staging is required.';
+  const lines = ['### Public output comparison', '', verdict, ''];
+  for (const [name, side] of [
+    ['Merge-base', report.base],
+    ['PR head', report.head],
+  ])
+    lines.push(
+      '- ' +
+        name +
+        ' `' +
+        String(side?.commit || '').slice(0, 12) +
+        '`: ' +
+        (side?.status === 'built' ? '`' + side.digest + '`' : 'not built') +
+        (Number.isFinite(side?.durationMs) ? ' (' + Math.round(side.durationMs / 1000) + ' s)' : '')
+    );
+  for (const reason of reasons) lines.push('- Reason: ' + reason);
+  return lines.join('\n') + '\n';
+}
+
 function main(argv = process.argv.slice(2)) {
   const [command, ...rest] = argv;
+  if (command === 'summary') {
+    assert.equal(rest.length, 1, 'usage: output-digest.cjs summary REPORT');
+    const text = summary(JSON.parse(fs.readFileSync(rest[0], 'utf8')));
+    process.stdout.write(text);
+    return text;
+  }
   assert.equal(
     command,
     'compare',
-    'usage: output-digest.cjs compare [--repo DIR] --base SHA --head SHA --out FILE'
+    'usage: output-digest.cjs compare [--repo DIR] --base SHA --head SHA --out FILE | summary REPORT'
   );
   const options = {};
   for (let i = 0; i < rest.length; i += 2) {
@@ -184,4 +220,15 @@ if (require.main === module) {
   }
 }
 
-module.exports = { kind, version, algorithm, manifest, failure, buildAt, compare, validate, main };
+module.exports = {
+  kind,
+  version,
+  algorithm,
+  manifest,
+  failure,
+  buildAt,
+  compare,
+  validate,
+  summary,
+  main,
+};

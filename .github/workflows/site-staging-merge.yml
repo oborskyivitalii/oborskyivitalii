@@ -48,10 +48,11 @@ jobs:
             --repo . --base "$first" --head "$SOURCE" --out "$report" || status=$?
           if [ "$status" = 0 ]; then
             echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
+            node "$RUNNER_TEMP/controller/output-digest.cjs" summary "$report" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$status" = 124 ]; then
-            echo "selection timed out; the existing route is kept" >> "$GITHUB_STEP_SUMMARY"
+            echo "Selection timed out; no report, so the existing route is kept." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "selection failed (exit $status); the existing route is kept" >> "$GITHUB_STEP_SUMMARY"
+            echo "Selection failed (exit $status); no report, so the existing route is kept." >> "$GITHUB_STEP_SUMMARY"
           fi
   identity:
     needs: output

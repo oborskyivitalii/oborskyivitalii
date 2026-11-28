@@ -478,8 +478,10 @@ async function collect(
       return result;
     }
   }
-  const selectedRoutes = selection.stagingInapplicable ? routes.slice(0, 3) : routes;
-  for (const [file, name] of selectedRoutes)
+  // Issue 221: the PR-event Staging admission job is not evidence. It fails
+  // before staging exists, and this issuer re-posts that check itself; the
+  // staging run is verified directly below.
+  for (const [file, name] of routes.slice(0, 3))
     result.evidence.push(await selectedRun(github, repo, pr, file, [name]));
   if (!selection.stagingInapplicable) {
     // A candidate-created Actions check cannot choose the authoritative staging run.
@@ -618,8 +620,13 @@ async function targets(github, context) {
     expectedHead = null;
   if (source.event === 'pull_request') {
     numbers = (source.pull_requests || [])
+      // workflow_run carries a minimal repository object ({id, url, name}).
       .filter(
-        (item) => item.base?.repo?.full_name === repository && item.head?.sha === source.head_sha
+        (item) =>
+          ((Number.isInteger(item.base?.repo?.id) &&
+            item.base.repo.id === context.payload.repository?.id) ||
+            item.base?.repo?.url === 'https://api.github.com/repos/' + repository) &&
+          item.head?.sha === source.head_sha
       )
       .map((item) => positive(item.number));
     expectedHead = source.head_sha;

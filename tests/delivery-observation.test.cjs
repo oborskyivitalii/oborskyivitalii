@@ -979,6 +979,20 @@ test('issue 221 route table: different, failed or missing output keeps the selec
   assert.equal(plan.output.row, 2);
   assert.equal(plan.output.digests, null);
 });
+test('issue 221 route table: different or failed output overrides the technical route', (t) => {
+  for (const status of ['different', 'failed']) {
+    const plan = routed(t, ['tools/repository_intelligence.py'], status);
+    assert.equal(plan.technicalRepository, true, status);
+    assert.equal(plan.output.row, 2, status);
+    assert.equal(plan.repositoryOnly, false, status);
+    assert.equal(plan.stagingInapplicable, false, status);
+  }
+  // Without a report the existing technical route is kept.
+  const f = fixture(t, null, (directory) =>
+    write(directory, 'tools/repository_intelligence.py', 'x\n')
+  );
+  assert.equal(observer.selection(f.directory, f.base, f.head).repositoryOnly, true);
+});
 test('issue 221 route table: unclassified workflows and unsupported modes fail closed', (t) => {
   const plan = routed(t, ['.github/workflows/new-helper.yml']);
   assert.equal(plan.output.row, 1);
@@ -1060,6 +1074,12 @@ test('issue 221 route table: quality oracle is closed by default; only listed re
     assert.equal(routing.protectedOutputPath(input, { base: { registry } }), 'oracle', input);
   assert.equal(routing.protectedOutputPath('site/effects/x.json', {}), 'controller');
   assert.equal(routing.protectedOutputPath('tools/site/effects.cjs', {}), 'controller');
+  for (const file of [
+    'tools/site/edition.cjs',
+    'tools/site/edition-retention.cjs',
+    'site/content/production-social.json',
+  ])
+    assert.equal(routing.protectedOutputPath(file, {}), 'controller', file);
 });
 test('issue 221 output report must bind the exact endpoints', (t) => {
   const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));
@@ -1092,6 +1112,58 @@ test('issue 221 output manifest is sorted, byte-bound and rejects empty or speci
   assert.notEqual(outputDigest.manifest(directory).digest, first.digest);
   fs.symlinkSync('b.html', path.join(directory, 'c.html'));
   assert.throws(() => outputDigest.manifest(directory), /non-regular/);
+});
+test('issue 221 output report validation and owner summary', () => {
+  const side = (commit, digest) => ({ commit, status: 'built', digest, durationMs: 15000 });
+  const report = {
+    kind: outputDigest.kind,
+    version: outputDigest.version,
+    algorithm: outputDigest.algorithm,
+    status: 'equal',
+    base: side('a'.repeat(40), 'c'.repeat(64)),
+    head: side('b'.repeat(40), 'c'.repeat(64)),
+  };
+  const [base, head] = ['a'.repeat(40), 'b'.repeat(40)];
+  assert.equal(outputDigest.validate(null, base, head), null);
+  assert.equal(outputDigest.validate(report, base, head), report);
+  assert.throws(() => outputDigest.validate(report, head, head), /base differs/);
+  for (const [mutate, pattern] of [
+    [(r) => (r.kind = 'other'), /not an output digest/],
+    [(r) => (r.version = 2), /version/],
+    [(r) => (r.algorithm = 'md5'), /algorithm/],
+    [(r) => (r.status = 'maybe'), /unknown output digest status/],
+    [(r) => (r.head.status = 'failed'), /not built/],
+    [(r) => (r.head.digest = 'xyz'), /malformed/],
+    [(r) => (r.head.digest = 'd'.repeat(64)), /Expected values/],
+    [(r) => (r.status = 'different'), /Expected "actual" to be strictly unequal/],
+  ]) {
+    const copy = structuredClone(report);
+    mutate(copy);
+    assert.throws(() => outputDigest.validate(copy, base, head), pattern);
+  }
+  assert.match(outputDigest.summary(report), /Public output is equal/);
+  assert.match(outputDigest.summary(report), /cccccccc.*\(15 s\)/);
+  const timedOut = {
+    ...report,
+    status: 'failed',
+    head: { commit: head, status: 'failed', digest: null, reason: 'npm timed out after 180000 ms' },
+  };
+  assert.equal(outputDigest.validate(timedOut, base, head), timedOut);
+  assert.match(outputDigest.summary(timedOut), /Selection timed out: site staging is required/);
+  assert.match(outputDigest.summary(timedOut), /Reason: npm timed out/);
+  assert.match(
+    outputDigest.summary({ ...timedOut, head: { ...timedOut.head, reason: 'Error: boom' } }),
+    /could not be built/
+  );
+  assert.match(
+    outputDigest.summary({ ...report, status: 'different', head: side(head, 'd'.repeat(64)) }),
+    /differs: site staging is required/
+  );
+  assert.equal(
+    outputDigest.failure('x\nTypeError: bad\n    at f (a.js:1)\nNode.js v24\n'),
+    'TypeError: bad'
+  );
+  assert.equal(outputDigest.failure(''), 'no diagnostic output');
 });
 test('issue 221 replays PR 220: its added hosted test row keeps the selector route', (t) => {
   const base = '8886647e8a94ed5ddd1d73ae64dfd0eaf1be24e6';

@@ -7,7 +7,7 @@
     {
       "id": "AC01",
       "intent": "Staging runs only when the public output, rights inputs, staging controller or hosted oracle changes.",
-      "automated_scope": "ROUTE verifies the route table, protected set, digest manifest and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs. Timing on real runs and the four-role review are gates.",
+      "automated_scope": "ROUTE verifies the route table, protected set, digest manifest, report validation, owner summary and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs and their summaries. Still open and gated by CI-RUN: a same-tree build-twice reproducibility check on a real runner and three real runs each under 15 minutes.",
       "checks": ["ROUTE", "OUTPUT"],
       "gates": ["REVIEW", "CI-RUN"]
     },
@@ -21,9 +21,9 @@
     {
       "id": "AC03",
       "intent": "Change admission is issued automatically from completed PR workflows; the owner's merge is the control trust decision.",
-      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge).",
+      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge). A visible PR or issue status after a violation is not implemented in this iteration; the violation shows only as a failed postmerge identity job.",
       "checks": ["ADMISSION"],
-      "gates": ["REVIEW", "CI-RUN", "CONTROL"]
+      "gates": ["REVIEW", "CI-RUN", "CONTROL", "TRUST"]
     },
     {
       "id": "AC04",
@@ -79,7 +79,7 @@
     },
     "CI-RUN": {
       "kind": "human",
-      "description": "One observed automatic Change admission and output comparison on a real PR after merge; selection duration recorded."
+      "description": "Three observed automatic output comparisons on real PRs, each under 15 minutes, with the same digest when the same tree is built twice, and one observed automatic Change admission after merge; durations recorded."
     },
     "CONTROL": {
       "kind": "merge",
@@ -92,6 +92,10 @@
     "OWNER": {
       "kind": "human",
       "description": "Owner chooses the AC05 rights option, sets SITE_PRODUCTION_AUTO_ENABLED and approves the first automatic production run."
+    },
+    "TRUST": {
+      "kind": "human",
+      "description": "Owner explicitly accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check."
     }
   }
 }

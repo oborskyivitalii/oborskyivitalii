@@ -328,9 +328,14 @@ test('actual merge identity requires the complete tested tree and the real lates
   p.merged_by = { login: 'agent-bot' };
   await assert.rejects(admission.verifyMerge(api, context, p), /not made by the owner/);
   p.merged_by = { login: context.repo.owner };
-  timeline.push({ event: 'auto_merge_enabled' });
-  await assert.rejects(admission.verifyMerge(api, context, p), /auto-merge was enabled/);
-  timeline.pop();
+  for (const event of ['auto_merge_enabled', 'auto_squash_enabled', 'auto_rebase_enabled']) {
+    timeline.push({ event });
+    await assert.rejects(admission.verifyMerge(api, context, p), /auto-merge was enabled/, event);
+    timeline.pop();
+  }
+  timeline.push({ event: 'auto_merge_disabled' }, { event: 'review_requested' });
+  assert.equal((await admission.verifyMerge(api, context, p)).ownerMerge.autoMerge, false);
+  timeline.length -= 2;
   for (const mutate of [
     () => (check.conclusion = 'failure'),
     () => (check.app.id = 1),
