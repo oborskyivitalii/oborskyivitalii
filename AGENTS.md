@@ -80,8 +80,8 @@ Enduring rules and task routing. Issues own intent; PRs own execution;
 14. Use the existing CI/controller for authorized previews/staging. Preserve
     source/tree/artifact binding, profile cases and original budgets. Merge,
     production activation, domain/DNS and public release need the applicable
-    maintainer decision; passing checks do not supply it. Agents never merge or enable
-    auto-merge: the owner's manual merge is the control trust decision. Report conflicts.
+    maintainer decision; passing checks do not supply it. Agents never merge, enable
+    auto-merge or review deployments: owner merge and Approve are trust decisions. Report conflicts.
 
 ## Checkpoint between sessions
 

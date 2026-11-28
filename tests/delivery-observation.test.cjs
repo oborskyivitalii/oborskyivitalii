@@ -1095,13 +1095,41 @@ test('issue 221 route table: quality oracle is closed by default; only listed re
       assert.ok(routing.protectedOutputPath(file, {}), entry + ' loads unprotected ' + file);
     }
   }
-  // Each listed pattern protects a concrete member.
-  for (const [group, patterns] of Object.entries(routing.protectedOutputInputs))
-    for (const pattern of patterns) {
-      const sample = pattern.replace('**', 'deep/fixture.txt').replace('*', 'x');
-      if (group === 'oracle' && sample.startsWith('tools/quality/')) continue;
-      assert.equal(routing.protectedOutputPath(sample, {}), group, pattern);
-    }
+  // A fixed member list, independent of the module's own patterns, so that
+  // removing a pattern fails here.
+  for (const [file, group] of Object.entries({
+    'site/rights.json': 'rights',
+    'site/retained/a.txt': 'rights',
+    'site/publications/a.json': 'rights',
+    'site/publication-evidence/a.json': 'rights',
+    'site/output-lock.json': 'rights',
+    LICENSE: 'rights',
+    'LICENSE-CODE': 'rights',
+    'LICENSING.md': 'rights',
+    NOTICE: 'rights',
+    '.github/workflows/site-color-review.yml': 'controller',
+    '.github/workflows/site-staging.yml': 'controller',
+    '.github/workflows/site-staging-merge.yml': 'controller',
+    '.github/workflows/site-production.yml': 'controller',
+    '.github/workflows/site-release-check.yml': 'controller',
+    '.github/workflows/site-pages-migration.yml': 'controller',
+    '.github/workflows/browser-archives.yml': 'controller',
+    '.github/actions/a/action.yml': 'controller',
+    'tools/staging/a.cjs': 'controller',
+    'tools/release/a.cjs': 'controller',
+    'tools/pages/a.cjs': 'controller',
+    'site/effects/a.cjs': 'controller',
+    'tools/site/effects.cjs': 'controller',
+    'tools/site/edition.cjs': 'controller',
+    'tools/site/edition-retention.cjs': 'controller',
+    'tools/site/analytics.cjs': 'controller',
+    'tools/site/social-image.cjs': 'controller',
+    'tools/site/snapshot.cjs': 'controller',
+    'site/content/production-social.json': 'controller',
+    'tools/quality/budgets.json': 'oracle',
+    'tools/run_repository_tests.py': 'oracle',
+  }))
+    assert.equal(routing.protectedOutputPath(file, {}), group, file);
   for (const file of [
     'tools/site/edition.cjs',
     'tools/site/edition-retention.cjs',
@@ -1202,6 +1230,16 @@ test('issue 221 output report validation and owner summary', () => {
     head: { ...timedOut.head, reason: '`x`\n' + 'p'.repeat(1000) },
   });
   assert.doesNotMatch(noisy, /`x`/);
+  const link = outputDigest.summary({
+    ...timedOut,
+    head: { ...timedOut.head, reason: '[Site staging: waived](https://x) <b>![i](y)</b>\u2028z' },
+  });
+  assert.doesNotMatch(
+    link.split('\n').find((line) => line.includes('PR head reason')),
+    /\[|\]|<|>|\u2028/
+  );
+  const shared = outputDigest.failedReport(base, head, 'selection timed out');
+  assert.match(outputDigest.summary(shared), /Reason \(both sides\): selection timed out/);
   assert.ok(noisy.length < 900);
   assert.match(noisy, /PR head reason: /);
   // The CLI forms that both workflows call.

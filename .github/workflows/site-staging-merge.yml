@@ -38,7 +38,7 @@ jobs:
         run: |
           read -r _ first second <<< "$(git rev-list --parents -n 1 "$GITHUB_SHA")"
           if [ -z "$second" ] || [ "$second" != "$SOURCE" ]; then
-            echo "::notice::not a two-parent merge of the tested head; the existing route is kept"
+            echo "::notice::not a two-parent merge of the tested head; no comparison, and the identity job requires the staged package"
             exit 0
           fi
           cp -r tools/quality "$RUNNER_TEMP/controller"

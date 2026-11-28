@@ -89,6 +89,28 @@ class Issue221AcceptanceTests(unittest.TestCase):
             "github.event.workflow_run.triggering_actor.login == github.repository_owner", workflow
         )
 
+    def test_workflows_parse_without_comment_truncation(self):
+        # Issue 221 iteration 4: an unquoted " #" inside a GitHub expression is a
+        # YAML comment, which made change-admission.yml invalid on GitHub.
+        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            for number, line in enumerate(path.read_text().splitlines(), 1):
+                match = re.match(r"^\s*(?:- )?[\w.-]+:\s+(\S.*)$", line)
+                if match and "${{" in match.group(1) and " #" in match.group(1):
+                    self.assertIn(match.group(1)[0], "\"'|>", f"{path.name}:{number}")
+        try:
+            import yaml
+        except ImportError:
+            return
+        workflow = yaml.safe_load((ROOT / ".github/workflows/change-admission.yml").read_text())
+        group = workflow["concurrency"]["group"]
+        self.assertTrue(group.endswith("|| github.run_id }}"), group)
+        for term in (
+            "github.event.workflow_run.conclusion != 'skipped'",
+            "github.event.workflow_run.triggering_actor.login == github.repository_owner",
+            "github.event.workflow_run.event != 'pull_request'",
+        ):
+            self.assertIn(term, group)
+
     def test_secretless_output_jobs(self):
         for name in ("change-admission.yml", "site-staging-merge.yml"):
             workflow = (ROOT / ".github/workflows" / name).read_text()

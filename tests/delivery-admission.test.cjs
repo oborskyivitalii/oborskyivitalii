@@ -628,6 +628,9 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
   const urlOnly = pullRequest(79);
   delete urlOnly.base.repo.id;
   assert.deepEqual(await admission.targets(github, automatic({ pull_requests: [urlOnly] })), [79]);
+  const idOnly = pullRequest(79);
+  delete idOnly.base.repo.url;
+  assert.deepEqual(await admission.targets(github, automatic({ pull_requests: [idOnly] })), [79]);
   // A superseded head is not evaluated; the newer head's workflows start it.
   head.sha = 'c'.repeat(40);
   await assert.rejects(admission.targets(github, automatic({})), /stale workflow head/);
@@ -997,6 +1000,25 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     assert.equal(technical.selection.technicalRepository, true);
     assert.equal(technical.lane, 'repository');
     assert.equal(technical.evidence.length, 3, 'no hosted workflow or staging API is required');
+    // Without a comparison the technical route would waive staging; a missing
+    // report keeps it (staging evidence is requested), and a blocked snapshot
+    // still names the route.
+    const kept = await admission.collect(github, context, 122, root, 'missing');
+    assert.equal(kept.stagingInapplicable, false);
+    assert.equal(kept.output.row, 2);
+    assert.equal(kept.evidence.length, 4);
+    failedSource = true;
+    await assert.rejects(admission.collect(github, context, 122, root, 'missing'), (error) => {
+      assert.ok(error instanceof admission.AdmissionBlocked, error.message);
+      assert.equal(error.route.output.row, 2);
+      assert.equal(error.route.stagingInapplicable, false);
+      assert.match(
+        admission.stagingDecision(error.route),
+        /required \(route row 2, the public output could not be compared/
+      );
+      return true;
+    });
+    failedSource = false;
     git('checkout', '-q', technicalHead);
     fs.mkdirSync(path.join(root, 'review/issue-999'), { recursive: true });
     fs.writeFileSync(path.join(root, 'review/issue-999/archive-index.json'), '{}\n');

@@ -196,6 +196,7 @@ async function publish(issuer, context, pr, source, snapshot, retain, options = 
         candidate: { commit: source },
         controller: { commit: context.sha },
         error: error.message,
+        ...(refused && error.route ? error.route : {}),
         nextAction: refused ? error.nextAction : 'Repair the controller failure before retrying.',
         authority: { merge: false },
       });

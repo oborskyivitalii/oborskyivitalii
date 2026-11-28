@@ -410,6 +410,16 @@ async function collect(
   root = path.resolve(__dirname, '../..'),
   comparison = null
 ) {
+  const route = {};
+  try {
+    return await collectRoute(route, github, context, number, root, comparison);
+  } catch (error) {
+    // A blocked snapshot still tells the owner whether staging is required.
+    if (error instanceof AdmissionBlocked && route.output) error.route = { ...route };
+    throw error;
+  }
+}
+async function collectRoute(route, github, context, number, root, comparison) {
   runtime(context);
   const repo = context.repo;
   const main = (await github.rest.repos.getBranch({ ...repo, branch: 'main' })).data;
@@ -445,6 +455,8 @@ async function collect(
       'no output comparison reached the issuer'
     );
   const selection = observation.selection(root, base, pr.head.sha, comparison);
+  route.output = selection.output;
+  route.stagingInapplicable = selection.stagingInapplicable;
   const baseTree = git.tree(root, base);
   const policy = definitions(baseTree, git.tree(root, pr.head.sha), selection.contentOnly);
   const result = {
@@ -617,9 +629,10 @@ async function issuedCheck(github, repo, pr, base) {
 function stagingDecision(snapshot) {
   const output = snapshot?.output;
   if (!output) return 'Site staging: no route decision was recorded.';
-  const digests = output.digests
-    ? ' Merge-base ' + output.digests.base + ', PR head ' + output.digests.head + '.'
-    : '';
+  const digests =
+    output.digests?.base && output.digests?.head
+      ? ' Merge-base ' + output.digests.base + ', PR head ' + output.digests.head + '.'
+      : '';
   if (snapshot.stagingInapplicable)
     return (
       'Site staging: waived (route row ' +
@@ -631,8 +644,14 @@ function stagingDecision(snapshot) {
   const why =
     {
       1: 'an unknown path or workflow changed',
-      2: 'the public output differs or was not compared',
-      3: 'a protected input changed: ' + (output.paths || []).slice(0, 5).join(', '),
+      2:
+        output.digests?.base && output.digests?.head
+          ? 'the public output differs'
+          : 'the public output could not be compared (build failure, timeout or no report)',
+      3:
+        'a protected input changed: ' +
+        (output.paths || []).slice(0, 5).join(', ') +
+        ((output.paths || []).length > 5 ? ' and ' + (output.paths.length - 5) + ' more' : ''),
     }[output.row] || 'the selected route needs it';
   return 'Site staging: required (route row ' + output.row + ', ' + why + ').' + digests;
 }

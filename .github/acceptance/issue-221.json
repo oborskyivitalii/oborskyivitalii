@@ -7,7 +7,7 @@
     {
       "id": "AC01",
       "intent": "Staging runs only when the public output, rights inputs, staging controller or hosted oracle changes.",
-      "automated_scope": "ROUTE verifies the route table and its precedence, every listed protected pattern, the closure of modules the staging and release editions load, the digest manifest, report validation, the failed report for a missing comparison, the owner summary and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs and their summaries. Still open: a same-tree build-twice reproducibility test on a real runner (REPRO) and three real runs each under 15 minutes (CI-RUN).",
+      "automated_scope": "ROUTE verifies the route table and its precedence, every listed protected pattern, every module the staging and release editions load directly, the digest manifest, report validation, the failed report for a missing comparison, the owner summary and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs and their summaries. Still open: a same-tree build-twice reproducibility test on a real runner (REPRO) and three real runs each under 15 minutes (CI-RUN). Callers outside the issuer and the postmerge identity job pass no comparison and keep the earlier selector route (dated 2026-11-28).",
       "checks": ["ROUTE", "OUTPUT"],
       "gates": ["REVIEW", "CI-RUN", "REPRO"]
     },
@@ -34,10 +34,10 @@
     },
     {
       "id": "AC05",
-      "intent": "Production publishes automatically after an accepted merge, behind an owner switch and the rights decision.",
-      "automated_scope": "Pending the owner's rights decision; not implemented.",
+      "intent": "Production publishes automatically after an accepted merge and waits for one owner Approve click on a required reviewer of a GitHub environment; nothing else is manual (maintainer decision 2026-11-28: automatic plus an Approve button).",
+      "automated_scope": "Not implemented in this iteration. Open questions for the implementation: which environment carries the required reviewer (the existing production environment also gates recovery), how the Approve click binds the rights acceptance, and whether SITE_PRODUCTION_AUTO_ENABLED stays as a kill switch.",
       "checks": [],
-      "gates": ["OWNER", "REVIEW"]
+      "gates": ["ENV-PROTECTION", "FIRST-RELEASE", "REVIEW"]
     },
     {
       "id": "AC06",
@@ -79,7 +79,7 @@
     },
     "CI-RUN": {
       "kind": "human",
-      "description": "Three observed automatic output comparisons on real PRs, each under 15 minutes, with the same digest when the same tree is built twice, and one observed automatic Change admission after merge; durations recorded."
+      "description": "Three observed automatic output comparisons on real PRs, each under 15 minutes, and one observed automatic Change admission after merge; each recorded with its exact head SHA, run ID and duration."
     },
     "CONTROL": {
       "kind": "merge",
@@ -89,21 +89,25 @@
       "kind": "human",
       "description": "Owner edits protect-main: strict off, Staging admission removed from required checks, merge commits only. Only after the AC04 merge-drift restage lands and Navigation binds the guide record to the merge-base instead of the PR event base."
     },
-    "OWNER": {
-      "kind": "human",
-      "description": "Owner chooses the AC05 rights option, sets SITE_PRODUCTION_AUTO_ENABLED and approves the first automatic production run."
-    },
     "TRUST": {
       "kind": "human",
       "description": "The owner, in their own words in the project thread (a GitHub comment would use the same shared token), accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check, or names another control, before the first merge under this rule."
     },
     "VIOLATION": {
       "kind": "human",
-      "description": "A failed owner-merge check posts a visible status on the PR or issue and triggers a restage of the merged tree; implemented and observed once, or explicitly moved to AC04 with a dated scope decision in the issue."
+      "description": "A failed owner-merge check posts a visible status on the PR and the issue and triggers a restage of the merged tree; implemented and observed once, or explicitly moved to AC04 with a dated scope decision in the issue."
     },
     "REPRO": {
       "kind": "human",
-      "description": "The same tree built twice on a real runner yields the same public output digest, recorded with both digests, or replaced by an automated check."
+      "description": "The same tree built twice on a real runner yields the same public output digest, recorded with the commit SHA, both run IDs and both digests, or replaced by an automated test."
+    },
+    "ENV-PROTECTION": {
+      "kind": "human",
+      "description": "Owner configures the publishing environment (required reviewer: the owner, deployments from main only, no admin bypass, no wait timer) and records the settings."
+    },
+    "FIRST-RELEASE": {
+      "kind": "human",
+      "description": "One automatic production run after a real accepted merge reaches the waiting state, the owner approves it, and live verification passes; run ID and released SHA recorded."
     }
   }
 }

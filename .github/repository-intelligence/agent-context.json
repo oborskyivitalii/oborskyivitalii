@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "0e95983c86bd3ee6b2c7d5cff4fd4f966d0f1af36b1ec52e9cea6a3b6e3bb48b",
+    "digest": "d24c1bf5c503a873bd257098e7fb689c51bcaaa2b90d3ca8a0eeb01c4049c6ed",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -172,7 +172,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "840e3ef752cc703223b7266fb8641e63f6f0698d66ffd4767df1173ced6a8bf6"
+        "sha256": "d565110395ee89532e0779abd9fbab0af133337974602c953bb43a6b8b71cbf2"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -301,12 +301,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "2e933496467b0d4dccbbf7d926802ca6de051f5089917d4f06595014cb585928"
+        "sha256": "53b8c8e42f3f51339b7061b5442da2b1d2ba95f8b306b36411775992a4b99556"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8d70af4e40d7a29e95e9247ef9af9ba6ab09838026795f1483cc38447f7ee998"
+        "sha256": "4d73f6ae5cb946feb11e27d079fbcb5ad22caf96a0d58a8f5177cf71522c811f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -316,7 +316,7 @@
       {
         "path": ".github/workflows/change-admission.yml",
         "identity_mode": "content",
-        "sha256": "f7b51093b657a1f2dc63418ac3fc77904d096c89967c26f5c42b5693ca5fa11d"
+        "sha256": "7ac11c0d260193c0eb7dbd7601ed9ea7eb9fdd101bec3528b23423f1f28b394d"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -416,7 +416,7 @@
       {
         "path": ".github/workflows/site-staging-merge.yml",
         "identity_mode": "content",
-        "sha256": "b630621d3a6b05946ded57377b5409c9bd610f250a57b8d9d8bb04ecb658ec2d"
+        "sha256": "6d689dbbe6637b49ca06091d1351d8c168aa80a9a730f119b5c90760b9f3aca7"
       },
       {
         "path": ".github/workflows/site-staging.yml",
@@ -436,7 +436,7 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "cc84e9bb2028638f5ef0d4907817870986aca70e2fd88386afc7be17797a98ae"
+        "sha256": "639e3168db8a3c5a396cc7e137df439f9fe22fc95aee15311f52262a53b7ec1f"
       },
       {
         "path": "CONTRIBUTING.md",
@@ -1440,7 +1440,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "a9a1101b306c028a0f518d403c30f1ef722c7e24b461daf4777ce061768d1426"
+        "sha256": "107d59cb09ab666ddec18f18aafeb4280047775e0205c8d7b169c0eb6b6b52c3"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1450,7 +1450,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "474115ecbd21f2b5bd7c16d9b0e3934fe66d82a43ec71b78158115499d4ca5a6"
+        "sha256": "60970ce302bdbc1861ca50960ad6447382e34a384393d5e400076f6513719747"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
@@ -1500,7 +1500,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "f9d5984aa24a83c9594aec10b7053827a4cca9fadd4649eaf96db1527b72c731"
+        "sha256": "edfc0617cad28df79a04d4b9aed49fb5b2bc877f41ea357098406ad938102d1f"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6138,11 +6138,6 @@
         "sha256": "4c6234d34eb4f6af7b7c5b1ca26065e71945135dc79c3d102a7fa3b56a0f5fbc"
       },
       {
-        "path": "review/issue-221/2026-11-28-iteration3-corrections.md",
-        "identity_mode": "content",
-        "sha256": "5e0820be222ffe658c69f9e3871c14dff409f2b3925ebfdc9a7530d398aa082c"
-      },
-      {
         "path": "review/issue-221/2026-11-28-requirements-delta.md",
         "identity_mode": "content",
         "sha256": "8f17b7a3a0d280144932f243644a36ada57469efbf205252e751f248da43c7df"
@@ -6166,6 +6161,11 @@
         "path": "review/issue-221/2026-11-28-requirements-preflight.md",
         "identity_mode": "content",
         "sha256": "b9288f5be4d4338d8a63545b3f51f5ce5a4d872caf96c4a97480e5606b4bd2f2"
+      },
+      {
+        "path": "review/issue-221/2026-11-28-review-rounds.md",
+        "identity_mode": "content",
+        "sha256": "0ee1b9032b3cdb171e14126ad564db99639be09935f020e794f3153f76bfe615"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -14120,12 +14120,12 @@
       {
         "path": "tests/delivery-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "60c1033ddaa24d76bee6567377800e7b4711bc2123a01b020ea8889e28e0b64b"
+        "sha256": "b247f73fb44d605faf52144ca569463031b944bd7e0c4e5748a8455b4263b7fa"
       },
       {
         "path": "tests/delivery-observation.test.cjs",
         "identity_mode": "content",
-        "sha256": "e14404949a37c1a042e4ef29bacedc089573fb14f97ef92b95d5ddcd474efa26"
+        "sha256": "b24c5cfb4c449225748e014a402969abcd4ec18096a15f397a11462e4881ed38"
       },
       {
         "path": "tests/dev-environment.test.cjs",
@@ -14540,7 +14540,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "53cf599b4b4e8e01f4dc68c31cf762aa9cb35e182bbca7374fb4fbdcad708bd2"
+        "sha256": "8fe6a7abcc930d7b36a9dff11fa9e80b12bff7760a3c592417893d59e100fb2e"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -15155,12 +15155,12 @@
       {
         "path": "tools/quality/delivery-admission-issuer.cjs",
         "identity_mode": "content",
-        "sha256": "ad986bb8a0ca58338b14f941cbfa5a252599f180d796d10fc72ebe9b73bc68c5"
+        "sha256": "cffb0410615262976b90e5cbe707b17353b87663fedf1c29417217400382e65a"
       },
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "bc18032c532a562540f8401cc3f95dcfa1b5cbc045409716b28d063413d278b8"
+        "sha256": "4ddcd63c288b32e93b3e52ee56c862a2b073919f7c6791fd1250dc61e5ce76f5"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
@@ -15175,7 +15175,7 @@
       {
         "path": "tools/quality/delivery-observation.cjs",
         "identity_mode": "content",
-        "sha256": "e13516c5244f75bbd861af39982c130a4399dadf19da218f1f52ca325cdcde49"
+        "sha256": "d6d2eedd2aa97e1ec7203ff50ffd0fac064a64eeac780a703eae5ec81e07cfdd"
       },
       {
         "path": "tools/quality/delivery-routing.cjs",
@@ -15320,7 +15320,7 @@
       {
         "path": "tools/quality/output-digest.cjs",
         "identity_mode": "content",
-        "sha256": "2edf5e5937256421fa815b5d0ebc9f8180ab194b40bb58710b591b048bce9053"
+        "sha256": "7e4882ebcd7a27bd7fb2189172c2772d58877e576e746edb029e99dbc48e69cd"
       },
       {
         "path": "tools/quality/performance.cjs",
@@ -29750,17 +29750,6 @@
       "title": "workflow-guide-evidence.json"
     },
     {
-      "path": "review/issue-221/2026-11-28-iteration3-corrections.md",
-      "kind": "file",
-      "purpose": "Issue221 four-role review rounds 1-3 on PR 222 and dispositions of their findings.",
-      "role": "history",
-      "owner": "CONTRIBUTING.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "Issue 221 iteration 3 corrections"
-    },
-    {
       "path": "review/issue-221/2026-11-28-requirements-delta.md",
       "kind": "file",
       "purpose": "Issue221 first independent requirements delta review (D01-D09).",
@@ -29814,6 +29803,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 — 2026-11-28 requirements preflight"
+    },
+    {
+      "path": "review/issue-221/2026-11-28-review-rounds.md",
+      "kind": "file",
+      "purpose": "Issue221 four-role review rounds 1-4 on PR 222, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 — 2026-11-28 review rounds on PR 222"
     },
     {
       "path": "review/issue-31/2026-10-07-analysis.md",

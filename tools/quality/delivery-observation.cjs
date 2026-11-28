@@ -202,8 +202,10 @@ function selection(root, base, head, comparison = null) {
         result.analysis.proposedLane === 'repository'));
   // With an output comparison the route table decides: an unknown path, a
   // different or failed output, or a protected input (rows 1 to 3) keeps
-  // staging even where the older technical route would skip it. Without a
-  // comparison (no report reached the issuer) the existing route is kept.
+  // staging even where the older technical route would skip it. The issuer and
+  // the postmerge job always pass a report (a failed one when none finished);
+  // only callers that pass none, such as the advisory observation, keep the
+  // existing route.
   const outputRepository = outputRoute.route === 'repository';
   const repositoryOnly = output
     ? outputRepository || (routedRepository && outputRoute.row === 4)

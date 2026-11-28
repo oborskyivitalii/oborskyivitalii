@@ -788,8 +788,8 @@ Issue 221 adds an output route table in front of this selection. A secretless
 job builds the public site at the merge-base and at the PR head and compares
 sorted path and SHA-256 manifests. The first matching row wins: (1) an unknown
 path, an unclassified workflow or an unsupported mode keeps the website route;
-(2) a different or failed comparison keeps the selector route and cancels the
-technical route; Change admission records a comparison that never reached the
+(2) a different or failed comparison keeps the selector route and cancels any
+repository route, technical or not; Change admission records a comparison that never reached the
 issuer as failed, so it also keeps staging; (3) a rights, staging, release,
 edition, effects or test-oracle input, or a hosted test row, keeps staging and
 cancels the technical route; (4) equal output with a `site/` change keeps its

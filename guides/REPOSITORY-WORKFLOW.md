@@ -199,7 +199,9 @@ verification. See the [source and engine contract](../site/README.md) and
 ```mermaid
 flowchart TD
     Diff["Complete PR diff against the merge-base with protected main"] --> Output{"Public output equal, no unknown or protected input?"}
-    Output -->|Yes| Repo["Source, navigation and owning checks, staging waived"]
+    Output -->|Yes, no site path| Repo["Source, navigation and owning checks, staging waived"]
+    Output -->|Yes, site path changed| Waived["Selected lane with hosting waived"]
+    Waived --> AdmitSite
     Output -->|No| Route{"Protected route selection"}
     Route -->|Repository only| Repo
     Route -->|Compatible content or media| Content["Exact baseline reuse and content gate"]
@@ -216,11 +218,11 @@ flowchart TD
 | Example | What the route checks and who advances it |
 | --- | --- |
 | Root agent instructions and eligible navigation metadata | The repository route runs applicable source, navigation/RI and owning checks. Automatic change admission precedes the owner's manual merge. Website builds and staging are inapplicable to this route. A new path under `guides/` can take the full route when the protected classifier has no complete disposition for it. |
-| `tools/repository_intelligence.py` plus an existing regular RI test edit, with no other changes | The protected selector can use the [R2 technical repository route](SITE-CHECK-PROFILES.md#r2-execution-selection). It retains affected source tests, security, RI and owning acceptance, and requires review of the exact PR head. A change to test-selection policy, the Change admission workflow or a lock takes the full route. A Change admission workflow change is always an unknown-path row and keeps staging; a test-selection policy file under `tools/quality/` is a protected oracle input. |
+| `tools/repository_intelligence.py` plus an existing regular RI test edit, with no other changes | The protected selector can use the [R2 technical repository route](SITE-CHECK-PROFILES.md#r2-execution-selection). It retains affected source tests, security, RI and owning acceptance, and the owner's manual merge of the admitted head. Without the issue 221 comparison, a change to test-selection policy, the Change admission workflow or a lock takes the full route. With it, the Change admission workflow is always an unknown-path row and keeps staging, while paths outside the protected groups, such as delivery selection code, the test registry outside hosted rows, the RI/CI map and dependency locks whose effect the compared build sees, take the repository route when the output is equal. |
 | An article update with a compatible platform | The content/media route authenticates an accepted baseline and relevant history, then uses the same assembler to rebuild affected outputs and prove platform bytes stayed exact. The content gate runs current scanners, checks affected hosted bytes and desktop/mobile reading with JavaScript on and off, and records inherited platform evidence. |
 | The same article update with a missing or incompatible baseline | The selector falls back to full assembly and staging. A passing preview supplies neither baseline provenance nor platform acceptance. |
 | A shared template or engine change | The full route verifies shared behavior, with bounded browser, failure, navigation and performance cases in staging. Mixed or unknown effects also fall back to this route. |
-| This guide and its enforcement | At the documented base, the two guide paths lack a complete dependency disposition, and the owning policy, checker and admission workflow change controls. Since issue 221, equal public output with no protected input waives staging; otherwise the full route applies: finish current-head checks and owner staging. Change admission follows automatically and the owner's manual merge is the control decision. |
+| This guide and its enforcement | The owning policy, checker and admission workflow change controls. A Change admission workflow change is always an unknown-path row, so the full route applies: finish current-head checks and owner staging. Change admission follows automatically and the owner's manual merge is the control decision. |
 
 Before advancing, review test impact against the full current diff. A failure
 stops advancement. Preserve the first failure and its source, diagnose the
@@ -236,8 +238,9 @@ waives website staging and records both digests and the route row. An unknown
 path or workflow, a different, failed or timed-out output, a comparison that
 never reaches the issuer, or any change to rights, staging, release, edition or
 test-oracle inputs keeps staging on the route the selector chooses (full, or
-content for a compatible content change). Both the output job summary and the
-admission summary say in one line whether staging was waived or required and why. For a website change, Ready and successful current-head
+content for a compatible content change). The output job summary shows both
+digests and any build failure; the admission summary starts with one line saying
+whether staging was waived or required and why, also when admission is blocked. For a website change, Ready and successful current-head
 source, navigation and owning checks precede the owner’s staging request, with
 visual approval where applicable. The dedicated GitHub App issues admission for
 the selected source. A PR behind main stays admissible as long as the staging

@@ -153,8 +153,12 @@ function failedReport(base, head, reason) {
 
 // Candidate stderr is untrusted: one line, bounded, without Markdown code marks.
 function plain(text, limit = 300) {
+  // Also neutralise Markdown links, images and HTML so build output cannot
+  // imitate the route decision in the job summary.
   const line = String(text)
-    .replace(/[`\r\n]+/g, ' ')
+    .replace(/[`\r\n\u2028\u2029]+/g, ' ')
+    .replace(/[<>[\]!]/g, ' ')
+    .replace(/ {2,}/g, ' ')
     .trim();
   return line.length > limit ? line.slice(0, limit - 1) + '…' : line;
 }
@@ -186,9 +190,12 @@ function summary(report) {
         (side?.status === 'built' ? '`' + side.digest + '`' : 'not built') +
         (Number.isFinite(side?.durationMs) ? ' (' + Math.round(side.durationMs / 1000) + ' s)' : '')
     );
-  if (report.base?.reason) lines.push('- Merge-base reason: ' + plain(report.base.reason));
-  if (report.head?.reason && report.head.reason !== report.base?.reason)
-    lines.push('- PR head reason: ' + plain(report.head.reason));
+  if (report.base?.reason && report.base.reason === report.head?.reason)
+    lines.push('- Reason (both sides): ' + plain(report.base.reason));
+  else {
+    if (report.base?.reason) lines.push('- Merge-base reason: ' + plain(report.base.reason));
+    if (report.head?.reason) lines.push('- PR head reason: ' + plain(report.head.reason));
+  }
   return lines.join('\n') + '\n';
 }
 

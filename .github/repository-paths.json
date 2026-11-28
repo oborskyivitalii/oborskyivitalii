@@ -8539,12 +8539,6 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
-    "review/issue-221/2026-11-28-iteration3-corrections.md": {
-      "kind": "file",
-      "purpose": "Issue221 four-role review rounds 1-3 on PR 222 and dispositions of their findings.",
-      "role": "history",
-      "owner": "CONTRIBUTING.md"
-    },
     "review/issue-221/2026-11-28-requirements-delta.md": {
       "kind": "file",
       "purpose": "Issue221 first independent requirements delta review (D01-D09).",
@@ -8572,6 +8566,12 @@
     "review/issue-221/2026-11-28-requirements-preflight.md": {
       "kind": "file",
       "purpose": "Issue221 independent requirements preflight before implementation (R01-R21).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-11-28-review-rounds.md": {
+      "kind": "file",
+      "purpose": "Issue221 four-role review rounds 1-4 on PR 222, pinned first results and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
