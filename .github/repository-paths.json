@@ -8515,6 +8515,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-219/2026-11-28-codex-review.md": {
+      "kind": "file",
+      "purpose": "Issue219 Codex PR review and isolated Codex role launches with finding dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-219/2026-11-28-environment-review.md": {
       "kind": "file",
       "purpose": "Issue219 iteration-1 independent code review, finding dispositions and executed checks.",

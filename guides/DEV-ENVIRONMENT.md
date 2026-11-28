@@ -50,7 +50,7 @@ delegates to the existing owner; it adds no checks or pins of its own.
 | `node tools/dev/cli.cjs doctor` | Compares `node` and the system `python3` with the Containerfile pins |
 | `node tools/dev/cli.cjs build` | `node tools/site/build.cjs` (regenerates `docs/`) |
 | `node tools/dev/cli.cjs check` | Formatting, RI, layout and the Basic `local.cjs` check (which includes output freshness) |
-| `node tools/dev/cli.cjs serve [--port N] [--host ADDRESS]` | Serves `docs/` on loopback port 4173 by default; devcontainer hosts forward it |
+| `node tools/dev/cli.cjs serve [--port N] [--host ADDRESS]` | Serves `docs/` on loopback port 4173 by default and rereads files, so a rebuild shows on browser refresh; devcontainer hosts forward it |
 
 Browser, Lighthouse and hosted profiles stay in CI under
 [SITE-CHECK-PROFILES](SITE-CHECK-PROFILES.md). On a tablet, review the PR
