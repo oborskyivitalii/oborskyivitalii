@@ -97,8 +97,9 @@ The owner's own manual merge of the exact admitted head is the control trust
 decision: agents never merge, enable auto-merge or bypass a ruleset, and the
 postmerge identity check fails any other merge. Agents act with the owner's GitHub
 token, so a merge an agent made with it would look like the owner's own; the
-postmerge check cannot tell them apart, and the owner accepts that residual risk
-explicitly in the owning issue.
+postmerge check cannot tell them apart. The owner must accept that residual risk,
+or name another control, in their own words before the first merge under this rule
+(issue 221 TRUST gate).
 
 ### Archive completed production work
 

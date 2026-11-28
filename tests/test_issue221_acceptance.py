@@ -73,9 +73,20 @@ class Issue221AcceptanceTests(unittest.TestCase):
         )
         self.assertRegex(workflow, r"issuer:\n(?:.*\n)*?    if: >-\n      !cancelled\(\)")
         checks = (ROOT / ".github/workflows/site-checks.yml").read_text()
+        self.assertEqual(
+            checks.count(
+                "github.event_name == 'pull_request' || steps.selection.outputs.technical_repository == 'true'"
+            ),
+            3,
+        )
+        # The comparison reaches both issuer evaluations; a missing one keeps staging.
+        self.assertEqual(workflow.count("JSON.parse(process.env.OUTPUT_COMPARISON) : 'missing'"), 2)
         self.assertIn(
-            "github.event_name == 'pull_request' || steps.selection.outputs.technical_repository == 'true'",
-            checks,
+            "inputs.pr_number && format('Site staging PR #{0}', inputs.pr_number) || github.run_id",
+            workflow,
+        )
+        self.assertIn(
+            "github.event.workflow_run.triggering_actor.login == github.repository_owner", workflow
         )
 
     def test_secretless_output_jobs(self):
@@ -87,7 +98,8 @@ class Issue221AcceptanceTests(unittest.TestCase):
             self.assertIn("persist-credentials: false", job, name)
             self.assertIn("timeout 780", job, name)
             self.assertIn("summary \"$report\" >> \"$GITHUB_STEP_SUMMARY\"", job, name)
-            self.assertIn("Selection timed out", job, name)
+            self.assertIn('reason="selection timed out"', job, name)
+            self.assertRegex(job, r'output-digest\.cjs"? failed --base', name)
 
 
 if __name__ == "__main__":

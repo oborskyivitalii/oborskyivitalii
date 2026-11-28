@@ -46,14 +46,14 @@ jobs:
           status=0
           timeout 780 node "$RUNNER_TEMP/controller/output-digest.cjs" compare \
             --repo . --base "$first" --head "$SOURCE" --out "$report" || status=$?
-          if [ "$status" = 0 ]; then
-            echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
-            node "$RUNNER_TEMP/controller/output-digest.cjs" summary "$report" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$status" = 124 ]; then
-            echo "Selection timed out; no report, so the existing route is kept." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "Selection failed (exit $status); no report, so the existing route is kept." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" != 0 ]; then
+            # No finished comparison: record a failed one so staging stays required.
+            reason="selection timed out"
+            [ "$status" = 124 ] || reason="selection failed (exit $status)"
+            node "$RUNNER_TEMP/controller/output-digest.cjs" failed --base "$first" --head "$SOURCE" --reason "$reason" --out "$report"
           fi
+          echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
+          node "$RUNNER_TEMP/controller/output-digest.cjs" summary "$report" >> "$GITHUB_STEP_SUMMARY"
   identity:
     needs: output
     if: >-
@@ -84,11 +84,11 @@ jobs:
               assert.equal(pr.merge_commit_sha,context.sha,'Actual merge source differs');
               const parents=git.text(git.git(process.cwd(),['rev-list','--parents','-n','1',context.sha])).trim().split(' ');
               const normal=parents.length===3 && parents[2]===pr.head.sha;
-              const comparison=process.env.OUTPUT_COMPARISON?JSON.parse(process.env.OUTPUT_COMPARISON):null;
+              const comparison=process.env.OUTPUT_COMPARISON?JSON.parse(process.env.OUTPUT_COMPARISON):require('./tools/quality/output-digest.cjs').failedReport(parents[1],pr.head.sha,'no output comparison reached the identity job');
               const plan=normal?require('./tools/quality/delivery-observation.cjs').selection(process.cwd(),parents[1],pr.head.sha,comparison):{stagingInapplicable:false};
               const record=await require('./tools/staging/admission.cjs').verifyMerge(github,context,pr,plan.stagingInapplicable?parents[1]:null);
               fs.writeFileSync('merge-reports/identity.json',JSON.stringify(record,null,2)+'\n');
-              await core.summary.addHeading(record.website==='not-applicable'?'Accepted repository merge':'Accepted staging merge').addRaw('Tested source: '+record.testedSource+'; merged source: '+record.mergedSource+'; identical source tree: '+record.sourceTree+'. '+(record.acceptedSite||'The tested package remains unchanged.')).write();
+              await core.summary.addHeading(plan.output?.waived?'Accepted merge with site staging waived (equal public output, row '+plan.output.row+')':record.website==='not-applicable'?'Accepted repository merge':'Accepted staging merge').addRaw('Tested source: '+record.testedSource+'; merged source: '+record.mergedSource+'; identical source tree: '+record.sourceTree+'. '+(record.acceptedSite||'The tested package remains unchanged.')).write();
             }catch(error){
               fs.writeFileSync('merge-reports/identity.json',JSON.stringify({pass:false,error:error.message},null,2)+'\n');
               throw error;

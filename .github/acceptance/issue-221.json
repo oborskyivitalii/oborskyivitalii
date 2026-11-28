@@ -7,9 +7,9 @@
     {
       "id": "AC01",
       "intent": "Staging runs only when the public output, rights inputs, staging controller or hosted oracle changes.",
-      "automated_scope": "ROUTE verifies the route table, protected set, digest manifest, report validation, owner summary and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs and their summaries. Still open and gated by CI-RUN: a same-tree build-twice reproducibility check on a real runner and three real runs each under 15 minutes.",
+      "automated_scope": "ROUTE verifies the route table and its precedence, every listed protected pattern, the closure of modules the staging and release editions load, the digest manifest, report validation, the failed report for a missing comparison, the owner summary and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs and their summaries. Still open: a same-tree build-twice reproducibility test on a real runner (REPRO) and three real runs each under 15 minutes (CI-RUN).",
       "checks": ["ROUTE", "OUTPUT"],
-      "gates": ["REVIEW", "CI-RUN"]
+      "gates": ["REVIEW", "CI-RUN", "REPRO"]
     },
     {
       "id": "AC02",
@@ -21,9 +21,9 @@
     {
       "id": "AC03",
       "intent": "Change admission is issued automatically from completed PR workflows; the owner's merge is the control trust decision.",
-      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge). A visible PR or issue status after a violation is not implemented in this iteration; the violation shows only as a failed postmerge identity job.",
+      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge). A visible PR or issue status and a restage after a violation are not implemented here; they are carried by the VIOLATION gate.",
       "checks": ["ADMISSION"],
-      "gates": ["REVIEW", "CI-RUN", "CONTROL", "TRUST"]
+      "gates": ["REVIEW", "CI-RUN", "CONTROL", "TRUST", "VIOLATION"]
     },
     {
       "id": "AC04",
@@ -87,7 +87,7 @@
     },
     "RULESET": {
       "kind": "human",
-      "description": "Owner edits protect-main: strict off, Staging admission removed from required checks, merge commits only."
+      "description": "Owner edits protect-main: strict off, Staging admission removed from required checks, merge commits only. Only after the AC04 merge-drift restage lands and Navigation binds the guide record to the merge-base instead of the PR event base."
     },
     "OWNER": {
       "kind": "human",
@@ -95,7 +95,15 @@
     },
     "TRUST": {
       "kind": "human",
-      "description": "Owner explicitly accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check."
+      "description": "The owner, in their own words in the project thread (a GitHub comment would use the same shared token), accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check, or names another control, before the first merge under this rule."
+    },
+    "VIOLATION": {
+      "kind": "human",
+      "description": "A failed owner-merge check posts a visible status on the PR or issue and triggers a restage of the merged tree; implemented and observed once, or explicitly moved to AC04 with a dated scope decision in the issue."
+    },
+    "REPRO": {
+      "kind": "human",
+      "description": "The same tree built twice on a real runner yields the same public output digest, recorded with both digests, or replaced by an automated check."
     }
   }
 }

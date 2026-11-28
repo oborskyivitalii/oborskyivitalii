@@ -903,6 +903,9 @@ const protectedOutputInputs = Object.freeze({
     // Issue 221 iteration 2: staging and production edition inputs applied after
     // the compared build, so the digest never sees them.
     'tools/site/edition*.cjs',
+    'tools/site/analytics.cjs',
+    'tools/site/social-image.cjs',
+    'tools/site/snapshot.cjs',
     'site/content/production-social.json',
   ],
   // Fail closed: every quality tool is a hosted-oracle input unless it is

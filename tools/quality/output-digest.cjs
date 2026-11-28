@@ -144,13 +144,29 @@ function validate(report, base, head) {
   return report;
 }
 
-// A short Markdown job summary that an owner can read on a phone.
+// A failed report for when no comparison finished (for example the outer
+// timeout), so the issuer keeps staging instead of the older route.
+function failedReport(base, head, reason) {
+  const side = (commit) => ({ commit, status: 'failed', digest: null, reason });
+  return { kind, version, algorithm, status: 'failed', base: side(base), head: side(head) };
+}
+
+// Candidate stderr is untrusted: one line, bounded, without Markdown code marks.
+function plain(text, limit = 300) {
+  const line = String(text)
+    .replace(/[`\r\n]+/g, ' ')
+    .trim();
+  return line.length > limit ? line.slice(0, limit - 1) + '…' : line;
+}
+
+// A short Markdown job summary that an owner can read on a phone. The route
+// decision itself is written by the admission issuer.
 function summary(report) {
   const reasons = [report.base?.reason, report.head?.reason].filter(Boolean);
   const timedOut = reasons.some((reason) => /timed out/.test(reason));
   const verdict =
     report.status === 'equal'
-      ? 'Public output is equal: site staging can be waived unless a protected input changed.'
+      ? 'Public output is equal. Change admission decides whether staging is waived (it stays required when a protected input changed).'
       : report.status === 'different'
         ? 'Public output differs: site staging is required.'
         : timedOut
@@ -170,12 +186,29 @@ function summary(report) {
         (side?.status === 'built' ? '`' + side.digest + '`' : 'not built') +
         (Number.isFinite(side?.durationMs) ? ' (' + Math.round(side.durationMs / 1000) + ' s)' : '')
     );
-  for (const reason of reasons) lines.push('- Reason: ' + reason);
+  if (report.base?.reason) lines.push('- Merge-base reason: ' + plain(report.base.reason));
+  if (report.head?.reason && report.head.reason !== report.base?.reason)
+    lines.push('- PR head reason: ' + plain(report.head.reason));
   return lines.join('\n') + '\n';
 }
 
 function main(argv = process.argv.slice(2)) {
   const [command, ...rest] = argv;
+  if (command === 'failed') {
+    const options = {};
+    for (let i = 0; i < rest.length; i += 2) {
+      assert.ok(
+        ['--base', '--head', '--reason', '--out'].includes(rest[i]),
+        'unknown argument ' + rest[i]
+      );
+      options[rest[i].slice(2)] = rest[i + 1];
+    }
+    for (const key of ['base', 'head', 'reason', 'out'])
+      assert.ok(options[key], '--' + key + ' required');
+    const report = failedReport(options.base, options.head, options.reason);
+    fs.writeFileSync(options.out, JSON.stringify(report, null, 2) + '\n');
+    return report;
+  }
   if (command === 'summary') {
     assert.equal(rest.length, 1, 'usage: output-digest.cjs summary REPORT');
     const text = summary(JSON.parse(fs.readFileSync(rest[0], 'utf8')));
@@ -229,6 +262,8 @@ module.exports = {
   buildAt,
   compare,
   validate,
+  failedReport,
+  plain,
   summary,
   main,
 };

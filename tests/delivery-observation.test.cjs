@@ -979,6 +979,14 @@ test('issue 221 route table: different, failed or missing output keeps the selec
   assert.equal(plan.output.row, 2);
   assert.equal(plan.output.digests, null);
 });
+test('issue 221 route table: a protected input overrides the technical route even with equal output', (t) => {
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'tools/quality/test-profiles.json')));
+  const hosted = registry.tests.find((row) => row.profiles.includes('staging'));
+  const plan = routed(t, [hosted.path]);
+  assert.equal(plan.output.row, 3);
+  assert.equal(plan.repositoryOnly, false);
+  assert.equal(plan.stagingInapplicable, false);
+});
 test('issue 221 route table: different or failed output overrides the technical route', (t) => {
   for (const status of ['different', 'failed']) {
     const plan = routed(t, ['tools/repository_intelligence.py'], status);
@@ -1074,6 +1082,26 @@ test('issue 221 route table: quality oracle is closed by default; only listed re
     assert.equal(routing.protectedOutputPath(input, { base: { registry } }), 'oracle', input);
   assert.equal(routing.protectedOutputPath('site/effects/x.json', {}), 'controller');
   assert.equal(routing.protectedOutputPath('tools/site/effects.cjs', {}), 'controller');
+  // Every module the staging and release editions load directly runs after the
+  // compared build, so each one must keep staging.
+  for (const entry of [
+    'tools/staging/edition.cjs',
+    'tools/release/edition.cjs',
+    'tools/release/edition-archive.cjs',
+  ]) {
+    const text = fs.readFileSync(path.join(root, entry), 'utf8');
+    for (const [, relative] of text.matchAll(/require\(['"](\.{1,2}\/[^'"]+)['"]\)/g)) {
+      const file = path.relative(root, path.resolve(root, path.dirname(entry), relative));
+      assert.ok(routing.protectedOutputPath(file, {}), entry + ' loads unprotected ' + file);
+    }
+  }
+  // Each listed pattern protects a concrete member.
+  for (const [group, patterns] of Object.entries(routing.protectedOutputInputs))
+    for (const pattern of patterns) {
+      const sample = pattern.replace('**', 'deep/fixture.txt').replace('*', 'x');
+      if (group === 'oracle' && sample.startsWith('tools/quality/')) continue;
+      assert.equal(routing.protectedOutputPath(sample, {}), group, pattern);
+    }
   for (const file of [
     'tools/site/edition.cjs',
     'tools/site/edition-retention.cjs',
@@ -1150,7 +1178,7 @@ test('issue 221 output report validation and owner summary', () => {
   };
   assert.equal(outputDigest.validate(timedOut, base, head), timedOut);
   assert.match(outputDigest.summary(timedOut), /Selection timed out: site staging is required/);
-  assert.match(outputDigest.summary(timedOut), /Reason: npm timed out/);
+  assert.match(outputDigest.summary(timedOut), /PR head reason: npm timed out/);
   assert.match(
     outputDigest.summary({ ...timedOut, head: { ...timedOut.head, reason: 'Error: boom' } }),
     /could not be built/
@@ -1163,6 +1191,44 @@ test('issue 221 output report validation and owner summary', () => {
     outputDigest.failure('x\nTypeError: bad\n    at f (a.js:1)\nNode.js v24\n'),
     'TypeError: bad'
   );
+  assert.equal(
+    outputDigest.failure('RangeError: first\nnoise\nError: second\nlast line\n'),
+    'RangeError: first'
+  );
+  assert.equal(outputDigest.failure('only text\nlast line\n'), 'last line');
+  // Candidate text is bounded and cannot open Markdown code spans.
+  const noisy = outputDigest.summary({
+    ...timedOut,
+    head: { ...timedOut.head, reason: '`x`\n' + 'p'.repeat(1000) },
+  });
+  assert.doesNotMatch(noisy, /`x`/);
+  assert.ok(noisy.length < 900);
+  assert.match(noisy, /PR head reason: /);
+  // The CLI forms that both workflows call.
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'output-digest-cli-'));
+  try {
+    const file = path.join(temporary, 'report.json');
+    const cli = path.join(root, 'tools/quality/output-digest.cjs');
+    cp.execFileSync(process.execPath, [
+      cli,
+      'failed',
+      '--base',
+      base,
+      '--head',
+      head,
+      '--reason',
+      'selection timed out',
+      '--out',
+      file,
+    ]);
+    const failed = JSON.parse(fs.readFileSync(file));
+    assert.equal(outputDigest.validate(failed, base, head).status, 'failed');
+    const text = cp.execFileSync(process.execPath, [cli, 'summary', file], { encoding: 'utf8' });
+    assert.match(text, /^### Public output comparison/);
+    assert.match(text, /Selection timed out: site staging is required/);
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
   assert.equal(outputDigest.failure(''), 'no diagnostic output');
 });
 test('issue 221 replays PR 220: its added hosted test row keeps the selector route', (t) => {

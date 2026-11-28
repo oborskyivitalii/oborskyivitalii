@@ -641,6 +641,8 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
       path: '.github/workflows/site-color-review.yml',
       pull_requests: [],
       display_title: 'Site staging PR #79',
+      triggering_actor: { login: 'oborskyivitalii' },
+      conclusion: 'success',
       ...overrides,
     });
   assert.deepEqual(await admission.targets(github, staging({})), [79]);
@@ -648,6 +650,15 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
   await assert.rejects(
     admission.targets(github, staging({ head_branch: 'candidate' })),
     /main-owned/
+  );
+  // Bot or contributor comments and skipped runs start no admission.
+  await assert.rejects(
+    admission.targets(github, staging({ triggering_actor: { login: 'linear-code[bot]' } })),
+    /not an owner attempt/
+  );
+  await assert.rejects(
+    admission.targets(github, staging({ conclusion: 'skipped' })),
+    /not an owner attempt/
   );
   await assert.rejects(
     admission.targets(github, staging({ path: '.github/workflows/site-checks.yml' })),
@@ -1070,6 +1081,25 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     await assert.rejects(
       admission.collect(github, context, 122, root, report('equal', head)),
       /head differs/
+    );
+    // No report reached the issuer: staging stays required (row 2).
+    const missing = await admission.collect(github, context, 122, root, 'missing');
+    assert.equal(missing.output.row, 2);
+    assert.equal(missing.stagingInapplicable, false);
+    assert.equal(missing.evidence.length, 4);
+    assert.match(admission.stagingDecision(missing), /^Site staging: required \(route row 2/);
+    assert.match(
+      admission.stagingDecision(equal),
+      /^Site staging: waived \(route row 5, equal public output\)/
+    );
+    assert.match(admission.stagingDecision(equal), /Merge-base a{64}, PR head a{64}/);
+    assert.match(admission.stagingDecision({ state: 'blocked' }), /no route decision/);
+    assert.match(
+      admission.stagingDecision({
+        stagingInapplicable: false,
+        output: { row: 3, paths: ['LICENSE'] },
+      }),
+      /protected input changed: LICENSE/
     );
     stage.head_sha = 'f'.repeat(40);
     await assert.rejects(

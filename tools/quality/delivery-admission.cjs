@@ -436,6 +436,14 @@ async function collect(
   sha(base);
   const candidate = git.resolve(root, pr.head.sha),
     controller = git.resolve(root, context.sha);
+  // 'missing': the output job ran no comparison that reached the issuer, so
+  // staging stays required (issue 221 AC01 row 2) instead of the older route.
+  if (comparison === 'missing')
+    comparison = require('./output-digest.cjs').failedReport(
+      base,
+      pr.head.sha,
+      'no output comparison reached the issuer'
+    );
   const selection = observation.selection(root, base, pr.head.sha, comparison);
   const baseTree = git.tree(root, base);
   const policy = definitions(baseTree, git.tree(root, pr.head.sha), selection.contentOnly);
@@ -604,6 +612,30 @@ async function issuedCheck(github, repo, pr, base) {
     protectedMain: base,
   };
 }
+// Issue 221: one plain sentence for the owner on whether site staging was
+// waived, taken from the retained snapshot.
+function stagingDecision(snapshot) {
+  const output = snapshot?.output;
+  if (!output) return 'Site staging: no route decision was recorded.';
+  const digests = output.digests
+    ? ' Merge-base ' + output.digests.base + ', PR head ' + output.digests.head + '.'
+    : '';
+  if (snapshot.stagingInapplicable)
+    return (
+      'Site staging: waived (route row ' +
+      output.row +
+      (output.waived ? ', equal public output' : ', existing technical route') +
+      ').' +
+      digests
+    );
+  const why =
+    {
+      1: 'an unknown path or workflow changed',
+      2: 'the public output differs or was not compared',
+      3: 'a protected input changed: ' + (output.paths || []).slice(0, 5).join(', '),
+    }[output.row] || 'the selected route needs it';
+  return 'Site staging: required (route row ' + output.row + ', ' + why + ').' + digests;
+}
 // Issue 221: admission starts automatically when a required PR workflow
 // completes. A manual dispatch remains only as an owner retry.
 async function targets(github, context) {
@@ -637,6 +669,11 @@ async function targets(github, context) {
         source.head_branch === 'main' &&
         ['issue_comment', 'workflow_dispatch'].includes(source.event),
       'admission follows pull_request workflows or main-owned staging only'
+    );
+    // A comment by anyone else, or a skipped run, starts no admission.
+    assert.ok(
+      source.triggering_actor?.login === owner && source.conclusion !== 'skipped',
+      'staging run was not an owner attempt'
     );
     const match = String(source.display_title || '').match(/^Site staging PR #([1-9][0-9]*)$/);
     numbers = match ? [positive(match[1])] : [];
@@ -692,6 +729,7 @@ module.exports = {
   repository,
   workflow,
   routes,
+  stagingDecision,
   stageJobs,
   receiptStep,
   positive,

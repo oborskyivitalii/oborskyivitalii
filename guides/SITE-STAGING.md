@@ -163,7 +163,8 @@ Since issue 221, Change admission starts by `workflow_run` when Site basic
 checks, Local navigation checks, Issue acceptance evidence or the staging
 workflow completes. It evaluates exactly one same-repository owner PR whose head
 equals the completed run's head; a staging run is matched by its
-`Site staging PR #N` title. A stale head or any other PR is ignored. An owner
+`Site staging PR #N` title and must be an owner attempt that was not skipped,
+so a bot or contributor comment starts nothing. A stale head or any other PR is ignored. An owner
 dispatch of **Change admission preparation** with one PR number remains a retry.
 Push and comment events never enumerate other PRs.
 The App job checks out protected main and reads candidate Git objects as data.
@@ -278,19 +279,22 @@ up-to-date enabled and no bypass actors. Preserve PR/deletion/force-push rules.
 4. Observe actual repository postmerge and unchanged accepted site source/artifact.
    Save exact native runs/settings and queue/setup/execution observations in #122.
 
-Each manual evaluation first creates its own source/base-bound Actions aggregate
+Since issue 221 these evaluations run automatically; a manual dispatch is a retry.
+Each evaluation first creates its own head-bound Actions aggregate
 checkpoint before App authentication. Eligible App results remain in progress until
 native report upload and a fresh bound evaluation. The last aggregate operation runs
 after App finalization and credential revocation, updates only its recorded check ID,
-and fails if any preceding step or final head/base lease failed. Cancellation leaves
+and fails if any preceding step or the final head and readiness check failed. Cancellation leaves
 non-success; another request's or stage's checkpoint is never completed by this run.
 The eligible PR consumer authenticates the completed issuer workflow and current
 source/owning evidence. These existing contexts add no website work for repository PRs.
 
-Manual refresh alone cannot synchronously revoke an old green. The actual strict
-up-to-date protected rule rejects a head lacking current main; the issuer checks
-current head/base before and after collection and again before success. A moved
-head/base requires fresh checks and dispatch. Expected-head merge prevents
+A refresh alone cannot synchronously revoke an old green. The `strict`
+up-to-date protected rule, which stays on until issue 221 AC04, rejects a head
+lacking current main. Since issue 221 the issuer binds only the PR head and its
+readiness before and after collection and again before success; the PR base is
+the merge-base. A moved head gets fresh checks, and admission runs again
+automatically when they complete. Expected-head merge prevents
 following a changed candidate. These controls do not authorize public release.
 
 **App outage / control repair:** first restore the original three Actions15368
@@ -362,7 +366,8 @@ recovery route must be resolved before the later authoritative lane transition.
 App registration, setup and native proof are not established by unit fixtures.
 
 If source work is running, wait for it. Correct failed work and use the existing
-full staging retry route, then the owner dispatch described above; never mix attempts. If issuance is
+full staging retry route; admission then runs again automatically, and the owner
+dispatch described above is only a retry. Never mix attempts. If issuance is
 interrupted, restore the environment-only key/installation or event route and
 repeat the single-PR dispatch from current main. Inspect the named controller run and retained
 blocking diagnostics. The adapter uses a repository-scoped short-lived token,

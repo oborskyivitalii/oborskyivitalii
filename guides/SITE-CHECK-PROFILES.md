@@ -788,12 +788,14 @@ Issue 221 adds an output route table in front of this selection. A secretless
 job builds the public site at the merge-base and at the PR head and compares
 sorted path and SHA-256 manifests. The first matching row wins: (1) an unknown
 path, an unclassified workflow or an unsupported mode keeps the website route;
-(2) a missing, different or failed comparison keeps the selector route, and a
-present comparison cancels the technical route; (3) a rights, staging, release,
-edition, effects or test-oracle input, or a hosted test row, keeps staging; (4)
-equal output with a `site/` change keeps its lane with hosting waived; (5)
-otherwise the repository route applies. Waived obligations record both digests
-and the row. The oracle group covers `tools/quality/**` except a short list of
+(2) a different or failed comparison keeps the selector route and cancels the
+technical route; Change admission records a comparison that never reached the
+issuer as failed, so it also keeps staging; (3) a rights, staging, release,
+edition, effects or test-oracle input, or a hosted test row, keeps staging and
+cancels the technical route; (4) equal output with a `site/` change keeps its
+lane with hosting waived; (5) otherwise the repository route applies. Waived
+obligations record both digests and the row. Callers that pass no comparison at
+all, such as the advisory observation, keep the earlier selector route. The oracle group covers `tools/quality/**` except a short list of
 repository tools. Basic now runs the enduring Python suite and source-bound
 security scanners on every pull request.
 
