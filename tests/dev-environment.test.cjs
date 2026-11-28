@@ -342,6 +342,33 @@ test('quality server binds the requested host and port and rejects listen errors
   }
 });
 
+test('development serving returns rebuilt and removed files while audit serving keeps its cache', async () => {
+  const { start } = require('../tools/quality/serve.cjs');
+  const publicDir = fs.mkdtempSync(path.join(os.tmpdir(), 'serve-dev-'));
+  const page = path.join(publicDir, 'page.html');
+  const get = async (url) => {
+    const response = await fetch(url + '/page.html');
+    return [response.status, await response.text()];
+  };
+  fs.writeFileSync(page, 'before-build');
+  const dev = await start({ publicDir, localOnly: true, cache: false });
+  const audit = await start({ publicDir, localOnly: true });
+  try {
+    assert.deepEqual(await get(dev.url), [200, 'before-build']);
+    assert.deepEqual(await get(audit.url), [200, 'before-build']);
+    fs.writeFileSync(page, 'after-build');
+    assert.deepEqual(await get(dev.url), [200, 'after-build']);
+    assert.deepEqual(await get(audit.url), [200, 'before-build']);
+    fs.rmSync(page);
+    assert.deepEqual(await get(dev.url), [404, '']);
+  } finally {
+    dev.server.close();
+    audit.server.close();
+    fs.rmSync(publicDir, { recursive: true, force: true });
+  }
+  assert.match(read('tools/dev/cli.cjs'), /start\(\{ publicDir, localOnly: true, cache: false, \.\.\.options \}\)/);
+});
+
 test('repository tracks no vendor-specific agent instruction files', () => {
   const tracked = cp
     .execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })

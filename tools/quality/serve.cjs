@@ -52,6 +52,7 @@ function start(options = {}) {
     localOnly = false,
     port = 0,
     host = '127.0.0.1',
+    cache: cached = true,
   } = typeof options === 'string' ? { publicDir: options, localOnly: true } : options;
   if (process.env.SITE_TEST_BASE_URL && !localOnly) {
     const url = require('./hosted-origin.cjs').target(
@@ -74,16 +75,18 @@ function start(options = {}) {
       res.writeHead(403).end();
       return;
     }
-    if (!cache.has(file)) {
+    // Audit runs read each file once; development serving rereads so rebuilt bytes appear.
+    let entry = cached ? cache.get(file) : undefined;
+    if (!entry) {
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
         res.writeHead(404).end();
         return;
       }
       const raw = fs.readFileSync(file);
-      cache.set(file, { raw, gzip: zlib.gzipSync(raw) });
+      entry = { raw, gzip: zlib.gzipSync(raw) };
+      if (cached) cache.set(file, entry);
     }
-    const entry = cache.get(file),
-      gzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    const gzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     const body = gzip ? entry.gzip : entry.raw;
     res.writeHead(200, {
       'Content-Type': canonicalType(file),
