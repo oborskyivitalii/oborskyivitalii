@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "b890eaafce05249492f0134b9fd4065dcfb082a2be908479f164dfe6e09c6db2",
+    "digest": "c9147768d84c67d631e3531a351f172550ff81cb7e40f4aa96d7a667b59a9216",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -167,7 +167,7 @@
       {
         "path": ".github/acceptance/issue-219.json",
         "identity_mode": "content",
-        "sha256": "d834b05eb465b35650706eea6869d56b628812981ccb5dbe4fc8f961a4c65569"
+        "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -296,12 +296,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "de44e8e2e22977aa849faf44fcdc2e985ec9eef39cc7f5776d1678dd51fcb368"
+        "sha256": "571e8cc99f0a917e727d8ba6c029cc03de804eaff85433a2d9f5b655ec766f87"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "a25e105c198fef8175701d9ac131b2951a88e4672d6f2ad2c302e0b78526afa1"
+        "sha256": "f602ee59ee542aa9b595dbb058b563ee7d3e29cb278f3f03b5d49779f329b124"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1420,7 +1420,7 @@
       {
         "path": "guides/DEV-ENVIRONMENT.md",
         "identity_mode": "content",
-        "sha256": "c1df608e4edd186f266bc394da1a53e398b9ff229c8859881cf58cccde63c6c5"
+        "sha256": "ca09f7cc5e0e28fb7fcc6b376755cdb5e0c51283d402a2a7be09a2f48df2537d"
       },
       {
         "path": "guides/README.md",
@@ -6118,6 +6118,11 @@
         "sha256": "ec1264e64e1f9cdd2d946785782fd76d916496caffc10f2efc300e9965943e37"
       },
       {
+        "path": "review/issue-219/2026-11-28-codex-review.md",
+        "identity_mode": "content",
+        "sha256": "36d89b2687ffec873b3842b6f5f1c464b8fe546da1b7123c38c077b8260a2805"
+      },
+      {
         "path": "review/issue-219/2026-11-28-environment-review.md",
         "identity_mode": "content",
         "sha256": "49ca9ac017d7ecf8c90eff8294805b545a54d47ec63b1d19ef912416cde272b5"
@@ -6130,7 +6135,7 @@
       {
         "path": "review/issue-219/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "4c6234d34eb4f6af7b7c5b1ca26065e71945135dc79c3d102a7fa3b56a0f5fbc"
+        "sha256": "c8acb83ea7bc195276f51345fd3148cebff27b130c56a0aa1f50b1895c095561"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -14095,7 +14100,7 @@
       {
         "path": "tests/dev-environment.test.cjs",
         "identity_mode": "content",
-        "sha256": "5ea4c57879a2be51eea0cec8eab2a3dc6cb169f028b4ee65afa97f0ffdb36637"
+        "sha256": "c5bb405c8a9533ef764b73c7625cd4842b39e99ccf9ddb169ef41e2f21250f56"
       },
       {
         "path": "tests/edition-retention.test.cjs",
@@ -14745,7 +14750,7 @@
       {
         "path": "tools/dev/cli.cjs",
         "identity_mode": "content",
-        "sha256": "a4923d5609e8291cc233e53b96542cc3a65571100bb81d0b70ac0cef81da62e7"
+        "sha256": "87a238222f58df932c851d2e1aed1e35e587d21edf865c21711a8442963cffee"
       },
       {
         "path": "tools/dev/runners.cjs",
@@ -15360,7 +15365,7 @@
       {
         "path": "tools/quality/secrets-publication.json",
         "identity_mode": "content",
-        "sha256": "7de0667dc7958e16274f8e40868243210571ef3121173fda46b211b281080acd"
+        "sha256": "8d11742339c9ea2f0e8975e7bbbee545580f23bc1a528c51da353e599049ec3d"
       },
       {
         "path": "tools/quality/secrets-reviewed-checksums.json",
@@ -15385,7 +15390,7 @@
       {
         "path": "tools/quality/serve.cjs",
         "identity_mode": "content",
-        "sha256": "729ba969fc90427e62e98303bc6bb7fd82a2f06552652a81bc0520b5b0af5e68"
+        "sha256": "7ab12136b6ba05e7096c460698c5d03971533b93435b4bc1511745dc70f7b352"
       },
       {
         "path": "tools/quality/source-test-shards.cjs",
@@ -29659,6 +29664,17 @@
         "AGENTS.md"
       ],
       "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-219/2026-11-28-codex-review.md",
+      "kind": "file",
+      "purpose": "Issue219 Codex PR review and isolated Codex role launches with finding dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 219 — Codex review and isolated launches"
     },
     {
       "path": "review/issue-219/2026-11-28-environment-review.md",

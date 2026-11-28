@@ -35,7 +35,7 @@
     {
       "id": "AC05",
       "intent": "Browser-only workflow on interchangeable hosts and hosting as a replaceable adapter.",
-      "automated_scope": "ENTRY verifies named hosts and adapter owners; the iPad trial is external.",
+      "automated_scope": "ENTRY verifies named hosts and adapter owners; the Codex PR review is external.",
       "checks": ["ENTRY"],
       "gates": ["DEVICE", "REVIEW"]
     },
@@ -98,11 +98,11 @@
     },
     "DEVICE": {
       "kind": "human",
-      "description": "Maintainer opens the environment on a devcontainer host from the iPad, signs in to OpenCode and Codex inside it, confirms AGENTS.md is the loaded rule file, runs one Codex review of the exact PR head and records its findings and dispositions."
+      "description": "Amended 2026-11-28 by the maintainer, who works from the iPad through a cloud agent: Codex code review is enabled for the repository, Codex reviews one exact PR head on GitHub under AGENTS.md Code Review Rules, and its findings and dispositions are recorded."
     },
     "ISOLATION": {
       "kind": "human",
-      "description": "Record one verified OpenCode subagent run showing no parent-conversation inheritance before its reviews count under agents/reviewers/README.md."
+      "description": "Record one verified reviewer launch with no parent-conversation inheritance (an OpenCode subagent, or a Codex cloud task started from a GitHub mention that receives only the repository and the mention text) before its reviews count under agents/reviewers/README.md."
     }
   }
 }
