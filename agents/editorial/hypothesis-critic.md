@@ -3,6 +3,8 @@ name: hypothesis-critic
 purpose: Independently tests the proposed thesis against primary sources and returns a disposition.
 skills: [competing-hypotheses]
 conditional_skills: []
+inputs: [article, sources, reviewSources, proposedThesis]
+output: critique-result
 tools: none
 model_tier: deep
 diverse_from: problem-analyst

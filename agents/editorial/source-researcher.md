@@ -3,6 +3,8 @@ name: source-researcher
 purpose: Proposes an article argument, outline and exact evidence from the assigned primary sources.
 skills: [source-research]
 conditional_skills: []
+inputs: [article, sources]
+output: research-result
 tools: none
 model_tier: deep
 diverse_from: none

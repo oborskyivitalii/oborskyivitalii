@@ -109,31 +109,38 @@ draft dispatches for a stopped or unaccepted run.
 
 Each prompt in `agents/editorial/` starts with a declaration that
 [editorial-roles.cjs](../tools/orchestration/editorial-roles.cjs) validates.
-The research entry reads it, so a role's skills and model change in its
-own file rather than in code.
+The research entry reads it, so a role's skills, tool class and model change in
+its own file rather than in code.
 
 | Field | Meaning |
 | --- | --- |
 | `name`, `purpose` | Role identity; `name` equals the file name. |
-| `skills` | Required skills from `.agents/skills/`, in order. |
-| `conditional_skills` | `trigger:skill` entries in priority order; at most one is selected per run from the request's flags. |
-| `tools` | `none` (supplied packet only) or `web-read`. |
+| `skills` | Required skills from `.agents/skills/`, all delivered in order. |
+| `conditional_skills` | `trigger:skill` entries in priority order; at most one is selected per run from the request's flags. Only the analysis stage selects them. |
+| `inputs`, `output` | Packet inputs and the named result. They must match the stage the role runs in. |
+| `tools` | `none` (supplied packet only) or `web-read`. It travels in the packet and the prepared result for the parent to enforce. |
 | `model_tier` | `deep`, `standard` or `fast`, chosen by the task's difficulty and cost. |
-| `diverse_from` | A role whose model this role should not share, or `none`. |
+| `diverse_from` | A role in the same route whose model this role must differ from, or `none`. Roles named `*-critic`, `*-editor` or `*-reviewer` must declare one. |
 
-[agent-models.json](../tools/dev/agent-models.json) maps each tier to a model
-for each runner. Give `runner` in the research request to receive
-`model.requested` with each prepared launch. Apply it with the runner's own
-model setting when the runner supports one and record what it accepted. A
-null mapping or an omitted runner keeps the session's model and is recorded as
-`inherited`. Provider model names stay in this runner-wiring file; prompts and
-skills stay vendor-neutral.
+[agent-models.json](../tools/dev/agent-models.json) maps each tier to a model,
+plus an alternate, for each runner. Give `runner` in the research request to
+receive `model.requested` with each prepared launch; the request is also inside
+the digested packet, so a receipt prepared for another runner is refused. When
+a role's tier would request the same model as its `diverse_from` role, the
+alternate is requested. `model.conflict` is true when no distinct model can be
+requested (for example a null mapping or an omitted runner); warn the author
+before launch. Apply the request with the runner's own model setting where it
+has one and record what it accepted. A null mapping or an omitted runner keeps
+the session's model and is recorded as `inherited`. Provider model names stay
+in this runner-wiring file; prompts and skills stay vendor-neutral.
 
 Every imported result retains `runtime` with the requested, accepted and
-observed model. The critic also retains `diversity`: `met` is false when its
-model matches the model of its `diverse_from` role, and `unknown` when either
-side is unknown or inherited. A false or unknown result is a limit to show
-with the brief. It does not stop the run.
+observed model and whether the runner `substituted` another model. The critic
+also retains `diversity`. Observed models are compared when both sides report
+them, otherwise accepted models; anything else is `unknown`. When diversity is
+not met or unknown, when no distinct model could be requested, or when a runner
+substituted a model, the blueprint's open editorial decisions carry a
+`Model check:` line for the author. These lines do not stop the run.
 
 ### Existing producers
 

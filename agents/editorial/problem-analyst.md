@@ -3,6 +3,8 @@ name: problem-analyst
 purpose: Builds the bounded problem model, candidate thesis and testable alternatives from accepted research.
 skills: [problem-space-model]
 conditional_skills: [uncertainApproach:cynefin, bottleneck:constraint-first, feedback:systems-thinking]
+inputs: [article, sources, research]
+output: analysis-result
 tools: none
 model_tier: deep
 diverse_from: none

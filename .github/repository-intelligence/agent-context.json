@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "81bd1e17ad58c5cbf9274678685cb3772e8223c7d9744c2a141be5461c40c046",
+    "digest": "4ce81bcd9b8f56e028095eb5e84f2d3367945fd790645f5c338ab4f7a554ed62",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -555,17 +555,17 @@
       {
         "path": "agents/editorial/hypothesis-critic.md",
         "identity_mode": "content",
-        "sha256": "ba1b41c506f9472cd1793b2f73cc8452a483ba90612f398c6138a2b301420a00"
+        "sha256": "9e0a310e61e08063c9eb4a7f5f6d6b9f0b4fa9c0773b4a27cba3c21bf94b4881"
       },
       {
         "path": "agents/editorial/problem-analyst.md",
         "identity_mode": "content",
-        "sha256": "7bac88bdefa02086109ecbd7e91aa20940ead211adcf1bfe070e108bc3910098"
+        "sha256": "9b8622bdfedf50ce0027be15edd00a17e6629729f76e04ae678e83dacfda5138"
       },
       {
         "path": "agents/editorial/source-researcher.md",
         "identity_mode": "content",
-        "sha256": "ea4210ec6f120d79dc137981d42e63fcc0ff111386b84c7dd1a718fd62862815"
+        "sha256": "ec18bc5136b3f34564e41fbcc6d3de9d6f4a85e169b5a6c8a23f2071e320a30f"
       },
       {
         "path": "agents/reviewers/README.md",
@@ -1515,7 +1515,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "8db181ac5eafd3c7134b8d068e1ca5288958488a455b4453a2ab73e29c79a4e7"
+        "sha256": "17cf91a887dda70cc5b04c01acd7ad41ac97ee8d71cc2f2707b9950a9e4175fc"
       },
       {
         "path": "guides/README.md",
@@ -14345,7 +14345,7 @@
       {
         "path": "tests/orchestration.test.cjs",
         "identity_mode": "content",
-        "sha256": "fcfc4296011adc15e428a9cbacfeccf2fdaf3bac82429a7bf5222841e32df77f"
+        "sha256": "5229949f4fed222ec4fb532392a97f5ff68e13eed6f7e3b32f7c3e204bdc4f3a"
       },
       {
         "path": "tests/pages-delivery.test.cjs",
@@ -14835,7 +14835,7 @@
       {
         "path": "tools/dev/agent-models.json",
         "identity_mode": "content",
-        "sha256": "52721679019b89cfecdbad4f611ce9218aa7344226f7479d5b6ad72bf35eaa8c"
+        "sha256": "a1d3e78b0607194665a4112cb0b0e33dc5dbc3e7092ad0e914ed9087c259ff92"
       },
       {
         "path": "tools/dev/agents/package-lock.json",
@@ -14880,12 +14880,12 @@
       {
         "path": "tools/orchestration/editorial-research.cjs",
         "identity_mode": "content",
-        "sha256": "d1116853c30d0179e0482b9ca710af2727f2a298da6fb378805a2f035fbaa3b6"
+        "sha256": "aa5774151ec76a03f20a0cc55e6ddb0ce5a8c78484ff7b3cbc218c67ea9a3444"
       },
       {
         "path": "tools/orchestration/editorial-roles.cjs",
         "identity_mode": "content",
-        "sha256": "37e219eebd105d39cd195d0145b13621b73e06fa4e7a0302875add376bf38c9d"
+        "sha256": "f5a88acb1e736228df844c77f774a3977442c861949dd627649bdaab29ba8df9"
       },
       {
         "path": "tools/orchestration/reducer.cjs",

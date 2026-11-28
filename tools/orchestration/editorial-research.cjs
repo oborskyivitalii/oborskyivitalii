@@ -4,7 +4,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { evaluate } = require('./editorial-article.cjs');
-const { loadRoles, requestedModel, runtimeModel, diversity } = require('./editorial-roles.cjs');
+const {
+  loadRoles,
+  loadModels,
+  requestedModel,
+  runtimeModel,
+  diversity,
+} = require('./editorial-roles.cjs');
 
 // Each stage runs one declared role; its skills and model tier come from the
 // role's frontmatter in agents/editorial/.
@@ -13,6 +19,42 @@ const stages = {
   analysis: 'problem-analyst',
   critique: 'hypothesis-critic',
 };
+// What this adapter supplies to and accepts from each stage. A role
+// declaration must match its stage, so a declared change cannot be ignored.
+const contracts = {
+  research: { inputs: ['article', 'sources'], output: 'research-result', conditional: false },
+  analysis: {
+    inputs: ['article', 'sources', 'research'],
+    output: 'analysis-result',
+    conditional: true,
+  },
+  critique: {
+    inputs: ['article', 'sources', 'reviewSources', 'proposedThesis'],
+    output: 'critique-result',
+    conditional: false,
+  },
+};
+
+function stageRoles(roles) {
+  for (const [stage, name] of Object.entries(stages)) {
+    const role = roles[name];
+    const contract = contracts[stage];
+    if (!role) throw Error(`Missing editorial role ${name}`);
+    if (
+      [...role.inputs].sort().join() !== [...contract.inputs].sort().join() ||
+      role.output !== contract.output
+    ) {
+      throw Error(`Role ${name} inputs or output do not match the ${stage} stage`);
+    }
+    if (!contract.conditional && role.conditional.length) {
+      throw Error(`The ${stage} stage does not select conditional skills`);
+    }
+    if (role.diverseFrom !== null && !Object.values(stages).includes(role.diverseFrom)) {
+      throw Error(`Role ${name} must differ from a role that runs in this route`);
+    }
+  }
+  return roles;
+}
 const root = path.resolve(__dirname, '../..');
 const maxBlueprintBytes = 512_000;
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -110,7 +152,7 @@ function instruction(file) {
   return { file, sha256: sha256(body), body };
 }
 
-function prepare(role, article, replay, { previous, attempt, roles, runner }, upstream) {
+function prepare(role, article, replay, { previous, attempt, roles, runner, runners }, upstream) {
   const current = evaluate(JSON.stringify(replay));
   if (current.stopped || (current.brief?.review ?? null) !== previous) {
     throw Error('Stale or stopped research checkpoint');
@@ -120,13 +162,17 @@ function prepare(role, article, replay, { previous, attempt, roles, runner }, up
   }
   const declared = roles[stages[role]];
   const prompt = instruction(declared.file);
-  const skill = instruction(`.agents/skills/${declared.skills[0]}/SKILL.md`);
+  const required = declared.skills.map((name) => instruction(`.agents/skills/${name}/SKILL.md`));
+  const avoid = declared.diverseFrom
+    ? requestedModel(roles[declared.diverseFrom], runner, runners).requested
+    : null;
+  const model = requestedModel(declared, runner, runners, avoid);
   const { sources, reviewSources, selection, ...brief } = article;
   const inputs = role === 'critique' ? [...sources, ...reviewSources] : sources;
-  let instructions = { skill };
+  let instructions = required.length === 1 ? { skill: required[0] } : { skills: required };
   let prior = {};
   if (role === 'analysis') {
-    const skills = [skill];
+    const skills = [...required];
     if (selection.skill) skills.push(instruction(`.agents/skills/${selection.skill}/SKILL.md`));
     instructions = { skills, selection };
     const { thesis, outline, evidence, limits } = upstream;
@@ -143,6 +189,8 @@ function prepare(role, article, replay, { previous, attempt, roles, runner }, up
     previous,
     attempt,
     prompt,
+    tools: declared.tools,
+    model: { tier: model.tier, runner: model.runner, requested: model.requested },
     ...instructions,
     ...brief,
     ...prior,
@@ -158,7 +206,8 @@ function prepare(role, article, replay, { previous, attempt, roles, runner }, up
     packet: digest,
     scope: replayScope(replay),
     ...(role === 'analysis' ? { selection } : {}),
-    model: requestedModel(declared, runner),
+    tools: declared.tools,
+    model,
     launch: {
       task_name: `${role}_${digest.slice(0, 12)}`,
       fork_turns: 'none',
@@ -304,8 +353,9 @@ function prepareBrief(
   if ([research.handle, analysis.handle].includes(critic.handle)) {
     throw Error('Critique requires a distinct task handle');
   }
-  const imported = { 'source-researcher': research, 'problem-analyst': analysis };
+  const imported = { [stages.research]: research, [stages.analysis]: analysis };
   critic.diversity = diversity(rule, critic.runtime, imported[rule]?.runtime);
+  critic.modelConflict = criticPacket.model.conflict;
   if (
     (critic.verdict === 'supports' && critic.thesis !== analysis.thesis) ||
     (critic.verdict === 'narrows' && critic.thesis.trim() === analysis.thesis.trim())
@@ -403,6 +453,7 @@ function blueprint(candidate) {
     : [];
   const limits = contributors.flatMap(({ limits }) => limits);
   if (supported) limits.push(...analysis.model.unknowns);
+  limits.push(...modelWarnings(candidate));
   return [
     `# ${clean(title)} — editorial blueprint`,
     '',
@@ -434,6 +485,38 @@ function blueprint(candidate) {
     ...new Set(limits.map((s) => `- ${clean(s)}`)),
     '',
   ].join('\n');
+}
+
+// Author-visible model checks. They hold nothing; the author decides.
+function modelWarnings({ research, analysis, critic }) {
+  const warnings = [];
+  const rule = critic.diversity;
+  if (rule && rule.met === false) {
+    warnings.push(
+      `Model check: the independent critic ran on the same model as ${rule.from} (${critic.runtime.observed === 'unknown' ? critic.runtime.accepted : critic.runtime.observed}), so its review shares that model's blind spots.`
+    );
+  } else if (rule && rule.met === 'unknown') {
+    warnings.push(
+      `Model check: it is unknown whether the independent critic used a different model from ${rule.from}.`
+    );
+  }
+  if (critic.modelConflict && rule?.met !== false) {
+    warnings.push(
+      `Model check: no model distinct from ${rule.from} could be requested for the independent critic on this runner.`
+    );
+  }
+  for (const [label, step] of [
+    ['source researcher', research],
+    ['problem analyst', analysis],
+    ['critic', critic],
+  ]) {
+    if (step.runtime.substituted === true) {
+      warnings.push(
+        `Model check: the ${label} requested ${step.runtime.requested} but the runner accepted ${step.runtime.accepted}.`
+      );
+    }
+  }
+  return warnings;
 }
 
 function handoff(replay, candidate) {
@@ -478,10 +561,11 @@ function handoff(replay, candidate) {
 function run(input) {
   const { action, replay, candidate } = input;
   if (action === 'handoff') return handoff(replay, candidate);
-  const roles = loadRoles();
+  const roles = stageRoles(loadRoles());
   const article = articleRequest(input.article, roles[stages.analysis].conditional);
   const checkpoint = { previous: input.previous, attempt: input.attempt };
-  const context = { ...checkpoint, roles, runner: input.runner };
+  const runners = input.runner === undefined || input.runner === null ? {} : loadModels();
+  const context = { ...checkpoint, roles, runner: input.runner, runners };
   const researcherPacket = prepare('research', article, replay, context);
   if (action === 'research') return researcherPacket;
   const research = importResult(input.research, researcherPacket, article.sources, 'research');
