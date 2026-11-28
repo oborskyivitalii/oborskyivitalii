@@ -703,13 +703,16 @@ class NavigationSafetyTests(unittest.TestCase):
         self.write(
             ".gitattributes",
             "* text=auto eol=lf\n*.png -text\n*.flt filter=fake -text\n*.x text\n"
-            "*.id ident -text\n*.w -text working-tree-encoding=UTF-16LE\n",
+            "*.id ident -text\n*.w -text working-tree-encoding=UTF-16LE\n"
+            "review/blank.png filter=\nreview/raw.json -text\n",
         )
         (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image one")
         (self.root / "review/filtered.flt").write_bytes(b"\x00filtered")
         (self.root / "review/forced.x").write_bytes(b"\x00forced text")
         (self.root / "review/stamp.id").write_bytes(b"\x00$Id$")
         (self.root / "review/wide.w").write_bytes(b"a\x00\x00\x00b\x00")
+        (self.root / "review/blank.png").write_bytes(b"\x89PNG\x00blank")
+        (self.root / "review/raw.json").write_bytes(b'{"a": 1}\x00')
         (self.root / "review/auto.bin").write_bytes(b"\x00\x01auto")
         (self.root / "review/table.csv").write_bytes(b"a,b\n1,2\n")
         (self.root / "review/flagged.png").write_bytes(b"\x89PNG\x00flag")
@@ -743,9 +746,20 @@ class NavigationSafetyTests(unittest.TestCase):
         self.assertEqual(records["review/forced.x"]["identity_mode"], "content")
         self.assertEqual(records["review/stamp.id"]["identity_mode"], "content")
         self.assertEqual(records["review/wide.w"]["identity_mode"], "content")
+        # An empty attribute value does not shift the attribute parsing.
+        self.assertEqual(records["review/blank.png"]["identity_mode"], "content")
+        self.assertEqual(records["review/filtered.flt"]["identity_mode"], "content")
+        # A binary file with an RI text suffix keeps content hashing.
+        self.assertEqual(records["review/raw.json"]["identity_mode"], "content")
         outputs = [self.config["output"], self.config["map_output"]]
         report = ri.capacity(self.root, outputs)
         self.assertEqual(report["blob_identified_files"], 3)
+        blob_paths = ["review/capture.png", "review/auto.bin", "review/flagged.png"]
+        self.assertEqual(
+            report["blob_identified_bytes"],
+            sum((self.root / x).stat().st_size for x in blob_paths),
+        )
+        self.assertEqual(report["metrics"]["files"]["used"], len(records))
         hashed = sum(
             (self.root / x["path"]).stat().st_size
             for x in ri.scan(self.root, outputs)[0]

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "45c4876915d0eb0f6a96dc279683ded8bbd13ab763b6a8ba27ecee83f3da3f32",
+    "digest": "94ec40d6910181746547b70f1d25eff42fa116b6bcf32c4268eeedabe828a3ec",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -296,12 +296,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "571e8cc99f0a917e727d8ba6c029cc03de804eaff85433a2d9f5b655ec766f87"
+        "sha256": "b03f84588860783ed8072305141cc0f98b01ed2cfaa8883582567ff683da7db2"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "b7992a0d350555c07c93cda4895eeb4c19d855d94dc5e4544af8492d632053d4"
+        "sha256": "861c3513db1330f2949b3ccee9591cf535085da5e3f368e731be2ae3d9c3db38"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6136,6 +6136,11 @@
         "path": "review/issue-219/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "c8acb83ea7bc195276f51345fd3148cebff27b130c56a0aa1f50b1895c095561"
+      },
+      {
+        "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
+        "identity_mode": "content",
+        "sha256": "52db095c623b914523e7badb17e6870572444bd634f5b23ea1580e6ceb377455"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -14600,7 +14605,7 @@
       {
         "path": "tests/test_repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "2ef18295d3848f660c0b48134e15f556b21d7be02dd4b8f32b1a94a53bcb990d"
+        "sha256": "53dd8e7936d51f59ed54433c06921906d7806250ed889900956575e5520ae34f"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -15595,7 +15600,7 @@
       {
         "path": "tools/repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "9160fb8dbee824751e1ee6f3233a5ecb56ed349deacdd0fdd00592c3b7cef0fb"
+        "sha256": "067baeb0ceb78e8be204816ce3a8a7927951d92804c888de468876049ac226e5"
       },
       {
         "path": "tools/run_repository_tests.py",
@@ -15816,7 +15821,7 @@
   },
   "producer": {
     "path": "tools/repository_intelligence.py",
-    "sha256": "9160fb8dbee824751e1ee6f3233a5ecb56ed349deacdd0fdd00592c3b7cef0fb",
+    "sha256": "067baeb0ceb78e8be204816ce3a8a7927951d92804c888de468876049ac226e5",
     "config_path": ".github/repository-intelligence-config.json",
     "config_sha256": "66adb348ba24a7f5fa4851ddba10f102e6f81cbff8824679e800204068db9468"
   },
@@ -29708,6 +29713,17 @@
         "AGENTS.md"
       ],
       "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
+      "kind": "file",
+      "purpose": "Issue224 independent role reviews of RI Git-blob identity, finding dispositions and executed checks.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 224 — 2026-11-28 review"
     },
     {
       "path": "review/issue-31/2026-10-07-analysis.md",
@@ -52970,6 +52986,16 @@
       "path": "review/issue-219",
       "kind": "directory",
       "purpose": "Issue219 development-environment independent review and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-224",
+      "kind": "directory",
+      "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

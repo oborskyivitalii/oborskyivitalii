@@ -771,7 +771,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "8d0ec8b85228a580072f033855754ade380c985cb884c695f0ece63b19d55076",
+    "digest": "9178091fa5ae6c1e3b803e3157f00d68083fa44fa9f74d461d4b65c768daff4e",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -971,7 +971,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "571e8cc99f0a917e727d8ba6c029cc03de804eaff85433a2d9f5b655ec766f87"
+        "sha256": "b03f84588860783ed8072305141cc0f98b01ed2cfaa8883582567ff683da7db2"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1239,7 +1239,7 @@
       },
       {
         "path": "tests/test_repository_intelligence.py",
-        "sha256": "2ef18295d3848f660c0b48134e15f556b21d7be02dd4b8f32b1a94a53bcb990d"
+        "sha256": "53dd8e7936d51f59ed54433c06921906d7806250ed889900956575e5520ae34f"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -1295,7 +1295,7 @@
       },
       {
         "path": "tools/repository_intelligence.py",
-        "sha256": "9160fb8dbee824751e1ee6f3233a5ecb56ed349deacdd0fdd00592c3b7cef0fb"
+        "sha256": "067baeb0ceb78e8be204816ce3a8a7927951d92804c888de468876049ac226e5"
       },
       {
         "path": "tools/run_repository_tests.py",

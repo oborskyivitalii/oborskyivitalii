@@ -8533,6 +8533,18 @@
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
+    "review/issue-224": {
+      "kind": "directory",
+      "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-224/2026-11-28-ri-blob-identity-review.md": {
+      "kind": "file",
+      "purpose": "Issue224 independent role reviews of RI Git-blob identity, finding dispositions and executed checks.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-31": {
       "kind": "directory",
       "purpose": "Dated issue 31 implementation analysis and review evidence linked from its owning issue and PR.",

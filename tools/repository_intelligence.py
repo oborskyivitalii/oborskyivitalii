@@ -197,7 +197,7 @@ def repository_files(root, outputs):
             yield relative, path
 
 
-def git_lines(root, args, data=None):
+def git_lines(root, args, data=None, keep_empty=False):
     try:
         result = subprocess.run(
             ["git", "-C", str(root), *args],
@@ -210,7 +210,11 @@ def git_lines(root, args, data=None):
         return None
     if result.returncode != 0:
         return None
-    return [x for x in result.stdout.decode("utf-8").split("\0") if x]
+    fields = result.stdout.decode("utf-8").split("\0")
+    if keep_empty:
+        # Attribute values may be empty; only the final terminator is dropped.
+        return fields[:-1] if fields[-1] == "" else None
+    return [x for x in fields if x]
 
 
 def blob_identities(root):
@@ -247,16 +251,21 @@ def blob_identities(root):
             ("attr/-text", "attr/text=auto")
         ):
             binary.add(relative)
+    seen = set()
     if binary:
         attrs = git_lines(
             root,
             ["check-attr", "-z", "--stdin", "filter", "ident", "working-tree-encoding"],
             "".join(f"{x}\0" for x in sorted(binary)).encode("utf-8"),
+            keep_empty=True,
         )
         if attrs is None or len(attrs) % 3:
             return None
         for index in range(0, len(attrs), 3):
             relative, _, value = attrs[index : index + 3]
+            if relative not in binary and relative not in seen:
+                return None
+            seen.add(relative)
             if value not in {"unspecified", "unset"}:
                 binary.discard(relative)
     blobs = {}
