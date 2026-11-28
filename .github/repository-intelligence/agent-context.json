@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "b890eaafce05249492f0134b9fd4065dcfb082a2be908479f164dfe6e09c6db2",
+    "digest": "eb5a065c6c5fd4d95bc6f06ca36377094e3d4ff16241349d06c3cb78fa5047f5",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -167,7 +167,7 @@
       {
         "path": ".github/acceptance/issue-219.json",
         "identity_mode": "content",
-        "sha256": "d834b05eb465b35650706eea6869d56b628812981ccb5dbe4fc8f961a4c65569"
+        "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -296,12 +296,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "de44e8e2e22977aa849faf44fcdc2e985ec9eef39cc7f5776d1678dd51fcb368"
+        "sha256": "571e8cc99f0a917e727d8ba6c029cc03de804eaff85433a2d9f5b655ec766f87"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "a25e105c198fef8175701d9ac131b2951a88e4672d6f2ad2c302e0b78526afa1"
+        "sha256": "f602ee59ee542aa9b595dbb058b563ee7d3e29cb278f3f03b5d49779f329b124"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6116,6 +6116,11 @@
         "path": "review/issue-213/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "ec1264e64e1f9cdd2d946785782fd76d916496caffc10f2efc300e9965943e37"
+      },
+      {
+        "path": "review/issue-219/2026-11-28-codex-review.md",
+        "identity_mode": "content",
+        "sha256": "b1a5e70bbf867d72014767d4c10e058b0afa2d3cd9a5c2ac8fb869802485b9af"
       },
       {
         "path": "review/issue-219/2026-11-28-environment-review.md",
@@ -29659,6 +29664,17 @@
         "AGENTS.md"
       ],
       "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-219/2026-11-28-codex-review.md",
+      "kind": "file",
+      "purpose": "Issue219 Codex PR review and isolated Codex role launches with finding dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 219 — Codex review and isolated role launches"
     },
     {
       "path": "review/issue-219/2026-11-28-environment-review.md",
