@@ -205,10 +205,13 @@ producer. Empty/untracked directories do not become repository artifacts.
 
 Every input's exact bytes are streamed into SHA-256, including JS/CSS/HTML,
 images, compressed logs and archived evidence. Exception ([issue224](https://github.com/oborskyivitalii/oborskyivitalii/issues/224)):
-a tracked non-text file under `review/` whose worktree bytes equal the index is
-recorded with `git-blob` identity and its index blob ID, which Git already
-computed from those bytes; it does not count toward the hash total. A changed,
-untracked or text file, or any file without Git, is content-hashed. Bounds: 5000
+a tracked file under `review/` that Git stores without text conversion (binary
+in index and worktree under `-text` or `text=auto`), has no assume-unchanged or
+skip-worktree flag and does not differ from the index is recorded with
+`git-blob` identity and its index blob ID; it does not count toward the hash
+total but keeps the per-file bound. Other files, and every file without Git,
+are content-hashed, so `verify` of committed views needs the Git checkout.
+"Unchanged" follows Git's stat cache, including its same-second racy-entry limit. Bounds: 5000
 files, 32 MB per hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
 file / 50 MB total. These site-specific streaming bounds admit the existing large
 review bundles without loading/parsing them as policy or silently dropping them.

@@ -213,13 +213,30 @@ def blob_identities(root):
     """Index blob IDs for unchanged tracked binary review evidence (issue 224).
 
     Git already identifies these committed bytes, so RI does not re-read them.
-    A file that differs from the index, an untracked or text file, or any file
-    when Git is unavailable keeps content hashing.
+    Only entries Git stores without text conversion qualify (binary in both
+    index and worktree under a `-text` or `text=auto` attribute); entries flagged assume-unchanged or
+    skip-worktree, files that differ from the index, untracked and text files,
+    and every file when Git is unavailable keep content hashing. Git's stat
+    cache decides "unchanged", with its usual same-second racy-entry limit.
     """
-    staged = git_lines(root, ["ls-files", "--stage", "-z", "--", BLOB_PREFIX])
-    changed = git_lines(root, ["diff", "--name-only", "-z", "--", BLOB_PREFIX])
-    if staged is None or changed is None:
+    scope = ["--", BLOB_PREFIX]
+    staged = git_lines(root, ["ls-files", "--stage", "-z", *scope])
+    tags = git_lines(root, ["ls-files", "-v", "-z", *scope])
+    eols = git_lines(root, ["ls-files", "--eol", "-z", *scope])
+    changed = git_lines(root, ["diff", "--name-only", "-z", *scope])
+    if None in (staged, tags, eols, changed):
         return {}
+    flagged = {item[2:] for item in tags if item[0].islower() or item[0] == "S"}
+    binary = set()
+    for item in eols:
+        info, relative = item.split("\t", 1)
+        fields = info.split()
+        attribute = " ".join(fields[2:])
+        # Binary in index and worktree, and Git applies no text conversion.
+        if fields[:2] == ["i/-text", "w/-text"] and attribute.startswith(
+            ("attr/-text", "attr/text=auto")
+        ):
+            binary.add(relative)
     blobs = {}
     for item in staged:
         metadata, relative = item.split("\t", 1)
@@ -227,6 +244,8 @@ def blob_identities(root):
         if (
             stage == "0"
             and mode in {"100644", "100755"}
+            and relative in binary
+            and relative not in flagged
             and PurePosixPath(relative).suffix.lower() not in TEXT_SUFFIXES
         ):
             blobs[relative] = blob
@@ -245,6 +264,8 @@ def scan(root, outputs):
         if relative in blobs:
             if not path.is_file():
                 raise ValueError(f"Unsupported input: {relative}")
+            if path.stat().st_size > MAX_HASH_FILE_BYTES:
+                raise ValueError(f"RI content hash bound exceeded at {relative}")
             records.append({"path": relative, "identity_mode": "git-blob", "blob": blobs[relative]})
             continue
         size = path.stat().st_size
@@ -659,7 +680,10 @@ def verify(root, config_path):
     if not path.is_file():
         raise ValueError("Missing RI context; build it or use direct repository reading")
     if path.read_bytes() != serialize_json(expected).encode("utf-8"):
-        raise ValueError("Stale or altered RI context; rebuild or use direct repository reading")
+        raise ValueError(
+            "Stale or altered RI context; rebuild or use direct repository reading"
+            " (binary review evidence is identified by Git blob, so verify needs the Git checkout)"
+        )
     readable = safe_path(root, config["map_output"])
     if not readable.is_file() or readable.read_bytes() != render_map(expected).encode("utf-8"):
         raise ValueError("Missing, stale or altered repository map; rebuild")
@@ -880,7 +904,7 @@ def capacity(root, outputs):
     def largest(rows):
         return max(rows, key=lambda x: (x["bytes"], x["path"]), default={"path": None, "bytes": 0})
 
-    hash_max, text_max = largest(sizes), largest(parsed)
+    hash_max, text_max = largest(sizes + blob_files), largest(parsed)
     values = {
         "files": (len(sizes) + len(blob_files) + len(outputs), MAX_FILES),
         "hash_total_bytes": (sum(x["bytes"] for x in sizes), MAX_HASH_TOTAL_BYTES),

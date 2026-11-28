@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "8f3d7652de69c1524bcedb0968ef92b2dc41bcd17f147b8636aae83b6c2bfe2b",
+    "digest": "15012f9a9e183a096b693010752d171f498411091cd77d8dc1b1d0825e1f7db6",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -52,7 +52,7 @@
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
         "identity_mode": "content",
-        "sha256": "63742413cd8586531e0df371f00519f74b21325d75a7fabfb39657eee91dab6f"
+        "sha256": "c1f538647a2b3e00e1aa341961f5486fec70c3c006441f2d75fc53774ea47655"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -301,7 +301,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "95ed7491c7307f02ab9e94915200e8b854dd9c3519b09a73c405938aad946d8a"
+        "sha256": "30022834a1fe99e6c035bc97c1b36b7f8c9b5e44de9cf5af54d71053e4cd961f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1524,8 +1524,8 @@
       },
       {
         "path": "review/build_visual_proposal.cjs",
-        "identity_mode": "git-blob",
-        "blob": "0cf42de440fbc6041324f354d7acaa91b7a9b972"
+        "identity_mode": "content",
+        "sha256": "dff554d2752c1449789f8d2c0a04b770b9052fa1548bf86ba3bdaa3abfdb31ec"
       },
       {
         "path": "review/ci-only-staging-20261006/REPORT.md",
@@ -1539,8 +1539,8 @@
       },
       {
         "path": "review/cloudflare-staging-20261005/browser-probe.js",
-        "identity_mode": "git-blob",
-        "blob": "09b92b440cca89072c9a2e2dcdaa85e32396ed8a"
+        "identity_mode": "content",
+        "sha256": "6c23c49ba55a46ef3a83f0395756c10b45f96f033db3cd1ddd8f144acde916a1"
       },
       {
         "path": "review/cloudflare-staging-20261005/evidence/browser.json",
@@ -2999,13 +2999,13 @@
       },
       {
         "path": "review/issue-169/native-reviews/correction/correction-review-v2.diff",
-        "identity_mode": "git-blob",
-        "blob": "3d7477c893c212b5ffe0053d75f34284e02ba83e"
+        "identity_mode": "content",
+        "sha256": "8b1d01e2392a41345ed75964a45cc060e9b623a7ea2bb0727bfcacd4c4b6ca34"
       },
       {
         "path": "review/issue-169/native-reviews/correction/correction-review.diff",
-        "identity_mode": "git-blob",
-        "blob": "d0384d05bd832154f47e1c78c1702007e6ed199a"
+        "identity_mode": "content",
+        "sha256": "5e115ec2a0d2867028d9a7d5f9d827b3d8fa650f4e9edb7012ea247b7038daa7"
       },
       {
         "path": "review/issue-169/native-reviews/correction/correction-whitebox-controller.md",
@@ -3704,23 +3704,23 @@
       },
       {
         "path": "review/issue-169/r1/masters/cover-typographic.svg",
-        "identity_mode": "git-blob",
-        "blob": "f49ff4482d6009f4e1d78bf91ba28359cb45de45"
+        "identity_mode": "content",
+        "sha256": "190603c2fc3a889b35f224f141fdbe5a908151e85f3e574a40ceb0bb9c88649c"
       },
       {
         "path": "review/issue-169/r1/masters/imbalance-loop.svg",
-        "identity_mode": "git-blob",
-        "blob": "6f7b977dcd4b5c7b96aa3a58e725e2deff1deae7"
+        "identity_mode": "content",
+        "sha256": "5217344c9c81bdd363bb389ac939ae7aff172f77c5319c893d900b68f439d6c7"
       },
       {
         "path": "review/issue-169/r1/masters/review-functions.svg",
-        "identity_mode": "git-blob",
-        "blob": "5a45932cf7477d96e8e1392e5f69567d6da2552b"
+        "identity_mode": "content",
+        "sha256": "1469426beea6508330a47cbd4140b66fa1f6d49718a7041709fc754bd17650c2"
       },
       {
         "path": "review/issue-169/r1/masters/workstream-system.svg",
-        "identity_mode": "git-blob",
-        "blob": "b58725d2ba868165524e3c278cb421c38b666a49"
+        "identity_mode": "content",
+        "sha256": "4ad39c1329b8469663178fbf66f845c3061a897eb7cad0b0d943c6e1c93f6892"
       },
       {
         "path": "review/issue-169/r1/native-admission.proposed.json",
@@ -4339,18 +4339,18 @@
       },
       {
         "path": "review/issue-169/r9/masters/comprehension-gap-r7.svg",
-        "identity_mode": "git-blob",
-        "blob": "fbebd9b17f63907322f2bec7b5324f9685070b3d"
+        "identity_mode": "content",
+        "sha256": "02be777b98c9af4e19311b6eeeb3a2d33c33eb3958b8bf22c7457748a1283f00"
       },
       {
         "path": "review/issue-169/r9/masters/delivery-capacity-r6.svg",
-        "identity_mode": "git-blob",
-        "blob": "0ffc8a9a0955cca1ef23d94a30377c28294d8985"
+        "identity_mode": "content",
+        "sha256": "fc39799fbfad7913d5cf790ec0c3ff09e859e7d25df5190404bad64cedbab724"
       },
       {
         "path": "review/issue-169/r9/masters/review-learning-r7.svg",
-        "identity_mode": "git-blob",
-        "blob": "7c7a7d374f77ba851d377c4608ef2a23dc80be17"
+        "identity_mode": "content",
+        "sha256": "eee36b91e408a19170849c804e0c8eb1fc599557c7d89254e138d7b8e123fa02"
       },
       {
         "path": "review/issue-169/r9/native-launch-receipts.json",
@@ -4379,8 +4379,8 @@
       },
       {
         "path": "review/issue-169/r9/reader-runtime-probe.cjs",
-        "identity_mode": "git-blob",
-        "blob": "c20564c98f82490fa3ec0fca97ea71ff21c4c5af"
+        "identity_mode": "content",
+        "sha256": "09e995a1726da63b7eeea7778f12a1af93a68f79798c35f6b1b36c98975984d9"
       },
       {
         "path": "review/issue-169/r9/release-intent.md",
@@ -4654,8 +4654,8 @@
       },
       {
         "path": "review/issue-169/release/native-timeout-diagnostic.log",
-        "identity_mode": "git-blob",
-        "blob": "46f60ccda93db636503267acacab2e4060c5f87a"
+        "identity_mode": "content",
+        "sha256": "6c57bfb3855f197954a3de6c3f424e238b117576f530e68e7878af32134550a5"
       },
       {
         "path": "review/issue-169/release/packet.json",
@@ -6984,8 +6984,8 @@
       },
       {
         "path": "review/issue-5/pmday-candidate/offline-article.html",
-        "identity_mode": "git-blob",
-        "blob": "199703e20af02b3041bc7047ed7e8972630ae1d8"
+        "identity_mode": "content",
+        "sha256": "29b2f9411c29433845c3b7cdfd98eac27876b8bb0876ca65bfd8d7aa0e9329eb"
       },
       {
         "path": "review/issue-5/pmday-candidate/offline-article.manifest.json",
@@ -7504,23 +7504,23 @@
       },
       {
         "path": "review/public-responses-20261006/index.after.html",
-        "identity_mode": "git-blob",
-        "blob": "aa9d0101c9bef5ec22731fee40aca685d8e3b1db"
+        "identity_mode": "content",
+        "sha256": "4df32e8f04b7f133dc875b2a6fac053b29c63617e616c45a66069b187da6afcf"
       },
       {
         "path": "review/public-responses-20261006/index.before.html",
-        "identity_mode": "git-blob",
-        "blob": "0a22d0b816c4a30e1783f351506eb01d5293ced2"
+        "identity_mode": "content",
+        "sha256": "381eab75a29423c1fea5f651ec6c770f473244c61b51bb4235a51922d139d034"
       },
       {
         "path": "review/public-responses-20261006/research.after.html",
-        "identity_mode": "git-blob",
-        "blob": "55975821b725821e7df395ed21a38deae6f368bc"
+        "identity_mode": "content",
+        "sha256": "84a3c9cddb92a1db2cad3323b9379ea5932dc74a14d7f3e1121d682c119b7290"
       },
       {
         "path": "review/public-responses-20261006/research.before.html",
-        "identity_mode": "git-blob",
-        "blob": "3208135231e4c62d9dcfa01e922e8852986ae1bb"
+        "identity_mode": "content",
+        "sha256": "ac1d8bf49cd26c050681908bb51a9ee65ac2ad936dbf34766d64f1348cee8f1d"
       },
       {
         "path": "review/reading-backdrops-20261006/REPORT.md",
@@ -7659,23 +7659,23 @@
       },
       {
         "path": "review/site-audit-v8-20261003/check-css-readiness.cjs",
-        "identity_mode": "git-blob",
-        "blob": "bef01658f3b5bb9a35965cf1cfda732f7bcf50a9"
+        "identity_mode": "content",
+        "sha256": "679a9716b864bc3c88bab037554668ecc3d87b935760c13c9f9a9aa15b05e237"
       },
       {
         "path": "review/site-audit-v8-20261003/eslint.config.cjs",
-        "identity_mode": "git-blob",
-        "blob": "a15db3c7013427d8746ecb08edce30f0c2fd64f4"
+        "identity_mode": "content",
+        "sha256": "d2714ddb3092ef2a0ac57f51e0339a82fe8512700dc043c8f7eef0209ab9a6e6"
       },
       {
         "path": "review/site-audit-v8-20261003/normalize-semgrep.cjs",
-        "identity_mode": "git-blob",
-        "blob": "cbba1c8b303fd9105255d05afc1040503c2f9404"
+        "identity_mode": "content",
+        "sha256": "3f4d712295cfb78a54c2879ace34ce3c122d9ab25493b5841aca42b790066ac7"
       },
       {
         "path": "review/site-audit-v8-20261003/reproduce-v8.cjs",
-        "identity_mode": "git-blob",
-        "blob": "1622f3ee45e53418fc3d11f72662f1d1cc7b83d4"
+        "identity_mode": "content",
+        "sha256": "222b3896081b6830ea8ef0dfe64171a90243e4d5dfefd51b3533a170b8f41b4c"
       },
       {
         "path": "review/site-audit-v8-20261003/results/bandit.json",
@@ -7834,23 +7834,23 @@
       },
       {
         "path": "review/site-audit-v8-20261003/run-browser-audit.cjs",
-        "identity_mode": "git-blob",
-        "blob": "8d052266f4a7a87c1829797adf173e9b10390b52"
+        "identity_mode": "content",
+        "sha256": "c7ad22aa2d844d4f2c38b68536f453ed177fe027aea3e9a6a98634b4445f8ee0"
       },
       {
         "path": "review/site-audit-v8-20261003/run-lighthouse.cjs",
-        "identity_mode": "git-blob",
-        "blob": "a927cfda09fc37f134eaa98dad81ecd37320f34e"
+        "identity_mode": "content",
+        "sha256": "66dfcd5966a2ba7205e9bdcec05f285490afeeb44eec78f8ee5be9278ece8198"
       },
       {
         "path": "review/site-audit-v8-20261003/serve.cjs",
-        "identity_mode": "git-blob",
-        "blob": "6c1b6fa52877cc8c0593046fea6afcb1e6e5d881"
+        "identity_mode": "content",
+        "sha256": "1fb1c6314aa22a8492e35ba8f93a76366140cfad8835313905c34f5048a6cef0"
       },
       {
         "path": "review/site-audit-v8-20261003/stylelint.config.cjs",
-        "identity_mode": "git-blob",
-        "blob": "91fbf5f2db75fa427cc359b216d775670a6c1b99"
+        "identity_mode": "content",
+        "sha256": "5df2667e8f59a571c6a3e6004c5f3367c1dde0852aca8d3fb82c7fef589b46f0"
       },
       {
         "path": "review/site-audit-v8-20261003/toolchain/package-lock.json",
@@ -7899,38 +7899,38 @@
       },
       {
         "path": "review/site-engine-optimization-20261005/check-cache.cjs",
-        "identity_mode": "git-blob",
-        "blob": "e5ceb7617e3f06ac939b0cfe385625fe3d036a83"
+        "identity_mode": "content",
+        "sha256": "a79068cf3a93a38401e9eaf97ec6f6aa9f8462761561fbc89ee0ee905f088898"
       },
       {
         "path": "review/site-engine-optimization-20261005/check-fallback.cjs",
-        "identity_mode": "git-blob",
-        "blob": "c0634cdd35e58e0e190d51d24a77f85b3956c268"
+        "identity_mode": "content",
+        "sha256": "cf201a7f817ae2abdef1eff29610a4d210afbc50499710b121a1c5d134777ba5"
       },
       {
         "path": "review/site-engine-optimization-20261005/check-geometry.cjs",
-        "identity_mode": "git-blob",
-        "blob": "d319986bf76cd0bb39865a7879a9043c731de647"
+        "identity_mode": "content",
+        "sha256": "631e74a96785f529afa309e0b1a1f619d6e16bdf58cd154d539dbd1cc9b81885"
       },
       {
         "path": "review/site-engine-optimization-20261005/check-layout.cjs",
-        "identity_mode": "git-blob",
-        "blob": "0b2ec3a2c05dc65258bde4c8e1afd19524878c4a"
+        "identity_mode": "content",
+        "sha256": "89e823a4eff0b92964e4ab849ef320463b67301b477fefe8e8c5dfd672b98088"
       },
       {
         "path": "review/site-engine-optimization-20261005/check-performance.cjs",
-        "identity_mode": "git-blob",
-        "blob": "e36082ef254f899b0653c963216238720514321b"
+        "identity_mode": "content",
+        "sha256": "f36b6e6fea21a98b5f2c33d1a6bd9bd49a0e15f75491f3972731d85d860d323e"
       },
       {
         "path": "review/site-engine-optimization-20261005/check-preference.cjs",
-        "identity_mode": "git-blob",
-        "blob": "86469719a032d4e07aac51f7167e6e4cf3c505c1"
+        "identity_mode": "content",
+        "sha256": "21c1b42ac75fcd941d033387f703dcb763b3a45c5839d877630330aa1dec5be8"
       },
       {
         "path": "review/site-engine-optimization-20261005/paired-performance.cjs",
-        "identity_mode": "git-blob",
-        "blob": "0f62e8f487c9eb33663bda532fd7c1267c5b124c"
+        "identity_mode": "content",
+        "sha256": "035dc205ca0a782841498f7792172df8e114920ed662083d7a5fd0c8a43c84b0"
       },
       {
         "path": "review/site-engine-plan-20261004/ASSESSMENT.md",
@@ -7999,33 +7999,33 @@
       },
       {
         "path": "review/site-followup-20261005/assets/Primitive-Atlas.html",
-        "identity_mode": "git-blob",
-        "blob": "a02a253f08db3bb2df82490e7017443ef5983c88"
+        "identity_mode": "content",
+        "sha256": "48c307b82639839a6e80a6715b1f01436b772dc08cfde0d8dd731ae259868064"
       },
       {
         "path": "review/site-followup-20261005/assets/attention.svg",
-        "identity_mode": "git-blob",
-        "blob": "dfe8f75c3535ce684d685b07219fa81361beec18"
+        "identity_mode": "content",
+        "sha256": "6c44f82875650300d7a2805937331594c7f3cac5078c4784b620e91dfceeefc7"
       },
       {
         "path": "review/site-followup-20261005/assets/bar-chart.svg",
-        "identity_mode": "git-blob",
-        "blob": "bfaed42e5f1ddd0b528f3e8df6b98710eef14e41"
+        "identity_mode": "content",
+        "sha256": "d58442c3de4856e42e01b3bb1eeda30c2db791ef8cf3b5149eb4dabd63ff121c"
       },
       {
         "path": "review/site-followup-20261005/assets/brain.svg",
-        "identity_mode": "git-blob",
-        "blob": "5bc7f0ef64077135f0b239f5a540e0150dfbb69e"
+        "identity_mode": "content",
+        "sha256": "6dd4745c34e657b9fe26df35da83ae68453c44757229a2ffe6f8e968647cf785"
       },
       {
         "path": "review/site-followup-20261005/assets/entropy.svg",
-        "identity_mode": "git-blob",
-        "blob": "13e5071793ea7fc67300e933c4d651dbb50ffe6a"
+        "identity_mode": "content",
+        "sha256": "96dedf2d5d21cdb7ec627230b11002b3ed6cf6ea71658a5fab1add368b50e3ad"
       },
       {
         "path": "review/site-followup-20261005/assets/line-chart.svg",
-        "identity_mode": "git-blob",
-        "blob": "034997871d5f1062c8d3839ddf0df54526612538"
+        "identity_mode": "content",
+        "sha256": "47c2cda7328498de7ad644adf06a395ffc14a598f8b4e5d85f722878ca892bee"
       },
       {
         "path": "review/site-followup-20261005/assets/page-contact.jpg",
@@ -8034,18 +8034,18 @@
       },
       {
         "path": "review/site-followup-20261005/assets/scatter-chart.svg",
-        "identity_mode": "git-blob",
-        "blob": "f78505018869a8fd13cf9e7fbe1b7a8fef83f866"
+        "identity_mode": "content",
+        "sha256": "194e36c3c7bc1ca498811f97e4f510444d8f7a1ead4d6a27fc9735f0720ee82e"
       },
       {
         "path": "review/site-followup-20261005/assets/softmax.svg",
-        "identity_mode": "git-blob",
-        "blob": "60e169e835eb4889a35db8149a28269a5a46895a"
+        "identity_mode": "content",
+        "sha256": "bf71d1e98e4eff958b27d6f9bc91eeb5b2e89f50bd6032a505bfa90b833390ce"
       },
       {
         "path": "review/site-followup-20261005/check-reverse.cjs",
-        "identity_mode": "git-blob",
-        "blob": "362da0d4034e91665afaaf33ec786ee669883490"
+        "identity_mode": "content",
+        "sha256": "0177cea49f50a1ed2a470587f6f92392416987bae6e0c6960ea0416cc97cea05"
       },
       {
         "path": "review/site-followup-20261005/evidence/geometry.json",
@@ -8089,8 +8089,8 @@
       },
       {
         "path": "review/site-followup-20261005/export-primitives.cjs",
-        "identity_mode": "git-blob",
-        "blob": "ae50f61119db61caf696424b1ea825011f59be55"
+        "identity_mode": "content",
+        "sha256": "84ef92d829c9bc1ea38cfc7e5cf3e601780e1eedf5df1c51e574ac677136af14"
       },
       {
         "path": "review/site-navigation-v12-20261004/EXECUTION.md",
@@ -8149,8 +8149,8 @@
       },
       {
         "path": "review/site-scroll-sync-20261004/THREADS-PROTOTYPE.cjs",
-        "identity_mode": "git-blob",
-        "blob": "2d256fd3cdc3ae408aaa1f073af63cde986f174f"
+        "identity_mode": "content",
+        "sha256": "0e9034677d6f3b3fab079154635aff1b9b64df4c6541819dd56a8574172d30e1"
       },
       {
         "path": "review/site-scroll-sync-20261004/VIVID.md",
@@ -8159,33 +8159,33 @@
       },
       {
         "path": "review/site-scroll-sync-20261004/check-content-flight.cjs",
-        "identity_mode": "git-blob",
-        "blob": "9b876360aa7f5c4372e98f9d504baacd851ab7c5"
+        "identity_mode": "content",
+        "sha256": "17eb6740469d9b230279fabb354678afdbd90aff5d15d871938d25ed54f0b0ce"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-edge-scroll.cjs",
-        "identity_mode": "git-blob",
-        "blob": "6f34d1365ad2bc6cb2efa47e7db8e22a2d547e1e"
+        "identity_mode": "content",
+        "sha256": "3a77f075601230f177efab66ba9f46773dfbd50f25792309a841c08e5c0184c1"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-engine-hotspots.cjs",
-        "identity_mode": "git-blob",
-        "blob": "7d3335964ec70366816bab29d75cea904662203d"
+        "identity_mode": "content",
+        "sha256": "ed9b9db711dd92a383e85a9a53fbd79fdc04050dbe6ce3d556935bb5ad7a88b9"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-engine-lifecycle.cjs",
-        "identity_mode": "git-blob",
-        "blob": "6e266b183c65d36851056fdf24c4bd046c36fcb9"
+        "identity_mode": "content",
+        "sha256": "2d0f2a809df6a5677b2fca4f955eb696641e7e5cf157a81180c33bc5afa1f538"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-engine-performance.cjs",
-        "identity_mode": "git-blob",
-        "blob": "041419f75168636f65ebe962c20131159b818847"
+        "identity_mode": "content",
+        "sha256": "4b0ccfc98835f1a4e95da53c069b2f9b6fc8fdacdcc6bc03237915b774a19684"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-engine-sustain.cjs",
-        "identity_mode": "git-blob",
-        "blob": "933b4a1f78b8925fa90c8796f4522813c442d1c5"
+        "identity_mode": "content",
+        "sha256": "82760c2691edba36669693863f456780fd5f7a0856fc5827f467ec61d347916f"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-offline-security.py",
@@ -8194,13 +8194,13 @@
       },
       {
         "path": "review/site-scroll-sync-20261004/check-ribbon-fill.cjs",
-        "identity_mode": "git-blob",
-        "blob": "d4f904cde7a6f75ebb2fd1b01b7268c9e26a9c2a"
+        "identity_mode": "content",
+        "sha256": "acd21ddd0d6e1ffc7f9f93aafe5324f0b19f687d86790284b27ef04728fc2761"
       },
       {
         "path": "review/site-scroll-sync-20261004/check-ribbon-material.cjs",
-        "identity_mode": "git-blob",
-        "blob": "2f4cb312c1c2eac14cca8a2dd15f655e32862748"
+        "identity_mode": "content",
+        "sha256": "b0e8bc025e89aed31083150920586aeff7ed6baeaf1d1aac24a905b317ba7adc"
       },
       {
         "path": "review/site-sol-continuation-20261005/H1.md",
@@ -8244,48 +8244,48 @@
       },
       {
         "path": "review/site-sol-continuation-20261005/analyze-primitives.cjs",
-        "identity_mode": "git-blob",
-        "blob": "d2e5c470ea8a2fa9a312469d71eac0486593cce1"
+        "identity_mode": "content",
+        "sha256": "0d0081eef03c3dc90d3568e2fedad5ebfb5159d5a45d50cb7f768057094d6c68"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/Primitive-Atlas.html",
-        "identity_mode": "git-blob",
-        "blob": "f743ec371d9069737a17286826863c95af00a014"
+        "identity_mode": "content",
+        "sha256": "64f83d65ba0564e115b62b6dc25424cff9bc5cd4e45027e9e0a6b562ce73ae21"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/attention.svg",
-        "identity_mode": "git-blob",
-        "blob": "dfe8f75c3535ce684d685b07219fa81361beec18"
+        "identity_mode": "content",
+        "sha256": "6c44f82875650300d7a2805937331594c7f3cac5078c4784b620e91dfceeefc7"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/bar-chart.svg",
-        "identity_mode": "git-blob",
-        "blob": "bfaed42e5f1ddd0b528f3e8df6b98710eef14e41"
+        "identity_mode": "content",
+        "sha256": "d58442c3de4856e42e01b3bb1eeda30c2db791ef8cf3b5149eb4dabd63ff121c"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/brain.svg",
-        "identity_mode": "git-blob",
-        "blob": "d7e6a281b6bd7ec914b6237cca6235a98f9d3870"
+        "identity_mode": "content",
+        "sha256": "25d8c4ff6b2ce0b48c80863a9f212e4bfb5e7da33539716b29e6fe8eb948e7cb"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/entropy.svg",
-        "identity_mode": "git-blob",
-        "blob": "13e5071793ea7fc67300e933c4d651dbb50ffe6a"
+        "identity_mode": "content",
+        "sha256": "96dedf2d5d21cdb7ec627230b11002b3ed6cf6ea71658a5fab1add368b50e3ad"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/line-chart.svg",
-        "identity_mode": "git-blob",
-        "blob": "034997871d5f1062c8d3839ddf0df54526612538"
+        "identity_mode": "content",
+        "sha256": "47c2cda7328498de7ad644adf06a395ffc14a598f8b4e5d85f722878ca892bee"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/scatter-chart.svg",
-        "identity_mode": "git-blob",
-        "blob": "f78505018869a8fd13cf9e7fbe1b7a8fef83f866"
+        "identity_mode": "content",
+        "sha256": "194e36c3c7bc1ca498811f97e4f510444d8f7a1ead4d6a27fc9735f0720ee82e"
       },
       {
         "path": "review/site-sol-continuation-20261005/assets/softmax.svg",
-        "identity_mode": "git-blob",
-        "blob": "60e169e835eb4889a35db8149a28269a5a46895a"
+        "identity_mode": "content",
+        "sha256": "bf71d1e98e4eff958b27d6f9bc91eeb5b2e89f50bd6032a505bfa90b833390ce"
       },
       {
         "path": "review/site-sol-continuation-20261005/captures/contact-sheet.jpg",
@@ -8404,28 +8404,28 @@
       },
       {
         "path": "review/site-sol-continuation-20261005/check-endpoint-failures.cjs",
-        "identity_mode": "git-blob",
-        "blob": "3841350fd42c7dd4bbe9bffcdf5efbf68474e176"
+        "identity_mode": "content",
+        "sha256": "98891cc33cfc6a316cf76c32335b7c7294d61504288fe96e9a7a04c6bb696efe"
       },
       {
         "path": "review/site-sol-continuation-20261005/check-endpoints.cjs",
-        "identity_mode": "git-blob",
-        "blob": "c2cb2640dfe01b934131377bd299333a3e9fa4ef"
+        "identity_mode": "content",
+        "sha256": "4dc34f625fbbcdddb64118cf6f02ecfd0f30f706e28bd5fe9100bffc9cf16b40"
       },
       {
         "path": "review/site-sol-continuation-20261005/check-input-tail.cjs",
-        "identity_mode": "git-blob",
-        "blob": "93070c5cc231a76cedb4349d17d7048ab28a9568"
+        "identity_mode": "content",
+        "sha256": "698d8b19adcffacc61b2674852c40ccc10ba7810567b763efadeb2edfaefed43"
       },
       {
         "path": "review/site-sol-continuation-20261005/check-stages.cjs",
-        "identity_mode": "git-blob",
-        "blob": "f49613a4cd8e3cfb7a1961a092b3a4d5e709c58c"
+        "identity_mode": "content",
+        "sha256": "6266ad642dc8582fdecbe82d564ae0e47a2457f786b0d9bf92b68c4aaaef67e1"
       },
       {
         "path": "review/site-sol-continuation-20261005/check-views.cjs",
-        "identity_mode": "git-blob",
-        "blob": "4ad6fd4dbb2c959df65dce60c1b2a4715511789d"
+        "identity_mode": "content",
+        "sha256": "78533a48d2d81f0ca075008fc6b9bc014abd1e2fafa8c0f9d542df11f2113d0d"
       },
       {
         "path": "review/site-sol-continuation-20261005/evidence/archive-summary.json",
@@ -8594,8 +8594,8 @@
       },
       {
         "path": "review/site-sol-continuation-20261005/summarize-pairs.cjs",
-        "identity_mode": "git-blob",
-        "blob": "33af3b3c5fa50ec1a7ad4012ba34a17634fe20e9"
+        "identity_mode": "content",
+        "sha256": "c5591fffa210e35c1309db98a28ac6aa923fb3342384355e16eceda79a14d131"
       },
       {
         "path": "review/site-surface-review-20261004/REPORT.md",
@@ -8604,138 +8604,138 @@
       },
       {
         "path": "review/site-v1-20261001-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "f64028541d70db38ce7a851c1a18ef49da3d40d6"
+        "identity_mode": "content",
+        "sha256": "8cefff062695ba55a5030733d1c80abe7ef22e53c010f85d14b002210026d06f"
       },
       {
         "path": "review/site-v1-20261001-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "a26e727ab155ee71b3f6e4ead2bc6a4922d596d7"
+        "identity_mode": "content",
+        "sha256": "df4fde4ff8e24f512548a4ecd7687de5758b48da9bc1d7d1b0b076e4a0d6091d"
       },
       {
         "path": "review/site-v1-20261001-day.html",
-        "identity_mode": "git-blob",
-        "blob": "b301b8ef3539ba39c0b68270f5d26eb4c2a81bc8"
+        "identity_mode": "content",
+        "sha256": "5fbf940e442f63d3c5762969f5cb201c0a9d049c7c65fd2ad96ce36b7b4cb4f5"
       },
       {
         "path": "review/site-v1-20261001-night.html",
-        "identity_mode": "git-blob",
-        "blob": "6c5991fa11f760e049a48cee61ed67d73b889853"
+        "identity_mode": "content",
+        "sha256": "87db0978c08ba683d14391c0cf6a8384bd1d4875304d32825dd3a6ce65e62eda"
       },
       {
         "path": "review/site-v1-20261001-v2-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "8be2e0199ec33129e35caf7f682f6446b1cd194f"
+        "identity_mode": "content",
+        "sha256": "9d0ee7de565c590c434a6d7d81a2bb842dc853554ec15c5f50e283bb760fd127"
       },
       {
         "path": "review/site-v1-20261001-v2-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "5271ef9ab8f1fbc497d9237c12b61d05ca5c49fa"
+        "identity_mode": "content",
+        "sha256": "10122678bb7a2e77968fdc2da057782dacdc4b48a652c01c8ed7e469efbddb8e"
       },
       {
         "path": "review/site-v1-20261001-v2-day.html",
-        "identity_mode": "git-blob",
-        "blob": "156df0f6ca46d22943347930e75e581ec76eecfc"
+        "identity_mode": "content",
+        "sha256": "d7ba13ff0ce7c54c24758ed023d4686053bfdb855106d0715334e94b768c9f8a"
       },
       {
         "path": "review/site-v1-20261001-v2-night.html",
-        "identity_mode": "git-blob",
-        "blob": "5e292b0fb4ac242be99074568673b37aa9410e7c"
+        "identity_mode": "content",
+        "sha256": "90c580c283eae28e1686d0551bc151f6cbd44d7a0ec78f273441ce69fa38deb6"
       },
       {
         "path": "review/site-v1-20261001-v2-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "d53acfb046caa1c585851b21ed476ad323f65cae"
+        "identity_mode": "content",
+        "sha256": "310687b394794d842c9946a87b973663f0654b0b33109e4b8d844dee92f4e48a"
       },
       {
         "path": "review/site-v1-20261001-v2-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "e7f940b831b6425486ba7ec316c9fd7c9479806f"
+        "identity_mode": "content",
+        "sha256": "f14decd7916c02857b89dc32ee902c47739bcce91fe5f68e8dad4da7c7b58152"
       },
       {
         "path": "review/site-v1-20261001-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "d25bfd53905b556aec7ef51e47f36109dce2f2ed"
+        "identity_mode": "content",
+        "sha256": "fc1964492a3b15e2db90775c1b9420c890bcdfbf28ee7ac3418967de62209951"
       },
       {
         "path": "review/site-v1-20261001-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "42e36f9a11c47a735b7f2364e6c34614b02cc250"
+        "identity_mode": "content",
+        "sha256": "4e2a9e9f60f693c25c2988fb9143ad740513534928a5bc9901b209d9fc39979f"
       },
       {
         "path": "review/site-v1-20261002-v3-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "b92d1286fb793bf1eb94bea01645421e4d5aa3d3"
+        "identity_mode": "content",
+        "sha256": "dbfa2eaea5f031cc50f761fe0f01ac8977fa0d87e4e1eeca9031a823285033fc"
       },
       {
         "path": "review/site-v1-20261002-v3-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "4311086458d6192ad928555a481b3fe1241dec24"
+        "identity_mode": "content",
+        "sha256": "a2b923af4fb82255171ba17bdc9e6fb77b49f40c3ccbb9ce453adec9367c4c79"
       },
       {
         "path": "review/site-v1-20261002-v3-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "768c9a2cef512d405a1640d6504895e3fb971cd2"
+        "identity_mode": "content",
+        "sha256": "619e1f185d3568060ea7446be25d5915f560c46730ebd4a9b5baadd414aaa953"
       },
       {
         "path": "review/site-v1-20261002-v3-day.html",
-        "identity_mode": "git-blob",
-        "blob": "72d19b3e902cbba2fe67fed39dc59e402eff553d"
+        "identity_mode": "content",
+        "sha256": "4b01c812f0c9c70075dd354c95397cd9f028f2cdd6fa98370f72a19285d49f15"
       },
       {
         "path": "review/site-v1-20261002-v3-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "878265d2956956fcad24c0a6d99119fe8ecf651b"
+        "identity_mode": "content",
+        "sha256": "8155a0955111584de336b66bfd34fb9a1259eff9f0b995e07596084401427e56"
       },
       {
         "path": "review/site-v1-20261002-v3-night.html",
-        "identity_mode": "git-blob",
-        "blob": "483c1117fa4d2738ccb50d5a614fd68362a5c810"
+        "identity_mode": "content",
+        "sha256": "d5915be02f10ece76388d195edec9e23420b8142401421ba7aafe464113f315c"
       },
       {
         "path": "review/site-v1-20261002-v3-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "ae040398831a4676a012db2b06c5f5dea5aa8e72"
+        "identity_mode": "content",
+        "sha256": "61f79b201788b9455808a1e29e3eee4ffeca2bfe07cd6ddeb21d604d054c43a1"
       },
       {
         "path": "review/site-v1-20261002-v3-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "4bbe9987c148720063a7d8ac7e45f5b7adc51064"
+        "identity_mode": "content",
+        "sha256": "5fc8491c45d3af39c9f08696a5787ff296a0eeba099eee3384a6b305459c695c"
       },
       {
         "path": "review/site-v1-20261002-v3-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "5ced4c069de69f1ba0714a4614a368eae4545435"
+        "identity_mode": "content",
+        "sha256": "5191f86542ea8e1cc800f8da6ac45f4523567cf90e798ff2885251ef6c34d03e"
       },
       {
         "path": "review/site-v1-20261002-v3-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "a4bf21dfffdc1a2651b24dc46cba1a6ecd92418b"
+        "identity_mode": "content",
+        "sha256": "f9777680d0cacb334e96313034566ba0310a0f0ce8addae68576a103e9a8ae77"
       },
       {
         "path": "review/site-v1-20261002-v3-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "bf5c802fc8e6aeeee16b4d11df34e8870b78b173"
+        "identity_mode": "content",
+        "sha256": "50452489718a8a7eeba61b6976cff5ceb190b509107fa120deb67b7755760c0c"
       },
       {
         "path": "review/site-v1-20261002-v3-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "0205f8c4b49f3d2c9cfd4f83e3f20f35e056ac51"
+        "identity_mode": "content",
+        "sha256": "8b8a4d77eae21806edfe0c65b07478e119b59a87de2a8d47fbb33c555d0b86e7"
       },
       {
         "path": "review/site-v1-20261002-v3-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "0e960d77e95f3887d568c7b0228e0f7d9671814b"
+        "identity_mode": "content",
+        "sha256": "dc6bfaaf0691f76376e82c25e16cb4785c5f1c8c3c12bd33aff4f7ea3b8e57fe"
       },
       {
         "path": "review/site-v1-20261002-v3-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "b7c24c498d1c31c2756855a9aa2445f384f078c4"
+        "identity_mode": "content",
+        "sha256": "30f4935ede963c973491a984977adadfce9a7b7c21ed1f2857850201b2a1349c"
       },
       {
         "path": "review/site-v1-20261002-v3-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "20e4c88d502e1f5aebe1874e223d15528ec377da"
+        "identity_mode": "content",
+        "sha256": "efe320cf5aa9e7a79ecdbb5ca9d3424419a0e3dc7aff1e3cff875f9dc09728dc"
       },
       {
         "path": "review/site-v1-20261002-v3.zip",
@@ -8744,78 +8744,78 @@
       },
       {
         "path": "review/site-v1-20261002-v4-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "e503fb8b8606382349587c16e5ba5323f814254b"
+        "identity_mode": "content",
+        "sha256": "07e4cda64c2e446b6413a7b198c750367a00e7d5deb2f02342a13c0bdfe387ad"
       },
       {
         "path": "review/site-v1-20261002-v4-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "97d94d94f5a8cab0af6311f17dc93884413d786a"
+        "identity_mode": "content",
+        "sha256": "eb7821ed4a3b65bd23f34fc9411008e2767ae1bb50d452e8173625aa2ffbef1e"
       },
       {
         "path": "review/site-v1-20261002-v4-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "77ca0c96180fcd8bd990aaf01ef5cf49b9dec0a7"
+        "identity_mode": "content",
+        "sha256": "fcd2402e58132b0146d4f6ce55337b5b41699c15ce7f642155f1c7b8e3035512"
       },
       {
         "path": "review/site-v1-20261002-v4-day.html",
-        "identity_mode": "git-blob",
-        "blob": "d33931e5abaaa3205e4cde4bd00ba453520f483b"
+        "identity_mode": "content",
+        "sha256": "84d878d9f471504e8a0ac9cf5141ef955e94899a88d2d5de9ce41bae73969d26"
       },
       {
         "path": "review/site-v1-20261002-v4-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "c5e58afb9ad9e0f6746a4af2052f88714353a6ca"
+        "identity_mode": "content",
+        "sha256": "2dc73cb707d7633b62d978ea69ff32911873945c14f4f7a449838f6005c3929d"
       },
       {
         "path": "review/site-v1-20261002-v4-night.html",
-        "identity_mode": "git-blob",
-        "blob": "4f52be783bb554733df71703d06e88303bb10264"
+        "identity_mode": "content",
+        "sha256": "16aebb121b9426e91fb76f71ff0d8a1e3fe178e9ee58733f3c22fad109fb17a8"
       },
       {
         "path": "review/site-v1-20261002-v4-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "ab873a072256baaa69388541d248e45d2cfde9ff"
+        "identity_mode": "content",
+        "sha256": "f566de97256b08a938859efe98d4ad241dafccdedba26affb8ef38313dcf913a"
       },
       {
         "path": "review/site-v1-20261002-v4-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "9f9281942bdbb15faf30b29a5ef2458a90b0d3ac"
+        "identity_mode": "content",
+        "sha256": "aeec528935b332730938a181415cd7d12892f6d161051e20523a09d55eaf18ba"
       },
       {
         "path": "review/site-v1-20261002-v4-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "5906d3e740b739b2fb266c747fc409613ee98cb3"
+        "identity_mode": "content",
+        "sha256": "9d5dde30d872b6aa2a93631b7c672a81b71401be86d2b27228a9eacba47fee09"
       },
       {
         "path": "review/site-v1-20261002-v4-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "28d844847120245f22932d79e84b50b7ecff55cf"
+        "identity_mode": "content",
+        "sha256": "385769239febf521fb9d05f834f6df63f22243c6d951de550e7fc6524b319e71"
       },
       {
         "path": "review/site-v1-20261002-v4-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "0111fc559f87435d7208196f5c5d54c5e5c4ed51"
+        "identity_mode": "content",
+        "sha256": "89c89d90fa89eb7cdd3dc4dfb22659731cb9127e026b6cd79d40d085952cdb93"
       },
       {
         "path": "review/site-v1-20261002-v4-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "079e8f1c0fa5a9f4c5c5867685d73053874597f4"
+        "identity_mode": "content",
+        "sha256": "390148a292805601e7653a25394c1a773365211466d84036df432fa2242e5242"
       },
       {
         "path": "review/site-v1-20261002-v4-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "fab201f47900c300f03c4a981bf0fa435ee7df0b"
+        "identity_mode": "content",
+        "sha256": "ca6c81e8b9014f04c39470244d6ba219a7c4ff8468445f106987fb8175e357ce"
       },
       {
         "path": "review/site-v1-20261002-v4-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "44041635afe69088fd2006380de3a657e7cb7d65"
+        "identity_mode": "content",
+        "sha256": "f810868b969aa3115b0661f0823aeb63cb157e8fcbd643bb2c4952be6fca3537"
       },
       {
         "path": "review/site-v1-20261002-v4-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "c4f95122a66a344cb8cc8603affb90a4804d987a"
+        "identity_mode": "content",
+        "sha256": "7ae33cfb6a2497bad2de8d994e63ba09fb7ad1318a960f45c56beb2f8b50ba4e"
       },
       {
         "path": "review/site-v1-20261002-v4.zip",
@@ -9069,28 +9069,28 @@
       },
       {
         "path": "review/site-v1-20261002-v5-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "4e332b525b212540533e5659075459a074c9325b"
+        "identity_mode": "content",
+        "sha256": "c6aec3f0d93b148265efe79a7a12cb03edb0885a93bfe85b604bb72bbb66e988"
       },
       {
         "path": "review/site-v1-20261002-v5-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "ae54d308e3b5bcff69c8fd50c530638844095651"
+        "identity_mode": "content",
+        "sha256": "b5a192c5fbd4981593d1aa3a6e070ae6a7bc9c19982563cc1810c20c1086074e"
       },
       {
         "path": "review/site-v1-20261002-v5-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "8753f377cf3255035b3a130012ebfbab9f173e94"
+        "identity_mode": "content",
+        "sha256": "ee08b9234cbc5d6beea34b95f1c6810473944ffb905e7d2cec60983f4b30e51f"
       },
       {
         "path": "review/site-v1-20261002-v5-day.html",
-        "identity_mode": "git-blob",
-        "blob": "2d81493cd9810cbafb92549b0e208b39912b77cb"
+        "identity_mode": "content",
+        "sha256": "c2759ccfcc3ad6da0eb57181e063c9d455802ec59476fc5045736ebe5819beb3"
       },
       {
         "path": "review/site-v1-20261002-v5-index.html",
-        "identity_mode": "git-blob",
-        "blob": "00e2e55b597dc85590df068ca9becd6a3e692133"
+        "identity_mode": "content",
+        "sha256": "f990d235972d43defc5a9706877aede863821f95dbe794cf9e70caaf145956b5"
       },
       {
         "path": "review/site-v1-20261002-v5-index.html.gz",
@@ -9099,58 +9099,58 @@
       },
       {
         "path": "review/site-v1-20261002-v5-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "45b5b6085617a35b331ed04c7b50eea497b5f970"
+        "identity_mode": "content",
+        "sha256": "ec06acde4889eec4faa30156bd62b77a20a48bb530f9f71128f85f25b5f9b260"
       },
       {
         "path": "review/site-v1-20261002-v5-night.html",
-        "identity_mode": "git-blob",
-        "blob": "302a05f040bd10892707f92a73efd6c608633108"
+        "identity_mode": "content",
+        "sha256": "2ccba68733fd2bb0395d1abd6a1665946b92f680c93e92f84ef2d0bee3866ea8"
       },
       {
         "path": "review/site-v1-20261002-v5-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "0a7b86031dd2b2fc736edc0328d36851251e55c2"
+        "identity_mode": "content",
+        "sha256": "dae908b772713a9872d6d3cf833d91bfa5377426f99b6d8d2bed207110bf5ec7"
       },
       {
         "path": "review/site-v1-20261002-v5-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "3ff3afbf351d9a05b8d3883d9370a5fa922ea368"
+        "identity_mode": "content",
+        "sha256": "5eaac0268aa3515ffa171a0f8230720677c22ca5ab47902a1bf99c6f1f84f1a6"
       },
       {
         "path": "review/site-v1-20261002-v5-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "6eff9d709975f6891abe4592328efec9f5557d93"
+        "identity_mode": "content",
+        "sha256": "ac3f03ad40854bbe4359f619af28edb829543f867e49c9cd9079cd149b1a8739"
       },
       {
         "path": "review/site-v1-20261002-v5-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "f3ed819ad9d78acea4adbaec9b99426fc4053d5f"
+        "identity_mode": "content",
+        "sha256": "067800d2b5628420b40b9c8e76d4c655c85bf71ad87b7a8dd006632242d63afe"
       },
       {
         "path": "review/site-v1-20261002-v5-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "58bebd65b00f3452d37c4039bdead7679f8ccf98"
+        "identity_mode": "content",
+        "sha256": "9868fbf55446334b7170ee180e27ddf137b9b6f53603981a801b651164c02408"
       },
       {
         "path": "review/site-v1-20261002-v5-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "2bd3ae68b395753cd7ccdb3b37336cf6b700445b"
+        "identity_mode": "content",
+        "sha256": "495fbb56ed4253ea6111e0f2bfe67f45856d93cbfaf11dc315813fc9cd5477fc"
       },
       {
         "path": "review/site-v1-20261002-v5-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "93c817b509f2cda20bc071ba13ab385bfd4efdff"
+        "identity_mode": "content",
+        "sha256": "9d2e84661fa9437073fdfac97c848d9f2f56ea50b8867b6a05275959afdcaeb7"
       },
       {
         "path": "review/site-v1-20261002-v5-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "b68ef58ecf05dcb7e7eadb658c5ee7a087e11d1a"
+        "identity_mode": "content",
+        "sha256": "e22f7f0bf86ec3732ef594e44666e5f5cc70237a7fa92692ffddb86aafd5c764"
       },
       {
         "path": "review/site-v1-20261002-v5-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "6bd83a9326cf20a048f3b3c64a32ccf29ce6de2f"
+        "identity_mode": "content",
+        "sha256": "9a3c10075625361db8ea847d2f6f32e18bb9e6adb596ded4d9ce55b329d75340"
       },
       {
         "path": "review/site-v1-20261002-v5.zip",
@@ -9414,28 +9414,28 @@
       },
       {
         "path": "review/site-v1-20261002-v6-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "e438a7e99ab3961d15db89a4f34d5b7ef5562502"
+        "identity_mode": "content",
+        "sha256": "751372024e7c137271d903059ab390b7632e4df426e95c9f0cd4fd9900e0ab60"
       },
       {
         "path": "review/site-v1-20261002-v6-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "3a9c0b9adf08c8c0101049bbe081edfa935f2243"
+        "identity_mode": "content",
+        "sha256": "b710cf3d44094a950867e283277b1008913c445681f1dc182cc8c37841a017d1"
       },
       {
         "path": "review/site-v1-20261002-v6-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "793f4ca0ddbeaca4636ff5390abf09f6b3170265"
+        "identity_mode": "content",
+        "sha256": "d3d7dfd01e5fe7762939e7198db26cd0513bcf91693b2483653ed9800d1824c7"
       },
       {
         "path": "review/site-v1-20261002-v6-day.html",
-        "identity_mode": "git-blob",
-        "blob": "283804ed761a8e38dbf34fbefebc771c6049ae65"
+        "identity_mode": "content",
+        "sha256": "d67fc7b430b4494701d97f72ceed105342e1dc09f8e00b1f2bff23a4233131e1"
       },
       {
         "path": "review/site-v1-20261002-v6-index.html",
-        "identity_mode": "git-blob",
-        "blob": "4ef3531eda069ba9a4eb1abd90d67059265aa88d"
+        "identity_mode": "content",
+        "sha256": "c1cfb8655b721d9e2c1d04c97dfec1f94c5e4a269d6c879f3d5131c597feb69d"
       },
       {
         "path": "review/site-v1-20261002-v6-index.html.gz",
@@ -9444,23 +9444,23 @@
       },
       {
         "path": "review/site-v1-20261002-v6-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "2a776eecdd88e0d7589d44ea5268d2184cbcaef3"
+        "identity_mode": "content",
+        "sha256": "ce2543d93d3626c4b190c266f151afee6247d953f0f735c87c5bf71ae31d1267"
       },
       {
         "path": "review/site-v1-20261002-v6-night.html",
-        "identity_mode": "git-blob",
-        "blob": "cf34cad05790ea8e3e2ae67684be798f8d96f6a4"
+        "identity_mode": "content",
+        "sha256": "815c276a329441bf4d59db133f1a752375e70d3ce801b3fb6c84fd4e4edfb9bb"
       },
       {
         "path": "review/site-v1-20261002-v6-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "95e0a7551d0df6233b30cb7ecd4069a908092a1b"
+        "identity_mode": "content",
+        "sha256": "f403a34be68997bd72455684bd91a6c71dd6a86298d6ffd0a830d0973cc40bd8"
       },
       {
         "path": "review/site-v1-20261002-v6-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "4701b810d847475ff6ec2aa54d3df9e883c72308"
+        "identity_mode": "content",
+        "sha256": "9c7c3f8af99e653e1caef962ffc7a5c280bc8c3c928908cc2cbef00c598e7de8"
       },
       {
         "path": "review/site-v1-20261002-v6-research-interactive.html.gz",
@@ -9469,8 +9469,8 @@
       },
       {
         "path": "review/site-v1-20261002-v6-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "0a53c09a7435baf8266f8723a454f6458ba3dba0"
+        "identity_mode": "content",
+        "sha256": "7a389a3e5f8727064a93036d98d7fd523e47e6786289416b165e3c549d30e255"
       },
       {
         "path": "review/site-v1-20261002-v6-research-night.html.gz",
@@ -9479,23 +9479,23 @@
       },
       {
         "path": "review/site-v1-20261002-v6-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "c55833aa06a68827b93f251b2966f1c315016aab"
+        "identity_mode": "content",
+        "sha256": "4b535ce24f5e26722aa18214e8a64bd3990b85e87f0c279515b5d98ade73b77b"
       },
       {
         "path": "review/site-v1-20261002-v6-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "a6dc2498e3d4d1237a4059977037df47d2930b50"
+        "identity_mode": "content",
+        "sha256": "12922fe9564d5e59f630c168a603ae5075f69a2b0c90d1004aa23cad54322ce3"
       },
       {
         "path": "review/site-v1-20261002-v6-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "217645512652cdd9affca8a12f927d9c63666784"
+        "identity_mode": "content",
+        "sha256": "8eb5fe8b110c5261a3e4d9b1f7847df6c9889c68dba30f2637d4fba271638be0"
       },
       {
         "path": "review/site-v1-20261002-v6-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "4bd08466808b4fba013d2e4a9312e907f5a168cd"
+        "identity_mode": "content",
+        "sha256": "a6eeb0a025b426dfa228d50c7f24a6b9a3c1ce2d0877dc6c845eff33e36a2f30"
       },
       {
         "path": "review/site-v1-20261002-v6-writing-day.html.gz",
@@ -9504,8 +9504,8 @@
       },
       {
         "path": "review/site-v1-20261002-v6-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "32c4db174bf5088d915a7c2b085b87f4c60d020d"
+        "identity_mode": "content",
+        "sha256": "43b88ea9b51f1d3cdd9d547a46f0b0045d8ec3b9d37a700c8f2672bdcb9d648c"
       },
       {
         "path": "review/site-v1-20261002-v6-writing-interactive.html.gz",
@@ -9514,8 +9514,8 @@
       },
       {
         "path": "review/site-v1-20261002-v6-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "6d579db6f57b663d3f4f1bd5201a70f82a359875"
+        "identity_mode": "content",
+        "sha256": "0da16eaf6edeed2d43593b83918c198622adae239847f48cef46d644439255fd"
       },
       {
         "path": "review/site-v1-20261002-v6-writing-night.html.gz",
@@ -9774,28 +9774,28 @@
       },
       {
         "path": "review/site-v1-20261002-v7-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "1477e363d494684ef2afc374f8610dd1df97c16d"
+        "identity_mode": "content",
+        "sha256": "92c80ff12f1a404b43d7cf66a669e4c3c459e2a6804fcc6405d80b84133e5e12"
       },
       {
         "path": "review/site-v1-20261002-v7-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "e5589c6aa6d9f37e99d16249c5740a2de03c0938"
+        "identity_mode": "content",
+        "sha256": "6d1dc448dc5c7b476d83e496ac6c76d5bce2efb72d9ff01cf320d5053eb7ec61"
       },
       {
         "path": "review/site-v1-20261002-v7-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "41c445bf4de696e071a5faa426c21ef26d87e6f5"
+        "identity_mode": "content",
+        "sha256": "869eca4fbaaf5741c2c116736d8ef377ae51cbe29c9f1bea5efb0f9a59afa5dd"
       },
       {
         "path": "review/site-v1-20261002-v7-day.html",
-        "identity_mode": "git-blob",
-        "blob": "c45577ab26a9cbcc7445da20288cfdafdcc73ee3"
+        "identity_mode": "content",
+        "sha256": "5d62dcf7896fadd1af4fc55a180631fa355e8ab2729c5491c7ebab7a97898168"
       },
       {
         "path": "review/site-v1-20261002-v7-index.html",
-        "identity_mode": "git-blob",
-        "blob": "3876133b5d0adba01a958295e454b094714099cb"
+        "identity_mode": "content",
+        "sha256": "3b65e36e03867afe35912070e3c974c798b7ea02712e18cdacaf1c5a474ec4fc"
       },
       {
         "path": "review/site-v1-20261002-v7-index.html.gz",
@@ -9804,8 +9804,8 @@
       },
       {
         "path": "review/site-v1-20261002-v7-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "d9797301dbc1008d7c884a25666370e2646dfcca"
+        "identity_mode": "content",
+        "sha256": "56d7cd23ee7683a57d552aac5dfc2de45b341bfb8978de08c2ee1f054975f8c8"
       },
       {
         "path": "review/site-v1-20261002-v7-interactive.html.gz",
@@ -9814,13 +9814,13 @@
       },
       {
         "path": "review/site-v1-20261002-v7-night.html",
-        "identity_mode": "git-blob",
-        "blob": "79c74048a23564751f34cef531c169f71592114f"
+        "identity_mode": "content",
+        "sha256": "952590ffd1d431ed01601a7acc8051dc05068da5010e32a123056c362d95ed27"
       },
       {
         "path": "review/site-v1-20261002-v7-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "5375e88e4714a7a9f805ea8e6c188c7bc325d9f2"
+        "identity_mode": "content",
+        "sha256": "e6c73e5b2ed1e2f52319fb7b0e7dfe5f43e701f049ca1eac854151e957a30682"
       },
       {
         "path": "review/site-v1-20261002-v7-research-day.html.gz",
@@ -9829,8 +9829,8 @@
       },
       {
         "path": "review/site-v1-20261002-v7-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "ae2884caecd9131b094d9a834132f64c61ffa8f8"
+        "identity_mode": "content",
+        "sha256": "2f065b6f5eb241ff7dc0b3eb00976ab89c62cf889acb75119391a78bdd9629e8"
       },
       {
         "path": "review/site-v1-20261002-v7-research-interactive.html.gz",
@@ -9839,8 +9839,8 @@
       },
       {
         "path": "review/site-v1-20261002-v7-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "92134385f14f4b39229fa8ef26c9ec1f594e40ce"
+        "identity_mode": "content",
+        "sha256": "4076af9e4fb1125abcc83d328698020ea82c5a24c2c755b745ccc83b54d0c5f4"
       },
       {
         "path": "review/site-v1-20261002-v7-research-night.html.gz",
@@ -9849,8 +9849,8 @@
       },
       {
         "path": "review/site-v1-20261002-v7-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "48f37cb1b7c9e58fad04f671a9c3c2c2723f26e2"
+        "identity_mode": "content",
+        "sha256": "9e19d0582dcb8ec77559a0a1cb9bfd50f211628f65685ffc53cef812e82d44a0"
       },
       {
         "path": "review/site-v1-20261002-v7-talks-day.html.gz",
@@ -9859,8 +9859,8 @@
       },
       {
         "path": "review/site-v1-20261002-v7-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "2896aa1e18f0a778106a18edbd1a2ffd3fb572cd"
+        "identity_mode": "content",
+        "sha256": "0a83a6cefb9496e174383e9bb3189084593b9a2a0d085e5a560e32c8751af91f"
       },
       {
         "path": "review/site-v1-20261002-v7-talks-interactive.html.gz",
@@ -9869,8 +9869,8 @@
       },
       {
         "path": "review/site-v1-20261002-v7-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "f719de825f9a408e7646236c68ce03b4a4d5ee22"
+        "identity_mode": "content",
+        "sha256": "c2e21d0c5b86bf0ad480dc7a70d550a30f7f7bc48ecbed509c10d192a65b1846"
       },
       {
         "path": "review/site-v1-20261002-v7-talks-night.html.gz",
@@ -9879,18 +9879,18 @@
       },
       {
         "path": "review/site-v1-20261002-v7-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "585f90db6f3195ea08cdf2775a90b980fc9607db"
+        "identity_mode": "content",
+        "sha256": "48dc597ea9174412baaa716a10f82fc2cac5cd3dc00c26f784592f0082575ce2"
       },
       {
         "path": "review/site-v1-20261002-v7-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "35987fd48837b7cc9e832cdfa6e7edaaffa31e2e"
+        "identity_mode": "content",
+        "sha256": "60715ecd555031d687f0e9a639e972a3d858bc2edb267680af949a2fbdd9ae9b"
       },
       {
         "path": "review/site-v1-20261002-v7-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "c87ed79edcb3c703f0e83e6c306163ac30f90a88"
+        "identity_mode": "content",
+        "sha256": "9fac2ff5f5727dd4850002ab61e77248738f523b3f603e533b7e218fd149b90e"
       },
       {
         "path": "review/site-v1-20261002-v7.zip",
@@ -9899,83 +9899,83 @@
       },
       {
         "path": "review/site-v1-20261003-v10-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "8d0a8334928307c524a85bc8d30b443a849af98f"
+        "identity_mode": "content",
+        "sha256": "45c7f31d5d906b525822cfff0d6568f8fa124dbe3e451f4d7f372b6f8d204b1a"
       },
       {
         "path": "review/site-v1-20261003-v10-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "15d8bc787458e7eef9392847939519e5223d728f"
+        "identity_mode": "content",
+        "sha256": "57878869fa2258951dd7a9c2674836af341d5e56e7251c5a44e9b470baf35bad"
       },
       {
         "path": "review/site-v1-20261003-v10-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "6cbf2ebc9db7fbaef9458c99863a1bec15fff22d"
+        "identity_mode": "content",
+        "sha256": "c8476a10bbb5ae5848d7657d8d0ae289124e6f0e70fce22a59d4dbd7e8924db3"
       },
       {
         "path": "review/site-v1-20261003-v10-day.html",
-        "identity_mode": "git-blob",
-        "blob": "eaf2622e675d34f63feac92259b5a6a4f361132a"
+        "identity_mode": "content",
+        "sha256": "9c4fa5c70c22e631f5fa585ebed0aa868f451831bce5375c84b8d8aab338bf74"
       },
       {
         "path": "review/site-v1-20261003-v10-index.html",
-        "identity_mode": "git-blob",
-        "blob": "17ca166349a88c80fd20aed336e925343542e569"
+        "identity_mode": "content",
+        "sha256": "2f691f7ed53a3636af7d0879764939ef435fdec1bdf3ddc6a44e9a9bd431dfbe"
       },
       {
         "path": "review/site-v1-20261003-v10-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "7438348226a57e18005421f6e30230abd5faed5f"
+        "identity_mode": "content",
+        "sha256": "ec6556a33be14ee0293f1d390e085e087cdf721be7cf2584b1e65c966f436f88"
       },
       {
         "path": "review/site-v1-20261003-v10-night.html",
-        "identity_mode": "git-blob",
-        "blob": "25af4df20cdc8e5691af6b043c81cce670d59b91"
+        "identity_mode": "content",
+        "sha256": "a325ec6bc501b15ed937473ccb76319e2976cc60d523ea8d4fd006fb90b869bd"
       },
       {
         "path": "review/site-v1-20261003-v10-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "19b4a58c2da099d3e7cff091e857193586304587"
+        "identity_mode": "content",
+        "sha256": "7c18893fd8d332cc97959efada2adef1285646536d69045977d5ad7f31822f16"
       },
       {
         "path": "review/site-v1-20261003-v10-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "9c8e6d3200122bd185b4216aba17d2a54e28f3c7"
+        "identity_mode": "content",
+        "sha256": "a42af1de3e2895e11395fa0b2fc3763f232cc8cdd0153236c05cbcf07f21d6a0"
       },
       {
         "path": "review/site-v1-20261003-v10-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "4b6e31485fe509a847c822d55148463f9c79367c"
+        "identity_mode": "content",
+        "sha256": "4f545dd0b845818f58e57b1a6df430e2a5b3813477c57fb550d678b184b82c1c"
       },
       {
         "path": "review/site-v1-20261003-v10-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "2cbd64d66fed29bd4b8789629c8b612fa3e8aa8f"
+        "identity_mode": "content",
+        "sha256": "4f207a58e346e57687cf5058bf16ff351df220df5fad019b806ae4e823682503"
       },
       {
         "path": "review/site-v1-20261003-v10-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "d58c345e5ccf344ed7185403c8e80cffe487afd7"
+        "identity_mode": "content",
+        "sha256": "51335b28c8fde23c3fc00a06f0d15ca668aac41aedd7c1b918a4cc6f5e54d65b"
       },
       {
         "path": "review/site-v1-20261003-v10-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "9f84385f579a76200967573d7c6b75741db922ab"
+        "identity_mode": "content",
+        "sha256": "e4df91030e70e5afa00941c504b652ba2f2d343d5ca71cda2ed5e4ebda80b468"
       },
       {
         "path": "review/site-v1-20261003-v10-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "104d498bf0408b018821cd09a6facc347fae46e7"
+        "identity_mode": "content",
+        "sha256": "d66595b1e65969c59933cb12b0aed1feb955691bf833b37736ae4c8086e42b6f"
       },
       {
         "path": "review/site-v1-20261003-v10-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "3a93101671d822cf6ab63d3d95f27c26af17757d"
+        "identity_mode": "content",
+        "sha256": "0400e2dfcb61fc148290c2a80017ef35f5fada58d22894f56126adbbbf417db1"
       },
       {
         "path": "review/site-v1-20261003-v10-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "3819813321c2b86f35760f2d7e585d1216afe1d9"
+        "identity_mode": "content",
+        "sha256": "1dfc4b80226a4eb718ce52d502f1bfeb3b5978501d25bb66dd7b29e2645b9a6d"
       },
       {
         "path": "review/site-v1-20261003-v8-captures/captures.json",
@@ -10264,163 +10264,163 @@
       },
       {
         "path": "review/site-v1-20261003-v9-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "cbaea726d0a7554a2d74c48b667c4052d2fccc58"
+        "identity_mode": "content",
+        "sha256": "2f3f833845e59dedd08473832eba8c9c55029dc7a1bcb7089806e9fa643f8cb4"
       },
       {
         "path": "review/site-v1-20261003-v9-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "349489b3e3a6d9a57a6b23b916184f266b427c24"
+        "identity_mode": "content",
+        "sha256": "495f689a830d7081f31489925b6d026a0200de56819b5999aa1e42f0a24c26cc"
       },
       {
         "path": "review/site-v1-20261003-v9-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "dc5c0677a2e64184a71ad62b982177fb45ecd89a"
+        "identity_mode": "content",
+        "sha256": "6ca08ff905663b3a5eb8a3328b416252c65f92c33a1fca637d16dcdc09b7baba"
       },
       {
         "path": "review/site-v1-20261003-v9-day.html",
-        "identity_mode": "git-blob",
-        "blob": "96f4569b4ea7dd53ee920e64a2ebed58faa86f41"
+        "identity_mode": "content",
+        "sha256": "405393acbdd562402080caaf45756287500fb6a114dc869a0155edfd90f58be4"
       },
       {
         "path": "review/site-v1-20261003-v9-index.html",
-        "identity_mode": "git-blob",
-        "blob": "5d72971af5dfb51fe908cb6a198e7b48a3ea3fcf"
+        "identity_mode": "content",
+        "sha256": "d2384dfb5ae57f41d759fd59d13a56f5120ed9f774e47f672b2dd57ab9cd1011"
       },
       {
         "path": "review/site-v1-20261003-v9-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "419b980f16c554d77b665d109227c20f31409a88"
+        "identity_mode": "content",
+        "sha256": "c82b449e65ff101c385b96b04445a922f44ad693b67304b7a515a3545957a6d6"
       },
       {
         "path": "review/site-v1-20261003-v9-night.html",
-        "identity_mode": "git-blob",
-        "blob": "e860ae709705f0bd4f80ae9d0e61cd5420c7779c"
+        "identity_mode": "content",
+        "sha256": "57521e0beb9b0df9a385de85007753241f112e6befdb7b334af8bdcdb8184077"
       },
       {
         "path": "review/site-v1-20261003-v9-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "e5feee1e3ecd4db41479db1c35bc383d3ac369ca"
+        "identity_mode": "content",
+        "sha256": "bf126e38d91344de65ed1c8aea21e095c2943c18b2de58822161c4222ebe0f45"
       },
       {
         "path": "review/site-v1-20261003-v9-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "20ac335e363d28cd3d886872b47b9002d49ac6bc"
+        "identity_mode": "content",
+        "sha256": "263d0d4e974693b83e0d382ffeb299d092cbbe3d6d79d394f5ef2f30fe85b447"
       },
       {
         "path": "review/site-v1-20261003-v9-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "dbb31e6658c0000bd3056289478627936d671a76"
+        "identity_mode": "content",
+        "sha256": "ad574eabb6d97724e7d2f16334dc2985c1a80c0f2ec72c823269d83749e08222"
       },
       {
         "path": "review/site-v1-20261003-v9-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "e3649007fc173fb99dddda6dcb80e13d6bc6dff9"
+        "identity_mode": "content",
+        "sha256": "800c34849deb7b310d5459d2951b2b6cfcaedabee32d050871c38c286adf03a6"
       },
       {
         "path": "review/site-v1-20261003-v9-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "f1c6be5e4df1909c3f9be93614d2223e3434caab"
+        "identity_mode": "content",
+        "sha256": "926e2d479dc5e046951147d9b412326b64b7875e206aeafdb6f45abe81ed593a"
       },
       {
         "path": "review/site-v1-20261003-v9-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "255d2a1a656a39e2c85792c7122d9dc869a9663e"
+        "identity_mode": "content",
+        "sha256": "59ca30ac10824db9eae35fc81c6522ee9d170c8291eb240aa6dee59cb84521d0"
       },
       {
         "path": "review/site-v1-20261003-v9-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "c1bbdf5f5a52c503faf7d27748064ee4c367feae"
+        "identity_mode": "content",
+        "sha256": "753e8832fb792e48ed9f8dc2fd5aeb72b56a3689674e3797ac92f3773b29f266"
       },
       {
         "path": "review/site-v1-20261003-v9-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "d7306a6f8445f26c11bf91c5e4a3c40342cc03b2"
+        "identity_mode": "content",
+        "sha256": "055a2cfac84475f49df400b41ba5fea60d3da0156ef068bc679bdd55c4071cd5"
       },
       {
         "path": "review/site-v1-20261003-v9-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "784d473de963db9f9c7e149211bb6c6b809bf65d"
+        "identity_mode": "content",
+        "sha256": "831c00161f160ce3db40bf8f548ef2eb837a85e93f0c83adbd533a2c16cad89a"
       },
       {
         "path": "review/site-v1-20261004-v11-credits-day.html",
-        "identity_mode": "git-blob",
-        "blob": "dedc364e52e5e6cc332e7b15ab4e791bba930b28"
+        "identity_mode": "content",
+        "sha256": "89bfd2056f8ec5ebfd3c98f85df1fd388aa4759ce93d1710268ad842a4e4d5ef"
       },
       {
         "path": "review/site-v1-20261004-v11-credits-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "d1db6dcd92b4da7db3322dcd468bcb4c9da1d042"
+        "identity_mode": "content",
+        "sha256": "b9daf815e7c3e84925eae80c9c9db6790f961838bd8d8edad9ecd2c1d1e82eea"
       },
       {
         "path": "review/site-v1-20261004-v11-credits-night.html",
-        "identity_mode": "git-blob",
-        "blob": "338972bc195a7e403966dbfbc43ac8342edae027"
+        "identity_mode": "content",
+        "sha256": "f7aee978822152abed5466326271ce6a55149e750e1bdac42cdfa2929f45030b"
       },
       {
         "path": "review/site-v1-20261004-v11-day.html",
-        "identity_mode": "git-blob",
-        "blob": "4426ddc589f83d7bd89972a50dc1fe1be0e61c56"
+        "identity_mode": "content",
+        "sha256": "0f44e244b009843d8b6b0ddc5b2bc66b0c0d2ac4742817cddbb4899aa2f090f5"
       },
       {
         "path": "review/site-v1-20261004-v11-index.html",
-        "identity_mode": "git-blob",
-        "blob": "0d433918889d38f20c657ce10cf823a3d15b5fa8"
+        "identity_mode": "content",
+        "sha256": "12be15e435122117cfcfd3762d7a12e924ef62e23ccc4d0abe18f91bed89c46e"
       },
       {
         "path": "review/site-v1-20261004-v11-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "8c31e1ec5f41009e8ca707b1d271ec0b4d2e9410"
+        "identity_mode": "content",
+        "sha256": "41535c24baf7903a434257b24823b3eb1ba4747309d7e5e381c6aa39051a8285"
       },
       {
         "path": "review/site-v1-20261004-v11-night.html",
-        "identity_mode": "git-blob",
-        "blob": "0186a4d8e8d674e2a6c7dce97d2d4b9b1a603db2"
+        "identity_mode": "content",
+        "sha256": "ba7f5bd50a40b3962cf62a3d340c18af27a069f5240144e2de2b2618f18a727b"
       },
       {
         "path": "review/site-v1-20261004-v11-research-day.html",
-        "identity_mode": "git-blob",
-        "blob": "bbcf1ea4c523e8851c8aa12e4b117339fd3fa08b"
+        "identity_mode": "content",
+        "sha256": "ae4c37c61b4f479c854327852062b6cd9b6dd153cfddae85cd8387a85f91f58b"
       },
       {
         "path": "review/site-v1-20261004-v11-research-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "41515a4e9a407afc6b5e90a63f49ea262412b961"
+        "identity_mode": "content",
+        "sha256": "409eb56a963aab8388e15cf32017ee3bb0cf8674a8b3432b540a4e0316fa64a0"
       },
       {
         "path": "review/site-v1-20261004-v11-research-night.html",
-        "identity_mode": "git-blob",
-        "blob": "907e517e8a93b19ee8c2decb49115483a6adb5b4"
+        "identity_mode": "content",
+        "sha256": "74dd4790791a6fe6dfc05221031997d8f3b5f7bc7981b6a6adfe6e9db05da853"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-day.html",
-        "identity_mode": "git-blob",
-        "blob": "8d78eef1e048dbd7000ff6a9b80095be9e423128"
+        "identity_mode": "content",
+        "sha256": "42e76bce77b0916d75456fc7e01f30df2caa28f5ae8e8608398b68dbded9c1b9"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "cd4788861fdbffbb259c44af7eb58b9f5c8c8cda"
+        "identity_mode": "content",
+        "sha256": "458d7f2a294e3c3170849c0b7aecf12ee37959105069fcb1307c09a79f8627fb"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-night.html",
-        "identity_mode": "git-blob",
-        "blob": "78e8e3caacd8cd38556245dcd119b05b97dcb50d"
+        "identity_mode": "content",
+        "sha256": "4cc5caa3911387222a4b511a03f84edcc80302f0ffb1c914334dd351414f65e0"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-day.html",
-        "identity_mode": "git-blob",
-        "blob": "498e1ef880f9dee542bb6c59c6296c1f9c055299"
+        "identity_mode": "content",
+        "sha256": "4ac7066b298db9ec53694a7f9e673eb2eb2d8d4ad9abb1c019c457d26d4f346d"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-interactive.html",
-        "identity_mode": "git-blob",
-        "blob": "6902585fcef1fbf378a96fd8d329105fa2a5b04c"
+        "identity_mode": "content",
+        "sha256": "2c633ff45b278d173390faa158a7a127ad745387cb79caecba5e8789e52a3dff"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-night.html",
-        "identity_mode": "git-blob",
-        "blob": "a35f11d45bb127429c6bbc5533124a1b9379fe2a"
+        "identity_mode": "content",
+        "sha256": "44283c533dd07c53ddd59bc7ea295d9901b09bcd0b7d30f2eaa25bd9315b63b1"
       },
       {
         "path": "review/site-v1-offline-bundle-v10.json",
@@ -10469,8 +10469,8 @@
       },
       {
         "path": "review/site-v1-preview.html",
-        "identity_mode": "git-blob",
-        "blob": "46212c55fc9ff268b4b99a4e3b1e427241316066"
+        "identity_mode": "content",
+        "sha256": "01b007796056adbed02e63956415c143d5347b009725010b2328730cea831a9a"
       },
       {
         "path": "review/site-v1-review.json",
@@ -10539,8 +10539,8 @@
       },
       {
         "path": "review/site-visual-proposal-20261002.html",
-        "identity_mode": "git-blob",
-        "blob": "a79ae755c9f1954e85dd403d33aee2977b037ae1"
+        "identity_mode": "content",
+        "sha256": "88efc337f30eaa2de10db7ec75e4d2ad8fb9129077175316abf46c0c8c5aafd6"
       },
       {
         "path": "review/site-visual-proposal-20261002.html.gz",
@@ -10554,8 +10554,8 @@
       },
       {
         "path": "review/site-visual-proposal.css",
-        "identity_mode": "git-blob",
-        "blob": "3cd94e1cde51eb49d7dea34a90ceca5ba688dd72"
+        "identity_mode": "content",
+        "sha256": "978273ce895ebfa7b41a27d5c13f4b75fd5f216675070ec5a8f8aab842a25e47"
       },
       {
         "path": "review/sol-execution-20261002/BASELINE.json",
@@ -10609,8 +10609,8 @@
       },
       {
         "path": "review/sol-plan-20261002/SEO-QUERY-MAP.csv",
-        "identity_mode": "git-blob",
-        "blob": "dff4f6906b7c76f02e2d4afc9d6c2662de8666d6"
+        "identity_mode": "content",
+        "sha256": "34efc6be3fd5441ceb3d057c7908daea446f9d1a06d2968a9eec7b6f2a7ffbcd"
       },
       {
         "path": "review/sol-plan-20261002/VISUAL-SPEC.md",
@@ -10619,8 +10619,8 @@
       },
       {
         "path": "review/sol-plan-20261002/art-direction.svg",
-        "identity_mode": "git-blob",
-        "blob": "e5d79cbcbb39d76ce08db765293131a9337dbe27"
+        "identity_mode": "content",
+        "sha256": "afe1202878a81c9e7fac522cbe425c61783e242b0c31a8ba49877b94ed51c6f9"
       },
       {
         "path": "review/sol-plan-20261002/independent-round2/CORRECTION-MANIFEST.json",
@@ -10684,13 +10684,13 @@
       },
       {
         "path": "review/sol-plan-20261002/portrait-facets-day.svg",
-        "identity_mode": "git-blob",
-        "blob": "6fb6b1ec8ee06473f698e1f9968a9643dd47e615"
+        "identity_mode": "content",
+        "sha256": "89a401ee4fa309a04b79b9d1717910fb3b09e19c14ee80ddce39bcaad7d7bc15"
       },
       {
         "path": "review/sol-plan-20261002/portrait-facets-night.svg",
-        "identity_mode": "git-blob",
-        "blob": "c5725d760726637fffdf9697e615819181f867b2"
+        "identity_mode": "content",
+        "sha256": "bb9ddf6485512f0340350b18948a70e05195d4fb9abb16f8db7933bcbaadbeca"
       },
       {
         "path": "review/sol-plan-20261002/scene-blueprint.json",
@@ -10739,13 +10739,13 @@
       },
       {
         "path": "review/sol-visual-v11-20261003/reference-fragment.html",
-        "identity_mode": "git-blob",
-        "blob": "1e53dd18d08fa09e516b51be04ae786aecc42aeb"
+        "identity_mode": "content",
+        "sha256": "4c7385c88fb6e7a7e32a3fe4b1bbee0a7fbdabab68e07ec3d066363cae2057b2"
       },
       {
         "path": "review/sol-visual-v11-20261003/reference.html",
-        "identity_mode": "git-blob",
-        "blob": "2dd61bcf1cb2f8e59a7d58b91aa910020b964825"
+        "identity_mode": "content",
+        "sha256": "ba344a25385b5f9a5155d0d508836dc81718767e673191d3fd17e0ce8a774ab8"
       },
       {
         "path": "review/sol-visual-v11-20261003/seo-baseline.json",
@@ -10944,8 +10944,8 @@
       },
       {
         "path": "review/writing-diagnosis-20261006/inventory.cjs",
-        "identity_mode": "git-blob",
-        "blob": "cf02cee7f8a29974992c68b22ce132b085547798"
+        "identity_mode": "content",
+        "sha256": "122adf645e4a595b7fa2597dfe1f631638140b48a755cf70818deb6fc75442e5"
       },
       {
         "path": "review/writing-diagnosis-20261006/localization-run.json",
@@ -10964,8 +10964,8 @@
       },
       {
         "path": "review/writing-diagnosis-20261006/rejected-ribbon-reuse.patch",
-        "identity_mode": "git-blob",
-        "blob": "13365a920a45770225c1e554ce5e33d7b98b0b7b"
+        "identity_mode": "content",
+        "sha256": "e956322b5364b16addecd457a53cc4614a19d51a309c2a482235d8acc3b09862"
       },
       {
         "path": "review/writing-diagnosis-20261006/run.json",
@@ -14595,7 +14595,7 @@
       {
         "path": "tests/test_repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "d19b0f9c3591d8d1ffcada8808018a697afb4e2cbee64d6bc7e06143e290a788"
+        "sha256": "2beba5c11c6771cff5d698d1ab5e40af8bbef01225d0c7d8634ad8520338361e"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -15590,7 +15590,7 @@
       {
         "path": "tools/repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "279d47192d298c824c7023cff4cb48034d40ad012c0b19507eebe7b30bafc613"
+        "sha256": "f6a6a7c4ca1aa3393618b969923297916624a2f2777789c7fd6e615bde01f7c1"
       },
       {
         "path": "tools/run_repository_tests.py",
@@ -15811,7 +15811,7 @@
   },
   "producer": {
     "path": "tools/repository_intelligence.py",
-    "sha256": "279d47192d298c824c7023cff4cb48034d40ad012c0b19507eebe7b30bafc613",
+    "sha256": "f6a6a7c4ca1aa3393618b969923297916624a2f2777789c7fd6e615bde01f7c1",
     "config_path": ".github/repository-intelligence-config.json",
     "config_sha256": "66adb348ba24a7f5fa4851ddba10f102e6f81cbff8824679e800204068db9468"
   },

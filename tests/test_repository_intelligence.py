@@ -700,7 +700,11 @@ class NavigationSafetyTests(unittest.TestCase):
         git = ["git", "-C", str(self.root)]
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         (self.root / "review").mkdir()
-        (self.root / "review/capture.png").write_bytes(b"image one")
+        self.write(".gitattributes", "* text=auto eol=lf\n*.png -text\n")
+        (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image one")
+        (self.root / "review/auto.bin").write_bytes(b"\x00\x01auto")
+        (self.root / "review/table.csv").write_bytes(b"a,b\n1,2\n")
+        (self.root / "review/flagged.png").write_bytes(b"\x89PNG\x00flag")
         (self.root / "review/notes.md").write_text("# Notes\n", encoding="utf-8")
         (self.root / "deck.pdf").write_bytes(b"deck")
         self.save_catalog()
@@ -722,11 +726,13 @@ class NavigationSafetyTests(unittest.TestCase):
             },
         )
         self.assertEqual(records["review/notes.md"]["identity_mode"], "content")
+        self.assertEqual(records["review/auto.bin"]["identity_mode"], "git-blob")
+        # A text-converted file keeps content hashing even with a non-text suffix.
+        self.assertEqual(records["review/table.csv"]["identity_mode"], "content")
         self.assertEqual(records["deck.pdf"]["identity_mode"], "content")
         outputs = [self.config["output"], self.config["map_output"]]
         report = ri.capacity(self.root, outputs)
-        self.assertEqual(report["blob_identified_files"], 1)
-        self.assertEqual(report["blob_identified_bytes"], len(b"image one"))
+        self.assertEqual(report["blob_identified_files"], 3)
         hashed = sum(
             (self.root / x["path"]).stat().st_size
             for x in ri.scan(self.root, outputs)[0]
@@ -735,7 +741,7 @@ class NavigationSafetyTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["hash_total_bytes"]["used"], hashed)
 
         # A worktree change falls back to content hashing and invalidates the views.
-        (self.root / "review/capture.png").write_bytes(b"image two")
+        (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image two")
         with self.assertRaisesRegex(ValueError, "Stale or altered"):
             ri.verify(self.root, self.cfg)
         changed = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
@@ -747,8 +753,23 @@ class NavigationSafetyTests(unittest.TestCase):
         self.assertNotEqual(
             staged["review/capture.png"]["blob"], records["review/capture.png"]["blob"]
         )
+        # Index flags that hide worktree changes keep content hashing.
+        for flag in ["--assume-unchanged", "--skip-worktree"]:
+            subprocess.run(git + ["update-index", flag, "review/flagged.png"], check=True)
+            (self.root / "review/flagged.png").write_bytes(b"\x89PNG\x00changed")
+            hidden = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
+            self.assertEqual(hidden["review/flagged.png"]["identity_mode"], "content")
+            subprocess.run(
+                git + ["update-index", flag.replace("--", "--no-"), "review/flagged.png"],
+                check=True,
+            )
+        # Without Git every input is content-hashed.
+        from unittest.mock import patch
+
+        with patch.object(ri, "git_lines", return_value=None):
+            self.assertEqual(ri.blob_identities(self.root), {})
         # An untracked binary keeps content hashing.
-        (self.root / "review/new.png").write_bytes(b"new")
+        (self.root / "review/new.png").write_bytes(b"\x89PNG\x00new")
         untracked = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
         self.assertEqual(untracked["review/new.png"]["identity_mode"], "content")
 
