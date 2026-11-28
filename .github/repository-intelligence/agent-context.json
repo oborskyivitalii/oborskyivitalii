@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "eeac792a4fbc59272cad6a9fe5b4abd99fd8056bb82225c322039df0239fe826",
+    "digest": "93263874afe4cc24aa105536732167d1a69151b91d3f43db39bb05ae9ec178ca",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -6145,12 +6145,12 @@
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
         "identity_mode": "content",
-        "sha256": "a7c09be46c6c4e6baa8608d515a5bb6ebb7b5e8fc0665db7c9a598493c80e9e2"
+        "sha256": "e8493963001e0f20cb9c23313bf1c1a3d9801cbb44ba92a8f82e1aa1e1dbc85f"
       },
       {
         "path": "review/issue-224/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "52e2e449d6c99b794d61a0d42378a1a2f11b7d98368e299d4d63384d4a223fec"
+        "sha256": "a06e5ef865af44416b80625c09b9a645b52002eabc0dfc4eb83b31dd37dc2706"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -15005,7 +15005,7 @@
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "7adae261172f8c9aa8614b40db729383140858588b92688fee0526b46c82b251"
+        "sha256": "df347480eb3f803d85b2e4c5c7b77068208eda07bd45d413cd470332ee7f93af"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
