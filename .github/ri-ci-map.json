@@ -771,7 +771,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "d1a3178cc9344c9612e2a739d12a3954238e7291269c204290222031ff4b95fc",
+    "digest": "e8406bb579d8a9b07e4cc218275efe4864e0417cfb3e1fc2305961ebaf6b7974",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -787,7 +787,7 @@
       },
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
-        "sha256": "c1f538647a2b3e00e1aa341961f5486fec70c3c006441f2d75fc53774ea47655"
+        "sha256": "4f1478d0fcee032a86dff698a1581a3aca1b0cae38006547bb5904cc657d035d"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -1239,7 +1239,7 @@
       },
       {
         "path": "tests/test_repository_intelligence.py",
-        "sha256": "2beba5c11c6771cff5d698d1ab5e40af8bbef01225d0c7d8634ad8520338361e"
+        "sha256": "7480408b69809f6f4b2461baae81f3dc847c457f897e78decd5e819d1fb33ae9"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -1295,7 +1295,7 @@
       },
       {
         "path": "tools/repository_intelligence.py",
-        "sha256": "f6a6a7c4ca1aa3393618b969923297916624a2f2777789c7fd6e615bde01f7c1"
+        "sha256": "b325338388aa3e289d7a34f5474ba92ed0a8a1c0dee25e149451b87d9b598d8d"
       },
       {
         "path": "tools/run_repository_tests.py",

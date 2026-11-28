@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "15012f9a9e183a096b693010752d171f498411091cd77d8dc1b1d0825e1f7db6",
+    "digest": "1898c72821c1909379361390aa548632b0bcb7fda343165359701942869f845f",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -52,7 +52,7 @@
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
         "identity_mode": "content",
-        "sha256": "c1f538647a2b3e00e1aa341961f5486fec70c3c006441f2d75fc53774ea47655"
+        "sha256": "4f1478d0fcee032a86dff698a1581a3aca1b0cae38006547bb5904cc657d035d"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -301,7 +301,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "30022834a1fe99e6c035bc97c1b36b7f8c9b5e44de9cf5af54d71053e4cd961f"
+        "sha256": "651693bce929f20e1b9484002feff925fa5affe5bc13bcafc60df83a2353b928"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -14595,7 +14595,7 @@
       {
         "path": "tests/test_repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "2beba5c11c6771cff5d698d1ab5e40af8bbef01225d0c7d8634ad8520338361e"
+        "sha256": "7480408b69809f6f4b2461baae81f3dc847c457f897e78decd5e819d1fb33ae9"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -15590,7 +15590,7 @@
       {
         "path": "tools/repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "f6a6a7c4ca1aa3393618b969923297916624a2f2777789c7fd6e615bde01f7c1"
+        "sha256": "b325338388aa3e289d7a34f5474ba92ed0a8a1c0dee25e149451b87d9b598d8d"
       },
       {
         "path": "tools/run_repository_tests.py",
@@ -15811,7 +15811,7 @@
   },
   "producer": {
     "path": "tools/repository_intelligence.py",
-    "sha256": "f6a6a7c4ca1aa3393618b969923297916624a2f2777789c7fd6e615bde01f7c1",
+    "sha256": "b325338388aa3e289d7a34f5474ba92ed0a8a1c0dee25e149451b87d9b598d8d",
     "config_path": ".github/repository-intelligence-config.json",
     "config_sha256": "66adb348ba24a7f5fa4851ddba10f102e6f81cbff8824679e800204068db9468"
   },

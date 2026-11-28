@@ -207,10 +207,11 @@ Every input's exact bytes are streamed into SHA-256, including JS/CSS/HTML,
 images, compressed logs and archived evidence. Exception ([issue224](https://github.com/oborskyivitalii/oborskyivitalii/issues/224)):
 a tracked file under `review/` that Git stores without text conversion (binary
 in index and worktree under `-text` or `text=auto`), has no assume-unchanged or
-skip-worktree flag and does not differ from the index is recorded with
-`git-blob` identity and its index blob ID; it does not count toward the hash
-total but keeps the per-file bound. Other files, and every file without Git,
-are content-hashed, so `verify` of committed views needs the Git checkout.
+skip-worktree flag, no `filter` or `ident` attribute and does not differ from
+the index is recorded with `git-blob` identity and its index blob ID; it does
+not count toward the hash total but keeps the per-file bound. Other files, and
+every file when Git is unavailable or `--root` is not the repository top, are
+content-hashed, so `verify` of committed views needs the Git checkout root.
 "Unchanged" follows Git's stat cache, including its same-second racy-entry limit. Bounds: 5000
 files, 32 MB per hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
 file / 50 MB total. These site-specific streaming bounds admit the existing large
@@ -311,3 +312,8 @@ Ordinary build/verify still reject over-limit inputs. No cap is increased and
 neither derived output is counted as hash input. Hash headroom below10,000,000
 bytes adds an advisory, without creating another hard CI gate. Complete Git
 tracked-storage accounting remains distinct from these working-tree input totals.
+Git-blob identified review evidence (issue224) is reported separately as
+blob_identified_files and blob_identified_bytes. It counts toward files,
+hash_file_bytes and largest_hash_input, because the per-file bound still
+applies, but not toward hash_total_bytes or top_hash_inputs, which list
+content-hashed inputs only.

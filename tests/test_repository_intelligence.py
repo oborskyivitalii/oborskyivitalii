@@ -700,8 +700,13 @@ class NavigationSafetyTests(unittest.TestCase):
         git = ["git", "-C", str(self.root)]
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         (self.root / "review").mkdir()
-        self.write(".gitattributes", "* text=auto eol=lf\n*.png -text\n")
+        self.write(
+            ".gitattributes",
+            "* text=auto eol=lf\n*.png -text\n*.flt filter=fake -text\n*.x text\n",
+        )
         (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image one")
+        (self.root / "review/filtered.flt").write_bytes(b"\x00filtered")
+        (self.root / "review/forced.x").write_bytes(b"\x00forced text")
         (self.root / "review/auto.bin").write_bytes(b"\x00\x01auto")
         (self.root / "review/table.csv").write_bytes(b"a,b\n1,2\n")
         (self.root / "review/flagged.png").write_bytes(b"\x89PNG\x00flag")
@@ -730,6 +735,9 @@ class NavigationSafetyTests(unittest.TestCase):
         # A text-converted file keeps content hashing even with a non-text suffix.
         self.assertEqual(records["review/table.csv"]["identity_mode"], "content")
         self.assertEqual(records["deck.pdf"]["identity_mode"], "content")
+        # Filter attributes and an explicit `text` attribute keep content hashing.
+        self.assertEqual(records["review/filtered.flt"]["identity_mode"], "content")
+        self.assertEqual(records["review/forced.x"]["identity_mode"], "content")
         outputs = [self.config["output"], self.config["map_output"]]
         report = ri.capacity(self.root, outputs)
         self.assertEqual(report["blob_identified_files"], 3)
@@ -742,8 +750,9 @@ class NavigationSafetyTests(unittest.TestCase):
 
         # A worktree change falls back to content hashing and invalidates the views.
         (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image two")
-        with self.assertRaisesRegex(ValueError, "Stale or altered"):
+        with self.assertRaisesRegex(ValueError, "Stale or altered") as stale:
             ri.verify(self.root, self.cfg)
+        self.assertNotIn("Git unavailable", str(stale.exception))
         changed = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
         self.assertEqual(changed["review/capture.png"]["identity_mode"], "content")
         # Staging the new bytes changes the blob identity.
@@ -767,7 +776,20 @@ class NavigationSafetyTests(unittest.TestCase):
         from unittest.mock import patch
 
         with patch.object(ri, "git_lines", return_value=None):
-            self.assertEqual(ri.blob_identities(self.root), {})
+            self.assertIsNone(ri.blob_identities(self.root))
+            plain = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
+            self.assertEqual(plain["review/auto.bin"]["identity_mode"], "content")
+            with self.assertRaisesRegex(ValueError, "Git unavailable"):
+                ri.verify(self.root, self.cfg)
+        # A root below the repository top keeps content hashing.
+        self.assertIsNone(ri.blob_identities(self.root / "review"))
+        # Blob-identified files keep the per-file bound.
+        largest = max((self.root / x["path"]).stat().st_size for x in plain.values())
+        (self.root / "review/large.png").write_bytes(b"\x89PNG\x00" + b"x" * largest)
+        subprocess.run(git + ["add", "review/large.png"], check=True)
+        with patch.object(ri, "MAX_HASH_FILE_BYTES", largest):
+            with self.assertRaisesRegex(ValueError, "bound exceeded at review/large.png"):
+                ri.scan(self.root, outputs)
         # An untracked binary keeps content hashing.
         (self.root / "review/new.png").write_bytes(b"\x89PNG\x00new")
         untracked = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}

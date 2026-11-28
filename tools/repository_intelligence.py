@@ -197,10 +197,14 @@ def repository_files(root, outputs):
             yield relative, path
 
 
-def git_lines(root, args):
+def git_lines(root, args, data=None):
     try:
         result = subprocess.run(
-            ["git", "-C", str(root), *args], capture_output=True, check=False, timeout=15
+            ["git", "-C", str(root), *args],
+            input=data,
+            capture_output=True,
+            check=False,
+            timeout=15,
         )
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -215,17 +219,22 @@ def blob_identities(root):
     Git already identifies these committed bytes, so RI does not re-read them.
     Only entries Git stores without text conversion qualify (binary in both
     index and worktree under a `-text` or `text=auto` attribute); entries flagged assume-unchanged or
-    skip-worktree, files that differ from the index, untracked and text files,
-    and every file when Git is unavailable keep content hashing. Git's stat
-    cache decides "unchanged", with its usual same-second racy-entry limit.
+    skip-worktree, entries with a `filter` or `ident` attribute, files that
+    differ from the index, untracked and text files keep content hashing. When
+    Git is unavailable or the root is not the repository top, the result is None
+    and every file keeps content hashing. Git's stat cache decides "unchanged",
+    with its usual same-second racy-entry limit.
     """
+    prefix = git_lines(root, ["rev-parse", "--show-prefix"])
+    if prefix is None or "".join(prefix).strip():
+        return None
     scope = ["--", BLOB_PREFIX]
     staged = git_lines(root, ["ls-files", "--stage", "-z", *scope])
     tags = git_lines(root, ["ls-files", "-v", "-z", *scope])
     eols = git_lines(root, ["ls-files", "--eol", "-z", *scope])
     changed = git_lines(root, ["diff", "--name-only", "-z", *scope])
     if None in (staged, tags, eols, changed):
-        return {}
+        return None
     flagged = {item[2:] for item in tags if item[0].islower() or item[0] == "S"}
     binary = set()
     for item in eols:
@@ -237,6 +246,18 @@ def blob_identities(root):
             ("attr/-text", "attr/text=auto")
         ):
             binary.add(relative)
+    if binary:
+        attrs = git_lines(
+            root,
+            ["check-attr", "-z", "--stdin", "filter", "ident"],
+            "".join(f"{x}\0" for x in sorted(binary)).encode("utf-8"),
+        )
+        if attrs is None or len(attrs) % 3:
+            return None
+        for index in range(0, len(attrs), 3):
+            relative, _, value = attrs[index : index + 3]
+            if value not in {"unspecified", "unset"}:
+                binary.discard(relative)
     blobs = {}
     for item in staged:
         metadata, relative = item.split("\t", 1)
@@ -257,7 +278,7 @@ def blob_identities(root):
 def scan(root, outputs):
     """Hash every input, decode bounded navigation text, then admit tracked paths."""
     records, texts, size_total, hash_total = [], {}, 0, 0
-    blobs = blob_identities(root)
+    blobs = blob_identities(root) or {}
     for relative, path in repository_files(root, outputs):
         if len(records) >= MAX_FILES - len(outputs):
             raise ValueError("RI file bound exceeded; use direct repository reading")
@@ -680,9 +701,11 @@ def verify(root, config_path):
     if not path.is_file():
         raise ValueError("Missing RI context; build it or use direct repository reading")
     if path.read_bytes() != serialize_json(expected).encode("utf-8"):
+        hint = ""
+        if blob_identities(root) is None:
+            hint = " (Git unavailable: binary review evidence is identified by Git blob, so verify needs the Git checkout)"
         raise ValueError(
-            "Stale or altered RI context; rebuild or use direct repository reading"
-            " (binary review evidence is identified by Git blob, so verify needs the Git checkout)"
+            f"Stale or altered RI context; rebuild or use direct repository reading{hint}"
         )
     readable = safe_path(root, config["map_output"])
     if not readable.is_file() or readable.read_bytes() != render_map(expected).encode("utf-8"):
@@ -890,7 +913,7 @@ def capacity(root, outputs):
     Unsafe/missing/unreadable inputs fail visibly rather than receiving a report.
     """
     sizes, blob_files = [], []
-    blobs = blob_identities(root)
+    blobs = blob_identities(root) or {}
     for relative, path in repository_files(root, outputs):
         with path.open("rb") as stream:
             stream.read(1)
