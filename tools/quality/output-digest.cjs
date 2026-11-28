@@ -158,6 +158,8 @@ function plain(text, limit = 300) {
   const line = String(text)
     .replace(/[`\r\n\u2028\u2029]+/g, ' ')
     .replace(/[<>[\]!]/g, ' ')
+    // Bare URLs would still be autolinked.
+    .replace(/:\/\//g, ': //')
     .replace(/ {2,}/g, ' ')
     .trim();
   return line.length > limit ? line.slice(0, limit - 1) + '…' : line;

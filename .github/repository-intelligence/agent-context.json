@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "9c159c1972d505ceb18ac325395976f7e072c6daf0225b6bddbffd552ae90dbd",
+    "digest": "00ea35fa0309fdfe6999a4eafe635cce1a3bc80bc018ec0aec9694f407f2a762",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -172,7 +172,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "d565110395ee89532e0779abd9fbab0af133337974602c953bb43a6b8b71cbf2"
+        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -306,7 +306,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "c6f82ab3769e44cfa5ffadd86560d9943b53897bf07351240ae71999092b7590"
+        "sha256": "10773f5114c1e2b01c1cdb7f91540556a7a4c4099801022a297fd32815a1df2f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -441,7 +441,7 @@
       {
         "path": "CONTRIBUTING.md",
         "identity_mode": "content",
-        "sha256": "25b9d1a4b6bfb0495f8b2b8b40d4ac3bca16dc339259173d752f213ddf6910f2"
+        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
       },
       {
         "path": "LICENSE-CODE.md",
@@ -1440,7 +1440,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "107d59cb09ab666ddec18f18aafeb4280047775e0205c8d7b169c0eb6b6b52c3"
+        "sha256": "5db7984affc90f38ac333721f93b45ddfed53bbbe71f74cba759ec52bec35864"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1450,7 +1450,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "60970ce302bdbc1861ca50960ad6447382e34a384393d5e400076f6513719747"
+        "sha256": "3fb8a86cdce2ed2156b4b07b28147811cef1a09c6b738b131e670eb22ad2b527"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
@@ -1475,7 +1475,7 @@
       {
         "path": "guides/SITE-RELEASE-GATES.md",
         "identity_mode": "content",
-        "sha256": "7ba34887e3ebfc018a1d792e74a704b9570328b8c13563ecc3c3d754799b8b4a"
+        "sha256": "6f0f9f5524299c9eab55f1422ba2b260c4816f8a0cf4adbf1104d7dd07f04390"
       },
       {
         "path": "guides/SITE-RIGHTS.md",
@@ -1500,7 +1500,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "edfc0617cad28df79a04d4b9aed49fb5b2bc877f41ea357098406ad938102d1f"
+        "sha256": "f7436083b27eedf50585c86e0d0df7a58c6b706295eeec50aed290c3cd077cf8"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -14100,7 +14100,7 @@
       {
         "path": "tests/delivery-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "b247f73fb44d605faf52144ca569463031b944bd7e0c4e5748a8455b4263b7fa"
+        "sha256": "a45deadb6c953411c4c4b55c0bd85f7f72a74d1f53c892a2bc2a1c99b98fea62"
       },
       {
         "path": "tests/delivery-observation.test.cjs",
@@ -14335,7 +14335,7 @@
       {
         "path": "tests/quality-sources.test.cjs",
         "identity_mode": "content",
-        "sha256": "4a40f37285d5eaf50de41dffb06402e430988e0895e46e9bbbdd7512c788356e"
+        "sha256": "cce904d783117d5002a97ec5dac3c756ad27cc0ebcfbab1543f43a9e6e4f6271"
       },
       {
         "path": "tests/quality.test.cjs",
@@ -14735,7 +14735,7 @@
       {
         "path": "tools/check_ri_ci.py",
         "identity_mode": "content",
-        "sha256": "b1e84510b1fa6cb8243049100c055062603cb4c79a27417f68919e14370aa29c"
+        "sha256": "3b6bc78b003820a50f5829abbac67a8a4e53024c124e57045b41d9f782541535"
       },
       {
         "path": "tools/check_site_contrast.cjs",
@@ -15135,12 +15135,12 @@
       {
         "path": "tools/quality/delivery-admission-issuer.cjs",
         "identity_mode": "content",
-        "sha256": "cffb0410615262976b90e5cbe707b17353b87663fedf1c29417217400382e65a"
+        "sha256": "285d2c50b84c16101ca4ec22dcdd777cbf420452231763a5bf07a28b4e42d55f"
       },
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "4ddcd63c288b32e93b3e52ee56c862a2b073919f7c6791fd1250dc61e5ce76f5"
+        "sha256": "978a1383716c57648487098e5f24af5a6a1dfa9cbe535b089e2ad3f07db56db4"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
@@ -15235,7 +15235,7 @@
       {
         "path": "tools/quality/generated-checksums.cjs",
         "identity_mode": "content",
-        "sha256": "29374380c0ff33d7029544a720417aa966e6888d9a559943625d7506454f6909"
+        "sha256": "b65c1f13eaa5b2b427c9e08666ceff19ca8e30804d75fcbf2a783b6dbef1548c"
       },
       {
         "path": "tools/quality/geometry.cjs",
@@ -15300,7 +15300,7 @@
       {
         "path": "tools/quality/output-digest.cjs",
         "identity_mode": "content",
-        "sha256": "7e4882ebcd7a27bd7fb2189172c2772d58877e576e746edb029e99dbc48e69cd"
+        "sha256": "27efdb98b3220eb098e569baad22773775e213e3012ecdc12a09bacaabaaa974"
       },
       {
         "path": "tools/quality/performance.cjs",

@@ -792,7 +792,7 @@ path, an unclassified workflow or an unsupported mode keeps the website route;
 repository route, technical or not; Change admission records a comparison that never reached the
 issuer as failed, so it also keeps staging; (3) a rights, staging, release,
 edition, effects or test-oracle input, or a hosted test row, keeps staging and
-cancels the technical route; (4) equal output with a `site/` change keeps its
+cancels any repository route; (4) equal output with a `site/` change keeps its
 lane with hosting waived; (5) otherwise the repository route applies. Waived
 obligations record both digests and the row. Callers that pass no comparison at
 all, such as the advisory observation, keep the earlier selector route. The oracle group covers `tools/quality/**` except a short list of

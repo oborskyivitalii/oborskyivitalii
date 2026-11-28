@@ -977,7 +977,9 @@ test('current guide checksum proof follows real committed scope and rejects stal
   }
 });
 
-test('issue 221: a guide record already merged into main stays proved at its tested head', () => {
+test('issue 221: a guide record already merged into main stays proved at its tested head', (t) => {
+  if (cp.spawnSync('git', ['cat-file', '-e', '2fee1a33^2^{commit}'], { cwd: root }).status !== 0)
+    return t.skip('PR 220 merge is not in this checkout');
   const os = require('node:os'),
     crypto = require('node:crypto');
   const helper = require('../tools/quality/generated-checksums.cjs');
@@ -1006,6 +1008,22 @@ test('issue 221: a guide record already merged into main stays proved at its tes
     );
     git('add', file);
     git('commit', '--quiet', '-m', 'Controlled direct edit');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    assert.equal(collect().has(file), false);
+    // An evil merge: a two-parent merge whose record differs from its tested head.
+    git('checkout', '--quiet', '-b', 'side', '2fee1a33');
+    fs.writeFileSync(path.join(directory, 'fixture.txt'), 'side\n');
+    git('add', 'fixture.txt');
+    git('commit', '--quiet', '-m', 'Side change');
+    git('checkout', '--quiet', '--detach', '2fee1a33');
+    git('merge', '--quiet', '--no-ff', '--no-commit', 'side');
+    fs.writeFileSync(
+      path.join(directory, file),
+      JSON.stringify({ ...record, rationale: 'evil merge' })
+    );
+    git('add', file);
+    git('commit', '--quiet', '-m', 'Evil merge');
+    assert.equal(git('rev-list', '--parents', '-n', '1', 'HEAD').split(' ').length, 3);
     git('update-ref', 'refs/remotes/origin/main', 'HEAD');
     assert.equal(collect().has(file), false);
   } finally {

@@ -804,6 +804,47 @@ test('a head moved after selection refuses the originally bound check instead of
     else process.env.GITHUB_RUN_ATTEMPT = previous;
   }
 });
+test('issue 221: a blocked publish keeps the route decision and lane in the retained record', async () => {
+  const previous = process.env.GITHUB_RUN_ATTEMPT;
+  process.env.GITHUB_RUN_ATTEMPT = '2';
+  const output = { row: 2, status: 'failed', base: {}, head: {} };
+  try {
+    // A block thrown by collect after selection carries its route.
+    const thrown = new admission.AdmissionBlocked('staging evidence missing', 'Stage the head.');
+    thrown.route = { output, stagingInapplicable: false, lane: 'current-full-route' };
+    // A head move is found in publish itself, after a snapshot with a route.
+    const moved = { ...snapshot(), output, stagingInapplicable: false, lane: 'repository' };
+    moved.candidate = { commit: 'c'.repeat(40) };
+    for (const [evaluate, lane] of [
+      [
+        async () => {
+          throw thrown;
+        },
+        'current-full-route',
+      ],
+      [async () => moved, 'repository'],
+    ]) {
+      const issuer = fakeIssuer(),
+        reports = [];
+      const result = await issuing.publish(
+        issuer,
+        { runId: 90, sha: base },
+        122,
+        source,
+        evaluate,
+        async (report) => reports.push(report)
+      );
+      assert.equal(result.conclusion, 'failure');
+      assert.equal(reports[0].state, 'blocked');
+      assert.equal(reports[0].output.row, 2);
+      assert.equal(reports[0].lane, lane);
+      assert.match(admission.stagingDecision(reports[0]), /^Site staging: required/);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_RUN_ATTEMPT;
+    else process.env.GITHUB_RUN_ATTEMPT = previous;
+  }
+});
 test('dedicated publisher first revokes the head and only emits success for unchanged observed snapshots', async () => {
   const previous = process.env.GITHUB_RUN_ATTEMPT;
   process.env.GITHUB_RUN_ATTEMPT = '2';

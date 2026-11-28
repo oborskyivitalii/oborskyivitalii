@@ -774,7 +774,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "d54055fc490fb40310544e67be0d740abae419c3fd19c47f87fe9262dda61aa2",
+    "digest": "d2d3a53791ddb1aff1d147c8d3fdcb499d27cfe7b7b223bdd5ea32328f4d1f0c",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -886,7 +886,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "d565110395ee89532e0779abd9fbab0af133337974602c953bb43a6b8b71cbf2"
+        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -1082,7 +1082,7 @@
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "25b9d1a4b6bfb0495f8b2b8b40d4ac3bca16dc339259173d752f213ddf6910f2"
+        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1114,7 +1114,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "60970ce302bdbc1861ca50960ad6447382e34a384393d5e400076f6513719747"
+        "sha256": "3fb8a86cdce2ed2156b4b07b28147811cef1a09c6b738b131e670eb22ad2b527"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -1274,7 +1274,7 @@
       },
       {
         "path": "tools/check_ri_ci.py",
-        "sha256": "b1e84510b1fa6cb8243049100c055062603cb4c79a27417f68919e14370aa29c"
+        "sha256": "3b6bc78b003820a50f5829abbac67a8a4e53024c124e57045b41d9f782541535"
       },
       {
         "path": "tools/issue_acceptance.py",

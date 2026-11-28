@@ -457,6 +457,11 @@ async function collectRoute(route, github, context, number, root, comparison) {
   const selection = observation.selection(root, base, pr.head.sha, comparison);
   route.output = selection.output;
   route.stagingInapplicable = selection.stagingInapplicable;
+  route.lane = selection.repositoryOnly
+    ? 'repository'
+    : selection.contentOnly
+      ? 'content'
+      : 'current-full-route';
   const baseTree = git.tree(root, base);
   const policy = definitions(baseTree, git.tree(root, pr.head.sha), selection.contentOnly);
   const result = {
@@ -473,11 +478,7 @@ async function collectRoute(route, github, context, number, root, comparison) {
       : null,
     pr: pr.number,
     state: 'blocked',
-    lane: selection.repositoryOnly
-      ? 'repository'
-      : selection.contentOnly
-        ? 'content'
-        : 'current-full-route',
+    lane: route.lane,
     stagingInapplicable: selection.stagingInapplicable,
     output: selection.output,
     selection,

@@ -658,7 +658,7 @@ GitHub does not accept Actions checks from `issue_comment` or `workflow_dispatch
 as required PR checks. Since issue 221, the completed staging run starts Change
 admission, whose issuer verifies the staging run directly and posts the
 `Staging admission` check on the PR head itself, so no PR-body edit is needed.
-The PR-event job (opened, synchronize, ready and edited) still exists as a
+The PR-event job (every PR event except labeled) still exists as a
 fallback: a separate, read-only `Staging admission` job. It authenticates the App admission when one
 exists, otherwise the actual latest owner-main attempt, source admission and
 promotion. Since issue 221 it no longer requires current main or an identical

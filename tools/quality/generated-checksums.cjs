@@ -666,7 +666,13 @@ function proveGuideRecord(projectRoot, read, file, record, reviewedHead) {
       '--head-sha',
       reviewedHead,
     ],
-    { cwd: projectRoot, encoding: 'utf8', timeout: 15000, maxBuffer: 1024 * 1024 }
+    {
+      cwd: projectRoot,
+      env: gitEnvironment(),
+      encoding: 'utf8',
+      timeout: 15000,
+      maxBuffer: 1024 * 1024,
+    }
   );
   if (checked.status !== 0) return null;
   const actual = JSON.parse(checked.stdout);
@@ -720,6 +726,14 @@ function collectGuideChecksumFields(projectRoot, read) {
     .trim()
     .split('\n')
     .filter((file) => guideRecordPattern.test(file) && !files.includes(file));
+  // A merged record that no longer proves keeps failing the scan as an
+  // untriaged candidate; say which one and why, since the cause (often a
+  // change to the guide checker's scope rules) is far from the failing PR.
+  const unproved = (file, reason) =>
+    process.stderr.write(
+      `Merged workflow guide record ${file} is not proved (${reason}); ` +
+        'its fields need ledger rows or a guide checker fix.\n'
+    );
   for (const file of merged) {
     const merge = publicationGit(projectRoot, [
       'log',
@@ -733,20 +747,30 @@ function collectGuideChecksumFields(projectRoot, read) {
       .toString()
       .trim()
       .split(' ');
-    if (merge.length !== 3) continue;
+    if (merge.length !== 3) {
+      unproved(file, 'last changed outside a two-parent merge');
+      continue;
+    }
     const tested = merge[2];
     const text = read(file);
     const reviewed = publicationGit(projectRoot, ['show', tested + ':' + file], { missing: true });
-    if (!reviewed || reviewed.toString() !== text) continue;
+    if (!reviewed || reviewed.toString() !== text) {
+      unproved(file, 'bytes differ from the tested head of its merge');
+      continue;
+    }
     const record = JSON.parse(text);
     const ancestorCheck = cp.spawnSync(
       'git',
       ['--no-replace-objects', 'merge-base', '--is-ancestor', String(record.base_sha), merge[1]],
-      { cwd: projectRoot, timeout: 10000 }
+      { cwd: projectRoot, env: gitEnvironment(), timeout: 10000 }
     );
-    if (ancestorCheck.status !== 0) continue;
+    if (ancestorCheck.status !== 0) {
+      unproved(file, 'base_sha is not an ancestor of the merge');
+      continue;
+    }
     const proved = proveGuideRecord(projectRoot, read, file, record, tested);
     if (proved) result.set(file, proved);
+    else unproved(file, 'the guide checker no longer reproduces its scope at the tested head');
   }
   return result;
 }

@@ -21,7 +21,7 @@
     {
       "id": "AC03",
       "intent": "Change admission is issued automatically from completed PR workflows; the owner's merge is the control trust decision.",
-      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge). A visible PR or issue status and a restage after a violation are not implemented here; they are carried by the VIOLATION gate.",
+      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge). A visible PR and issue status and a restage after a violation are not implemented here; they are carried by the VIOLATION gate.",
       "checks": ["ADMISSION"],
       "gates": ["REVIEW", "CI-RUN", "CONTROL", "TRUST", "VIOLATION"]
     },
@@ -34,15 +34,15 @@
     },
     {
       "id": "AC05",
-      "intent": "Production publishes automatically after an accepted merge and waits for one owner Approve click on a required reviewer of a GitHub environment; nothing else is manual (maintainer decision 2026-11-28: automatic plus an Approve button).",
-      "automated_scope": "Not implemented in this iteration. Open questions for the implementation: which environment carries the required reviewer (the existing production environment also gates recovery), how the Approve click binds the rights acceptance, and whether SITE_PRODUCTION_AUTO_ENABLED stays as a kill switch.",
+      "intent": "Production publishes automatically after an accepted merge or AC04 restage and waits for one owner Approve click on a required reviewer of a GitHub environment; nothing else is manual (maintainer decision 2026-11-28: automatic plus an Approve button).",
+      "automated_scope": "Not implemented in this iteration. Open questions for the implementation: which environment carries the required reviewer (the existing production environment also gates recovery), how the Approve click binds the rights acceptance, whether SITE_PRODUCTION_AUTO_ENABLED stays as a kill switch, and how a newer accepted merge supersedes a run still waiting for approval.",
       "checks": [],
-      "gates": ["ENV-PROTECTION", "FIRST-RELEASE", "REVIEW"]
+      "gates": ["ENV-PROTECTION", "FIRST-RELEASE", "REVIEW", "TRUST"]
     },
     {
       "id": "AC06",
       "intent": "Guides, registries, RI and code style describe and enforce the single path.",
-      "automated_scope": "BASIC, RI-CI and STYLE prove only their enforced subsets (tests, RI/CI coupling, code style). Guide accuracy for the admission and route changes is a REVIEW gate backed by the workflow guide record; guides for AC02, AC04 and AC05 follow their implementation.",
+      "automated_scope": "BASIC, RI-CI and STYLE prove only their enforced subsets (tests, RI/CI coupling, code style). Guide accuracy for the admission and route changes is a REVIEW gate backed by the workflow guide record; guides for AC02, AC04 and AC05 follow their implementation. Scope decision 2026-11-28: the secrets scan also proves workflow guide records already merged into main (generated-checksums.cjs), so a guide record needs no ledger row; Local navigation checks run its quality-sources test.",
       "checks": ["BASIC", "RI-CI", "STYLE"],
       "gates": ["REVIEW"]
     }
@@ -91,7 +91,7 @@
     },
     "TRUST": {
       "kind": "human",
-      "description": "The owner, in their own words in the project thread (a GitHub comment would use the same shared token), accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check, or names another control, before the first merge under this rule."
+      "description": "The owner, in their own words in the project thread (a GitHub comment would use the same shared token), accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check and from the owner's own production deployment approval, or names another control, before the first merge under this rule."
     },
     "VIOLATION": {
       "kind": "human",
@@ -103,11 +103,11 @@
     },
     "ENV-PROTECTION": {
       "kind": "human",
-      "description": "Owner configures the publishing environment (required reviewer: the owner, deployments from main only, no admin bypass, no wait timer) and records the settings."
+      "description": "Owner configures the publishing environment (required reviewer: the owner, self-review allowed, deployments from main only, no admin bypass, no wait timer, production publish secrets stored only as secrets of this environment) and records the settings."
     },
     "FIRST-RELEASE": {
       "kind": "human",
-      "description": "One automatic production run after a real accepted merge reaches the waiting state, the owner approves it, and live verification passes; run ID and released SHA recorded."
+      "description": "One automatic production run after a real accepted merge reaches the waiting state with no dispatch, the owner approves it, and live verification passes; the run ID, the approval (reviewer and time), the released SHA and the tag are recorded."
     }
   }
 }
