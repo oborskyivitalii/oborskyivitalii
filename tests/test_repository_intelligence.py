@@ -728,13 +728,19 @@ class NavigationSafetyTests(unittest.TestCase):
 
         first = self.materialize()
         records = {x["path"]: x for x in first["source_identity"]["inputs"]}
+        # The published view names the mode only; the blob ID binds the digest.
         self.assertEqual(
             records["review/capture.png"],
-            {
-                "path": "review/capture.png",
-                "identity_mode": "git-blob",
-                "blob": blob("review/capture.png"),
-            },
+            {"path": "review/capture.png", "identity_mode": "git-blob"},
+        )
+        scanned = {
+            x["path"]: x
+            for x in ri.scan(self.root, [self.config["output"], self.config["map_output"]])[0]
+        }
+        self.assertEqual(scanned["review/capture.png"]["blob"], blob("review/capture.png"))
+        self.assertEqual(
+            first["source_identity"]["digest"],
+            ri.digest(ri.canonical(sorted(scanned.values(), key=lambda x: x["path"])).encode()),
         )
         self.assertEqual(records["review/notes.md"]["identity_mode"], "content")
         self.assertEqual(records["review/auto.bin"]["identity_mode"], "git-blob")
@@ -779,8 +785,15 @@ class NavigationSafetyTests(unittest.TestCase):
         staged = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
         self.assertEqual(staged["review/capture.png"]["blob"], blob("review/capture.png"))
         self.assertNotEqual(
-            staged["review/capture.png"]["blob"], records["review/capture.png"]["blob"]
+            staged["review/capture.png"]["blob"], scanned["review/capture.png"]["blob"]
         )
+        # A new committed blob changes the source digest, so views go stale,
+        # although the published record of that file is unchanged.
+        rebuilt = ri.build(self.root, self.cfg)["source_identity"]
+        self.assertIn(
+            {"path": "review/capture.png", "identity_mode": "git-blob"}, rebuilt["inputs"]
+        )
+        self.assertNotEqual(rebuilt["digest"], first["source_identity"]["digest"])
         # Index flags that hide worktree changes keep content hashing.
         for flag in ["--assume-unchanged", "--skip-worktree"]:
             subprocess.run(git + ["update-index", flag, "review/flagged.png"], check=True)

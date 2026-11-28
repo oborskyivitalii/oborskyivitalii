@@ -209,8 +209,10 @@ a tracked file under `review/` that Git stores without text conversion (binary
 in index and worktree under `-text` or `text=auto`), has no assume-unchanged or
 skip-worktree flag, no `filter`, `ident` or
 `working-tree-encoding` attribute and does not differ from
-the index is recorded with `git-blob` identity and its index blob ID; it does
-not count toward the hash total but keeps the per-file bound. Other files, and
+the index is recorded with `git-blob` identity; its index blob ID is bound into
+the source digest rather than published per file (a bare object name would read
+as a secret candidate). It does not count toward the hash total but keeps the
+per-file bound. Other files, and
 every file when Git is unavailable or `--root` is not the repository top, are
 content-hashed, so `verify` of committed views needs the Git checkout root.
 "Unchanged" follows Git's stat cache, including its same-second racy-entry limit. Bounds: 5000

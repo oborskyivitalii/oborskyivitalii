@@ -690,8 +690,10 @@ def build(root, config_path):
         ],
         "source_identity": {
             "algorithm": "sha256-path-content-blob-v3",
+            # Blob IDs bind into the digest only; the published inputs carry no
+            # bare 40-hex object names (issue 224).
             "digest": digest(canonical(records).encode()),
-            "inputs": records,
+            "inputs": [{k: v for k, v in x.items() if k != "blob"} for x in records],
         },
         "producer": {
             "path": SCRIPT,
