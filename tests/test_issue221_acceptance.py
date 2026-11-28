@@ -66,7 +66,7 @@ class Issue221AcceptanceTests(unittest.TestCase):
         )
         self.assertNotRegex(workflow, r"reviewed_sha|guide_reviewed_sha|guide_review_evidence")
         # Admission follows the staging run too, and one group serializes a PR.
-        self.assertIn("- Site PR preview and staging", workflow)
+        self.assertRegex(workflow, r"workflows:\s*\[[^\]]*Site PR preview and staging")
         self.assertIn(
             "format('Site staging PR #{0}', github.event.workflow_run.pull_requests[0].number)",
             workflow,
