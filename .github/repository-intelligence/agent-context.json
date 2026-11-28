@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "ac31125002650df77a12046fb360ef28d004662cf75f300b7a59cae7f9bc6fd1",
+    "digest": "732fbbedfc8d6cfe5caf8bcd6b36a5eb6d6335bddfb4bfb3003f9b6d787e005c",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -306,7 +306,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "63749ef80a14ba7ef68164cbd422b05c41b7d05a30783aef704c6d4b7eb2d026"
+        "sha256": "1e719c21b6773b7f456fc28b13816e1869a912823ee3b5c7cb0429c3bc79882f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1450,7 +1450,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "3fb8a86cdce2ed2156b4b07b28147811cef1a09c6b738b131e670eb22ad2b527"
+        "sha256": "94fefef546fa3356539e63c7aadea4afa3f63893c60e9236a01088bc5b252f74"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
