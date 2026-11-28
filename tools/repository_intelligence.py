@@ -219,7 +219,8 @@ def blob_identities(root):
     Git already identifies these committed bytes, so RI does not re-read them.
     Only entries Git stores without text conversion qualify (binary in both
     index and worktree under a `-text` or `text=auto` attribute); entries flagged assume-unchanged or
-    skip-worktree, entries with a `filter` or `ident` attribute, files that
+    skip-worktree, entries with a `filter`, `ident` or `working-tree-encoding`
+    attribute, files that
     differ from the index, untracked and text files keep content hashing. When
     Git is unavailable or the root is not the repository top, the result is None
     and every file keeps content hashing. Git's stat cache decides "unchanged",
@@ -249,7 +250,7 @@ def blob_identities(root):
     if binary:
         attrs = git_lines(
             root,
-            ["check-attr", "-z", "--stdin", "filter", "ident"],
+            ["check-attr", "-z", "--stdin", "filter", "ident", "working-tree-encoding"],
             "".join(f"{x}\0" for x in sorted(binary)).encode("utf-8"),
         )
         if attrs is None or len(attrs) % 3:
@@ -703,7 +704,7 @@ def verify(root, config_path):
     if path.read_bytes() != serialize_json(expected).encode("utf-8"):
         hint = ""
         if blob_identities(root) is None:
-            hint = " (Git unavailable: binary review evidence is identified by Git blob, so verify needs the Git checkout)"
+            hint = " (Git unavailable or root is not the repository top: binary review evidence is identified by Git blob, so verify needs the Git checkout)"
         raise ValueError(
             f"Stale or altered RI context; rebuild or use direct repository reading{hint}"
         )

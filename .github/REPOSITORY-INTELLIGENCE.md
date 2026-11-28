@@ -207,7 +207,8 @@ Every input's exact bytes are streamed into SHA-256, including JS/CSS/HTML,
 images, compressed logs and archived evidence. Exception ([issue224](https://github.com/oborskyivitalii/oborskyivitalii/issues/224)):
 a tracked file under `review/` that Git stores without text conversion (binary
 in index and worktree under `-text` or `text=auto`), has no assume-unchanged or
-skip-worktree flag, no `filter` or `ident` attribute and does not differ from
+skip-worktree flag, no `filter`, `ident` or
+`working-tree-encoding` attribute and does not differ from
 the index is recorded with `git-blob` identity and its index blob ID; it does
 not count toward the hash total but keeps the per-file bound. Other files, and
 every file when Git is unavailable or `--root` is not the repository top, are

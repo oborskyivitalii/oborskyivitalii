@@ -702,11 +702,14 @@ class NavigationSafetyTests(unittest.TestCase):
         (self.root / "review").mkdir()
         self.write(
             ".gitattributes",
-            "* text=auto eol=lf\n*.png -text\n*.flt filter=fake -text\n*.x text\n",
+            "* text=auto eol=lf\n*.png -text\n*.flt filter=fake -text\n*.x text\n"
+            "*.id ident -text\n*.w -text working-tree-encoding=UTF-16LE\n",
         )
         (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image one")
         (self.root / "review/filtered.flt").write_bytes(b"\x00filtered")
         (self.root / "review/forced.x").write_bytes(b"\x00forced text")
+        (self.root / "review/stamp.id").write_bytes(b"\x00$Id$")
+        (self.root / "review/wide.w").write_bytes(b"a\x00\x00\x00b\x00")
         (self.root / "review/auto.bin").write_bytes(b"\x00\x01auto")
         (self.root / "review/table.csv").write_bytes(b"a,b\n1,2\n")
         (self.root / "review/flagged.png").write_bytes(b"\x89PNG\x00flag")
@@ -738,6 +741,8 @@ class NavigationSafetyTests(unittest.TestCase):
         # Filter attributes and an explicit `text` attribute keep content hashing.
         self.assertEqual(records["review/filtered.flt"]["identity_mode"], "content")
         self.assertEqual(records["review/forced.x"]["identity_mode"], "content")
+        self.assertEqual(records["review/stamp.id"]["identity_mode"], "content")
+        self.assertEqual(records["review/wide.w"]["identity_mode"], "content")
         outputs = [self.config["output"], self.config["map_output"]]
         report = ri.capacity(self.root, outputs)
         self.assertEqual(report["blob_identified_files"], 3)
@@ -787,6 +792,7 @@ class NavigationSafetyTests(unittest.TestCase):
         largest = max((self.root / x["path"]).stat().st_size for x in plain.values())
         (self.root / "review/large.png").write_bytes(b"\x89PNG\x00" + b"x" * largest)
         subprocess.run(git + ["add", "review/large.png"], check=True)
+        self.assertIn("review/large.png", ri.blob_identities(self.root))
         with patch.object(ri, "MAX_HASH_FILE_BYTES", largest):
             with self.assertRaisesRegex(ValueError, "bound exceeded at review/large.png"):
                 ri.scan(self.root, outputs)
