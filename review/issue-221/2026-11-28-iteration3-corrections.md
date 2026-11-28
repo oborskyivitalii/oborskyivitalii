@@ -2,11 +2,19 @@
 
 Reviewed head: `e7c0b243c06c028f78a9dfaa707559a3f1605933` (four fresh nonauthor
 roles; reports in this folder: `2026-11-28-iteration3-{code,whitebox,exploratory,requirements}.md`).
-Earlier rounds: `2026-11-28-iteration1-*.md` on `6b1fd63f`, `2026-11-28-iteration2-*.md`
-on `ea724283`, with the author's claimed dispositions in
-`2026-11-28-iteration{2,3}-dispositions.md`. No round found a blocker after
-iteration 2's W2-01, which iteration 3 verified fixed against a real
-`workflow_run` payload.
+Earlier rounds: iteration 1 on `6b1fd63f` and iteration 2 on `ea724283`, each
+with the same four fresh roles. The full reviewer reports are not committed:
+the repository sits about 20 KB under the Repository Intelligence total hash
+bound (265,000,000 bytes), so this record keeps their findings and dispositions
+in short form. Iteration 2's only blocker, W2-01, was verified fixed in
+iteration 3 against a real `workflow_run` payload.
+
+## Iterations 1 and 2 in short
+
+| Round | Main findings | Disposition |
+| --- | --- | --- |
+| 1 (`6b1fd63f`) | Oracle list not closed (W01/F01/E01); edition inputs (E02); Python suite skipped for equal output (C02); no owner-merge trust check (C01/W02/F02); digests missing from waived records (C03/E05/F08); issuer on cancelled runs (C04); stale workflow heads (C05); newer controller attempts skipped (C06); timeouts not reported (C07/W06/E04); unreadable failures (E03); equal reports with failed sides (W05); no admission after staging (W03); test gaps W04/W07; policy overclaims F04/F13; missing guide record F11 | Fixed in `ea724283` except F11 (below) |
+| 2 (`ea724283`) | `targets()` used `full_name`, absent from real payloads (W2-01, blocker); full route still needed a PR-body edit (C2-01); auto-squash/rebase not refused (C2-02); technical route kept on different output (W2-02/E2-01); edition files unprotected (W2-03); inner timeout without summary (C2-06/E2-02); per-PR concurrency (C2-04); guides stale (F2-09); AC01 obligations unmapped (F2-02); residual risk not a gate (F2-03); guide record missing (F2-01) | Fixed in `e7c0b243`; F2-01 closed by `workflow-guide-evidence.json`; F2-06 carried by the RULESET gate |
 
 ## Dispositions of iteration 3 findings
 

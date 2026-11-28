@@ -774,7 +774,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "bb747fc3260feebb9e8bec2c62b0a6cb76da5537885038eeb4e9758cc7ba7aba",
+    "digest": "ad2f270acb88385a493ac66f534b6a0916e9fe61a991cf90b20afb6ccc2d0dd3",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -886,7 +886,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "297775002d86f9249d496e5b383e280f46086a3c446685fee5ce333a7ce12d08"
+        "sha256": "840e3ef752cc703223b7266fb8641e63f6f0698d66ffd4767df1173ced6a8bf6"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -978,7 +978,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "7a63b6a8932f5cdc56d6fcc0e87a3b7b2901377171dae5d6ecac3c09c6bb2ecc"
+        "sha256": "2e933496467b0d4dccbbf7d926802ca6de051f5089917d4f06595014cb585928"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -986,7 +986,7 @@
       },
       {
         "path": ".github/workflows/change-admission.yml",
-        "sha256": "681306c1782ece4baac8f7849cc6fcb947a207178e3b81320d8df920d479353b"
+        "sha256": "f7b51093b657a1f2dc63418ac3fc77904d096c89967c26f5c42b5693ca5fa11d"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -1066,7 +1066,7 @@
       },
       {
         "path": ".github/workflows/site-staging-merge.yml",
-        "sha256": "9d6a44f1600b6c0489c33d93e4a850c01f715668e164e49d704c482faff15b97"
+        "sha256": "b630621d3a6b05946ded57377b5409c9bd610f250a57b8d9d8bb04ecb658ec2d"
       },
       {
         "path": ".github/workflows/site-staging.yml",
@@ -1082,7 +1082,7 @@
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "8d048652013983e661e2291a0c19a5554adef8abed9acaeb2ea369855896d29d"
+        "sha256": "25b9d1a4b6bfb0495f8b2b8b40d4ac3bca16dc339259173d752f213ddf6910f2"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1114,7 +1114,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "f8de7d3e3db04b448f5b9d8bb54c0eaa2a1354e73c284460f3881edd89e77b9b"
+        "sha256": "474115ecbd21f2b5bd7c16d9b0e3934fe66d82a43ec71b78158115499d4ca5a6"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -1182,7 +1182,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "31cc0ff9c996ff46c10bc2a7989d7bb3efcd6798169ed38109f52edc84c80ee7"
+        "sha256": "53cf599b4b4e8e01f4dc68c31cf762aa9cb35e182bbca7374fb4fbdcad708bd2"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
