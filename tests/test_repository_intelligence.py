@@ -696,6 +696,62 @@ class NavigationSafetyTests(unittest.TestCase):
             {"path": "deck.pdf", "identity_mode": "content", "sha256": ri.digest(b"version one")},
         )
 
+    def test_tracked_review_binaries_use_git_blob_identity(self):
+        git = ["git", "-C", str(self.root)]
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        (self.root / "review").mkdir()
+        (self.root / "review/capture.png").write_bytes(b"image one")
+        (self.root / "review/notes.md").write_text("# Notes\n", encoding="utf-8")
+        (self.root / "deck.pdf").write_bytes(b"deck")
+        self.save_catalog()
+        subprocess.run(git + ["add", "-A"], check=True)
+
+        def blob(path):
+            return subprocess.run(
+                git + ["rev-parse", ":" + path], capture_output=True, text=True, check=True
+            ).stdout.strip()
+
+        first = self.materialize()
+        records = {x["path"]: x for x in first["source_identity"]["inputs"]}
+        self.assertEqual(
+            records["review/capture.png"],
+            {
+                "path": "review/capture.png",
+                "identity_mode": "git-blob",
+                "blob": blob("review/capture.png"),
+            },
+        )
+        self.assertEqual(records["review/notes.md"]["identity_mode"], "content")
+        self.assertEqual(records["deck.pdf"]["identity_mode"], "content")
+        outputs = [self.config["output"], self.config["map_output"]]
+        report = ri.capacity(self.root, outputs)
+        self.assertEqual(report["blob_identified_files"], 1)
+        self.assertEqual(report["blob_identified_bytes"], len(b"image one"))
+        hashed = sum(
+            (self.root / x["path"]).stat().st_size
+            for x in ri.scan(self.root, outputs)[0]
+            if x["identity_mode"] == "content"
+        )
+        self.assertEqual(report["metrics"]["hash_total_bytes"]["used"], hashed)
+
+        # A worktree change falls back to content hashing and invalidates the views.
+        (self.root / "review/capture.png").write_bytes(b"image two")
+        with self.assertRaisesRegex(ValueError, "Stale or altered"):
+            ri.verify(self.root, self.cfg)
+        changed = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
+        self.assertEqual(changed["review/capture.png"]["identity_mode"], "content")
+        # Staging the new bytes changes the blob identity.
+        subprocess.run(git + ["add", "review/capture.png"], check=True)
+        staged = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
+        self.assertEqual(staged["review/capture.png"]["blob"], blob("review/capture.png"))
+        self.assertNotEqual(
+            staged["review/capture.png"]["blob"], records["review/capture.png"]["blob"]
+        )
+        # An untracked binary keeps content hashing.
+        (self.root / "review/new.png").write_bytes(b"new")
+        untracked = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
+        self.assertEqual(untracked["review/new.png"]["identity_mode"], "content")
+
     def test_code_css_html_and_assets_are_all_indexed_and_hashed(self):
         for path in ["engine.js", "helper.cjs", "style.css", "block.html", "portrait.webp"]:
             self.write(path, "version one")

@@ -24,7 +24,7 @@ version changed. Site schema v2 is a separate local contract, not UA schema pari
 | Concern-based owners and artifact roles | Explicit query aliases plus per-path purpose, role and editing owner; history/drafts/derived files remain distinguishable. |
 | Instruction discovery | Root and directory-scoped AGENTS are routed for every file/directory. Archived AGENTS.before is evidence, not an instruction surface. |
 | Validation companions | Explicit commands/workflows for RI, site source and release tooling; suggestions never claim execution. |
-| Deterministic source identity | All source, code, asset and historical bytes are hashed; generated RI views are verified as outputs. Live PR/deployment state stays outside the projection. |
+| Deterministic source identity | All source, code, asset and historical bytes are hashed or, for unchanged tracked binary review evidence, identified by Git blob; generated RI views are verified as outputs. Live PR/deployment state stays outside the projection. |
 | Fail-visible fallback | Missing/stale/unknown paths, unsupported input and bounds fail; direct source reading remains available. |
 
 UA's semantic graph, normative metadata/research-register policy, impact
@@ -204,8 +204,12 @@ Local ignored build/cache packages are excluded; exclusions are explicit in the
 producer. Empty/untracked directories do not become repository artifacts.
 
 Every input's exact bytes are streamed into SHA-256, including JS/CSS/HTML,
-images, compressed logs and archived evidence. Bounds: 5000 files, 32 MB per
-hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
+images, compressed logs and archived evidence. Exception ([issue224](https://github.com/oborskyivitalii/oborskyivitalii/issues/224)):
+a tracked non-text file under `review/` whose worktree bytes equal the index is
+recorded with `git-blob` identity and its index blob ID, which Git already
+computed from those bytes; it does not count toward the hash total. A changed,
+untracked or text file, or any file without Git, is content-hashed. Bounds: 5000
+files, 32 MB per hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
 file / 50 MB total. These site-specific streaming bounds admit the existing large
 review bundles without loading/parsing them as policy or silently dropping them.
 Unsafe paths, symlinks, unsupported source tables or bounds fail visibly.

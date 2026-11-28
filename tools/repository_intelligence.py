@@ -48,6 +48,8 @@ DEFAULT_PAGE_LIMIT = 20
 MAX_PAGE_LIMIT = 100
 RESPONSE_ADVISORY_BYTES = 65_536
 HASH_HEADROOM_ADVISORY = 10_000_000
+# Tracked binary files under this prefix are identified by their Git blob ID.
+BLOB_PREFIX = "review/"
 SCRIPT = "tools/repository_intelligence.py"
 ROLES = {
     "guide",
@@ -195,12 +197,56 @@ def repository_files(root, outputs):
             yield relative, path
 
 
+def git_lines(root, args):
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, check=False, timeout=15
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if result.returncode != 0:
+        return None
+    return [x for x in result.stdout.decode("utf-8").split("\0") if x]
+
+
+def blob_identities(root):
+    """Index blob IDs for unchanged tracked binary review evidence (issue 224).
+
+    Git already identifies these committed bytes, so RI does not re-read them.
+    A file that differs from the index, an untracked or text file, or any file
+    when Git is unavailable keeps content hashing.
+    """
+    staged = git_lines(root, ["ls-files", "--stage", "-z", "--", BLOB_PREFIX])
+    changed = git_lines(root, ["diff", "--name-only", "-z", "--", BLOB_PREFIX])
+    if staged is None or changed is None:
+        return {}
+    blobs = {}
+    for item in staged:
+        metadata, relative = item.split("\t", 1)
+        mode, blob, stage = metadata.split()
+        if (
+            stage == "0"
+            and mode in {"100644", "100755"}
+            and PurePosixPath(relative).suffix.lower() not in TEXT_SUFFIXES
+        ):
+            blobs[relative] = blob
+    for relative in changed:
+        blobs.pop(relative, None)
+    return blobs
+
+
 def scan(root, outputs):
     """Hash every input, decode bounded navigation text, then admit tracked paths."""
     records, texts, size_total, hash_total = [], {}, 0, 0
+    blobs = blob_identities(root)
     for relative, path in repository_files(root, outputs):
         if len(records) >= MAX_FILES - len(outputs):
             raise ValueError("RI file bound exceeded; use direct repository reading")
+        if relative in blobs:
+            if not path.is_file():
+                raise ValueError(f"Unsupported input: {relative}")
+            records.append({"path": relative, "identity_mode": "git-blob", "blob": blobs[relative]})
+            continue
         size = path.stat().st_size
         hash_total += size
         if size > MAX_HASH_FILE_BYTES or hash_total > MAX_HASH_TOTAL_BYTES:
@@ -584,7 +630,7 @@ def build(root, config_path):
             "Lexical miss or untranslated query does not establish absence.",
         ],
         "source_identity": {
-            "algorithm": "sha256-path-content-v2",
+            "algorithm": "sha256-path-content-blob-v3",
             "digest": digest(canonical(records).encode()),
             "inputs": records,
         },
@@ -819,12 +865,16 @@ def capacity(root, outputs):
     are one byte/file for accessibility, not unbounded over-limit content loads.
     Unsafe/missing/unreadable inputs fail visibly rather than receiving a report.
     """
-    sizes = []
+    sizes, blob_files = [], []
+    blobs = blob_identities(root)
     for relative, path in repository_files(root, outputs):
         with path.open("rb") as stream:
             stream.read(1)
-        sizes.append({"path": relative, "bytes": path.stat().st_size})
-    check_tracked_inputs(root, {x["path"] for x in sizes} | set(outputs))
+        row = {"path": relative, "bytes": path.stat().st_size}
+        (blob_files if relative in blobs else sizes).append(row)
+    check_tracked_inputs(
+        root, {x["path"] for x in sizes} | {x["path"] for x in blob_files} | set(outputs)
+    )
     parsed = [x for x in sizes if PurePosixPath(x["path"]).suffix.lower() in TEXT_SUFFIXES]
 
     def largest(rows):
@@ -832,7 +882,7 @@ def capacity(root, outputs):
 
     hash_max, text_max = largest(sizes), largest(parsed)
     values = {
-        "files": (len(sizes) + len(outputs), MAX_FILES),
+        "files": (len(sizes) + len(blob_files) + len(outputs), MAX_FILES),
         "hash_total_bytes": (sum(x["bytes"] for x in sizes), MAX_HASH_TOTAL_BYTES),
         "hash_file_bytes": (hash_max["bytes"], MAX_HASH_FILE_BYTES),
         "text_total_bytes": (sum(x["bytes"] for x in parsed), MAX_TOTAL_BYTES),
@@ -857,6 +907,8 @@ def capacity(root, outputs):
         "within_hard_limits": not violations,
         "hard_limit_violations": violations,
         "hash_input_files": len(sizes),
+        "blob_identified_files": len(blob_files),
+        "blob_identified_bytes": sum(x["bytes"] for x in blob_files),
         "metrics": metrics,
         "largest_hash_input": hash_max,
         "largest_parsed_text": text_max,

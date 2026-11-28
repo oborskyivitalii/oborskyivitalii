@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "review": {
-    "issue": "https://github.com/oborskyivitalii/oborskyivitalii/issues/219",
+    "issue": "https://github.com/oborskyivitalii/oborskyivitalii/issues/224",
     "date": "2026-11-28",
-    "summary": "Map the development-environment layer while retaining all existing RI checks and workflow routes."
+    "summary": "Identify unchanged tracked binary review evidence by Git blob while retaining all existing RI checks and workflow routes."
   },
   "layers": [
     {
@@ -771,7 +771,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "52312e782eb7fe83b511a2b8f665110750463b8000c6cae33bbcf6abc4b02f10",
+    "digest": "53c2982dc333f0a1003dfec39f47e379c9fb7f779f4165c1a4573c4dc81b884e",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -787,7 +787,7 @@
       },
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
-        "sha256": "d8e8f47345b345c66e84a6521c8838028bc19cc57b0337aa9644a4d65d73b4f8"
+        "sha256": "63742413cd8586531e0df371f00519f74b21325d75a7fabfb39657eee91dab6f"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -1239,7 +1239,7 @@
       },
       {
         "path": "tests/test_repository_intelligence.py",
-        "sha256": "f35fc4dee4e370d9dbcdb6609a6999017ea06380027c147742803943bdf09856"
+        "sha256": "d19b0f9c3591d8d1ffcada8808018a697afb4e2cbee64d6bc7e06143e290a788"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -1295,7 +1295,7 @@
       },
       {
         "path": "tools/repository_intelligence.py",
-        "sha256": "eee7cbec7a7130f7bfa63ae1e1d5b7c33395c627ecdae6a1542b7e2b756daa78"
+        "sha256": "279d47192d298c824c7023cff4cb48034d40ad012c0b19507eebe7b30bafc613"
       },
       {
         "path": "tools/run_repository_tests.py",
