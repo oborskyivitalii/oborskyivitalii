@@ -1,0 +1,33 @@
+# Issue 217 — 2026-11-28 review: role declarations and model tiers (AC09)
+
+Owner: [#217](https://github.com/oborskyivitalii/oborskyivitalii/issues/217) scope decision of 28 November; [Draft PR #218](https://github.com/oborskyivitalii/oborskyivitalii/pull/218).
+Base `2bb85980` (main `2fee1a33` merged). Reviewed `266386e2`, corrections `edeae82b` and `36cdc027`; the next commit edits one guide row named in the final review.
+Reviewers: seven fresh nonauthor subagents without the author's conversation. The runner exposes no `fork_turns`, so isolation is claimed, not verified. Prompts: `README.md` `68796daa`, `requirements-acceptance.md` `3e6330fc`, `code-review.md` `2363340a`, `white-box-qa.md` `f3d5e777`. One reviewer wrote a probe outside the repository; no repository file changed.
+
+## Results
+
+| Role | Passes | First result | Final |
+| --- | --- | --- | --- |
+| Requirements & Acceptance | first, correction | changes required | fixed or mostly fixed |
+| Code | first, correction, final delta | changes required | held-verdict warning, tools and tests fixed |
+| White-box QA | first, correction | changes required | fixed; tools then rejected |
+| Exploratory / Interaction | not applicable | no UI or rendered output | — |
+
+| ID | Finding | Disposition |
+| --- | --- | --- |
+| F01 | No inputs/output in declarations | fixed, bound to stage contracts |
+| F02 | No author-visible diversity warning | fixed: `modelChecks` for every verdict and blueprint lines |
+| F03 | Critic always requested on the analyst's model | fixed: per-runner alternates, `conflict` |
+| F04 | Requested model outside the digest | fixed |
+| F05 | Extra skills, conditional skills, tools ignored | fixed or rejected |
+| F06 | Critic/editor without `diverse_from` | fixed by name rule |
+| F07 | Crash on unstaged role; mixed comparison | fixed |
+| F08 | Substitution unflagged; literal IDs in tests | fixed |
+| F09 | Alias and full ID differ as strings | documented limit |
+| F10 | Claude `deep` alternate is the standard-tier model | maintainer decision |
+| F11 | Stage tables stay in code as a check | maintainer interpretation |
+| F12 | Multi-skill packet shape untested | open |
+
+## Evidence and remaining gates
+
+On `36cdc027`: `node tools/dev/cli.cjs check` pass; orchestration, article-delivery and dev-environment suites 56/56; RI/CI, RI, acceptance and style tests pass; policy validates AC01–AC09. Native CI, NATIVE and MODELS (actual runner models per role, maintainer-confirmed map) remain. AC09 stays open. Diversity is warn-only.

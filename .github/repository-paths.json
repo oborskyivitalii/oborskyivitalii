@@ -8689,6 +8689,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-217/2026-11-28-model-tiers-review.md": {
+      "kind": "file",
+      "purpose": "Independent role results, findings and local evidence for declared editorial roles and model tiers (AC09).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-219": {
       "kind": "directory",
       "purpose": "Issue219 development-environment independent review and dispositions.",

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "e5b9d68e53e95aa7acc167f7a97ceb807001e800171df72a7c5f6fb174e5d164",
+    "digest": "07f3e3cbd63419bd67c31ac6cd3ed529fa596f7f408a5c44c07fa5949bfe82ae",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -371,12 +371,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "29a63e246e732278bb6057b94dac0860f8f3bbf7f0d3837a5f3f01506e11390e"
+        "sha256": "68c91981be504f3a135ecbd0695d3993770c480ddb4b343ccac30459d9aa3ac9"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "4acfdcde160238d7a7f00377c58985d037badab027418d0fa2345281f0cfcdfc"
+        "sha256": "264b74c844e87e08f71b24057c2694851c639320730183cc88cd025447f794de"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1515,7 +1515,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "46230c45207d873b2de18ee791d0c76b681ebdc3d838989f64b2df6376064fbf"
+        "sha256": "e6c8ee3b4efc1d7f348452aa6d8b89fad81176b43a11663285d0cc9082de7ff4"
       },
       {
         "path": "guides/README.md",
@@ -6216,6 +6216,11 @@
         "path": "review/issue-217/2026-11-27-editorial-review.md",
         "identity_mode": "content",
         "sha256": "ab1495a2d13a3ecd97d61b3c5f389b1e25f04a76ec69d69c28924634be7b039a"
+      },
+      {
+        "path": "review/issue-217/2026-11-28-model-tiers-review.md",
+        "identity_mode": "content",
+        "sha256": "3aa0424b48d4b507a117939bdeaf684707500074ac43950ae9041ad6ccadddef"
       },
       {
         "path": "review/issue-219/2026-11-28-environment-review.md",
@@ -30004,6 +30009,17 @@
         "AGENTS.md"
       ],
       "title": "Issue #217 — initial editorial decision component"
+    },
+    {
+      "path": "review/issue-217/2026-11-28-model-tiers-review.md",
+      "kind": "file",
+      "purpose": "Independent role results, findings and local evidence for declared editorial roles and model tiers (AC09).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 217 — 2026-11-28 review: role declarations and model tiers (AC09)"
     },
     {
       "path": "review/issue-219/2026-11-28-environment-review.md",

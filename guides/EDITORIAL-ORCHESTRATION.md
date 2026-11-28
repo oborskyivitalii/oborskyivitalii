@@ -79,7 +79,7 @@ that allowance expires; inspect the accepted task before replacing it.
 | `research` | Check the returned packet and use its exact `launch` arguments. They contain the source researcher prompt and `source-research` skill. |
 | `analysis` | Add the `research` receipt. Dispatch a fresh problem analyst with the selected packages. Its first return names scope, mechanism, affected parties, unknowns and alternative explanations with disconfirming observations. |
 | `critique` | Add the `analysis` receipt. Use the exact returned launch for a distinct fresh critic with `competing-hypotheses`. Its packet includes the analyst's proposed thesis, assigned primary sources and an opaque analysis identity. The analyst's mechanism, alternatives, rationale and prior returns stay in the parent. |
-| `brief` | Add the `critique` receipt. Retain the returned `candidate`, append its brief `event`, and present the complete exact blueprint for the returned review ID. For a held verdict, present the critique and limits for a return or stop. |
+| `brief` | Add the `critique` receipt. Retain the returned `candidate`, append its brief `event`, and present the complete exact blueprint for the returned review ID. For a held verdict, present the critique, limits and `modelChecks` for a return or stop; show `modelChecks` with a ready brief too. |
 | `handoff` | Use the current replay and retained `candidate`. On `ready-to-draft`, read the returned approved blueprint into the article's normal `blueprint.md` and submit that exact version to the ordinary Drafter. For any other status, keep drafting closed. |
 
 A receipt contains `packet` and `scope` from preparation, the tool-accepted `handle`, first-return
