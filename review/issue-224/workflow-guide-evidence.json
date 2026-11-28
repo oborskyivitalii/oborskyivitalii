@@ -1,6 +1,6 @@
 {
   "base_sha": "14b73ac095b411bdee281182f84e8cbe9399efa2",
-  "scope_sha256": "b40c710e9a1edd16534231ed61607207098389567f7645c00c47f110aa147251",
+  "scope_sha256": "abb0a7cb18c0ef8db018f96cca8ec2c18cd93f28e5e1aee189bc1e603dc104e0",
   "paths": [
     ".github/REPOSITORY-INTELLIGENCE.md",
     ".github/ri-ci-map.json",

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "93263874afe4cc24aa105536732167d1a69151b91d3f43db39bb05ae9ec178ca",
+    "digest": "2a746072949de24da3b0b90f2b57c9e9d7c25b8767cd013700a2566659523131",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -306,7 +306,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "d2b8dff9520aff467e9eb7d5feea7d99cc9b10b1e5e5e93b66aebd42ab157b3b"
+        "sha256": "3443f15e9619b2dd8410bac8be0a5d9deabb4055833fb1ff23345bf413984637"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6145,12 +6145,12 @@
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
         "identity_mode": "content",
-        "sha256": "e8493963001e0f20cb9c23313bf1c1a3d9801cbb44ba92a8f82e1aa1e1dbc85f"
+        "sha256": "68eeb4d8d042af6d8effd00ab0694c5ac31506f492f0a534d2184a884e6e4182"
       },
       {
         "path": "review/issue-224/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "a06e5ef865af44416b80625c09b9a645b52002eabc0dfc4eb83b31dd37dc2706"
+        "sha256": "bfc30c8097148b6ed05f93b1cc20f154dad5a4d894597e8c634f191cc1380d93"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -14615,7 +14615,7 @@
       {
         "path": "tests/test_repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "47bf9a835a28043f2aaf367b6fe786c2d3cf1d00423368842b2ac9808624be49"
+        "sha256": "42f1807836d30da3d7acafe4d5b3e7e8647dbe708008cc7ef286782242035d4d"
       },
       {
         "path": "tests/test_repository_test_selection.py",
@@ -15005,7 +15005,7 @@
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "df347480eb3f803d85b2e4c5c7b77068208eda07bd45d413cd470332ee7f93af"
+        "sha256": "ad6175df083a8010e95360559342789c061007ad8893976cf363161610104ab3"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
@@ -15610,7 +15610,7 @@
       {
         "path": "tools/repository_intelligence.py",
         "identity_mode": "content",
-        "sha256": "067baeb0ceb78e8be204816ce3a8a7927951d92804c888de468876049ac226e5"
+        "sha256": "135842cb5900c35fb593850dee920ce929800dcfeffca8b2b613e3823cc84aa4"
       },
       {
         "path": "tools/run_repository_tests.py",
@@ -15831,7 +15831,7 @@
   },
   "producer": {
     "path": "tools/repository_intelligence.py",
-    "sha256": "067baeb0ceb78e8be204816ce3a8a7927951d92804c888de468876049ac226e5",
+    "sha256": "135842cb5900c35fb593850dee920ce929800dcfeffca8b2b613e3823cc84aa4",
     "config_path": ".github/repository-intelligence-config.json",
     "config_sha256": "66adb348ba24a7f5fa4851ddba10f102e6f81cbff8824679e800204068db9468"
   },

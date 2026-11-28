@@ -261,6 +261,13 @@ def blob_identities(root):
         )
         if attrs is None or len(attrs) % 3:
             return None
+        # check-attr prints `unset`/`unspecified` both for absent attributes and
+        # for filter drivers with those names; such drivers make it ambiguous.
+        names = git_lines(root, ["config", "-z", "--name-only", "--list"])
+        if names is None or any(
+            name.startswith(("filter.unset.", "filter.unspecified.")) for name in names
+        ):
+            return None
         for index in range(0, len(attrs), 3):
             relative, _, value = attrs[index : index + 3]
             if relative not in binary and relative not in seen:

@@ -800,6 +800,12 @@ class NavigationSafetyTests(unittest.TestCase):
             self.assertEqual(plain["review/auto.bin"]["identity_mode"], "content")
             with self.assertRaisesRegex(ValueError, "Git unavailable"):
                 ri.verify(self.root, self.cfg)
+        # A filter driver named like check-attr's "unset" marker is ambiguous.
+        for driver in ["unset", "unspecified"]:
+            subprocess.run(git + ["config", f"filter.{driver}.clean", "cat"], check=True)
+            self.assertIsNone(ri.blob_identities(self.root))
+            subprocess.run(git + ["config", "--remove-section", f"filter.{driver}"], check=True)
+        self.assertIn("review/capture.png", ri.blob_identities(self.root))
         # A root below the repository top keeps content hashing.
         self.assertIsNone(ri.blob_identities(self.root / "review"))
         # Blob-identified files keep the per-file bound.

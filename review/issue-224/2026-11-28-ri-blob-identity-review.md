@@ -31,4 +31,5 @@ Keep RI within its 265 MB content-hash budget without raising bounds. AC01: unch
 | WB-F2 | Low | no test for binary `.json`, `blob_identified_bytes`, files count | AC01/02 | tests added |
 | RA-F1 | Low | AC01 said suffix-only, code uses Git binary test | AC01 | AC wording amended |
 | CR5-N1–N3 | Low/Info | b6fd0f36 recheck: no blockers; wording, untested path check, record fields | — | wording fixed; rest accepted |
+| CX-P2 | Low | Codex review of b6fd0f36: a filter driver named `unset`/`unspecified` reads as an absent attribute | AC01 | fixed: such a configured driver disables blob identity; test added |
 | WB-F3–F5 | Info | non-UTF-8 paths, `GIT_DIR` env, stat-cache limit | — | accepted, visible or documented |
