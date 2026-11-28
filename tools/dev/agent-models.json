@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "note": "Runner wiring for issue217 AC09: maps the vendor-neutral model_tier of agents/editorial roles to a model per runner. null keeps the runner's session model (recorded as inherited). Values are a proposal until the maintainer confirms which runners and plans are available.",
+  "runners": {
+    "claude": {
+      "deep": "claude-opus-5-5",
+      "standard": "claude-sonnet-5-5",
+      "fast": "claude-haiku-5-5"
+    },
+    "codex": {
+      "deep": null,
+      "standard": null,
+      "fast": null
+    },
+    "opencode": {
+      "deep": null,
+      "standard": null,
+      "fast": null
+    }
+  }
+}

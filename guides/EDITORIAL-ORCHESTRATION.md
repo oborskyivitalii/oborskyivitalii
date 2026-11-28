@@ -84,6 +84,9 @@ that allowance expires; inspect the accepted task before replacing it.
 
 A receipt contains `packet` and `scope` from preparation, the tool-accepted `handle`, first-return
 `resultHandle`, the recorded `forkTurns`, and the parsed first `result`.
+Add `model` with the runner-`accepted` and provider-`observed` model names
+when known; write `unknown` for a fact the runner does not expose. Without
+it, both facts are recorded as unknown. See [role declarations and model tiers](#role-declarations-and-model-tiers).
 Keep the raw tool arguments and first return before import. The adapter
 checks the packet, run scope (author and requested outputs), attempt, checkpoint, matching handles and literal source
 passages. The supported brief uses the analyst's outline and labels its
@@ -101,6 +104,36 @@ the new attempt. Selective reuse of unchanged results across a returned brief
 remains in AC06. The adapter does no file writes, provider launch, storage
 or author authentication. The parent owns those actions and observes zero
 draft dispatches for a stopped or unaccepted run.
+
+### Role declarations and model tiers
+
+Each prompt in `agents/editorial/` starts with a declaration that
+[editorial-roles.cjs](../tools/orchestration/editorial-roles.cjs) validates.
+The research entry reads it, so a role's skills and model change in its
+own file rather than in code.
+
+| Field | Meaning |
+| --- | --- |
+| `name`, `purpose` | Role identity; `name` equals the file name. |
+| `skills` | Required skills from `.agents/skills/`, in order. |
+| `conditional_skills` | `trigger:skill` entries in priority order; at most one is selected per run from the request's flags. |
+| `tools` | `none` (supplied packet only) or `web-read`. |
+| `model_tier` | `deep`, `standard` or `fast`, chosen by the task's difficulty and cost. |
+| `diverse_from` | A role whose model this role should not share, or `none`. |
+
+[agent-models.json](../tools/dev/agent-models.json) maps each tier to a model
+for each runner. Give `runner` in the research request to receive
+`model.requested` with each prepared launch. Apply it with the runner's own
+model setting when the runner supports one and record what it accepted. A
+null mapping or an omitted runner keeps the session's model and is recorded as
+`inherited`. Provider model names stay in this runner-wiring file; prompts and
+skills stay vendor-neutral.
+
+Every imported result retains `runtime` with the requested, accepted and
+observed model. The critic also retains `diversity`: `met` is false when its
+model matches the model of its `diverse_from` role, and `unknown` when either
+side is unknown or inherited. A false or unknown result is a limit to show
+with the brief. It does not stop the run.
 
 ### Existing producers
 

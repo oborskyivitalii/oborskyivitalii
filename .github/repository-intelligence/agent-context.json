@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "d50486083078322d8da6bae43ae7edfe5ed07e6dd52ef869d0ffe60a330777c5",
+    "digest": "81bd1e17ad58c5cbf9274678685cb3772e8223c7d9744c2a141be5461c40c046",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -237,7 +237,7 @@
       {
         "path": ".github/acceptance/issue-217.json",
         "identity_mode": "content",
-        "sha256": "bbb97686b691792b06f1fb7763f61c72cc5a41318f452084a2715907aa8b48b8"
+        "sha256": "f149f58721bb40e4290589a8ecbdcf4e6d1fb00d84e82da619616f4c2852fa72"
       },
       {
         "path": ".github/acceptance/issue-219.json",
@@ -371,12 +371,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "a92382d01984ec250fa2ef4ffc3f10fd361ed3cf6243105e18cde9221a005334"
+        "sha256": "29a63e246e732278bb6057b94dac0860f8f3bbf7f0d3837a5f3f01506e11390e"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "956003205d1c333851803c53c2ff1b8737c843e40515eaa195c992d656410a58"
+        "sha256": "4acfdcde160238d7a7f00377c58985d037badab027418d0fa2345281f0cfcdfc"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -555,17 +555,17 @@
       {
         "path": "agents/editorial/hypothesis-critic.md",
         "identity_mode": "content",
-        "sha256": "20f79ac3eadd3b981919e8cd205c4e95d7be88df7cfaa3a2174c0d3b302002c7"
+        "sha256": "ba1b41c506f9472cd1793b2f73cc8452a483ba90612f398c6138a2b301420a00"
       },
       {
         "path": "agents/editorial/problem-analyst.md",
         "identity_mode": "content",
-        "sha256": "1eb49b30492bef41927f7a47579325c4f75e334ea39164650c5256a21ca5c9a3"
+        "sha256": "7bac88bdefa02086109ecbd7e91aa20940ead211adcf1bfe070e108bc3910098"
       },
       {
         "path": "agents/editorial/source-researcher.md",
         "identity_mode": "content",
-        "sha256": "fa073fc1ac0750bcce489354b69896c61859ec3714f399929aebbc43bd23ad92"
+        "sha256": "ea4210ec6f120d79dc137981d42e63fcc0ff111386b84c7dd1a718fd62862815"
       },
       {
         "path": "agents/reviewers/README.md",
@@ -1515,7 +1515,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "dcb24bb29d6a753196320c7a65527813d0b105b3008cbd72ff6f20b6fe6e3acf"
+        "sha256": "8db181ac5eafd3c7134b8d068e1ca5288958488a455b4453a2ab73e29c79a4e7"
       },
       {
         "path": "guides/README.md",
@@ -14345,7 +14345,7 @@
       {
         "path": "tests/orchestration.test.cjs",
         "identity_mode": "content",
-        "sha256": "2d1df6a2b1ae80344a1dcbca53782b023800122307452eaf010b62f6331277d2"
+        "sha256": "fcfc4296011adc15e428a9cbacfeccf2fdaf3bac82429a7bf5222841e32df77f"
       },
       {
         "path": "tests/pages-delivery.test.cjs",
@@ -14833,6 +14833,11 @@
         "sha256": "e237d23acc21844768a3bf334066bfc8efe410d123b8cbc98aae3aff3a5abc65"
       },
       {
+        "path": "tools/dev/agent-models.json",
+        "identity_mode": "content",
+        "sha256": "52721679019b89cfecdbad4f611ce9218aa7344226f7479d5b6ad72bf35eaa8c"
+      },
+      {
         "path": "tools/dev/agents/package-lock.json",
         "identity_mode": "content",
         "sha256": "bc41ae2e7e22d3d8616e2fccb18cde808087072af8f96c4d6e44f5c7fcaa11cc"
@@ -14875,7 +14880,12 @@
       {
         "path": "tools/orchestration/editorial-research.cjs",
         "identity_mode": "content",
-        "sha256": "55cdf1aa552e3f37f17c6aa37e8e547d1d918aa465d827f02978e98306170cf1"
+        "sha256": "d1116853c30d0179e0482b9ca710af2727f2a298da6fb378805a2f035fbaa3b6"
+      },
+      {
+        "path": "tools/orchestration/editorial-roles.cjs",
+        "identity_mode": "content",
+        "sha256": "37e219eebd105d39cd195d0145b13621b73e06fa4e7a0302875add376bf38c9d"
       },
       {
         "path": "tools/orchestration/reducer.cjs",
@@ -48949,6 +48959,17 @@
       "title": "compact_site_recordings.cjs"
     },
     {
+      "path": "tools/dev/agent-models.json",
+      "kind": "file",
+      "purpose": "Runner wiring that maps vendor-neutral editorial model tiers to a model per runner; null keeps the session model.",
+      "role": "configuration",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "agent-models.json"
+    },
+    {
       "path": "tools/dev/agents/package-lock.json",
       "kind": "file",
       "purpose": "Pinned agent-runner dependency lock: package-lock.json.",
@@ -49046,6 +49067,17 @@
         "AGENTS.md"
       ],
       "title": "editorial-research.cjs"
+    },
+    {
+      "path": "tools/orchestration/editorial-roles.cjs",
+      "kind": "file",
+      "purpose": "Parse and validate editorial role declarations, resolve their model tier per runner and compare receipt models under diversity rules.",
+      "role": "source",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "editorial-roles.cjs"
     },
     {
       "path": "tools/orchestration/reducer.cjs",

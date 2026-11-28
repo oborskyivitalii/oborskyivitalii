@@ -1,3 +1,13 @@
+---
+name: problem-analyst
+purpose: Builds the bounded problem model, candidate thesis and testable alternatives from accepted research.
+skills: [problem-space-model]
+conditional_skills: [uncertainApproach:cynefin, bottleneck:constraint-first, feedback:systems-thinking]
+tools: none
+model_tier: deep
+diverse_from: none
+---
+
 # Article problem analyst
 
 Use the supplied research and assigned skills. Return only JSON with `thesis`,

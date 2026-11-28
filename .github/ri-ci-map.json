@@ -553,6 +553,8 @@
         "guides/EDITORIAL-ORCHESTRATION.md",
         "tools/orchestration/editorial-article.cjs",
         "tools/orchestration/editorial-research.cjs",
+        "tools/orchestration/editorial-roles.cjs",
+        "tools/dev/agent-models.json",
         "tools/orchestration/editorial-renditions.cjs",
         "tests/orchestration.test.cjs",
         "tests/article-delivery.test.cjs",
@@ -798,7 +800,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "b69373eb22db5b335ff49af1bfe01b764f9f638acef1792c1beea5b59714bcd8",
+    "digest": "56cbdf5629116bd7e1fff72e1d40e972fdf35923a7e20ead7d8a2dec6f02e550",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -906,7 +908,7 @@
       },
       {
         "path": ".github/acceptance/issue-217.json",
-        "sha256": "bbb97686b691792b06f1fb7763f61c72cc5a41318f452084a2715907aa8b48b8"
+        "sha256": "f149f58721bb40e4290589a8ecbdcf4e6d1fb00d84e82da619616f4c2852fa72"
       },
       {
         "path": ".github/acceptance/issue-219.json",
@@ -1002,7 +1004,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "a92382d01984ec250fa2ef4ffc3f10fd361ed3cf6243105e18cde9221a005334"
+        "sha256": "29a63e246e732278bb6057b94dac0860f8f3bbf7f0d3837a5f3f01506e11390e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

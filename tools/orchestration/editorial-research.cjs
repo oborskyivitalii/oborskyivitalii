@@ -4,17 +4,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { evaluate } = require('./editorial-article.cjs');
+const { loadRoles, requestedModel, runtimeModel, diversity } = require('./editorial-roles.cjs');
 
-const assignments = {
-  research: ['source-researcher', 'source-research'],
-  analysis: ['problem-analyst', 'problem-space-model'],
-  critique: ['hypothesis-critic', 'competing-hypotheses'],
+// Each stage runs one declared role; its skills and model tier come from the
+// role's frontmatter in agents/editorial/.
+const stages = {
+  research: 'source-researcher',
+  analysis: 'problem-analyst',
+  critique: 'hypothesis-critic',
 };
-const lensPriority = [
-  ['uncertainApproach', 'cynefin'],
-  ['bottleneck', 'constraint-first'],
-  ['feedback', 'systems-thinking'],
-];
 const root = path.resolve(__dirname, '../..');
 const maxBlueprintBytes = 512_000;
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -48,7 +46,7 @@ function list(value, label, min, max) {
   return value;
 }
 
-function articleRequest(input) {
+function articleRequest(input, lensPriority) {
   const { analysisNeeds = {}, ...article } = input ?? {};
   const needs = Object.keys(analysisNeeds ?? {});
   if (
@@ -57,13 +55,14 @@ function articleRequest(input) {
     Array.isArray(analysisNeeds) ||
     !needs.every(
       (need) =>
-        lensPriority.some(([key]) => key === need) && typeof analysisNeeds[need] === 'boolean'
+        lensPriority.some(({ need: key }) => key === need) &&
+        typeof analysisNeeds[need] === 'boolean'
     )
   ) {
     throw Error('Invalid analysis needs');
   }
   const selected = lensPriority.find(
-    ([need]) => Object.hasOwn(analysisNeeds, need) && analysisNeeds[need]
+    ({ need }) => Object.hasOwn(analysisNeeds, need) && analysisNeeds[need]
   );
   const { issue, title, audience, purpose, language, question, sources, reviewSources } = object(
     article,
@@ -100,8 +99,8 @@ function articleRequest(input) {
     sources: initial,
     reviewSources: independent,
     selection: {
-      skill: selected?.[1] ?? null,
-      reason: selected?.[0] ?? 'no optional analysis need',
+      skill: selected?.skill ?? null,
+      reason: selected?.need ?? 'no optional analysis need',
     },
   };
 }
@@ -111,7 +110,7 @@ function instruction(file) {
   return { file, sha256: sha256(body), body };
 }
 
-function prepare(role, article, replay, { previous, attempt }, upstream) {
+function prepare(role, article, replay, { previous, attempt, roles, runner }, upstream) {
   const current = evaluate(JSON.stringify(replay));
   if (current.stopped || (current.brief?.review ?? null) !== previous) {
     throw Error('Stale or stopped research checkpoint');
@@ -119,9 +118,9 @@ function prepare(role, article, replay, { previous, attempt }, upstream) {
   if (typeof attempt !== 'string' || !/^[a-f0-9]{64}$/.test(attempt)) {
     throw Error('Invalid research attempt');
   }
-  const [promptName, skillName] = assignments[role];
-  const prompt = instruction(`agents/editorial/${promptName}.md`);
-  const skill = instruction(`.agents/skills/${skillName}/SKILL.md`);
+  const declared = roles[stages[role]];
+  const prompt = instruction(declared.file);
+  const skill = instruction(`.agents/skills/${declared.skills[0]}/SKILL.md`);
   const { sources, reviewSources, selection, ...brief } = article;
   const inputs = role === 'critique' ? [...sources, ...reviewSources] : sources;
   let instructions = { skill };
@@ -159,6 +158,7 @@ function prepare(role, article, replay, { previous, attempt }, upstream) {
     packet: digest,
     scope: replayScope(replay),
     ...(role === 'analysis' ? { selection } : {}),
+    model: requestedModel(declared, runner),
     launch: {
       task_name: `${role}_${digest.slice(0, 12)}`,
       fork_turns: 'none',
@@ -211,10 +211,23 @@ function problemModel(model, lens, selection) {
 }
 
 function importResult(receipt, prepared, sources, role) {
+  const reported = receipt && typeof receipt === 'object' && Object.hasOwn(receipt, 'model');
   const { packet, scope, handle, resultHandle, forkTurns, result } = object(
     receipt,
-    ['packet', 'scope', 'handle', 'resultHandle', 'forkTurns', 'result'],
+    [
+      'packet',
+      'scope',
+      'handle',
+      'resultHandle',
+      'forkTurns',
+      'result',
+      ...(reported ? ['model'] : []),
+    ],
     'worker receipt'
+  );
+  const runtime = runtimeModel(
+    reported ? receipt.model : undefined,
+    prepared.model.requested ?? 'inherited'
   );
   if (
     packet !== prepared.packet ||
@@ -262,6 +275,7 @@ function importResult(receipt, prepared, sources, role) {
   return {
     packet,
     handle,
+    runtime,
     thesis,
     outline: sections.map((s) => text(s, 'outline section')),
     evidence: excerpts,
@@ -271,7 +285,16 @@ function importResult(receipt, prepared, sources, role) {
   };
 }
 
-function prepareBrief(article, replay, checkpoint, research, analysis, critique, criticPacket) {
+function prepareBrief(
+  article,
+  replay,
+  checkpoint,
+  research,
+  analysis,
+  critique,
+  criticPacket,
+  rule
+) {
   const critic = importResult(
     critique,
     criticPacket,
@@ -281,6 +304,8 @@ function prepareBrief(article, replay, checkpoint, research, analysis, critique,
   if ([research.handle, analysis.handle].includes(critic.handle)) {
     throw Error('Critique requires a distinct task handle');
   }
+  const imported = { 'source-researcher': research, 'problem-analyst': analysis };
+  critic.diversity = diversity(rule, critic.runtime, imported[rule]?.runtime);
   if (
     (critic.verdict === 'supports' && critic.thesis !== analysis.thesis) ||
     (critic.verdict === 'narrows' && critic.thesis.trim() === analysis.thesis.trim())
@@ -453,17 +478,19 @@ function handoff(replay, candidate) {
 function run(input) {
   const { action, replay, candidate } = input;
   if (action === 'handoff') return handoff(replay, candidate);
-  const article = articleRequest(input.article);
+  const roles = loadRoles();
+  const article = articleRequest(input.article, roles[stages.analysis].conditional);
   const checkpoint = { previous: input.previous, attempt: input.attempt };
-  const researcherPacket = prepare('research', article, replay, checkpoint);
+  const context = { ...checkpoint, roles, runner: input.runner };
+  const researcherPacket = prepare('research', article, replay, context);
   if (action === 'research') return researcherPacket;
   const research = importResult(input.research, researcherPacket, article.sources, 'research');
-  const analysisPacket = prepare('analysis', article, replay, checkpoint, research);
+  const analysisPacket = prepare('analysis', article, replay, context, research);
   if (action === 'analysis') return analysisPacket;
   if (!input.analysis) throw Error('Problem analysis receipt is required');
   const analysis = importResult(input.analysis, analysisPacket, article.sources, 'analysis');
   if (analysis.handle === research.handle) throw Error('Analysis requires a distinct task handle');
-  const criticPacket = prepare('critique', article, replay, checkpoint, analysis);
+  const criticPacket = prepare('critique', article, replay, context, analysis);
   if (action === 'critique') return criticPacket;
   if (action !== 'brief') throw Error('Expected research, analysis, critique, brief or handoff');
   return prepareBrief(
@@ -473,7 +500,8 @@ function run(input) {
     research,
     analysis,
     input.critique,
-    criticPacket
+    criticPacket,
+    roles[stages.critique].diverseFrom
   );
 }
 

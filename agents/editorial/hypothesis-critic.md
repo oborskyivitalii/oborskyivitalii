@@ -1,3 +1,13 @@
+---
+name: hypothesis-critic
+purpose: Independently tests the proposed thesis against primary sources and returns a disposition.
+skills: [competing-hypotheses]
+conditional_skills: []
+tools: none
+model_tier: deep
+diverse_from: problem-analyst
+---
+
 # Independent article hypothesis critic
 
 Use competing-hypotheses on the supplied article question, proposed thesis and

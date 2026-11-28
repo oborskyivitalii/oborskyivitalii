@@ -4,6 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const { run: runResearch } = require('../tools/orchestration/editorial-research.cjs');
+const {
+  loadRoles,
+  loadModels,
+  requestedModel,
+  tiers,
+} = require('../tools/orchestration/editorial-roles.cjs');
 const { reduce } = require('../tools/orchestration/reducer.cjs');
 const startFixture = require('./fixtures/orchestration-start.json');
 const acceptFixture = require('./fixtures/orchestration-accept-only.json');
@@ -929,4 +935,151 @@ test('article research uses separate skill packets and hands only the approved b
   };
   assert.ok(Buffer.byteLength(large.candidate.blueprint) > 100_000);
   assert.equal(dispatch(largeAccepted, large.candidate).blueprint, large.candidate.blueprint);
+});
+
+test('editorial roles declare skills, tools and model tiers that the research entry applies', () => {
+  const roles = loadRoles();
+  assert.deepEqual(Object.keys(roles), [
+    'hypothesis-critic',
+    'problem-analyst',
+    'source-researcher',
+  ]);
+  for (const role of Object.values(roles)) assert.ok(tiers.includes(role.tier));
+  assert.equal(roles['hypothesis-critic'].diverseFrom, 'problem-analyst');
+  assert.deepEqual(
+    roles['problem-analyst'].conditional.map(({ skill }) => skill),
+    ['cynefin', 'constraint-first', 'systems-thinking']
+  );
+
+  const head = (fields) => `---\n${fields.join('\n')}\n---\n\n# Role\n`;
+  const valid = [
+    'name: writer',
+    'purpose: Writes.',
+    'skills: [source-research]',
+    'conditional_skills: []',
+    'tools: none',
+    'model_tier: standard',
+    'diverse_from: none',
+  ];
+  const fake = (body) => ({
+    list: () => ['writer.md', 'README.md'],
+    read: (file) => {
+      if (file === 'agents/editorial/writer.md') return body;
+      if (file === '.agents/skills/source-research/SKILL.md') return '# Skill\n';
+      throw Error('missing');
+    },
+  });
+  assert.equal(loadRoles(fake(head(valid))).writer.tier, 'standard');
+  const broken = (index, line) => head(valid.map((entry, i) => (i === index ? line : entry)));
+  for (const [body, message] of [
+    [broken(2, 'skills: [unknown-skill]'), /Unknown skill unknown-skill/],
+    [broken(2, 'skills: []'), /declares no skill/],
+    [broken(5, 'model_tier: huge'), /Unknown model tier/],
+    [broken(4, 'tools: shell'), /Unknown tool class/],
+    [broken(6, 'diverse_from: writer'), /model diversity rule/],
+    [broken(6, 'diverse_from: editor'), /model diversity rule/],
+    [broken(3, 'conditional_skills: [feedback]'), /conditional skill/],
+    [broken(3, 'conditional_skills: [a:source-research]'), /Duplicate skill/],
+    [broken(0, 'name: other'), /Role name/],
+    [head(valid.slice(1)), /must have exactly/],
+    ['# No declaration\n', /Missing role declaration/],
+  ]) {
+    assert.throws(() => loadRoles(fake(body)), message);
+  }
+
+  const runners = loadModels();
+  assert.equal(
+    requestedModel(roles['problem-analyst'], 'claude', runners).requested,
+    'claude-opus-5-5'
+  );
+  assert.equal(requestedModel(roles['problem-analyst'], 'codex', runners).requested, null);
+  assert.equal(requestedModel(roles['problem-analyst'], undefined, runners).runner, null);
+  assert.throws(
+    () => requestedModel(roles['problem-analyst'], 'other', runners),
+    /Unknown agent runner/
+  );
+  const models = (value) => () => loadModels(() => JSON.stringify(value));
+  assert.throws(
+    models({ schema_version: 1, note: '', runners: { x: { deep: null } } }),
+    /model map/
+  );
+  assert.throws(models({ schema_version: 2, note: '', runners: {} }), /Invalid/);
+
+  const replay = { run: 'c'.repeat(64), author: 'editor', outputs: ['html'], events: [] };
+  const request = {
+    replay,
+    previous: null,
+    attempt: 'd'.repeat(64),
+    runner: 'claude',
+    article: {
+      issue: 217,
+      title: 'Model tiers',
+      audience: 'Authors',
+      purpose: 'Check model selection',
+      language: 'English',
+      question: 'Does listing suffice?',
+      sources: [{ id: 'setup', url: 'https://example.org/setup', body: 'An allowlist selects.' }],
+      reviewSources: [],
+    },
+  };
+  const call = (action, fields = {}) => runResearch({ ...request, action, ...fields });
+  const receipt = ({ packet, scope }, handle, result, model) => ({
+    packet,
+    scope,
+    handle,
+    resultHandle: handle,
+    forkTurns: 'none',
+    result,
+    ...(model ? { model } : {}),
+  });
+  const base = {
+    thesis: 'An allowlist selects.',
+    outline: ['Explain the allowlist.'],
+    evidence: [{ source: 'setup', quote: 'An allowlist selects.' }],
+    limits: [],
+  };
+  const researcher = call('research');
+  assert.deepEqual(researcher.model, {
+    tier: 'deep',
+    runner: 'claude',
+    requested: 'claude-opus-5-5',
+  });
+  assert.equal(
+    runResearch({ ...request, runner: undefined, action: 'research' }).model.requested,
+    null
+  );
+  const research = receipt(researcher, '/root/r', base);
+  const analyst = call('analysis', { research });
+  const problem = {
+    ...base,
+    model: {
+      scope: 'Materials',
+      affected: ['Authors'],
+      mechanism: 'Listing selects.',
+      unknowns: [],
+      alternatives: [
+        { explanation: 'List alone', disconfirmingObservation: 'A listed file is hidden.' },
+        { explanation: 'Review gates it', disconfirmingObservation: 'Unreviewed file shown.' },
+      ],
+    },
+    lens: null,
+  };
+  const same = { accepted: 'claude-opus-5-5', observed: 'claude-opus-5-5' };
+  const analysis = receipt(analyst, '/root/a', problem, same);
+  const critic = call('critique', { research, analysis });
+  const verdict = { ...base, outline: [], verdict: 'supports', reason: 'The source states it.' };
+  const brief = (model) =>
+    call('brief', { research, analysis, critique: receipt(critic, '/root/c', verdict, model) })
+      .candidate;
+  const matched = brief(same);
+  assert.deepEqual(matched.critic.runtime, { requested: 'claude-opus-5-5', ...same });
+  assert.deepEqual(matched.critic.diversity, { from: 'problem-analyst', met: false });
+  assert.equal(brief({ accepted: 'other-model', observed: 'unknown' }).critic.diversity.met, true);
+  assert.equal(brief(undefined).critic.diversity.met, 'unknown');
+  assert.deepEqual(brief(undefined).research.runtime, {
+    requested: 'claude-opus-5-5',
+    accepted: 'unknown',
+    observed: 'unknown',
+  });
+  assert.throws(() => brief({ accepted: 'x' }), /model receipt/);
 });

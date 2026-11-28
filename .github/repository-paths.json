@@ -20365,6 +20365,12 @@
       "role": "source",
       "owner": "guides/DEV-ENVIRONMENT.md"
     },
+    "tools/dev/agent-models.json": {
+      "kind": "file",
+      "purpose": "Runner wiring that maps vendor-neutral editorial model tiers to a model per runner; null keeps the session model.",
+      "role": "configuration",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md"
+    },
     "tools/dev/agents": {
       "kind": "directory",
       "purpose": "Locked optional agent-runner packages (OpenCode, Codex CLI) for the development container.",
@@ -20428,6 +20434,12 @@
     "tools/orchestration/editorial-research.cjs": {
       "kind": "file",
       "purpose": "Prepare scoped native research and critic packets and gate the existing blueprint handoff on author acceptance.",
+      "role": "source",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md"
+    },
+    "tools/orchestration/editorial-roles.cjs": {
+      "kind": "file",
+      "purpose": "Parse and validate editorial role declarations, resolve their model tier per runner and compare receipt models under diversity rules.",
       "role": "source",
       "owner": "guides/EDITORIAL-ORCHESTRATION.md"
     },

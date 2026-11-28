@@ -59,6 +59,13 @@
       "automated_scope": "Local Basic and the bounded style guard cover their registered source scopes. The protected source selector includes the focused replay suite. Independent reviews and pilot measurements remain gates.",
       "checks": ["BASIC", "STYLE"],
       "gates": ["REVIEW", "AUTHOR", "SOURCE", "PILOT"]
+    },
+    {
+      "id": "AC09",
+      "intent": "Declared roles and model selection",
+      "automated_scope": "Local Basic checks the site baseline. The orchestration source suite validates every role declaration, its skills, tool class, tier and diversity rule, the runner model map, requested models in prepared launches and requested/accepted/observed receipts with the diversity result. Actual runner model selection requires native evidence.",
+      "checks": ["BASIC"],
+      "gates": ["SOURCE", "NATIVE", "MODELS"]
     }
   ],
   "checks": {
@@ -114,6 +121,10 @@
     "PILOT": {
       "kind": "human",
       "description": "Map applicable style rules, source owners, guard selectors, unautomated review and stable AC IDs to the existing CI profiles and owning acceptance record. Retain the four independent technical judgments for the affected acceptance scope. Tie the author evaluation to actual pilot outputs. Record active author review and edit time, rewrites, claim corrections after R2, repeated work and observed costs."
+    },
+    "MODELS": {
+      "kind": "human",
+      "description": "Record a real article run that requests each declared role's tier on an actual runner, with requested, accepted and provider-observed models per role, the critic diversity result, and the maintainer's confirmation of the runner model map."
     }
   }
 }

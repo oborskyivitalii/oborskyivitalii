@@ -1,3 +1,13 @@
+---
+name: source-researcher
+purpose: Proposes an article argument, outline and exact evidence from the assigned primary sources.
+skills: [source-research]
+conditional_skills: []
+tools: none
+model_tier: deep
+diverse_from: none
+---
+
 # Article source researcher
 
 Use source-research on the supplied article question and research sources.
