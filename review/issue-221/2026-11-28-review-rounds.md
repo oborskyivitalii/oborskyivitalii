@@ -29,7 +29,7 @@ repository sits about 20 KB under the Repository Intelligence total hash bound
 | Round | Main findings | Disposition |
 | --- | --- | --- |
 | 1 (`6b1fd63f`) | Oracle list not closed (W01/F01/E01); edition inputs (E02); Python suite skipped for equal output (C02); no owner-merge trust check (C01/W02/F02); digests missing from waived records (C03/E05/F08); issuer on cancelled runs (C04); stale workflow heads (C05); newer controller attempts skipped (C06); timeouts not reported (C07/W06/E04); unreadable failures (E03); equal reports with failed sides (W05); no admission after staging (W03); test gaps W04/W07; policy overclaims F04/F13; missing guide record F11 | Fixed in `ea724283` except F11 (below) |
-| 2 (`ea724283`) | `targets()` used `full_name`, absent from real payloads (W2-01, blocker); full route still needed a PR-body edit (C2-01); auto-squash/rebase not refused (C2-02); technical route kept on different output (W2-02/E2-01); edition files unprotected (W2-03); inner timeout without summary (C2-06/E2-02); per-PR concurrency (C2-04); guides stale (F2-09); AC01 obligations unmapped (F2-02); residual risk not a gate (F2-03); guide record missing (F2-01) | Fixed in `e7c0b243`; F2-01 is closed by the committed `workflow-guide-evidence.json` (added after round 4); F2-06 is carried by the RULESET gate |
+| 2 (`ea724283`) | `targets()` used `full_name`, absent from real payloads (W2-01, blocker); full route still needed a PR-body edit (C2-01); auto-squash/rebase not refused (C2-02); technical route kept on different output (W2-02/E2-01); edition files unprotected (W2-03); inner timeout without summary (C2-06/E2-02); per-PR concurrency (C2-04); guides stale (F2-09); AC01 obligations unmapped (F2-02); residual risk not a gate (F2-03); guide record missing (F2-01) | Fixed in `e7c0b243`; F2-01 stays open until the guide record is written after round 5; F2-06 is carried by the RULESET gate |
 
 ## Dispositions of round 3 findings
 
@@ -54,7 +54,7 @@ repository sits about 20 KB under the Repository Intelligence total hash bound
 | W3-07 single substring static checks | Fixed: all three site-checks conditions, both issuer comparison inputs, the dispatch fallback and the owner trigger filter are asserted. |
 | W3-09 repository match halves | Url-only was tested in round 3; the id-only case was added after round 4 (W4-08). |
 | F3-01 violation status not carried | Fixed: new VIOLATION gate on AC03. |
-| F3-02 PR body, issue anchor and review records stale | Not fixed in round 3 (F4-02, F4-03); fixed after round 4 with this record, the pinned reports, the PR body and the issue anchor. |
+| F3-02 PR body, issue anchor and review records stale | Not fixed in round 3 (F4-02, F4-03); this record and the pinned reports fix the record part after round 4; the PR body and issue anchor follow round 5. |
 | F3-03 SITE-STAGING activation section | Fixed. |
 | F3-05 TRUST wording | Fixed: the owner must accept the risk, or name another control, in their own words in the project thread before the first merge; CONTRIBUTING and REPOSITORY-WORKFLOW say so. |
 | F3-06 strict could be turned off too early | Fixed: RULESET gate requires the AC04 restage and merge-base guide binding first. |
@@ -84,8 +84,8 @@ repository sits about 20 KB under the Repository Intelligence total hash bound
 | W4-10 `failed` CLI argument validation | Open (Nit). |
 | E4-05 output summary defers to admission | Accepted: the admission summary carries the decision. |
 | E4-07 / F4-13 SITE-STAGING activation step and caveats | Fixed. |
-| F4-01 guide record | Fixed: `workflow-guide-evidence.json` committed with the scope at the final head. |
-| F4-02 PR body and issue | Fixed after this round. |
+| F4-01 guide record | Open: written only after a fresh Code Reviewer has judged the guides at the final head (round 5), with that verdict as its reviewer execution. |
+| F4-02 PR body and issue | Open: updated after round 5. |
 | F4-05 VIOLATION wording | Fixed: "PR and issue". |
 | F4-06 AC05 decision | Recorded: AC05 intent, scope, ENV-PROTECTION and FIRST-RELEASE gates; AGENTS says agents never review deployments. The production-environment/recovery conflict is an open AC05 question. |
 | F4-07 RI hash bound | Reported to the owner as a separate problem. |
