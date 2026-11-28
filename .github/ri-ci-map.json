@@ -774,7 +774,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "1061e8065e7b854fade3c415980f3e55774a07a2738b8c6e139d963f8c274186",
+    "digest": "6ec43c0a344bc2a64e5fee4db8d5fa2e3842d8e09c1c454f3ed95efd764d2294",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -886,7 +886,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "378106a2adef305a9422fd01a2214c6f0a6545905dad2575a8b280bc3190d6bb"
+        "sha256": "6a3db4b3b544a46604043979cc04877065e0c10f508980057bfa1a1da5cff63f"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -986,7 +986,7 @@
       },
       {
         "path": ".github/workflows/change-admission.yml",
-        "sha256": "d0b1cb1d4eac3392b3232862dae15eeb33475750f622c75f0144fd3f625f4fb4"
+        "sha256": "7ccb6c9b0fb0ce5c18342f2aaa5fda69a2c0a1151fe4f10bc6f5ffecbe26b435"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -1026,7 +1026,7 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "79b271f62d4d936118fe8da1c144ae8646fb857ccc418ce2ea0246b92ef8d5b7"
+        "sha256": "fca500009f5cdc2b12a0d34947a0e0b6079fb5cda3d21779d24d390ba29cf738"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
@@ -1066,7 +1066,7 @@
       },
       {
         "path": ".github/workflows/site-staging-merge.yml",
-        "sha256": "de797e962627b1a74a779e8aec3840312129da598b1d8735484d116e78e71b91"
+        "sha256": "a1255000d7428744b2b27e98e260c347cb3d40a6932723d2e7a26ce37ac08d61"
       },
       {
         "path": ".github/workflows/site-staging.yml",
@@ -1078,11 +1078,11 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "1f94a459b1beb4701bc3d366b4048bbcde5dcaaa931a4deb109658050a3868ef"
+        "sha256": "cc84e9bb2028638f5ef0d4907817870986aca70e2fd88386afc7be17797a98ae"
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "ec10d92c6f861e9c6de32b79eaf428fb6d4ce3b5091d000bc680bfc5ca29d30f"
+        "sha256": "96e333cd0d9107dd05c8ee8532a0b606d5c3a6560a7110791ea2df144d94c289"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1114,7 +1114,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "8fd38f4ebef3c3c65f7b21ba5ebd8d0328fb83caef2e5acc6dd6834a0759beb8"
+        "sha256": "fbec4e5a2248a696767baab223b77135767443e79e96a0e953f367da1d3e6838"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
