@@ -547,6 +547,7 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
     payload: { inputs: { pr_number: '79' } },
   };
   const author = { login: 'oborskyivitalii' };
+  const head = { sha: source, repo: { full_name: admission.repository } };
   const github = {
     rest: {
       pulls: {
@@ -555,7 +556,7 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
           data: {
             number: pull_number,
             user: author,
-            head: { repo: { full_name: admission.repository } },
+            head,
           },
         }),
       },
@@ -609,6 +610,35 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
   );
   await assert.rejects(
     admission.targets(github, automatic({ pull_requests: [pullRequest(79), pullRequest(80)] })),
+    /exactly one/
+  );
+  // A superseded head is not evaluated; the newer head's workflows start it.
+  head.sha = 'c'.repeat(40);
+  await assert.rejects(admission.targets(github, automatic({})), /stale workflow head/);
+  head.sha = source;
+  // A completed main-owned staging run names its PR in the display title.
+  const staging = (overrides) =>
+    automatic({
+      event: 'issue_comment',
+      head_branch: 'main',
+      head_sha: base,
+      path: '.github/workflows/site-color-review.yml',
+      pull_requests: [],
+      display_title: 'Site staging PR #79',
+      ...overrides,
+    });
+  assert.deepEqual(await admission.targets(github, staging({})), [79]);
+  assert.deepEqual(await admission.targets(github, staging({ event: 'workflow_dispatch' })), [79]);
+  await assert.rejects(
+    admission.targets(github, staging({ head_branch: 'candidate' })),
+    /main-owned/
+  );
+  await assert.rejects(
+    admission.targets(github, staging({ path: '.github/workflows/site-checks.yml' })),
+    /main-owned/
+  );
+  await assert.rejects(
+    admission.targets(github, staging({ display_title: 'Site staging PR #79 extra' })),
     /exactly one/
   );
   author.login = 'contributor';
@@ -995,12 +1025,38 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     assert.deepEqual(reviewed.policy.changed, ['tools/wrapper.cjs']);
     assert.equal(reviewed.evidence.length, 5);
     assert.equal(reviewed.evidence[4].controller, main);
+    // Issue 221: the secretless output job's report narrows the route only when
+    // it binds the merge-base and the exact head and both builds are equal.
+    const outputDigest = require('../tools/quality/output-digest.cjs');
+    const report = (status, headSha = pr.head.sha) => ({
+      kind: outputDigest.kind,
+      version: outputDigest.version,
+      algorithm: outputDigest.algorithm,
+      status,
+      base: { commit: main, status: 'built', digest: 'a'.repeat(64) },
+      head: {
+        commit: headSha,
+        status: 'built',
+        digest: (status === 'equal' ? 'a' : 'b').repeat(64),
+      },
+    });
+    const equal = await admission.collect(github, context, 122, root, report('equal'));
+    assert.equal(equal.stagingInapplicable, true);
+    assert.equal(equal.output.row, 5);
+    assert.equal(equal.evidence.length, 3, 'equal output requests no staging evidence');
+    const different = await admission.collect(github, context, 122, root, report('different'));
+    assert.equal(different.stagingInapplicable, false);
+    assert.equal(different.evidence.length, 5);
+    await assert.rejects(
+      admission.collect(github, context, 122, root, report('equal', head)),
+      /head differs/
+    );
     stage.head_sha = 'f'.repeat(40);
     await assert.rejects(
       admission.collect(github, context, 122, root),
       (error) =>
         error instanceof admission.AdmissionBlocked &&
-        /missing genuine owner staging/.test(error.message)
+        /staging attempt from a controller outside/.test(error.message)
     );
     stage.head_sha = main;
     failedSource = true;

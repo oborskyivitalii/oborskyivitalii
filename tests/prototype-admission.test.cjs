@@ -293,14 +293,22 @@ test('actual merge identity requires the complete tested tree and the real lates
         }),
       },
       checks: { listForRef: 'checks' },
+      issues: { listEventsForTimeline: 'timeline' },
       actions: {
         getWorkflowRun: async () => ({ data: r }),
         listJobsForWorkflowRunAttempt: 'jobs',
       },
     },
-    paginate: async (method) => (method === 'checks' ? [check] : jobs),
+    paginate: async (method) =>
+      method === 'checks' ? [check] : method === 'timeline' ? timeline : jobs,
   };
-  const p = { ...pr(), merged: true, merge_commit_sha: mainSHA };
+  const timeline = [{ event: 'ready_for_review' }];
+  const p = {
+    ...pr(),
+    merged: true,
+    merge_commit_sha: mainSHA,
+    merged_by: { login: context.repo.owner },
+  };
   const record = await admission.verifyMerge(api, context, p);
   assert.equal(record.publicBytesUnchanged, true);
   assert.equal(record.testedSource, source);
@@ -312,6 +320,17 @@ test('actual merge identity requires the complete tested tree and the real lates
   mergedTree = mainSHA;
   await assert.rejects(admission.verifyMerge(api, context, p), /tree differs/);
   mergedTree = tree;
+  // Issue 221: only the owner's own manual merge is accepted.
+  assert.deepEqual((await admission.verifyMerge(api, context, p)).ownerMerge, {
+    mergedBy: context.repo.owner,
+    autoMerge: false,
+  });
+  p.merged_by = { login: 'agent-bot' };
+  await assert.rejects(admission.verifyMerge(api, context, p), /not made by the owner/);
+  p.merged_by = { login: context.repo.owner };
+  timeline.push({ event: 'auto_merge_enabled' });
+  await assert.rejects(admission.verifyMerge(api, context, p), /auto-merge was enabled/);
+  timeline.pop();
   for (const mutate of [
     () => (check.conclusion = 'failure'),
     () => (check.app.id = 1),
@@ -386,7 +405,11 @@ test('Draft admission stays deferred; article selection allows PR79/170 while bo
 });
 
 function stagedPRFixture() {
-  const p = { ...pr(), merge_commit_sha: 'd'.repeat(40) };
+  const p = {
+    ...pr(),
+    merge_commit_sha: 'd'.repeat(40),
+    merged_by: { login: context.repo.owner },
+  };
   p.base.sha = mainSHA;
   const main = { protected: true, commit: { sha: mainSHA } };
   const c = {
@@ -433,9 +456,11 @@ function stagedPRFixture() {
       return checks;
     }
     if (method === 'stage-jobs') return jobs;
+    if (method === 'timeline') return [];
     return sourcePaginate(method, args);
   };
   api.rest.checks.listForRef = 'staged-checks';
+  api.rest.issues = { listEventsForTimeline: 'timeline' };
   api.rest.actions.listJobsForWorkflowRunAttempt = 'stage-jobs';
   api.rest.actions.getWorkflowRun = async () => ({ data: stagingRun });
   api.rest.repos.getCommit = async () => ({

@@ -193,11 +193,30 @@ async function stagingEvidence(github, context, pr) {
   return { check, run, runId, attempt };
 }
 
+// Issue 221: the owner's own manual merge is the control trust decision.
+// Auto-merge or a merge by anyone else is a violation, reported as a failed
+// postmerge identity, and the merged tree must be reviewed and restaged.
+async function verifyOwnerMerge(github, context, pr) {
+  assert.equal(pr.merged_by?.login, context.repo.owner, 'merge was not made by the owner');
+  const events = await github.paginate(github.rest.issues.listEventsForTimeline, {
+    ...context.repo,
+    issue_number: pr.number,
+    per_page: 100,
+  });
+  assert.ok(Array.isArray(events), 'unavailable PR timeline');
+  assert.ok(
+    !events.some((event) => event.event === 'auto_merge_enabled'),
+    'auto-merge was enabled; the owner merge must be manual'
+  );
+  return { mergedBy: pr.merged_by.login, autoMerge: false };
+}
+
 async function verifyMerge(github, context, pr, repositoryBase = null) {
   const flow = require('./review-flow.cjs');
   assert.equal(pr.merged, true);
   assert.equal(pr.base.ref, 'main');
   for (const endpoint of [pr.base, pr.head]) assert.equal(endpoint.repo.full_name, flow.repository);
+  const ownerMerge = await verifyOwnerMerge(github, context, pr);
   const commits = await Promise.all(
     [pr.head.sha, pr.merge_commit_sha].map(
       async (ref) => (await github.rest.repos.getCommit({ ...context.repo, ref })).data
@@ -225,6 +244,7 @@ async function verifyMerge(github, context, pr, repositoryBase = null) {
         mergedSource: pr.merge_commit_sha,
         sourceTree: commits[0].commit.tree.sha,
         protectedMain: repositoryBase,
+        ownerMerge,
         admission: proof,
         website: 'not-applicable',
         acceptedSite:
@@ -245,6 +265,7 @@ async function verifyMerge(github, context, pr, repositoryBase = null) {
     sourceTree: commits[0].commit.tree.sha,
     stagingRun: runId,
     attempt,
+    ownerMerge,
     publicBytesUnchanged: true,
     ...(appFailure ? { admissionMode: 'full-route-recovery', dedicatedApp: appFailure } : {}),
     method: 'Identical complete source trees; preserve the tested package without rebuilding',
@@ -444,6 +465,7 @@ module.exports = {
   finishMergeAdmission,
   publishMergeAdmission,
   verifyMerge,
+  verifyOwnerMerge,
   stagingEvidence,
   waitForAdmission,
   verifyPR,

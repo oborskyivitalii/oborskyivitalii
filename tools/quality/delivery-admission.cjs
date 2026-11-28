@@ -255,7 +255,14 @@ async function selectedRun(github, repo, pr, file, names) {
 }
 // Issue 221: staging stays valid when main advances. A controller is
 // accepted when accept(controllerSha) holds (default: exactly base).
-async function latestStage(github, repo, base, pr, accept = (controller) => controller === base) {
+async function latestStage(
+  github,
+  repo,
+  base,
+  pr,
+  accept = (controller) => controller === base,
+  older = () => true
+) {
   const definition = (
     await github.rest.actions.getWorkflow({
       ...repo,
@@ -275,7 +282,6 @@ async function latestStage(github, repo, base, pr, accept = (controller) => cont
     'workflow_runs'
   );
   for (const run of runs.sort((a, b) => b.id - a.id)) {
-    if (!accept(run.head_sha)) continue;
     if (
       !['issue_comment', 'workflow_dispatch'].includes(run.event) ||
       run.head_branch !== 'main' ||
@@ -283,6 +289,17 @@ async function latestStage(github, repo, base, pr, accept = (controller) => cont
       run.display_title !== 'Site staging PR #' + positive(pr.number)
     )
       continue;
+    // An attempt for this PR outside the accepted controllers is either older
+    // than the PR merge-base (stale, skipped) or from a newer controller,
+    // which blocks an older green result.
+    if (!accept(run.head_sha)) {
+      requireEvidence(
+        older(run.head_sha),
+        'staging attempt from a controller outside the merge-base..main range',
+        'Admission runs again after staging from current main completes.'
+      );
+      continue;
+    }
     assert.equal(run.path, stageWorkflow);
     assert.equal(run.workflow_id, definition.id);
     sha(run.head_sha);
@@ -467,11 +484,20 @@ async function collect(
   if (!selection.stagingInapplicable) {
     // A candidate-created Actions check cannot choose the authoritative staging run.
     // Any protected controller from the merge-base up to this controller is accepted.
+    const known = (controllerSha) => /^[a-f0-9]{40}$/.test(controllerSha || '');
     const accept = (controllerSha) =>
-      /^[a-f0-9]{40}$/.test(controllerSha || '') &&
+      known(controllerSha) &&
       ancestor(root, base, controllerSha) &&
       ancestor(root, controllerSha, context.sha);
-    const { run, jobs, artifacts } = await latestStage(github, repo, context.sha, pr, accept);
+    const older = (controllerSha) => known(controllerSha) && ancestor(root, controllerSha, base);
+    const { run, jobs, artifacts } = await latestStage(
+      github,
+      repo,
+      context.sha,
+      pr,
+      accept,
+      older
+    );
     const required = completeJobs(run, jobs, stageJobs);
     const receipt = stageReceipt(artifacts, run, jobs, pr, run.head_sha);
     result.evidence.push({
@@ -586,18 +612,34 @@ async function targets(github, context) {
   }
   assert.equal(context.eventName, 'workflow_run', 'automatic admission requires workflow_run');
   const source = context.payload.workflow_run;
-  assert.equal(source?.event, 'pull_request', 'admission follows pull_request workflows only');
-  assert.equal(source.head_repository?.full_name, repository, 'foreign PR repository');
+  assert.equal(source?.head_repository?.full_name, repository, 'foreign PR repository');
   sha(source.head_sha);
-  const numbers = (source.pull_requests || [])
-    .filter(
-      (item) => item.base?.repo?.full_name === repository && item.head?.sha === source.head_sha
-    )
-    .map((item) => positive(item.number));
+  let numbers,
+    expectedHead = null;
+  if (source.event === 'pull_request') {
+    numbers = (source.pull_requests || [])
+      .filter(
+        (item) => item.base?.repo?.full_name === repository && item.head?.sha === source.head_sha
+      )
+      .map((item) => positive(item.number));
+    expectedHead = source.head_sha;
+  } else {
+    // A completed main-owned staging run names its PR in its trusted run name.
+    assert.ok(
+      source.path === stageWorkflow &&
+        source.head_branch === 'main' &&
+        ['issue_comment', 'workflow_dispatch'].includes(source.event),
+      'admission follows pull_request workflows or main-owned staging only'
+    );
+    const match = String(source.display_title || '').match(/^Site staging PR #([1-9][0-9]*)$/);
+    numbers = match ? [positive(match[1])] : [];
+  }
   assert.equal(numbers.length, 1, 'automatic admission needs exactly one same-repository PR');
   const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: numbers[0] })).data;
   assert.equal(pr.user?.login, owner, 'automatic admission covers owner PRs only');
   assert.equal(pr.head.repo?.full_name, repository, 'foreign PR repository');
+  // A superseded head is evaluated when the workflows of the newer head finish.
+  if (expectedHead) assert.equal(pr.head.sha, expectedHead, 'stale workflow head');
   return numbers;
 }
 async function stageIdentity(github, context, number, expectedSource) {

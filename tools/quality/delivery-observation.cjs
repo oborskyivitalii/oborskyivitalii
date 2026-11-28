@@ -200,16 +200,25 @@ function selection(root, base, head, comparison = null) {
       (!technical.rejected.length &&
         result.analysis.control === false &&
         result.analysis.proposedLane === 'repository'));
-  const repositoryOnly = routedRepository || outputRoute.route === 'repository';
-  if (repositoryOnly)
+  // With an output comparison, an unknown or protected input (rows 1 and 3)
+  // keeps staging even where the older technical route would skip it.
+  const outputRepository = outputRoute.route === 'repository';
+  const repositoryOnly = output
+    ? outputRepository || (routedRepository && ![1, 3].includes(outputRoute.row))
+    : routedRepository;
+  if (repositoryOnly) {
+    // Equal-output repository work keeps the Python suite and scanners in Basic.
     routing.repositoryObligations(
       result.obligations,
       result.analysis.reasons,
       base,
       head,
-      technical.eligible
+      technical.eligible || outputRepository
     );
-  else if (outputRoute.waived) routing.waiveHostedObligations(result.obligations, outputRoute);
+    if (outputRoute.waived)
+      for (const row of result.obligations)
+        if (row.inapplicable) row.inapplicable += ' ' + routing.outputReason(outputRoute);
+  } else if (outputRoute.waived) routing.waiveHostedObligations(result.obligations, outputRoute);
   return {
     base: before,
     candidate,

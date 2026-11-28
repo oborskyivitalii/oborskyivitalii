@@ -60,9 +60,18 @@ function run(command, args, cwd, timeout) {
   if (result.error?.code === 'ETIMEDOUT' || result.signal)
     throw new Error(command + ' timed out after ' + timeout + ' ms');
   if (result.status !== 0)
-    throw new Error(
-      command + ' ' + args[0] + ' failed: ' + (result.stderr || '').trim().split('\n').pop()
-    );
+    throw new Error(command + ' ' + args[0] + ' failed: ' + failure(result.stderr));
+}
+
+// The first error line, not Node's trailing version footer.
+function failure(stderr) {
+  const lines = (stderr || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !/^Node\.js v/.test(line) && !line.startsWith('at '));
+  return (
+    lines.find((line) => /^[A-Za-z]*Error\b/.test(line)) || lines.pop() || 'no diagnostic output'
+  );
 }
 
 // Builds the staging-mode public root of one revision in a detached worktree.
@@ -103,7 +112,7 @@ function buildAt(root, revision, directory, timeout) {
   }
 }
 
-function compare(root, base, head, directory, timeout = 6 * 60 * 1000) {
+function compare(root, base, head, directory, timeout = 3 * 60 * 1000) {
   fs.mkdirSync(directory, { recursive: true });
   const before = buildAt(root, base, directory, timeout);
   const after = buildAt(root, head, directory, timeout);
@@ -126,8 +135,10 @@ function validate(report, base, head) {
   assert.equal(report.base?.commit, base, 'output digest base differs');
   assert.equal(report.head?.commit, head, 'output digest head differs');
   if (report.status !== 'failed')
-    for (const side of [report.base, report.head])
+    for (const side of [report.base, report.head]) {
+      assert.equal(side.status, 'built', 'a compared side was not built');
       assert.match(side.digest || '', /^[a-f0-9]{64}$/, 'malformed output digest');
+    }
   if (report.status === 'equal') assert.equal(report.base.digest, report.head.digest);
   if (report.status === 'different') assert.notEqual(report.base.digest, report.head.digest);
   return report;
@@ -154,7 +165,12 @@ function main(argv = process.argv.slice(2)) {
   const report = compare(root, options.base, options.head, directory);
   fs.writeFileSync(options.out, JSON.stringify(report, null, 2) + '\n');
   console.log(
-    JSON.stringify({ status: report.status, base: report.base.digest, head: report.head.digest })
+    JSON.stringify({
+      status: report.status,
+      base: report.base.digest,
+      head: report.head.digest,
+      reasons: [report.base.reason, report.head.reason].filter(Boolean),
+    })
   );
   return report;
 }
@@ -168,4 +184,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { kind, version, algorithm, manifest, buildAt, compare, validate, main };
+module.exports = { kind, version, algorithm, manifest, failure, buildAt, compare, validate, main };

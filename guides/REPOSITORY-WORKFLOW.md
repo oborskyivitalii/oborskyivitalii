@@ -136,9 +136,11 @@ already describes the behavior. A change to the base, covered source or guide
 bytes requires a fresh record.
 
 For either decision, record the independent guide review against the exact
-candidate. The owner verifies the review and sets `guide_reviewed_sha` and
-`guide_review_evidence` (a link to the accepted review record in this GitHub repository) when dispatching
-Change admission. The protected report retains that exact-head attestation.
+candidate. Since issue 221 the committed record itself is the binding: protected
+Change admission recomputes the guide scope from the merge-base of main and the
+PR head and refuses a record whose `base_sha`, `scope_sha256` or `paths`
+differ. No dispatch input or PR-body edit is needed. The owner's own manual
+merge of the admitted head is the trust decision for the control change.
 Navigation validates the record for either disposition and checks that an
 update changes the parsed guide. Reviewers verify that the affected sections
 describe the actual behavior, including when a formatting edit changes how
@@ -223,16 +225,21 @@ Before advancing, review test impact against the full current diff. A failure
 stops advancement. Preserve the first failure and its source, diagnose the
 smallest useful scope, then verify the correction. Revalidate evidence if source,
 base, policy or artifact identity has changed. The observation workflow describes
-status and possible next steps. For a website change, Ready and successful
-current-head source, navigation and owning checks precede the owner’s staging
-request, with visual approval where applicable. After stable staging succeeds,
-the owner edits the PR description to refresh the PR-event Staging admission
-check. The owner separately requests Change admission from protected main. Control changes bind that decision to
-the full `reviewed_sha` of the PR. The dedicated GitHub App issues admission for
-the selected source, then the protected merge checks that admission and the
-remaining applicable evidence. On the repository-only route the owner edits
-the PR description after the App decision to refresh the conditional Staging
-admission and owning checks, without running website staging.
+status and possible next steps. Change admission runs automatically from
+protected main when Site basic checks, Local navigation checks, Issue acceptance
+evidence or the staging workflow completes for an owner PR. A manual dispatch
+with one PR number is only an owner retry. Admission first builds the public
+site at the merge-base and at the PR head in a secretless job and compares the
+sorted path and SHA-256 manifests. Equal output with no protected input changed
+waives website staging and records both digests; different, failed or timed-out
+output, or any change to rights, staging, release or test-oracle inputs, keeps
+the full staging route. For a website change, Ready and successful current-head
+source, navigation and owning checks precede the owner’s staging request, with
+visual approval where applicable. The dedicated GitHub App issues admission for
+the selected source. A PR behind main stays admissible as long as the staging
+controller lies between the merge-base and current main. The owner's own manual
+merge of the admitted head is the control trust decision; agents never merge or
+enable auto-merge, and the postmerge identity check refuses any other merge.
 
 Cloudflare Pages serves immutable PR preview versions and a stable staging alias.
 An isolated regression run can produce evidence without updating the alias.

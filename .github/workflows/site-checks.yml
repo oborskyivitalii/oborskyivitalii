@@ -123,15 +123,18 @@ jobs:
           tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps ruff==0.16.10 PyYAML==6.0.3 packaging==26.3
           tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
       - name: Install the full locked security toolchain for technical repository work
-        if: steps.selection.outputs.technical_repository == 'true'
+        # Issue 221: equal-output PRs skip staging, so Basic keeps these for every PR.
+        if: github.event_name == 'pull_request' || steps.selection.outputs.technical_repository == 'true'
         run: |
           tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps -r tools/quality/toolchain/requirements.txt
           tools/quality/toolchain/venv/bin/python tools/quality/python_toolchain.py
       - name: Preserve enduring Python coverage for technical repository work
-        if: steps.selection.outputs.technical_repository == 'true'
+        # Issue 221: equal-output PRs skip staging, so Basic keeps these for every PR.
+        if: github.event_name == 'pull_request' || steps.selection.outputs.technical_repository == 'true'
         run: tools/quality/toolchain/venv/bin/python tools/run_repository_tests.py
       - name: Retain source security and advisory gates without website packaging
-        if: steps.selection.outputs.technical_repository == 'true'
+        # Issue 221: equal-output PRs skip staging, so Basic keeps these for every PR.
+        if: github.event_name == 'pull_request' || steps.selection.outputs.technical_repository == 'true'
         env:
           SITE_REPOSITORY_ONLY: 'true'
           SITE_REPORT_DIR: quality-reports

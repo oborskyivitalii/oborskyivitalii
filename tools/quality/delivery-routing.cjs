@@ -896,23 +896,26 @@ const protectedOutputInputs = Object.freeze({
     'tools/staging/**',
     'tools/release/**',
     'tools/pages/**',
+    // Staging edition inputs: the edition embeds commit identity, so its
+    // bytes cannot be compared and its inputs are protected instead.
+    'site/effects/**',
+    'tools/site/effects.cjs',
   ],
-  oracle: [
-    'tools/quality/budgets.json',
-    'tools/quality/browser-archives.json',
-    'tools/quality/toolchain/**',
-    'tools/quality/hosted.cjs',
-    'tools/quality/hosted-origin.cjs',
-    'tools/quality/staging-gate.cjs',
-    'tools/quality/functional.cjs',
-    'tools/quality/color-browser.cjs',
-    'tools/quality/lighthouse.cjs',
-    'tools/quality/motion.cjs',
-    'tools/quality/prepublication.cjs',
-    'tools/quality/prepublication-runner.cjs',
-    'tools/quality/promotion.cjs',
-  ],
+  // Fail closed: every quality tool is a hosted-oracle input unless it is
+  // listed in repositoryQualityTools (routing, admission, formatting).
+  oracle: ['tools/quality/**', 'tools/run_repository_tests.py'],
 });
+const repositoryQualityTools = [
+  'tools/quality/README.md',
+  'tools/quality/delivery-*.cjs',
+  'tools/quality/output-digest.cjs',
+  'tools/quality/format.cjs',
+  'tools/quality/format-scope.json',
+  'tools/quality/format-parity*',
+  'tools/quality/prettier.config.json',
+  'tools/quality/eslint.config.cjs',
+  'tools/quality/test-profiles.json',
+];
 const hostedRowProfiles = ['preview', 'staging', 'production'];
 const hostedSourceProfiles = ['staging', 'production'];
 function hostedRows(registry) {
@@ -940,9 +943,21 @@ function hostedRegistryChanges(before, after) {
     }
   return changed;
 }
+// Test-side inputs of hosted rows (fixtures, helpers) are hosted-oracle inputs.
+function hostedTestInputs(registry) {
+  return [...hostedRows(registry).values()].flatMap((row) =>
+    (row.inputs || []).filter((item) => item.startsWith('tests/'))
+  );
+}
 function protectedOutputPath(file, sources) {
   for (const [group, patterns] of Object.entries(protectedOutputInputs))
-    if (patterns.some((item) => matches(file, item))) return group;
+    if (
+      patterns.some((item) => matches(file, item)) &&
+      !(group === 'oracle' && repositoryQualityTools.some((item) => matches(file, item)))
+    )
+      return group;
+  for (const side of [sources.base, sources.candidate])
+    if (hostedTestInputs(side?.registry).some((item) => matches(file, item))) return 'oracle';
   for (const side of [sources.base, sources.candidate])
     if (side?.rights?.has(file) && !side.repositoryNotices?.has(file)) return 'rights';
   if (
@@ -1011,13 +1026,19 @@ function waiveHostedObligations(obligations, route) {
   for (const row of obligations)
     if (['H-PREVIEW', 'H', 'H-PREFLIGHT', 'H-SOURCE'].includes(row.id)) {
       row.required = false;
-      row.inapplicable =
-        'Equal public output ' +
-        route.digests.head +
-        ' at base and head (issue 221 row ' +
-        route.row +
-        ').';
+      row.inapplicable = outputReason(route);
     }
+}
+function outputReason(route) {
+  return (
+    'Equal public output at base ' +
+    route.digests.base +
+    ' and head ' +
+    route.digests.head +
+    ' (issue 221 row ' +
+    route.row +
+    ').'
+  );
 }
 
 module.exports = {
@@ -1040,5 +1061,6 @@ module.exports = {
   protectedOutputPath,
   hostedRegistryChanges,
   outputRoute,
+  outputReason,
   waiveHostedObligations,
 };

@@ -3,7 +3,13 @@ name: Change admission preparation
 # completes on the exact head. A manual dispatch is only an owner retry.
 on:
   workflow_run:
-    workflows: [Site basic checks, Local navigation checks, Issue acceptance evidence]
+    workflows:
+      [
+        Site basic checks,
+        Local navigation checks,
+        Issue acceptance evidence,
+        Site PR preview and staging,
+      ]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -17,7 +23,7 @@ permissions:
   checks: read
   pull-requests: read
 concurrency:
-  group: change-admission-${{ github.event.workflow_run.pull_requests[0].number || inputs.pr_number }}
+  group: change-admission-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.display_title || inputs.pr_number }}
   cancel-in-progress: true
 jobs:
   configuration:
@@ -25,9 +31,13 @@ jobs:
     if: >-
       github.repository == 'oborskyivitalii/oborskyivitalii' && github.ref == 'refs/heads/main' &&
       ((github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
-      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+      (github.event_name == 'workflow_run' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
-      github.event.workflow_run.pull_requests[0] != null))
+      ((github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.pull_requests[0] != null) ||
+      (github.event.workflow_run.path == '.github/workflows/site-color-review.yml' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     outputs:
@@ -44,7 +54,14 @@ jobs:
         with:
           script: |
             const admission = require(process.env.GITHUB_WORKSPACE + '/tools/quality/delivery-admission.cjs');
-            const [number] = await admission.targets(github, context);
+            let number;
+            try {
+              [number] = await admission.targets(github, context);
+            } catch (error) {
+              // Not an owner PR, a superseded head or an unrelated run: nothing to admit.
+              core.notice('No admission for this event: ' + error.message);
+              return;
+            }
             const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: number })).data;
             core.setOutput('number', String(number));
             core.setOutput('source', pr.head.sha);
@@ -65,7 +82,7 @@ jobs:
   output:
     name: Public output comparison
     needs: configuration
-    if: vars.CHANGE_ADMISSION_ENABLED == 'true'
+    if: vars.CHANGE_ADMISSION_ENABLED == 'true' && needs.configuration.outputs.number != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -95,17 +112,22 @@ jobs:
         run: |
           base=$(git -C candidate merge-base "$CONTROLLER" "$SOURCE")
           report="$RUNNER_TEMP/output-digest.json"
-          if timeout 780 node controller/tools/quality/output-digest.cjs compare \
-            --repo candidate --base "$base" --head "$SOURCE" --out "$report"; then
+          status=0
+          timeout 780 node controller/tools/quality/output-digest.cjs compare \
+            --repo candidate --base "$base" --head "$SOURCE" --out "$report" || status=$?
+          if [ "$status" = 0 ]; then
             echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
+          elif [ "$status" = 124 ]; then
+            echo "selection timed out; the existing route is kept" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::warning::selection timed out or failed; the existing route is kept"
+            echo "selection failed (exit $status); the existing route is kept" >> "$GITHUB_STEP_SUMMARY"
           fi
   issuer:
     name: Dedicated admission issuer preparation
     needs: [configuration, output]
     if: >-
-      always() && needs.configuration.result == 'success' && vars.CHANGE_ADMISSION_ENABLED == 'true'
+      !cancelled() && needs.configuration.result == 'success' &&
+      needs.configuration.outputs.number != '' && vars.CHANGE_ADMISSION_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: change-admission

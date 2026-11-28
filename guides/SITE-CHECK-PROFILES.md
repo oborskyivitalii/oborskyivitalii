@@ -742,7 +742,7 @@ extension. The protected selector can set `technicalRepository: true` for regula
 Every existing registry row and every other policy field stays equal; added rows
 must identify newly added tests. Full source validation/affected Node and enduring
 Python run, plus source-bound locked security/advisories, lint/style/RI/owning.
-Tests remain executable controls requiring the exact reviewed_sha; source selection
+Tests remain executable controls decided by the owner's manual merge; source selection
 code is unchanged in an eligible future delta. Test removal/rename/mode/type,
 selection/worker/runner/registry-policy edits, publication workflows/actions,
 admission/classifier/issuer and locks stay full.

@@ -157,11 +157,15 @@ adds no publisher or general control certifier. The enabling PR uses the origina
 full route. Live activation and real lane outcomes belong to the owning issue;
 source preparation alone does not establish protected-main delivery.
 
-#### R1: one explicit admission request
+#### R1: automatic admission request
 
-In Actions, select **Change admission preparation**, **Run workflow**, branch
-**main**, and enter one PR number. Only the repository owner can request it.
-Push/comment/upstream events never dispatch admission or enumerate other PRs.
+Since issue 221, Change admission starts by `workflow_run` when Site basic
+checks, Local navigation checks, Issue acceptance evidence or the staging
+workflow completes. It evaluates exactly one same-repository owner PR whose head
+equals the completed run's head; a staging run is matched by its
+`Site staging PR #N` title. A stale head or any other PR is ignored. An owner
+dispatch of **Change admission preparation** with one PR number remains a retry.
+Push and comment events never enumerate other PRs.
 The App job checks out protected main and reads candidate Git objects as data.
 It never loads candidate modules or installs candidate dependencies.
 
@@ -176,10 +180,11 @@ A green evaluation workflow is not a green admission check.
 
 | Delta against current protected main | Work and operator action |
 | --- | --- |
-| Complete explicitly owned rules/review/RI metadata only | Basic formatting/lint/architecture and affected source tests; existing navigation/RI and owning acceptance. No website build/package/preview/staging/alias/publisher work. After these checks, dispatch the PR number once. |
+| Complete explicitly owned rules/review/RI metadata only | Basic formatting/lint/architecture and affected source tests; existing navigation/RI and owning acceptance. No website build/package/preview/staging/alias/publisher work. Admission follows automatically after these checks. |
 | Compatible authored content/media with an authenticated accepted baseline | Current content source/RI/owning checks, exact generation reconstruction and `compatible-content-v1` gate with current scanners, hosted bytes and affected content-browser observations. Owner `/stage` permits stable staging; `staging-regression` records isolated evidence only. |
-| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging, then refresh PR admission and dispatch. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
-| Executable tools/tests, workflows/actions/acceptance or declared controls outside the bounded technical class below | Same full route, plus explicit review of the complete diff and **reviewed_sha** equal to the full current head. A missing/wrong/old SHA refuses. It cannot waive any failed/missing full obligation or grant the repository exemption. |
+| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging; admission follows automatically. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
+| Executable tools/tests, workflows/actions/acceptance or declared controls outside the bounded technical class below | Same full route, plus explicit review of the complete diff. Issue 221 replaced the dispatch `reviewed_sha` with the owner's own manual merge of the admitted head, which the postmerge check verifies (merged by the owner, no auto-merge). It cannot waive any failed/missing full obligation. |
+| Any change whose built public output equals the merge-base output and touches no protected input (issue 221) | Site staging is waived with both digests recorded. Rights, staging, release, effects and test-oracle inputs, hosted test rows and unknown workflows keep the full route. Source, navigation, owning and security checks still run. |
 
 The issue169 technical extension separates executable trust from hosted dependency.
 After its old-main bootstrap integration, `technicalRepository: true` selects
@@ -193,7 +198,7 @@ mode/type changes, site/publication/public-rights/unknown/mixed input, source ru
 worker/selector or registry policy edits, locks, publication workflows/actions
 and admission/issuer/classifier remain full. This enabling PR is not exempt.
 
-Executable controls retain control=true and exact reviewed_sha. Existing source CI
+Executable controls retain control=true and the owner-merge decision. Existing source CI
 runs affected Node plus enduring Python, format/architecture/lint and source-bound
 security/advisories with the full locked toolchain; navigation/RI/coupling and
 owning acceptance remain required. Website work is explicitly inapplicable,

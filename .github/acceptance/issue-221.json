@@ -21,15 +21,15 @@
     {
       "id": "AC03",
       "intent": "Change admission is issued automatically from completed PR workflows; the owner's merge is the control trust decision.",
-      "automated_scope": "ADMISSION verifies workflow_run targets, merge-base binding, no reviewed_sha inputs, in-tree guide record binding and older-controller acceptance.",
+      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge).",
       "checks": ["ADMISSION"],
       "gates": ["REVIEW", "CI-RUN", "CONTROL"]
     },
     {
       "id": "AC04",
       "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
-      "automated_scope": "Merge-base binding is covered by ADMISSION; the rest is not implemented in this iteration.",
-      "checks": ["ADMISSION"],
+      "automated_scope": "Not implemented in this iteration. The merge-base binding that it depends on is covered by ADMISSION under AC03; strict stays on until the merge-drift restage lands.",
+      "checks": [],
       "gates": ["REVIEW", "RULESET"]
     },
     {
@@ -42,7 +42,7 @@
     {
       "id": "AC06",
       "intent": "Guides, registries, RI and code style describe and enforce the single path.",
-      "automated_scope": "BASIC, RI-CI and STYLE prove their enforced subsets; guide updates follow the implementation.",
+      "automated_scope": "BASIC, RI-CI and STYLE prove only their enforced subsets (tests, RI/CI coupling, code style). Guide accuracy for the admission and route changes is a REVIEW gate backed by the workflow guide record; guides for AC02, AC04 and AC05 follow their implementation.",
       "checks": ["BASIC", "RI-CI", "STYLE"],
       "gates": ["REVIEW"]
     }

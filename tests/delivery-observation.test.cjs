@@ -923,7 +923,10 @@ test('issue 221 route table: equal output with a site source change keeps its la
   assert.equal(plan.stagingInapplicable, true);
   const hosted = plan.obligations.find((row) => row.id === 'H');
   assert.equal(hosted.required, false);
-  assert.match(hosted.inapplicable, /Equal public output [a-f0-9]{64}/);
+  assert.match(
+    hosted.inapplicable,
+    /Equal public output at base [a-f0-9]{64} and head [a-f0-9]{64}/
+  );
 });
 test('issue 221 route table: protected rights, controller and oracle inputs keep staging', (t) => {
   for (const file of [
@@ -985,6 +988,78 @@ test('issue 221 route table: unclassified workflows and unsupported modes fail c
     fs.symlinkSync('README.md', path.join(directory, 'link.md'));
   });
   assert.equal(observer.selection(f.directory, f.base, f.head, comparison(f)).output.row, 1);
+});
+test('issue 221 route table: deleting or renaming a protected input keeps staging', (t) => {
+  const prepare = (directory) => write(directory, 'tools/release/fixture.cjs', 'x\n');
+  const deleted = fixture(t, prepare, (directory) =>
+    fs.rmSync(path.join(directory, 'tools/release/fixture.cjs'))
+  );
+  const gone = observer.selection(
+    deleted.directory,
+    deleted.base,
+    deleted.head,
+    comparison(deleted)
+  );
+  assert.equal(gone.output.row, 3);
+  assert.deepEqual(gone.output.paths, ['tools/release/fixture.cjs']);
+  const renamed = fixture(t, prepare, (directory) => {
+    fs.mkdirSync(path.join(directory, 'tools/dev'), { recursive: true });
+    git(directory, 'mv', 'tools/release/fixture.cjs', 'tools/dev/fixture.cjs');
+  });
+  const moved = observer.selection(
+    renamed.directory,
+    renamed.base,
+    renamed.head,
+    comparison(renamed)
+  );
+  assert.equal(moved.output.row, 3);
+  assert.ok(moved.output.paths.includes('tools/release/fixture.cjs'));
+});
+test('issue 221 route table: an unknown path wins over protected and equal rows', (t) => {
+  const plan = routed(t, ['.github/workflows/new-helper.yml', 'tools/release/fixture.cjs']);
+  assert.equal(plan.output.row, 1);
+  assert.equal(plan.output.route, 'website');
+  // A nested repository is recorded as a submodule gitlink (mode 160000).
+  const f = fixture(t, null, (directory) => {
+    const nested = path.join(directory, 'vendor/sub');
+    fs.mkdirSync(nested, { recursive: true });
+    git(nested, 'init', '-q');
+    write(nested, 'file.txt');
+    git(nested, 'add', '-A');
+    git(
+      nested,
+      '-c',
+      'user.name=F',
+      '-c',
+      'user.email=f@example.invalid',
+      'commit',
+      '-qm',
+      'nested'
+    );
+  });
+  assert.equal(observer.selection(f.directory, f.base, f.head, comparison(f)).output.row, 1);
+});
+test('issue 221 route table: quality oracle is closed by default; only listed repository tools are open', (t) => {
+  for (const file of ['tools/quality/analytics.cjs', 'tools/quality/new-gate.cjs'])
+    assert.equal(routing.protectedOutputPath(file, {}), 'oracle', file);
+  for (const file of [
+    'tools/quality/delivery-routing.cjs',
+    'tools/quality/output-digest.cjs',
+    'tools/quality/README.md',
+    'tools/quality/format.cjs',
+  ])
+    assert.equal(routing.protectedOutputPath(file, {}), null, file);
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'tools/quality/test-profiles.json')));
+  const input = registry.tests
+    .filter((row) =>
+      row.profiles.some((name) => ['preview', 'staging', 'production'].includes(name))
+    )
+    .flatMap((row) => row.inputs || [])
+    .find((item) => item.startsWith('tests/') && !item.includes('*'));
+  if (input)
+    assert.equal(routing.protectedOutputPath(input, { base: { registry } }), 'oracle', input);
+  assert.equal(routing.protectedOutputPath('site/effects/x.json', {}), 'controller');
+  assert.equal(routing.protectedOutputPath('tools/site/effects.cjs', {}), 'controller');
 });
 test('issue 221 output report must bind the exact endpoints', (t) => {
   const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));

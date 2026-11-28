@@ -93,6 +93,9 @@ Guard success does not establish full architecture, formatting or performance co
 Draft, implemented, merged, reviewed, staged, published and deployed remain separate.
 Green CI/issue closure cannot change scientific/source-verification state. Merge,
 production activation, domain/DNS and public release retain their maintainer decisions.
+The owner's own manual merge of the exact admitted head is the control trust
+decision: agents never merge, enable auto-merge or bypass a ruleset, and the
+postmerge identity check fails any other merge.
 
 ### Archive completed production work
 
