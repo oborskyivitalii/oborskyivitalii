@@ -14,8 +14,12 @@ Shared-source/provider isolation limits; final inspected-source hash check: same
 
 The role reports are pinned to commits on this PR's history (`06289f6e` holds
 rounds 1–3, `a6cd1246` holds round 4) and are not kept in the final tree: the
-repository sits about 20 KB under the Repository Intelligence total hash bound
-(265,000,000 bytes), a separate problem reported to the owner.
+repository sits at the Repository Intelligence total hash bound (265,000,000
+bytes; 27 bytes of margin at `b8d19784`), a separate problem reported to the
+owner. The pre-implementation requirements reviews are pinned the same way at
+`06289f6e`: [preflight](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-preflight.md), [delta](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta.md),
+[delta 2](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta2.md), [delta 3](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta3.md) and
+[delta 4](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta4.md).
 
 | Round | Head | Role reports (first results) | Verdicts |
 | --- | --- | --- | --- |

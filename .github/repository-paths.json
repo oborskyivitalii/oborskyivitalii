@@ -8545,36 +8545,6 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
-    "review/issue-221/2026-11-28-requirements-delta.md": {
-      "kind": "file",
-      "purpose": "Issue221 first independent requirements delta review (D01-D09).",
-      "role": "history",
-      "owner": "CONTRIBUTING.md"
-    },
-    "review/issue-221/2026-11-28-requirements-delta2.md": {
-      "kind": "file",
-      "purpose": "Issue221 second independent requirements delta review (N1-N7).",
-      "role": "history",
-      "owner": "CONTRIBUTING.md"
-    },
-    "review/issue-221/2026-11-28-requirements-delta3.md": {
-      "kind": "file",
-      "purpose": "Issue221 third independent requirements delta review (M1-M3).",
-      "role": "history",
-      "owner": "CONTRIBUTING.md"
-    },
-    "review/issue-221/2026-11-28-requirements-delta4.md": {
-      "kind": "file",
-      "purpose": "Issue221 final narrow requirements check; AC01-AC04 ready for implementation.",
-      "role": "history",
-      "owner": "CONTRIBUTING.md"
-    },
-    "review/issue-221/2026-11-28-requirements-preflight.md": {
-      "kind": "file",
-      "purpose": "Issue221 independent requirements preflight before implementation (R01-R21).",
-      "role": "history",
-      "owner": "CONTRIBUTING.md"
-    },
     "review/issue-221/2026-11-28-review-rounds.md": {
       "kind": "file",
       "purpose": "Issue221 four-role review rounds 1-4 on PR 222, pinned first results and dispositions.",

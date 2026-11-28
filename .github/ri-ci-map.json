@@ -774,7 +774,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "3e458dfc0be85146381df8d7f80bc6d76a74a7a542539135e60938ee19a099d6",
+    "digest": "d54055fc490fb40310544e67be0d740abae419c3fd19c47f87fe9262dda61aa2",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -882,7 +882,7 @@
       },
       {
         "path": ".github/acceptance/issue-219.json",
-        "sha256": "d834b05eb465b35650706eea6869d56b628812981ccb5dbe4fc8f961a4c65569"
+        "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
       {
         "path": ".github/acceptance/issue-221.json",
@@ -978,7 +978,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "53b8c8e42f3f51339b7061b5442da2b1d2ba95f8b306b36411775992a4b99556"
+        "sha256": "2f8567af642c55b661ffa403fb255cf4a24e77b5b4ed46a41c80146bef0437a3"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
