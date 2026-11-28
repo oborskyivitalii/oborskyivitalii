@@ -366,7 +366,10 @@ test('development serving returns rebuilt and removed files while audit serving 
     audit.server.close();
     fs.rmSync(publicDir, { recursive: true, force: true });
   }
-  assert.match(read('tools/dev/cli.cjs'), /start\(\{ publicDir, localOnly: true, cache: false, \.\.\.options \}\)/);
+  assert.match(
+    read('tools/dev/cli.cjs'),
+    /start\(\{ publicDir, localOnly: true, cache: false, \.\.\.options \}\)/
+  );
 });
 
 test('repository tracks no vendor-specific agent instruction files', () => {

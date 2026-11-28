@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "7a47a4e668323f77d154b5cee139e1912d73f109f51f1d96f71ad2e9ea08b2a3",
+    "digest": "c9147768d84c67d631e3531a351f172550ff81cb7e40f4aa96d7a667b59a9216",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -1420,7 +1420,7 @@
       {
         "path": "guides/DEV-ENVIRONMENT.md",
         "identity_mode": "content",
-        "sha256": "c1df608e4edd186f266bc394da1a53e398b9ff229c8859881cf58cccde63c6c5"
+        "sha256": "ca09f7cc5e0e28fb7fcc6b376755cdb5e0c51283d402a2a7be09a2f48df2537d"
       },
       {
         "path": "guides/README.md",
@@ -6120,7 +6120,7 @@
       {
         "path": "review/issue-219/2026-11-28-codex-review.md",
         "identity_mode": "content",
-        "sha256": "b1a5e70bbf867d72014767d4c10e058b0afa2d3cd9a5c2ac8fb869802485b9af"
+        "sha256": "36d89b2687ffec873b3842b6f5f1c464b8fe546da1b7123c38c077b8260a2805"
       },
       {
         "path": "review/issue-219/2026-11-28-environment-review.md",
@@ -6135,7 +6135,7 @@
       {
         "path": "review/issue-219/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "0e937db056894c7acc52de7026936380343afccef0903f8e0e6dab416564f728"
+        "sha256": "c8acb83ea7bc195276f51345fd3148cebff27b130c56a0aa1f50b1895c095561"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -14100,7 +14100,7 @@
       {
         "path": "tests/dev-environment.test.cjs",
         "identity_mode": "content",
-        "sha256": "5ea4c57879a2be51eea0cec8eab2a3dc6cb169f028b4ee65afa97f0ffdb36637"
+        "sha256": "c5bb405c8a9533ef764b73c7625cd4842b39e99ccf9ddb169ef41e2f21250f56"
       },
       {
         "path": "tests/edition-retention.test.cjs",
@@ -14750,7 +14750,7 @@
       {
         "path": "tools/dev/cli.cjs",
         "identity_mode": "content",
-        "sha256": "a4923d5609e8291cc233e53b96542cc3a65571100bb81d0b70ac0cef81da62e7"
+        "sha256": "87a238222f58df932c851d2e1aed1e35e587d21edf865c21711a8442963cffee"
       },
       {
         "path": "tools/dev/runners.cjs",
@@ -15390,7 +15390,7 @@
       {
         "path": "tools/quality/serve.cjs",
         "identity_mode": "content",
-        "sha256": "729ba969fc90427e62e98303bc6bb7fd82a2f06552652a81bc0520b5b0af5e68"
+        "sha256": "7ab12136b6ba05e7096c460698c5d03971533b93435b4bc1511745dc70f7b352"
       },
       {
         "path": "tools/quality/source-test-shards.cjs",
@@ -29674,7 +29674,7 @@
       "instructions": [
         "AGENTS.md"
       ],
-      "title": "Issue 219 — Codex review and isolated role launches"
+      "title": "Issue 219 — Codex review and isolated launches"
     },
     {
       "path": "review/issue-219/2026-11-28-environment-review.md",

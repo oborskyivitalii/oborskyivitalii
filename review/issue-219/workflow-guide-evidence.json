@@ -1,13 +1,14 @@
 {
   "base_sha": "2fee1a3377c5f6c2afabb999c4749d5ce9946ac9",
-  "scope_sha256": "1de20725da448d4a85f1c8d1cf7a51a697efc0478bc7db8793f1c851bc1996fb",
+  "scope_sha256": "afcf6ea5b1c4394e1b2aa0da63e6319935d5cd5db2e4463cc9f80c0f46386bed",
   "paths": [
-    "tools/quality/secrets-publication.json"
+    "tools/quality/secrets-publication.json",
+    "tools/quality/serve.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "The issue219 closure only appends two false-positive rows to an existing reviewed scanner ledger, following the issue213 precedent; scanner rules, inputs, limits and the routes the guide describes are unchanged, so the workflow guide stays accurate.",
+  "rationale": "The issue219 closure appends two false-positive rows to an existing reviewed scanner ledger, following the issue213 precedent, and adds an opt-out of the quality server's file cache that only the development serve command uses; scanner rules, audit serving, delivery routes and the controls the guide describes are unchanged, so the workflow guide stays accurate.",
   "reviewer_execution": "review/issue-219/2026-11-28-codex-review.md: Codex code review of the PR #223 head on GitHub, started from a fresh cloud task without this conversation."
 }
