@@ -649,6 +649,41 @@ function guideBase(projectRoot) {
   return result.status === 0 && /^[a-f0-9]{40}$/.test(value) ? value : null;
 }
 
+const guideRecordPattern = /^review\/issue-[1-9][0-9]*\/workflow-guide-evidence\.json$/;
+
+// One record is proved when the guide checker accepts it at the commit it was
+// reviewed for; only then are its base_sha and scope_sha256 checksum fields.
+function proveGuideRecord(projectRoot, read, file, record, reviewedHead) {
+  const checked = cp.spawnSync(
+    'python3',
+    [
+      'tools/check_ri_ci.py',
+      'guide-review',
+      '--root',
+      projectRoot,
+      '--base-sha',
+      record.base_sha,
+      '--head-sha',
+      reviewedHead,
+    ],
+    { cwd: projectRoot, encoding: 'utf8', timeout: 15000, maxBuffer: 1024 * 1024 }
+  );
+  if (checked.status !== 0) return null;
+  const actual = JSON.parse(checked.stdout);
+  if (
+    actual.review_receipt !== file ||
+    actual.base_sha !== record.base_sha ||
+    actual.scope_sha256 !== record.scope_sha256 ||
+    !['reviewed-unchanged', 'reviewed-updated'].includes(actual.decision)
+  )
+    return null;
+  const fields = new Map();
+  bind(fields, ['scope_sha256'], actual.scope_sha256);
+  fields.set(key(['base_sha']), { value: actual.base_sha, spans: new Set([1]) });
+  const text = read(file);
+  return checksumRecord(text, jsonSpans(text, fields));
+}
+
 function collectGuideChecksumFields(projectRoot, read) {
   const result = new Map();
   const base = guideBase(projectRoot);
@@ -662,39 +697,56 @@ function collectGuideChecksumFields(projectRoot, read) {
     .toString()
     .trim()
     .split('\n')
-    .filter((file) => /^review\/issue-[1-9][0-9]*\/workflow-guide-evidence\.json$/.test(file));
-  if (files.length !== 1) return result;
-  for (const file of files) {
+    .filter((file) => guideRecordPattern.test(file));
+  if (files.length === 1) {
+    const [file] = files;
     const record = JSON.parse(read(file));
-    if (record.base_sha !== ancestor) continue;
-    const checked = cp.spawnSync(
-      'python3',
-      [
-        'tools/check_ri_ci.py',
-        'guide-review',
-        '--root',
-        projectRoot,
-        '--base-sha',
-        record.base_sha,
-        '--head-sha',
-        head,
-      ],
-      { cwd: projectRoot, encoding: 'utf8', timeout: 15000, maxBuffer: 1024 * 1024 }
-    );
-    if (checked.status !== 0) continue;
-    const actual = JSON.parse(checked.stdout);
-    if (
-      actual.review_receipt !== file ||
-      actual.base_sha !== record.base_sha ||
-      actual.scope_sha256 !== record.scope_sha256 ||
-      !['reviewed-unchanged', 'reviewed-updated'].includes(actual.decision)
-    )
-      continue;
-    const fields = new Map();
-    bind(fields, ['scope_sha256'], actual.scope_sha256);
-    fields.set(key(['base_sha']), { value: actual.base_sha, spans: new Set([1]) });
+    const proved =
+      record.base_sha === ancestor && proveGuideRecord(projectRoot, read, file, record, head);
+    if (proved) result.set(file, proved);
+  }
+  // Issue 221: a record already merged into main stays proved. Its fields are
+  // checked at the tested head of the merge that last changed it, so the next
+  // PR needs no secret-ledger rows (which would themselves need a new record).
+  const merged = publicationGit(projectRoot, [
+    'ls-tree',
+    '-r',
+    '--name-only',
+    ancestor,
+    '--',
+    'review',
+  ])
+    .toString()
+    .trim()
+    .split('\n')
+    .filter((file) => guideRecordPattern.test(file) && !files.includes(file));
+  for (const file of merged) {
+    const merge = publicationGit(projectRoot, [
+      'log',
+      '--first-parent',
+      '-1',
+      '--format=%H %P',
+      ancestor,
+      '--',
+      file,
+    ])
+      .toString()
+      .trim()
+      .split(' ');
+    if (merge.length !== 3) continue;
+    const tested = merge[2];
     const text = read(file);
-    result.set(file, checksumRecord(text, jsonSpans(text, fields)));
+    const reviewed = publicationGit(projectRoot, ['show', tested + ':' + file], { missing: true });
+    if (!reviewed || reviewed.toString() !== text) continue;
+    const record = JSON.parse(text);
+    const ancestorCheck = cp.spawnSync(
+      'git',
+      ['--no-replace-objects', 'merge-base', '--is-ancestor', String(record.base_sha), merge[1]],
+      { cwd: projectRoot, timeout: 10000 }
+    );
+    if (ancestorCheck.status !== 0) continue;
+    const proved = proveGuideRecord(projectRoot, read, file, record, tested);
+    if (proved) result.set(file, proved);
   }
   return result;
 }
