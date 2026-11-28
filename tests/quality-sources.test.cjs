@@ -754,6 +754,14 @@ test('only actually verified RI/coupling checksum fields may bypass literal secr
   );
   assert.equal(verifiedChecksumFinding(ci, finding, new Map()), false);
   assert.throws(() => verifiedChecksumIds(['private-value']), /invalid verified public checksum/);
+  const { verifiedBlobIds } = require('../tools/quality/scanners.cjs');
+  const blob = 'abcdef0123'.repeat(4),
+    blobs = verifiedBlobIds([blob]),
+    blobFinding = { type: 'Hex High Entropy String', hashed_secret: [...blobs][0] };
+  assert.equal(verifiedChecksumFinding(nav, blobFinding, new Map([[nav, blobs]])), true);
+  assert.equal(verifiedChecksumFinding(nav, blobFinding, proved), false);
+  assert.throws(() => verifiedBlobIds([hash]), /invalid verified Git blob ID/);
+  assert.throws(() => verifiedBlobIds(['private-value']), /invalid verified Git blob ID/);
 });
 
 function secretReviewFixture() {

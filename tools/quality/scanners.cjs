@@ -421,6 +421,16 @@ function verifiedChecksumIds(values) {
   }
   return ids;
 }
+// Issue224: RI verify proves each recorded blob equals a tracked file's index
+// blob ID, a public Git object name rather than a credential.
+function verifiedBlobIds(values) {
+  const ids = new Set();
+  for (const value of values) {
+    require('node:assert/strict').match(value, /^[a-f0-9]{40}$/, 'invalid verified Git blob ID');
+    ids.add(require('node:crypto').createHash('sha1').update(value).digest('hex'));
+  }
+  return ids;
+}
 function verifiedChecksumFinding(file, finding, proved) {
   return (
     ['.github/repository-intelligence/agent-context.json', '.github/ri-ci-map.json'].includes(
@@ -977,7 +987,15 @@ function security() {
           fs.readFileSync(path.join(root, '.github/ri-ci-map.json'))
         ).reviewed_source_identity;
         const proved = new Map([
-          [navigationFile, verifiedChecksumIds(publicHashes)],
+          [
+            navigationFile,
+            new Set([
+              ...verifiedChecksumIds(publicHashes),
+              ...verifiedBlobIds(
+                navigation.source_identity.inputs.map((x) => x.blob).filter(Boolean)
+              ),
+            ]),
+          ],
           [
             '.github/ri-ci-map.json',
             verifiedChecksumIds([coupling.digest, ...coupling.inputs.map((x) => x.sha256)]),
@@ -1183,6 +1201,7 @@ module.exports = {
   generatedJavaScript,
   reviewComplexity,
   verifiedChecksumIds,
+  verifiedBlobIds,
   verifiedChecksumFinding,
   loadSecretReviews,
   reviewedSecretFinding,
