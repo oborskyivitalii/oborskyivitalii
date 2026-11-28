@@ -8551,6 +8551,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-224/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-31": {
       "kind": "directory",
       "purpose": "Dated issue 31 implementation analysis and review evidence linked from its owning issue and PR.",

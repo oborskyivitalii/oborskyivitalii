@@ -21,6 +21,7 @@ Keep RI within its 265 MB content-hash budget without raising bounds. AC01: unch
 | Code Reviewer, pass 4 | 2c62fd07, d96b6fb3 | no blockers; merge carries only #224 plus regenerated views | nit: line wrapping |
 | Requirements & Acceptance | d96b6fb3 | no blockers; AC01 pass, AC02 pass (margin 154,565,777) | F1 AC01 wording amended; F3 CI pending |
 | White-box QA | d96b6fb3 | no blockers; 23 mutations | F1 empty attribute value shifted check-attr parsing, fixed b6fd0f36; F2 tests added; Code Reviewer pass 5 on b6fd0f36: no blockers |
+| Workflow-guide reviewer | 428d77aa | guides/REPOSITORY-WORKFLOW.md unchanged and accurate | receipt workflow-guide-evidence.json |
 | Exploratory / Interaction QA | n/a | no user interface or rendered output changes | not applicable |
 
 | ID | Severity | Finding | AC | Disposition |

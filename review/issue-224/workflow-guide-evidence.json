@@ -1,0 +1,18 @@
+{
+  "base_sha": "14b73ac095b411bdee281182f84e8cbe9399efa2",
+  "scope_sha256": "ad93875155d40320b00b1ba0dfdacfc54e7d99539bcfcb45b03ba9214b0fbc78",
+  "paths": [
+    ".github/REPOSITORY-INTELLIGENCE.md",
+    ".github/ri-ci-map.json",
+    "tests/test_repository_intelligence.py",
+    "tools/repository_intelligence.py"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Harness and ownership",
+    "Keeping this guide current",
+    "Delivery routes and controls"
+  ],
+  "rationale": "The guide describes RI only at a high level: the producer still verifies the full indexed input set, now by SHA-256 or by index blob ID. It never states the hash algorithm, bounds, capacity fields or where verify runs; those live in .github/REPOSITORY-INTELLIGENCE.md, which this change updates, so no guide statement becomes inaccurate.",
+  "reviewer_execution": "review/issue-224/2026-11-28-ri-blob-identity-review.md: fresh nonauthor subagent read the whole guide at 428d77aa against the issue224 diff and found no inaccurate statement."
+}

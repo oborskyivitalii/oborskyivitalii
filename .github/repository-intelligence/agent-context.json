@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "c3e33b6d2f7f396cc1d368674b978524819e62bd6940afafcc31a31462ef3d2c",
+    "digest": "bd6972bb63e4b91ce127bacdc6ab9ddb092d42f508bad538fdcc9fa2cd7264d7",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -301,12 +301,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "51e188d3bd20f8ea06c14424fb660d4b21ce0f52b7782cd4012842ea0315623c"
+        "sha256": "870c5521c309fe119b39e3b51e07b3b5c775c093a2d54b72fd084a2353b2f77c"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "90b989ac8fbd58ef9345e10c7f3d5df8b73a6e36851d191f046c8790f83f5de5"
+        "sha256": "d2b8dff9520aff467e9eb7d5feea7d99cc9b10b1e5e5e93b66aebd42ab157b3b"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6145,7 +6145,12 @@
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
         "identity_mode": "content",
-        "sha256": "848316ae3b6dba91946af234618cb48cfda09cab5682992cf0bbbdd3c29ad528"
+        "sha256": "a7c09be46c6c4e6baa8608d515a5bb6ebb7b5e8fc0665db7c9a598493c80e9e2"
+      },
+      {
+        "path": "review/issue-224/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "52e2e449d6c99b794d61a0d42378a1a2f11b7d98368e299d4d63384d4a223fec"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -29740,6 +29745,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 224 — 2026-11-28 review"
+    },
+    {
+      "path": "review/issue-224/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-31/2026-10-07-analysis.md",
