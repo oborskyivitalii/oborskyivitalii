@@ -774,7 +774,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "d2d3a53791ddb1aff1d147c8d3fdcb499d27cfe7b7b223bdd5ea32328f4d1f0c",
+    "digest": "454d05fb963fea17ae26baffecdac00ec7941818586a56dabff94666f50578f0",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1274,7 +1274,7 @@
       },
       {
         "path": "tools/check_ri_ci.py",
-        "sha256": "3b6bc78b003820a50f5829abbac67a8a4e53024c124e57045b41d9f782541535"
+        "sha256": "b1e84510b1fa6cb8243049100c055062603cb4c79a27417f68919e14370aa29c"
       },
       {
         "path": "tools/issue_acceptance.py",

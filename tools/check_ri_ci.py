@@ -21,9 +21,6 @@ from pathlib import Path
 
 MAP = ".github/ri-ci-map.json"
 CATALOG = ".github/repository-paths.json"
-# The secrets scan reruns guide-review for every merged workflow guide record
-# (tools/quality/generated-checksums.cjs). Changing the scope rules here can
-# stop old records from proving; the scan then names the record.
 CONTROL_FILES = {
     "AGENTS.md",
     "CONTRIBUTING.md",
