@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "eb5a065c6c5fd4d95bc6f06ca36377094e3d4ff16241349d06c3cb78fa5047f5",
+    "digest": "87c21e68f5b360ad2dfcd9b9f642b15245b66d7bae88cea4e95f733a2cbc69cb",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -15365,7 +15365,7 @@
       {
         "path": "tools/quality/secrets-publication.json",
         "identity_mode": "content",
-        "sha256": "7de0667dc7958e16274f8e40868243210571ef3121173fda46b211b281080acd"
+        "sha256": "8d11742339c9ea2f0e8975e7bbbee545580f23bc1a528c51da353e599049ec3d"
       },
       {
         "path": "tools/quality/secrets-reviewed-checksums.json",
