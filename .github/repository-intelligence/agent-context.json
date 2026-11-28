@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "787930cd03fdb1d0fd901745018db8d9659c5b4d25601bf01a1d170d67058aa7",
+    "digest": "ac31125002650df77a12046fb360ef28d004662cf75f300b7a59cae7f9bc6fd1",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -306,7 +306,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "109acdd67fcbe44d1010edcb6b6a7e0c8b409229f6d9cca0c56a87c04a486209"
+        "sha256": "63749ef80a14ba7ef68164cbd422b05c41b7d05a30783aef704c6d4b7eb2d026"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -316,7 +316,7 @@
       {
         "path": ".github/workflows/change-admission.yml",
         "identity_mode": "content",
-        "sha256": "7ac11c0d260193c0eb7dbd7601ed9ea7eb9fdd101bec3528b23423f1f28b394d"
+        "sha256": "7970e6085f8fd44379de9f9f20ef038e922f546094eedca4b0872d172bb8de56"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -416,7 +416,7 @@
       {
         "path": ".github/workflows/site-staging-merge.yml",
         "identity_mode": "content",
-        "sha256": "6d689dbbe6637b49ca06091d1351d8c168aa80a9a730f119b5c90760b9f3aca7"
+        "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
       },
       {
         "path": ".github/workflows/site-staging.yml",
@@ -14110,7 +14110,7 @@
       {
         "path": "tests/delivery-observation.test.cjs",
         "identity_mode": "content",
-        "sha256": "95c76c930b4622455126ab7c3c5d77b9ebbe34cb48c06d6e8d25418109d017ee"
+        "sha256": "abb4db7f47bb4353ae3ce362cb6d2eb7bf32f4a3cdb1b49e33aa30aab2517435"
       },
       {
         "path": "tests/dev-environment.test.cjs",
@@ -14525,7 +14525,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "8fe6a7abcc930d7b36a9dff11fa9e80b12bff7760a3c592417893d59e100fb2e"
+        "sha256": "28d179a8c6f4e4717949ac4505013914e793936c9b1de98bae36836b9690eb51"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -15165,7 +15165,7 @@
       {
         "path": "tools/quality/delivery-routing.cjs",
         "identity_mode": "content",
-        "sha256": "d09ff692e92fadb7a8ca88ff48a9c6e974e1ca0beaa6465c5c698a7488385697"
+        "sha256": "1018cd1fa5a4ed517072b97aab635a2a87e0d59cfa2deec31a7ba0effde65bd5"
       },
       {
         "path": "tools/quality/deploy-pages.example.yml",
@@ -15305,7 +15305,7 @@
       {
         "path": "tools/quality/output-digest.cjs",
         "identity_mode": "content",
-        "sha256": "27efdb98b3220eb098e569baad22773775e213e3012ecdc12a09bacaabaaa974"
+        "sha256": "f4247705f05896d44d043183ef1473f33a839faa4c86174c9dacbb649d0e4743"
       },
       {
         "path": "tools/quality/performance.cjs",

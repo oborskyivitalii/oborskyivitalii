@@ -31,9 +31,17 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24.19.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: 3.12.14
+      - name: Install the pinned media interpreter
+        run: |
+          python3 -m venv "$RUNNER_TEMP/media-venv"
+          "$RUNNER_TEMP/media-venv/bin/pip" install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
       - name: Build the first parent and the tested head and compare their public output
         id: compare
         env:
+          SITE_MEDIA_PYTHON: ${{ runner.temp }}/media-venv/bin/python
           SOURCE: ${{ github.event.pull_request.head.sha }}
         run: |
           read -r _ first second <<< "$(git rev-list --parents -n 1 "$GITHUB_SHA")"

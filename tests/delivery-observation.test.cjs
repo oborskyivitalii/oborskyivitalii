@@ -1128,6 +1128,9 @@ test('issue 221 route table: quality oracle is closed by default; only listed re
     'site/content/production-social.json': 'controller',
     'tools/quality/budgets.json': 'oracle',
     'tools/run_repository_tests.py': 'oracle',
+    'tools/capture_site_review.cjs': 'oracle',
+    'tools/check_site_contrast.cjs': 'oracle',
+    'tools/build_site_contact_sheets.py': 'oracle',
   }))
     assert.equal(routing.protectedOutputPath(file, {}), group, file);
   for (const file of [
@@ -1136,6 +1139,32 @@ test('issue 221 route table: quality oracle is closed by default; only listed re
     'site/content/production-social.json',
   ])
     assert.equal(routing.protectedOutputPath(file, {}), 'controller', file);
+});
+test('issue 221: every tool a controller workflow runs is protected or a compared build input', () => {
+  // Build inputs are observed by the output digest; delivery tools take the
+  // repository route by design. Anything else a hosted workflow runs is an oracle.
+  const unprotectedByDesign = new Set([
+    'tools/publishing/toolchain/package-lock.json',
+    'tools/publishing/web-media.py',
+    'tools/quality/delivery-admission.cjs',
+    'tools/quality/delivery-git.cjs',
+    'tools/quality/delivery-observation.cjs',
+    'tools/quality/output-digest.cjs',
+  ]);
+  const directory = path.join(root, '.github/workflows');
+  const workflows = fs
+    .readdirSync(directory)
+    .map((name) => '.github/workflows/' + name)
+    .filter((file) => routing.protectedOutputPath(file, {}) === 'controller');
+  assert.ok(workflows.length > 5, 'controller workflows found');
+  for (const workflow of workflows) {
+    const text = fs.readFileSync(path.join(root, workflow), 'utf8');
+    for (const [file] of text.matchAll(/tools\/[A-Za-z0-9_./-]+\.(?:cjs|json|py|js|sh)\b/g))
+      assert.ok(
+        unprotectedByDesign.has(file) || routing.protectedOutputPath(file, {}),
+        workflow + ' runs unprotected ' + file
+      );
+  }
 });
 test('issue 221 output report must bind the exact endpoints', (t) => {
   const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));

@@ -55,6 +55,10 @@ function run(command, args, cwd, timeout) {
       TZ: 'UTC',
       LANG: 'C.UTF-8',
       SITE_PR_SOCIAL_ORIGIN: '',
+      // The pinned media interpreter; detached worktrees have no venv.
+      ...(process.env.SITE_MEDIA_PYTHON
+        ? { SITE_MEDIA_PYTHON: process.env.SITE_MEDIA_PYTHON }
+        : {}),
     },
   });
   if (result.error?.code === 'ETIMEDOUT' || result.signal)

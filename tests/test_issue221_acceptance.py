@@ -122,6 +122,14 @@ class Issue221AcceptanceTests(unittest.TestCase):
             self.assertIn("summary \"$report\" >> \"$GITHUB_STEP_SUMMARY\"", job, name)
             self.assertIn('reason="selection timed out"', job, name)
             self.assertRegex(job, r'output-digest\.cjs"? failed --base', name)
+            # The compared build encodes article media with the pinned Pillow.
+            self.assertIn("actions/setup-python@", job, name)
+            self.assertIn("web-media.py --requirement", job, name)
+            self.assertIn("SITE_MEDIA_PYTHON: ${{ runner.temp }}/media-venv/bin/python", job, name)
+        self.assertIn(
+            "SITE_MEDIA_PYTHON: process.env.SITE_MEDIA_PYTHON",
+            (ROOT / "tools/quality/output-digest.cjs").read_text(),
+        )
 
 
 if __name__ == "__main__":

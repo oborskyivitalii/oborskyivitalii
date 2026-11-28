@@ -910,7 +910,14 @@ const protectedOutputInputs = Object.freeze({
   ],
   // Fail closed: every quality tool is a hosted-oracle input unless it is
   // listed in repositoryQualityTools (routing, admission, formatting).
-  oracle: ['tools/quality/**', 'tools/run_repository_tests.py'],
+  oracle: [
+    'tools/quality/**',
+    'tools/run_repository_tests.py',
+    // Hosted review oracles that controller workflows run outside tools/quality.
+    'tools/capture_site_review.cjs',
+    'tools/check_site_contrast.cjs',
+    'tools/build_site_contact_sheets.py',
+  ],
 });
 const repositoryQualityTools = [
   'tools/quality/README.md',
