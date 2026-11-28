@@ -1131,6 +1131,7 @@ test('issue 221 route table: quality oracle is closed by default; only listed re
     'tools/capture_site_review.cjs': 'oracle',
     'tools/check_site_contrast.cjs': 'oracle',
     'tools/build_site_contact_sheets.py': 'oracle',
+    'tools/compact_site_recordings.cjs': 'oracle',
   }))
     assert.equal(routing.protectedOutputPath(file, {}), group, file);
   for (const file of [
@@ -1164,6 +1165,16 @@ test('issue 221: every tool a controller workflow runs is protected or a compare
         unprotectedByDesign.has(file) || routing.protectedOutputPath(file, {}),
         workflow + ' runs unprotected ' + file
       );
+  }
+  // The hosted review scripts' own local modules are oracle inputs too
+  // (site content they read is compared by the output digest).
+  for (const script of ['tools/capture_site_review.cjs', 'tools/check_site_contrast.cjs']) {
+    const text = fs.readFileSync(path.join(root, script), 'utf8');
+    for (const [, relative] of text.matchAll(/require\('(\.{1,2}\/[^']+)'\)/g)) {
+      const file = path.posix.join(path.posix.dirname(script), relative);
+      if (file.startsWith('site/')) continue;
+      assert.ok(routing.protectedOutputPath(file, {}), script + ' loads unprotected ' + file);
+    }
   }
 });
 test('issue 221 output report must bind the exact endpoints', (t) => {

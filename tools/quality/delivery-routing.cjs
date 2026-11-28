@@ -917,6 +917,7 @@ const protectedOutputInputs = Object.freeze({
     'tools/capture_site_review.cjs',
     'tools/check_site_contrast.cjs',
     'tools/build_site_contact_sheets.py',
+    'tools/compact_site_recordings.cjs',
   ],
 });
 const repositoryQualityTools = [

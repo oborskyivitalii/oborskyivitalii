@@ -798,7 +798,7 @@ obligations record both digests and the row. Callers that pass no comparison at
 all, such as the advisory observation, keep the earlier selector route. The oracle group covers `tools/quality/**` except a short list of
 repository tools, plus the hosted review scripts that controller workflows run
 outside it (`tools/capture_site_review.cjs`, `tools/check_site_contrast.cjs`,
-`tools/build_site_contact_sheets.py`). The output comparison builds with the
+`tools/build_site_contact_sheets.py`, `tools/compact_site_recordings.cjs`). The output comparison builds with the
 pinned media interpreter. Basic now runs the enduring Python suite and source-bound
 security scanners on every pull request.
 
