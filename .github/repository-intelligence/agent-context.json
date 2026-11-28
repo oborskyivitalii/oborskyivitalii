@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "94ec40d6910181746547b70f1d25eff42fa116b6bcf32c4268eeedabe828a3ec",
+    "digest": "e52b79840504d29debdaab7a99e254cd84b61a809d459fc5941324c38a4c404f",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -6140,7 +6140,7 @@
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
         "identity_mode": "content",
-        "sha256": "52db095c623b914523e7badb17e6870572444bd634f5b23ea1580e6ceb377455"
+        "sha256": "848316ae3b6dba91946af234618cb48cfda09cab5682992cf0bbbdd3c29ad528"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
