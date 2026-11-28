@@ -1270,12 +1270,17 @@ test('issue 221 output report validation and owner summary', () => {
   assert.equal(outputDigest.failure(''), 'no diagnostic output');
 });
 test('issue 221 replays PR 220: its added hosted test row keeps the selector route', (t) => {
-  const base = '8886647e8a94ed5ddd1d73ae64dfd0eaf1be24e6';
-  const head = '82c845e0d38517185593d26ef987cf72101b1446';
-  const present = [base, head].every(
-    (sha) => cp.spawnSync('git', ['cat-file', '-e', sha + '^{commit}'], { cwd: root }).status === 0
-  );
-  if (!present) return t.skip('PR 220 endpoints are not in this checkout');
+  // PR 220's base and tested head are the parents of its merge commit 2fee1a33.
+  const parent = (n) =>
+    cp.spawnSync('git', ['rev-parse', '--verify', '-q', '2fee1a33^' + n + '^{commit}'], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+  const [first, second] = [1, 2].map(parent);
+  if (first.status !== 0 || second.status !== 0)
+    return t.skip('PR 220 endpoints are not in this checkout');
+  const [base, head] = [first.stdout.trim(), second.stdout.trim()];
+  assert.ok(base.startsWith('8886647e') && head.startsWith('82c845e0'));
   const report = comparison({ base, head });
   const plan = observer.selection(root, base, head, report);
   // PR 220 adds a staging/production row and edits hosted rows, so the
