@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "858f1491072ebc774a22acbe775736e4d261c8c21da4f82d7dc4b5eca968d156",
+    "digest": "787930cd03fdb1d0fd901745018db8d9659c5b4d25601bf01a1d170d67058aa7",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -14060,7 +14060,7 @@
       {
         "path": "tests/content-baseline.test.cjs",
         "identity_mode": "content",
-        "sha256": "4015e6678b89015c1d0921dbcbcfc3c547603236ad64c5c8a9fb708e8fab7216"
+        "sha256": "20c2198e32850b42412a4cc133256e44d4dc832ae2369a97b0e77e2e0ccff141"
       },
       {
         "path": "tests/content-delivery.test.cjs",
@@ -14370,7 +14370,7 @@
       {
         "path": "tests/release-controller.test.cjs",
         "identity_mode": "content",
-        "sha256": "b701c274c726297fe229148efd5411776c5d89e3c53e3afc36bfb591765c709a"
+        "sha256": "73fa356ff2691afe75ce0b24f476ca8be679d707eb1649285f7fc10d276d2d50"
       },
       {
         "path": "tests/release-rights.test.cjs",
