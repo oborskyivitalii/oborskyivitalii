@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 221,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/221",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Staging runs only when the public output, rights inputs, staging controller or hosted oracle changes.",
+      "automated_scope": "ROUTE verifies the route table, protected set, digest manifest and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs. Timing on real runs and the four-role review are gates.",
+      "checks": ["ROUTE", "OUTPUT"],
+      "gates": ["REVIEW", "CI-RUN"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Staging starts automatically for owner same-repository Ready PRs without /stage, dispatch or PR-body edits.",
+      "automated_scope": "Not implemented in this iteration.",
+      "checks": [],
+      "gates": ["REVIEW", "CI-RUN", "CONTROL"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Change admission is issued automatically from completed PR workflows; the owner's merge is the control trust decision.",
+      "automated_scope": "ADMISSION verifies workflow_run targets, merge-base binding, no reviewed_sha inputs, in-tree guide record binding and older-controller acceptance.",
+      "checks": ["ADMISSION"],
+      "gates": ["REVIEW", "CI-RUN", "CONTROL"]
+    },
+    {
+      "id": "AC04",
+      "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
+      "automated_scope": "Merge-base binding is covered by ADMISSION; the rest is not implemented in this iteration.",
+      "checks": ["ADMISSION"],
+      "gates": ["REVIEW", "RULESET"]
+    },
+    {
+      "id": "AC05",
+      "intent": "Production publishes automatically after an accepted merge, behind an owner switch and the rights decision.",
+      "automated_scope": "Pending the owner's rights decision; not implemented.",
+      "checks": [],
+      "gates": ["OWNER", "REVIEW"]
+    },
+    {
+      "id": "AC06",
+      "intent": "Guides, registries, RI and code style describe and enforce the single path.",
+      "automated_scope": "BASIC, RI-CI and STYLE prove their enforced subsets; guide updates follow the implementation.",
+      "checks": ["BASIC", "RI-CI", "STYLE"],
+      "gates": ["REVIEW"]
+    }
+  ],
+  "checks": {
+    "ROUTE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_output_route_table_and_digest"
+    },
+    "OUTPUT": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_secretless_output_jobs"
+    },
+    "ADMISSION": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_change_admission"
+    },
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    },
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Independent nonauthor review of the exact PR head by all four roles (Requirements & Acceptance, Code, White-box QA, Exploratory QA) under agents/reviewers/README.md, with recorded findings and dispositions."
+    },
+    "CI-RUN": {
+      "kind": "human",
+      "description": "One observed automatic Change admission and output comparison on a real PR after merge; selection duration recorded."
+    },
+    "CONTROL": {
+      "kind": "merge",
+      "description": "Maintainer accepts the workflow, admission and routing control changes and decides the merge."
+    },
+    "RULESET": {
+      "kind": "human",
+      "description": "Owner edits protect-main: strict off, Staging admission removed from required checks, merge commits only."
+    },
+    "OWNER": {
+      "kind": "human",
+      "description": "Owner chooses the AC05 rights option, sets SITE_PRODUCTION_AUTO_ENABLED and approves the first automatic production run."
+    }
+  }
+}

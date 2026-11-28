@@ -1225,6 +1225,28 @@
       ]
     },
     {
+      "path": "tests/test_issue221_acceptance.py",
+      "language": "python",
+      "purpose": "Issue221 selects the output-route, secretless output-job and automatic change-admission contracts; live runs and owner ruleset/production gates remain external.",
+      "owner": ".github/ACCEPTANCE.md",
+      "lifecycle": "task-snapshot",
+      "profiles": ["issue-policy"],
+      "disposition": "Owning issue221 policy only; the maintained delivery suites retain normal PR/staging/production routes.",
+      "surviving_route": ".github/acceptance/issue-221.json",
+      "inputs": [
+        "tests/test_issue221_acceptance.py",
+        ".github/acceptance/issue-221.json",
+        "tests/delivery-observation.test.cjs",
+        "tests/delivery-admission.test.cjs",
+        "tests/prototype-admission.test.cjs",
+        ".github/workflows/change-admission.yml",
+        ".github/workflows/site-staging-merge.yml",
+        "tools/quality/delivery-routing.cjs",
+        "tools/quality/output-digest.cjs",
+        "tools/quality/source-tests.cjs"
+      ]
+    },
+    {
       "path": "tests/test_issue31_acceptance.py",
       "language": "python",
       "purpose": "Closed #31 task snapshots tied to immutable historical source and accepted issue policy; permanent controls live separately",

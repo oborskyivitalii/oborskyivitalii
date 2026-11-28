@@ -8,8 +8,51 @@ permissions:
   checks: read
   pull-requests: read
 jobs:
-  identity:
+  # Issue 221 AC01: candidate code builds here, so this job has no secrets and
+  # only a read token. Its digest can only waive staging.
+  output:
+    name: Public output comparison
     if: >-
+      github.repository == 'oborskyivitalii/oborskyivitalii' &&
+      vars.SITE_PR_STAGING_ENABLED == 'true' &&
+      github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      comparison: ${{ steps.compare.outputs.comparison }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - name: Build the first parent and the tested head and compare their public output
+        id: compare
+        env:
+          SOURCE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          read -r _ first second <<< "$(git rev-list --parents -n 1 "$GITHUB_SHA")"
+          if [ -z "$second" ] || [ "$second" != "$SOURCE" ]; then
+            echo "::notice::not a two-parent merge of the tested head; the existing route is kept"
+            exit 0
+          fi
+          cp -r tools/quality "$RUNNER_TEMP/controller"
+          report="$RUNNER_TEMP/output-digest.json"
+          if timeout 780 node "$RUNNER_TEMP/controller/output-digest.cjs" compare \
+            --repo . --base "$first" --head "$SOURCE" --out "$report"; then
+            echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::selection timed out or failed; the existing route is kept"
+          fi
+  identity:
+    needs: output
+    if: >-
+      always() &&
       github.repository == 'oborskyivitalii/oborskyivitalii' &&
       vars.SITE_PR_STAGING_ENABLED == 'true' &&
       github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
@@ -23,6 +66,8 @@ jobs:
           persist-credentials: false
       - name: Bind the actual merge tree to the accepted PR and Cloudflare staging
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          OUTPUT_COMPARISON: ${{ needs.output.outputs.comparison }}
         with:
           script: |
             const fs=require('node:fs');
@@ -34,8 +79,9 @@ jobs:
               assert.equal(pr.merge_commit_sha,context.sha,'Actual merge source differs');
               const parents=git.text(git.git(process.cwd(),['rev-list','--parents','-n','1',context.sha])).trim().split(' ');
               const normal=parents.length===3 && parents[2]===pr.head.sha;
-              const plan=normal?require('./tools/quality/delivery-observation.cjs').selection(process.cwd(),parents[1],pr.head.sha):{repositoryOnly:false};
-              const record=await require('./tools/staging/admission.cjs').verifyMerge(github,context,pr,plan.repositoryOnly?parents[1]:null);
+              const comparison=process.env.OUTPUT_COMPARISON?JSON.parse(process.env.OUTPUT_COMPARISON):null;
+              const plan=normal?require('./tools/quality/delivery-observation.cjs').selection(process.cwd(),parents[1],pr.head.sha,comparison):{stagingInapplicable:false};
+              const record=await require('./tools/staging/admission.cjs').verifyMerge(github,context,pr,plan.stagingInapplicable?parents[1]:null);
               fs.writeFileSync('merge-reports/identity.json',JSON.stringify(record,null,2)+'\n');
               await core.summary.addHeading(record.website==='not-applicable'?'Accepted repository merge':'Accepted staging merge').addRaw('Tested source: '+record.testedSource+'; merged source: '+record.mergedSource+'; identical source tree: '+record.sourceTree+'. '+(record.acceptedSite||'The tested package remains unchanged.')).write();
             }catch(error){

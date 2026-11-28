@@ -876,3 +876,160 @@ test('existing receipt symlinks and inside-source output are rejected without mu
   assert.equal(result.status, 1);
   assert.ok(!fs.existsSync(output));
 });
+// Issue 221 AC01: equal public output waives staging only through the route table.
+const outputDigest = require('../tools/quality/output-digest.cjs');
+function comparison(f, status = 'equal') {
+  const digest = (seed) => require('node:crypto').createHash('sha256').update(seed).digest('hex');
+  return {
+    kind: outputDigest.kind,
+    version: outputDigest.version,
+    algorithm: outputDigest.algorithm,
+    status,
+    base: { commit: f.base, status: 'built', digest: digest('a') },
+    head: {
+      commit: f.head,
+      status: status === 'failed' ? 'failed' : 'built',
+      digest: status === 'equal' ? digest('a') : status === 'different' ? digest('b') : null,
+    },
+  };
+}
+function routed(t, files, status = 'equal', prepare = () => {}) {
+  const f = fixture(t, prepare, (directory) => {
+    for (const file of files) write(directory, file, 'changed for issue 221\n');
+  });
+  return observer.selection(f.directory, f.base, f.head, comparison(f, status));
+}
+test('issue 221 route table: equal output with tool, guide or dotfile changes is repository-only', (t) => {
+  for (const files of [
+    ['tools/dev/cli.cjs'],
+    ['guides/DEV-ENVIRONMENT.md', '.gitignore'],
+    ['.devcontainer/devcontainer.json'],
+    ['.github/workflows/dev-environment.yml'],
+  ]) {
+    const plan = routed(t, files);
+    assert.equal(plan.output.row, 5, files.join());
+    assert.equal(plan.repositoryOnly, true, files.join());
+    assert.equal(plan.stagingInapplicable, true);
+    assert.deepEqual(Object.keys(plan.output.digests), ['base', 'head']);
+    for (const id of ['H', 'H-PREVIEW', 'H-PREFLIGHT'])
+      assert.equal(plan.obligations.find((row) => row.id === id)?.required ?? false, false, id);
+  }
+});
+test('issue 221 route table: equal output with a site source change keeps its lane and waives hosting', (t) => {
+  const plan = routed(t, ['site/README.md']);
+  assert.equal(plan.output.row, 4);
+  assert.equal(plan.output.waived, true);
+  assert.equal(plan.repositoryOnly, false);
+  assert.equal(plan.stagingInapplicable, true);
+  const hosted = plan.obligations.find((row) => row.id === 'H');
+  assert.equal(hosted.required, false);
+  assert.match(hosted.inapplicable, /Equal public output [a-f0-9]{64}/);
+});
+test('issue 221 route table: protected rights, controller and oracle inputs keep staging', (t) => {
+  for (const file of [
+    'LICENSING.md',
+    'site/retained/fixture.txt',
+    'tools/release/fixture.cjs',
+    '.github/actions/browser-archive/action.yml',
+    'tools/quality/budgets.json',
+    'tools/quality/toolchain/package.json',
+    'tools/staging/fixture.cjs',
+  ]) {
+    const plan = routed(t, [file]);
+    assert.equal(plan.output.row, 3, file);
+    assert.equal(plan.stagingInapplicable, false, file);
+    assert.deepEqual(plan.output.paths, [file]);
+  }
+});
+test('issue 221 route table: a hosted test row protects its registry and test file', (t) => {
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'tools/quality/test-profiles.json')));
+  const hosted = registry.tests.find((row) => row.profiles.includes('staging'));
+  const plan = routed(t, [hosted.path]);
+  assert.equal(plan.output.row, 3);
+  const changed = structuredClone(registry);
+  changed.hosted_profiles.staging = { ...changed.hosted_profiles.staging, fixture: true };
+  assert.deepEqual(
+    [...routing.hostedRegistryChanges(registry, changed)],
+    ['tools/quality/test-profiles.json']
+  );
+  const row = structuredClone(registry);
+  row.tests.find((item) => item.path === hosted.path).purpose = 'weakened';
+  assert.deepEqual(
+    [...routing.hostedRegistryChanges(registry, row)].sort(),
+    ['tools/quality/test-profiles.json', hosted.path].sort()
+  );
+  const local = structuredClone(registry);
+  const pr = local.tests.find(
+    (item) => !item.profiles.some((name) => ['staging', 'production'].includes(name))
+  );
+  pr.purpose = 'local only';
+  assert.deepEqual([...routing.hostedRegistryChanges(registry, local)], []);
+});
+test('issue 221 route table: different, failed or missing output keeps the selector route', (t) => {
+  for (const status of ['different', 'failed']) {
+    const plan = routed(t, ['site/README.md'], status);
+    assert.equal(plan.output.row, 2, status);
+    assert.equal(plan.stagingInapplicable, false);
+  }
+  const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));
+  const plan = observer.selection(f.directory, f.base, f.head);
+  assert.equal(plan.output.row, 2);
+  assert.equal(plan.output.digests, null);
+});
+test('issue 221 route table: unclassified workflows and unsupported modes fail closed', (t) => {
+  const plan = routed(t, ['.github/workflows/new-helper.yml']);
+  assert.equal(plan.output.row, 1);
+  assert.equal(plan.output.route, 'website');
+  assert.equal(plan.stagingInapplicable, false);
+  const f = fixture(t, null, (directory) => {
+    fs.symlinkSync('README.md', path.join(directory, 'link.md'));
+  });
+  assert.equal(observer.selection(f.directory, f.base, f.head, comparison(f)).output.row, 1);
+});
+test('issue 221 output report must bind the exact endpoints', (t) => {
+  const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));
+  const report = comparison(f);
+  assert.throws(() => observer.selection(f.directory, f.base, f.base, report), /head differs/);
+  assert.throws(
+    () =>
+      observer.selection(f.directory, f.base, f.head, {
+        ...report,
+        status: 'equal',
+        head: { ...report.head, digest: 'b'.repeat(64) },
+      }),
+    /Expected values/
+  );
+  assert.throws(
+    () => observer.selection(f.directory, f.base, f.head, { ...report, kind: 'other' }),
+    /not an output/
+  );
+});
+test('issue 221 output manifest is sorted, byte-bound and rejects empty or special files', (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'output-manifest-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  assert.throws(() => outputDigest.manifest(directory), /empty public output/);
+  write(directory, 'b.html', 'b');
+  write(directory, 'a/index.html', 'a');
+  const first = outputDigest.manifest(directory);
+  assert.equal(first.files, 2);
+  assert.equal(outputDigest.manifest(directory).digest, first.digest, 'repeatable');
+  write(directory, 'b.html', 'B');
+  assert.notEqual(outputDigest.manifest(directory).digest, first.digest);
+  fs.symlinkSync('b.html', path.join(directory, 'c.html'));
+  assert.throws(() => outputDigest.manifest(directory), /non-regular/);
+});
+test('issue 221 replays PR 220: its added hosted test row keeps the selector route', (t) => {
+  const base = '8886647e8a94ed5ddd1d73ae64dfd0eaf1be24e6';
+  const head = '82c845e0d38517185593d26ef987cf72101b1446';
+  const present = [base, head].every(
+    (sha) => cp.spawnSync('git', ['cat-file', '-e', sha + '^{commit}'], { cwd: root }).status === 0
+  );
+  if (!present) return t.skip('PR 220 endpoints are not in this checkout');
+  const report = comparison({ base, head });
+  const plan = observer.selection(root, base, head, report);
+  // PR 220 adds a staging/production row and edits hosted rows, so the
+  // hosted oracle changed (row 3), even though its public output is equal.
+  assert.equal(plan.output.row, 3);
+  assert.ok(plan.output.paths.includes('tools/quality/test-profiles.json'));
+  assert.equal(plan.stagingInapplicable, false);
+});

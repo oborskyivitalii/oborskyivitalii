@@ -211,6 +211,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-221.json": {
+      "kind": "file",
+      "purpose": "Issue221 acceptance policy mapping delivery-simplification criteria to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01–AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -8526,6 +8532,42 @@
       "purpose": "Issue219 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-221": {
+      "kind": "directory",
+      "purpose": "Issue221 delivery simplification independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-11-28-requirements-delta.md": {
+      "kind": "file",
+      "purpose": "Issue221 first independent requirements delta review (D01-D09).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-11-28-requirements-delta2.md": {
+      "kind": "file",
+      "purpose": "Issue221 second independent requirements delta review (N1-N7).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-11-28-requirements-delta3.md": {
+      "kind": "file",
+      "purpose": "Issue221 third independent requirements delta review (M1-M3).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-11-28-requirements-delta4.md": {
+      "kind": "file",
+      "purpose": "Issue221 final narrow requirements check; AC01-AC04 ready for implementation.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-11-28-requirements-preflight.md": {
+      "kind": "file",
+      "purpose": "Issue221 independent requirements preflight before implementation (R01-R21).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
     },
     "review/issue-31": {
       "kind": "directory",
@@ -19891,6 +19933,12 @@
       "role": "test",
       "owner": ".github/ACCEPTANCE.md"
     },
+    "tests/test_issue221_acceptance.py": {
+      "kind": "file",
+      "purpose": "Issue221 task-snapshot acceptance selecting output-route and automatic admission contracts.",
+      "role": "test",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     "tests/test_issue31_acceptance.py": {
       "kind": "file",
       "purpose": "Issue 31 observable acceptance checks for RI provenance, inventory, memory, workflow, unchanged site and bootstrap.",
@@ -20868,6 +20916,12 @@
       "purpose": "Maintained quality/check helper for navigation; applicable profiles are selected by SITE-CHECK-PROFILES.",
       "role": "validator",
       "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/quality/output-digest.cjs": {
+      "kind": "file",
+      "purpose": "Issue 221 public output digest: secretless base/head staging-mode builds, sorted path manifest and untrusted comparison that can only waive staging.",
+      "role": "validator",
+      "owner": "guides/SITE-CHECK-PROFILES.md"
     },
     "tools/quality/performance.cjs": {
       "kind": "file",

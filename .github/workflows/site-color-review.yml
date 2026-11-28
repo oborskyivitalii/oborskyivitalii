@@ -58,13 +58,10 @@ jobs:
             try{
               const pr=(await github.rest.pulls.get({...context.repo,pull_number:context.payload.pull_request.number})).data;
               const main=(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data;
-              const select=require('./tools/quality/delivery-observation.cjs').selection;
-              require('node:child_process').execFileSync('git',['fetch','--no-tags','origin',pr.head.sha]);
-              const repositoryOnly=select && select(process.cwd(),main.commit.sha,pr.head.sha).repositoryOnly;
-              const proof=repositoryOnly
-                ? await require('./tools/staging/admission.cjs').verifyRepositoryPR(github,context,pr,main)
-                : await require('./tools/staging/admission.cjs').verifyPR(github,context,pr,main);
-              if(repositoryOnly)await core.summary.addRaw(proof.website==='not-applicable'?'Website staging is inapplicable; exact protected-base dedicated App admission authenticated.':'Protected full-route recovery authenticated; website staging actually ran.').write();
+              // Issue 221: the exact-head App admission already verified staging or
+              // its inapplicability (equal public output); otherwise use staged proof.
+              const proof=await require('./tools/staging/admission.cjs').verifyRepositoryPR(github,context,pr,main);
+              await core.summary.addRaw(proof.admissionMode==='full-route-recovery'?'Website staging actually ran and was authenticated.':'Exact-head dedicated App admission authenticated; it covers staging or its inapplicability.').write();
               fs.writeFileSync(file,JSON.stringify(proof,null,2)+'\n');
               core.info(JSON.stringify(proof));
             }catch(error){

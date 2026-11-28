@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "b890eaafce05249492f0134b9fd4065dcfb082a2be908479f164dfe6e09c6db2",
+    "digest": "6fdbe8ab32e4c90121a33b458de6d9dd4337dd50536e1dc88386c7b402ace8ce",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -170,6 +170,11 @@
         "sha256": "d834b05eb465b35650706eea6869d56b628812981ccb5dbe4fc8f961a4c65569"
       },
       {
+        "path": ".github/acceptance/issue-221.json",
+        "identity_mode": "content",
+        "sha256": "378106a2adef305a9422fd01a2214c6f0a6545905dad2575a8b280bc3190d6bb"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -296,12 +301,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "de44e8e2e22977aa849faf44fcdc2e985ec9eef39cc7f5776d1678dd51fcb368"
+        "sha256": "7a63b6a8932f5cdc56d6fcc0e87a3b7b2901377171dae5d6ecac3c09c6bb2ecc"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "a25e105c198fef8175701d9ac131b2951a88e4672d6f2ad2c302e0b78526afa1"
+        "sha256": "dc507858c267cb8e215c573ee8f75295d43a1a287184a99fb5f333ebd894576d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -311,7 +316,7 @@
       {
         "path": ".github/workflows/change-admission.yml",
         "identity_mode": "content",
-        "sha256": "40598b1476f3d6e03050be2e18f02fa2aabcf62c5cdb9554bfd7dfbc1612eff8"
+        "sha256": "d0b1cb1d4eac3392b3232862dae15eeb33475750f622c75f0144fd3f625f4fb4"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -331,7 +336,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "78d6d4899c7a039b5dadadfed23beb3d2c87da78bdcfc154829f6f08715f33df"
+        "sha256": "9498d45dc6260f6d681c0b40f4ce8fafd0b5749207f1996e87391329dda951ba"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -366,7 +371,7 @@
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "9996b69a03f164aec768d2e1d00e548e4605d9b726fca6eabc17a6d8a50b6090"
+        "sha256": "746fa5e80b2655b298121a20e751ab6685b05168b3773c7d2c44c485b65b4a5d"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -411,7 +416,7 @@
       {
         "path": ".github/workflows/site-staging-merge.yml",
         "identity_mode": "content",
-        "sha256": "89dbe30d6b7b3b12e358ba446ac5e3d2d6257bed3c23cb3b22a37906ada61813"
+        "sha256": "de797e962627b1a74a779e8aec3840312129da598b1d8735484d116e78e71b91"
       },
       {
         "path": ".github/workflows/site-staging.yml",
@@ -6131,6 +6136,31 @@
         "path": "review/issue-219/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "4c6234d34eb4f6af7b7c5b1ca26065e71945135dc79c3d102a7fa3b56a0f5fbc"
+      },
+      {
+        "path": "review/issue-221/2026-11-28-requirements-delta.md",
+        "identity_mode": "content",
+        "sha256": "8f17b7a3a0d280144932f243644a36ada57469efbf205252e751f248da43c7df"
+      },
+      {
+        "path": "review/issue-221/2026-11-28-requirements-delta2.md",
+        "identity_mode": "content",
+        "sha256": "7a7d267b5f5d0f85b83991f4b3c33d0dab4b86ac913923426b7829e419d7fd1d"
+      },
+      {
+        "path": "review/issue-221/2026-11-28-requirements-delta3.md",
+        "identity_mode": "content",
+        "sha256": "04fcd9be2d7310aebad5344488577a4cd90740a95fb8795a85c7c43bb6581d63"
+      },
+      {
+        "path": "review/issue-221/2026-11-28-requirements-delta4.md",
+        "identity_mode": "content",
+        "sha256": "f23defb246528fbf39a6b411f7941cdfa80d30e8ec3ade337e7d8067dfcd9337"
+      },
+      {
+        "path": "review/issue-221/2026-11-28-requirements-preflight.md",
+        "identity_mode": "content",
+        "sha256": "b9288f5be4d4338d8a63545b3f51f5ce5a4d872caf96c4a97480e5606b4bd2f2"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -14085,12 +14115,12 @@
       {
         "path": "tests/delivery-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "d916ed659cd8d60d62e3bb7a1f2c32c469f71aa3c43d557fda3da3dd08c9af45"
+        "sha256": "1ee24f269911cbfadfe89daa1d24fb1f17ab51304903c42e170a42ea3d5b9049"
       },
       {
         "path": "tests/delivery-observation.test.cjs",
         "identity_mode": "content",
-        "sha256": "bb03050a1fd8743090c98c05fc8379e519a8dd96ccc41c3cdafa57dbdc9969e2"
+        "sha256": "4942d1362245b38f6bf439a54013a335931cdc891f6e735b70b456496c16bf8a"
       },
       {
         "path": "tests/dev-environment.test.cjs",
@@ -14285,7 +14315,7 @@
       {
         "path": "tests/prototype-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "3b6cd86a1eeb7397496a2cbe5de5282314411ab5c750d09f25945e4f5129dcfa"
+        "sha256": "6fcab39e96171f887664944c70b7293f16ab435126c78dc616be2caa05de4a23"
       },
       {
         "path": "tests/publication-records.test.cjs",
@@ -14501,6 +14531,11 @@
         "path": "tests/test_issue219_acceptance.py",
         "identity_mode": "content",
         "sha256": "2cdb564751e76d4bcdeba675fccc7725e502751a041f7c4d27cccfb0634629b2"
+      },
+      {
+        "path": "tests/test_issue221_acceptance.py",
+        "identity_mode": "content",
+        "sha256": "4ca5f8271c6336083ef973d06a034f7a31dc26059bdf2af9198383d16350f2dd"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -15120,7 +15155,7 @@
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "cc24ae53a3b1afb85d9ef561f1c29befa3df644de63bbe44270a5f0a4b9166d7"
+        "sha256": "71bd3cb0bc2e6b85c8167606e4799127aa32f9decd97e9b8d3b4acb82ed64bda"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
@@ -15135,12 +15170,12 @@
       {
         "path": "tools/quality/delivery-observation.cjs",
         "identity_mode": "content",
-        "sha256": "14d98914c4a890051de6cc133f602c22a5d6622f719a952c2566defa7ba36665"
+        "sha256": "ac7cabae8693a36e878eb7b53fc8947b7730c422345c51f37202f68a54684ba4"
       },
       {
         "path": "tools/quality/delivery-routing.cjs",
         "identity_mode": "content",
-        "sha256": "a1ed136476ae48dc3ac7cd06011339aa314fb475f04b6e208c0d374a1b3e4d45"
+        "sha256": "5e4ace034d3ce77d9b758cdb08f911ba57814bdc3220e08b1decb6be8a51ccf6"
       },
       {
         "path": "tools/quality/deploy-pages.example.yml",
@@ -15276,6 +15311,11 @@
         "path": "tools/quality/navigation.cjs",
         "identity_mode": "content",
         "sha256": "3d7fda5680822f5d0d890b8e115d09506719229417630d0f990eaedbdc665bab"
+      },
+      {
+        "path": "tools/quality/output-digest.cjs",
+        "identity_mode": "content",
+        "sha256": "3b1222f3e0eec7caad8e2d6b56a504d85f1cce8189cca01589bda0d276086103"
       },
       {
         "path": "tools/quality/performance.cjs",
@@ -15425,7 +15465,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "965600a6623dbb555a227256fae6313efee9423d33a819ff3280461851c570c1"
+        "sha256": "a11af3545b6952e1108eb988cbac182b9ecc3d26404644a6c71d84e0fd37a7eb"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -15765,7 +15805,7 @@
       {
         "path": "tools/staging/admission.cjs",
         "identity_mode": "content",
-        "sha256": "9ebc66d6085e07c425a9b291c175ea3aca654e4adaffe9beb7870d1288b6a533"
+        "sha256": "596bf61db701a0ea461dde296579ddae827f15b52d4456d51845578273eb6f01"
       },
       {
         "path": "tools/staging/color.cjs",
@@ -16569,6 +16609,17 @@
         "AGENTS.md"
       ],
       "title": "issue-219.json"
+    },
+    {
+      "path": ".github/acceptance/issue-221.json",
+      "kind": "file",
+      "purpose": "Issue221 acceptance policy mapping delivery-simplification criteria to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-221.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -29692,6 +29743,61 @@
         "AGENTS.md"
       ],
       "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-221/2026-11-28-requirements-delta.md",
+      "kind": "file",
+      "purpose": "Issue221 first independent requirements delta review (D01-D09).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Requirements & Acceptance delta review: issue #221 (revised ACs)"
+    },
+    {
+      "path": "review/issue-221/2026-11-28-requirements-delta2.md",
+      "kind": "file",
+      "purpose": "Issue221 second independent requirements delta review (N1-N7).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Requirements & Acceptance second delta review: issue #221 (revision v3)"
+    },
+    {
+      "path": "review/issue-221/2026-11-28-requirements-delta3.md",
+      "kind": "file",
+      "purpose": "Issue221 third independent requirements delta review (M1-M3).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Requirements & Acceptance narrow delta review: issue #221 (v3 -> v4)"
+    },
+    {
+      "path": "review/issue-221/2026-11-28-requirements-delta4.md",
+      "kind": "file",
+      "purpose": "Issue221 final narrow requirements check; AC01-AC04 ready for implementation.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Requirements & Acceptance narrow delta review: issue #221 (v4 -> v5)"
+    },
+    {
+      "path": "review/issue-221/2026-11-28-requirements-preflight.md",
+      "kind": "file",
+      "purpose": "Issue221 independent requirements preflight before implementation (R01-R21).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 — 2026-11-28 requirements preflight"
     },
     {
       "path": "review/issue-31/2026-10-07-analysis.md",
@@ -48108,6 +48214,17 @@
       "title": "test_issue219_acceptance.py"
     },
     {
+      "path": "tests/test_issue221_acceptance.py",
+      "kind": "file",
+      "purpose": "Issue221 task-snapshot acceptance selecting output-route and automatic admission contracts.",
+      "role": "test",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "test_issue221_acceptance.py"
+    },
+    {
       "path": "tests/test_issue31_acceptance.py",
       "kind": "file",
       "purpose": "Issue 31 observable acceptance checks for RI provenance, inventory, memory, workflow, unchanged site and bootstrap.",
@@ -49811,6 +49928,17 @@
         "AGENTS.md"
       ],
       "title": "navigation.cjs"
+    },
+    {
+      "path": "tools/quality/output-digest.cjs",
+      "kind": "file",
+      "purpose": "Issue 221 public output digest: secretless base/head staging-mode builds, sorted path manifest and untrusted comparison that can only waive staging.",
+      "role": "validator",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "output-digest.cjs"
     },
     {
       "path": "tools/quality/performance.cjs",
@@ -52954,6 +53082,16 @@
       "path": "review/issue-219",
       "kind": "directory",
       "purpose": "Issue219 development-environment independent review and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-221",
+      "kind": "directory",
+      "purpose": "Issue221 delivery simplification independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

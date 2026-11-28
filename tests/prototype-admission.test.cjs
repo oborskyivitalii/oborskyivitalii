@@ -179,17 +179,21 @@ test('merge admission is written only for current owner source accepted on Cloud
     }),
     /head moved/
   );
+  // Issue 221: a PR behind main stays admissible; drift is checked postmerge.
   const behind = github();
-  behind.rest.repos.compareCommitsWithBasehead = async () => ({
-    data: { merge_base_commit: { sha: source }, behind_by: 1 },
-  });
-  await assert.rejects(
-    admission.publishMergeAdmission(behind, context, pr(), main, source, {
-      promote: 'success',
-    }),
-    /current main/
+  behind.rest.repos.compareCommitsWithBasehead = () => assert.fail('no current-main comparison');
+  const behindId = await admission.beginMergeAdmission(behind, context, pr(), main, '1');
+  const accepted = await admission.publishMergeAdmission(
+    behind,
+    context,
+    pr(),
+    main,
+    source,
+    { promote: 'success' },
+    behindId,
+    '1'
   );
-  assert.equal(behind.writes.length, 0);
+  assert.equal(accepted.conclusion, 'success');
 });
 
 test('a fresh staging attempt supersedes old success and failure completes only its own check', async () => {
@@ -468,7 +472,6 @@ test('PR staging proof rejects stale source, actor, controller, attempt, jobs, c
     (f) => (f.c.payload.pull_request.head.sha = mainSHA),
     (f) => (f.p.draft = true),
     (f) => (f.p.head.repo.full_name = 'another/repo'),
-    (f) => (f.p.base.sha = source),
     (f) => (f.main.protected = false),
     (f) => (f.checks.length = 0),
     (f) => (f.checkpoint.app.id = 1),
@@ -499,18 +502,15 @@ test('PR staging proof rejects stale source, actor, controller, attempt, jobs, c
       (f.api.rest.actions.listWorkflowRuns = async () => ({
         data: { workflow_runs: [{ ...run(), conclusion: 'failure' }] },
       })),
-    (f) =>
-      (f.api.rest.repos.compareCommitsWithBasehead = async () => ({
-        data: { merge_base_commit: { sha: mainSHA }, behind_by: 1 },
-      })),
-    (f) =>
-      (f.api.rest.repos.getCommit = async ({ ref }) => ({
-        data: { commit: { tree: { sha: ref } } },
-      })),
-    (f) =>
-      (f.api.rest.repos.getBranch = async () => ({
-        data: { protected: true, commit: { sha: source } },
-      })),
+    (f) => {
+      // A staging controller outside merge-base..main history is refused.
+      f.stagingRun.head_sha = 'e'.repeat(40);
+      f.api.rest.repos.compareCommitsWithBasehead = async ({ basehead }) => ({
+        data: basehead.startsWith(mainSHA + '...' + source)
+          ? { merge_base_commit: { sha: mainSHA }, behind_by: 0 }
+          : { status: 'diverged', behind_by: 2 },
+      });
+    },
     (f) =>
       (f.api.rest.pulls.get = async () => ({
         data: { ...f.p, head: { ...f.p.head, sha: mainSHA } },
@@ -529,6 +529,26 @@ test('PR staging proof rejects stale source, actor, controller, attempt, jobs, c
     await assert.rejects(admission.verifyPR(f.api, f.c, f.p, f.main));
     assert.deepEqual(f.api.writes, []);
   }
+});
+
+test('issue 221: a PR behind main keeps its staging from a merge-base controller', async () => {
+  const f = stagedPRFixture();
+  const mergeBase = 'a'.repeat(40);
+  f.p.base.sha = mergeBase;
+  f.stagingRun.head_sha = mergeBase;
+  const calls = [];
+  f.api.rest.repos.compareCommitsWithBasehead = async ({ basehead }) => {
+    calls.push(basehead);
+    return {
+      data: basehead.endsWith('...' + source)
+        ? { merge_base_commit: { sha: mergeBase }, behind_by: 3 }
+        : { status: 'ahead', behind_by: 0 },
+    };
+  };
+  const record = await admission.verifyPR(f.api, f.c, f.p, f.main);
+  assert.equal(record.mergeBase, mergeBase);
+  assert.equal(record.protectedMain, mainSHA);
+  assert.deepEqual(calls, [mainSHA + '...' + source, mergeBase + '...' + mainSHA]);
 });
 
 test('source-admission refresh waits boundedly for running jobs but never retries missing or failed evidence', async () => {

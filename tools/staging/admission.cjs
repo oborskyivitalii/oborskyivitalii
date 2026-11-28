@@ -126,18 +126,7 @@ async function publishMergeAdmission(
 ) {
   controller(context, pr, main, expectedSource);
   const evidence = await requireAdmission(github, context, pr);
-  const comparison = (
-    await github.rest.repos.compareCommitsWithBasehead({
-      ...context.repo,
-      basehead: main.commit.sha + '...' + expectedSource,
-    })
-  ).data;
-  assert.equal(
-    comparison.merge_base_commit.sha,
-    main.commit.sha,
-    'update the PR from current main before admission'
-  );
-  assert.equal(comparison.behind_by, 0);
+  // Issue 221: a PR behind main stays admissible; merge drift is checked postmerge.
   assert.equal(outcomes.promote, 'success', 'stable Cloudflare verification failed');
   return finishMergeAdmission(
     github,
@@ -288,32 +277,38 @@ async function verifyPR(github, context, pr, main) {
   assert.equal(pr.base.ref, 'main');
   assert.equal(pr.base.repo.full_name, flow.repository);
   assert.equal(main.protected, true);
-  assert.equal(pr.base.sha, main.commit.sha, 'current main changed');
   const proof = await stagingEvidence(github, context, pr);
-  assert.equal(proof.run.head_sha, main.commit.sha, 'staging controller moved');
   assert.equal(proof.run.triggering_actor.login, context.repo.owner);
-  const sourceAdmission = await waitForAdmission(github, context, pr);
+  // Issue 221: bind to the merge-base. The staging controller must be protected
+  // main history between the PR's merge-base and current main.
   const comparison = (
     await github.rest.repos.compareCommitsWithBasehead({
       ...context.repo,
       basehead: main.commit.sha + '...' + pr.head.sha,
     })
   ).data;
-  assert.equal(comparison.merge_base_commit.sha, main.commit.sha);
-  assert.equal(comparison.behind_by, 0, 'update the PR from current main');
-  assert.match(pr.merge_commit_sha, /^[a-f0-9]{40}$/, 'prospective merge not calculated');
-  const commits = await Promise.all(
-    [pr.head.sha, pr.merge_commit_sha].map(
-      async (ref) => (await github.rest.repos.getCommit({ ...context.repo, ref })).data
-    )
-  );
-  assert.equal(commits[0].commit.tree.sha, commits[1].commit.tree.sha, 'prospective tree differs');
-  const currentMain = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
-  assert.equal(currentMain.protected, true);
-  assert.equal(currentMain.commit.sha, main.commit.sha, 'main moved during verification');
+  const mergeBase = comparison.merge_base_commit.sha;
+  assert.match(mergeBase || '', /^[a-f0-9]{40}$/, 'merge-base not calculated');
+  for (const [older, newer] of [
+    [mergeBase, proof.run.head_sha],
+    [proof.run.head_sha, main.commit.sha],
+  ])
+    if (older !== newer) {
+      const relation = (
+        await github.rest.repos.compareCommitsWithBasehead({
+          ...context.repo,
+          basehead: older + '...' + newer,
+        })
+      ).data;
+      assert.ok(
+        relation.status === 'ahead' && relation.behind_by === 0,
+        'staging controller is outside the PR merge-base to main history'
+      );
+    }
+  const sourceAdmission = await waitForAdmission(github, context, pr);
+  const head = (await github.rest.repos.getCommit({ ...context.repo, ref: pr.head.sha })).data;
   const currentPR = (await github.rest.pulls.get({ ...context.repo, pull_number: pr.number })).data;
   flow.lease(currentPR, pr.head.sha);
-  assert.equal(currentPR.base.sha, main.commit.sha);
   assert.equal((await stagingEvidence(github, context, currentPR)).check.id, proof.check.id);
   return {
     schema: 1,
@@ -321,7 +316,8 @@ async function verifyPR(github, context, pr, main) {
     pass: true,
     pr: pr.number,
     testedSource: pr.head.sha,
-    sourceTree: commits[0].commit.tree.sha,
+    sourceTree: head.commit.tree.sha,
+    mergeBase,
     protectedMain: main.commit.sha,
     stagingRun: proof.runId,
     attempt: proof.attempt,
@@ -341,7 +337,6 @@ async function verifyRepositoryPR(github, context, pr, main) {
   assert.equal(context.payload.pull_request.number, pr.number);
   flow.lease(pr, context.payload.pull_request.head.sha);
   assert.equal(pr.draft, false);
-  assert.equal(pr.base.sha, main.commit.sha);
   assert.equal(main.protected, true);
   try {
     const sourceAdmission = await waitForAdmission(github, context, pr);
@@ -351,7 +346,12 @@ async function verifyRepositoryPR(github, context, pr, main) {
       pr,
       main.commit.sha
     );
-    return { kind: 'accepted-repository-pr', website: 'not-applicable', sourceAdmission, ...proof };
+    return {
+      kind: 'accepted-repository-pr',
+      website: 'covered-by-app-admission',
+      sourceAdmission,
+      ...proof,
+    };
   } catch (error) {
     // Recovery remains protected by the complete original route. A failed App
     // never becomes cheap success; the required App still blocks until the
@@ -365,8 +365,8 @@ function changeIdentity(context, number, source) {
   const flow = require('./review-flow.cjs');
   assert.equal(context.repo.owner + '/' + context.repo.repo, flow.repository);
   assert.equal(context.ref, 'refs/heads/main');
-  assert.equal(context.eventName, 'workflow_dispatch');
-  assert.equal(context.actor, context.repo.owner);
+  assert.ok(['workflow_dispatch', 'workflow_run'].includes(context.eventName));
+  if (context.eventName === 'workflow_dispatch') assert.equal(context.actor, context.repo.owner);
   assert.match(source, /^[a-f0-9]{40}$/);
   assert.match(context.sha, /^[a-f0-9]{40}$/);
   return [
@@ -413,14 +413,13 @@ async function finishChangeAdmission(github, context, number, source, id, passed
   if (passed) {
     const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: number })).data;
     const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
+    // Issue 221: main may advance; only the PR head and readiness are bound.
     passed =
       pr.state === 'open' &&
       pr.draft === false &&
       pr.head.sha === source &&
-      pr.base.sha === context.sha &&
-      main.protected === true &&
-      main.commit.sha === context.sha;
-    failure = 'PR head/readiness or protected main moved; dispatch this PR again.';
+      main.protected === true;
+    failure = 'PR head or readiness moved; admission runs again on the new head.';
   }
   // Last explicit operation: no report, upload or credential cleanup follows green.
   return github.rest.checks.update({

@@ -1,22 +1,15 @@
 name: Change admission preparation
+# Issue 221: admission starts automatically when a required PR workflow
+# completes on the exact head. A manual dispatch is only an owner retry.
 on:
+  workflow_run:
+    workflows: [Site basic checks, Local navigation checks, Issue acceptance evidence]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pr_number:
-        description: Open same-repository PR to evaluate at its current head
+        description: Retry for an open same-repository PR at its current head
         required: true
-        type: string
-      reviewed_sha:
-        description: Controls only — full head SHA explicitly reviewed by the owner; never skips full checks
-        required: false
-        type: string
-      guide_reviewed_sha:
-        description: Applicable workflow guide review — full head SHA after verifying the independent documentation review
-        required: false
-        type: string
-      guide_review_evidence:
-        description: GitHub link to the accepted independent review record for that exact source
-        required: false
         type: string
 permissions:
   contents: read
@@ -24,18 +17,37 @@ permissions:
   checks: read
   pull-requests: read
 concurrency:
-  group: change-admission-issuer
-  cancel-in-progress: false
+  group: change-admission-${{ github.event.workflow_run.pull_requests[0].number || inputs.pr_number }}
+  cancel-in-progress: true
 jobs:
   configuration:
     name: Change admission configuration observation
     if: >-
-      github.repository == 'oborskyivitalii/oborskyivitalii' &&
-      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-      github.actor == github.repository_owner
+      github.repository == 'oborskyivitalii/oborskyivitalii' && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0] != null))
     runs-on: ubuntu-24.04
     timeout-minutes: 2
+    outputs:
+      number: ${{ steps.target.outputs.number }}
+      source: ${{ steps.target.outputs.source }}
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Select the owner PR bound to this event
+        id: target
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const admission = require(process.env.GITHUB_WORKSPACE + '/tools/quality/delivery-admission.cjs');
+            const [number] = await admission.targets(github, context);
+            const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: number })).data;
+            core.setOutput('number', String(number));
+            core.setOutput('source', pr.head.sha);
       - name: Report configuration without substituting an authoritative check
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
         env:
@@ -47,10 +59,53 @@ jobs:
               .addRaw(enabled ? 'Dedicated issuer requested; inspect its actual result.' :
                 'Not configured. No authoritative check was issued; existing three requirements remain mandatory.')
               .write();
-  issuer:
-    name: Dedicated admission issuer preparation
+  # Issue 221 AC01: the head build runs candidate code, so it has no secrets,
+  # no write token and no deployment environment. Its digest is untrusted
+  # evidence that can only waive staging.
+  output:
+    name: Public output comparison
     needs: configuration
     if: vars.CHANGE_ADMISSION_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      comparison: ${{ steps.compare.outputs.comparison }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.configuration.outputs.source }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - name: Build merge-base and head and compare their public output
+        id: compare
+        env:
+          CONTROLLER: ${{ github.sha }}
+          SOURCE: ${{ needs.configuration.outputs.source }}
+        run: |
+          base=$(git -C candidate merge-base "$CONTROLLER" "$SOURCE")
+          report="$RUNNER_TEMP/output-digest.json"
+          if timeout 780 node controller/tools/quality/output-digest.cjs compare \
+            --repo candidate --base "$base" --head "$SOURCE" --out "$report"; then
+            echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::selection timed out or failed; the existing route is kept"
+          fi
+  issuer:
+    name: Dedicated admission issuer preparation
+    needs: [configuration, output]
+    if: >-
+      always() && needs.configuration.result == 'success' && vars.CHANGE_ADMISSION_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: change-admission
@@ -87,7 +142,8 @@ jobs:
           if ! git cat-file -e "${ADMISSION_SOURCE}^{commit}"; then
             git fetch --no-tags origin "$ADMISSION_SOURCE"
           fi
-          scope=$(python3 tools/check_ri_ci.py guide-scope --base-sha "$ADMISSION_BASE" --head-sha "$ADMISSION_SOURCE")
+          base=$(git merge-base "$ADMISSION_BASE" "$ADMISSION_SOURCE")
+          scope=$(python3 tools/check_ri_ci.py guide-scope --base-sha "$base" --head-sha "$ADMISSION_SOURCE")
           required=$(node -p 'JSON.parse(process.argv[1]).parser_required' "$scope")
           if [[ "$required" == true ]]; then
             npm ci --prefix tools/publishing/toolchain --ignore-scripts
@@ -101,6 +157,7 @@ jobs:
           CHANGE_ADMISSION_INSTALLATION_ID: ${{ vars.CHANGE_ADMISSION_INSTALLATION_ID }}
           CHANGE_ADMISSION_APP_PRIVATE_KEY: ${{ secrets.CHANGE_ADMISSION_APP_PRIVATE_KEY }}
           ADMISSION_SOURCE: ${{ steps.begin.outputs.source }}
+          OUTPUT_COMPARISON: ${{ needs.output.outputs.comparison }}
         with:
           script: |
             const fs = require('node:fs');
@@ -111,6 +168,7 @@ jobs:
             if (!config) throw new Error('Dedicated issuer is not configured');
             const repo = (await github.rest.repos.get(context.repo)).data;
             const issuer = await issuing.authenticate(config, repo.id);
+            const comparison = process.env.OUTPUT_COMPARISON ? JSON.parse(process.env.OUTPUT_COMPARISON) : null;
             const directory = path.join(process.env.RUNNER_TEMP, 'change-admission');
             fs.mkdirSync(directory, { recursive: true });
             try {
@@ -119,7 +177,7 @@ jobs:
                 path.join(directory, String(number) + '.json'), JSON.stringify(report, null, 2) + '\n'
               );
               const result = await issuing.publish(issuer, context, number, process.env.ADMISSION_SOURCE,
-                () => admission.collect(github, context, number), retain, { deferSuccess: true });
+                () => admission.collect(github, context, number, undefined, comparison), retain, { deferSuccess: true });
               core.setOutput('pending', String(result.pending === true));
               core.setOutput('check_id', result.id);
               core.setOutput('source', process.env.ADMISSION_SOURCE);
@@ -149,6 +207,7 @@ jobs:
           ADMISSION_CHECK: ${{ steps.evaluate.outputs.check_id }}
           ADMISSION_SOURCE: ${{ steps.evaluate.outputs.source }}
           ADMISSION_UPLOADED: ${{ steps.snapshot.outcome }}
+          OUTPUT_COMPARISON: ${{ needs.output.outputs.comparison }}
         with:
           script: |
             const fs = require('node:fs'), path = require('node:path');
@@ -163,7 +222,9 @@ jobs:
               const report = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'change-admission', number + '.json')));
               result = await issuing.finalize(issuer, context, number, process.env.ADMISSION_SOURCE,
                 Number(process.env.ADMISSION_CHECK), report,
-                () => admission.collect(github, context, number), process.env.ADMISSION_UPLOADED === 'success');
+                () => admission.collect(github, context, number, undefined,
+                  process.env.OUTPUT_COMPARISON ? JSON.parse(process.env.OUTPUT_COMPARISON) : null),
+                process.env.ADMISSION_UPLOADED === 'success');
             } finally {
               await issuer.revoke();
             }
