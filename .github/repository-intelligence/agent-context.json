@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-v2",
-    "digest": "476f79e3ca211d0db5aee81883e78f5e00e0975f3c7ff72862b6db3eb7b4f740",
+    "digest": "858f1491072ebc774a22acbe775736e4d261c8c21da4f82d7dc4b5eca968d156",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -301,12 +301,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "2f8567af642c55b661ffa403fb255cf4a24e77b5b4ed46a41c80146bef0437a3"
+        "sha256": "1203252f00d603acadf69fd121e5e9dd559b053622b8d70abbc909d71d1f09a7"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8f4430a21ead4ea426eed3c34a75350df8635edc3ca52b8606bddb3273b73286"
+        "sha256": "109acdd67fcbe44d1010edcb6b6a7e0c8b409229f6d9cca0c56a87c04a486209"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6145,7 +6145,12 @@
       {
         "path": "review/issue-221/2026-11-28-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "95190f28b328f1b3bc4495aaa92004dc3a081aec67f27085628f4ee308f6407d"
+        "sha256": "bdae9d98461edae650cc35ce93e346afe37ee7d07c0f445f183d7a05780ebd92"
+      },
+      {
+        "path": "review/issue-221/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "2196a1bb685716e36801aed4cf2b68d1359982e42cc37d78c72e056e24ed1946"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -29743,13 +29748,24 @@
     {
       "path": "review/issue-221/2026-11-28-review-rounds.md",
       "kind": "file",
-      "purpose": "Issue221 four-role review rounds 1-4 on PR 222, pinned first results and dispositions.",
+      "purpose": "Issue221 review rounds 1-6 on PR 222, pinned first results, dispositions and decisions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
         "AGENTS.md"
       ],
       "title": "Issue 221 — 2026-11-28 review rounds on PR 222"
+    },
+    {
+      "path": "review/issue-221/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue221 workflow guide review record bound to the PR 222 merge-base.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-31/2026-10-07-analysis.md",

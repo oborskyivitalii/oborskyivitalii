@@ -4,19 +4,20 @@ Owning issue and dated anchor: https://github.com/oborskyivitalii/oborskyivitali
 Owning PR and exact artifact/section permalink: https://github.com/oborskyivitalii/oborskyivitalii/pull/222, this file
 Reviewer/model role; independent review or self-analysis: four independent roles per round; this file is the author's reconciliation, not a role result
 Iteration/checkpoint and separate reviewer subagent identity (not its implementer): fresh general-purpose subagents, one per role and round, launched by the implementing session with a written packet and no forked conversation
-Inspected commit/tree or explicitly dirty prepared state: round 1 `6b1fd63f`, round 2 `ea724283`, round 3 `e7c0b243`, round 4 `5503e527` (all clean commits)
-Base/candidate diff identity and final re-reviewed identity: base `2fee1a3377c5f6c2afabb999c4749d5ce9946ac9`; rounds 3 and 4 reviewed the delta from the previous round's head
+Inspected commit/tree or explicitly dirty prepared state: round 1 `6b1fd63f`, round 2 `ea724283`, round 3 `e7c0b243`, round 4 `5503e527`, round 5 `b8d19784`, round 6 `9639975d` (all clean commits)
+Base/candidate diff identity and final re-reviewed identity: base `2fee1a3377c5f6c2afabb999c4749d5ce9946ac9` for rounds 1–5; merge `7663edf4` brought main (PR 223) in, so round 6 and the guide record use base `14b73ac095b411bdee281182f84e8cbe9399efa2`; rounds 3–6 reviewed the delta from the previous round's head. If main moves again before the merge, the guide record is bound again
 Materials read, checks actually executed and access limits: see each role report; none observed hosted runs, the ruleset or environment settings (proxy limits)
-Actual fork/memory mode and requested/accepted launch evidence reference: fresh launches (no fork); isolation from the launching session's memory cannot be proven from inside the runner
+Actual fork/memory mode and requested/accepted launch evidence reference: every execution is a Claude Code Agent tool launch with `subagent_type: general-purpose`, no model override, no worktree option and no fork. The runner documents that such a fresh agent knows only its prompt, while only the `fork` type inherits the conversation; identities are in the execution table. Isolation from the launching session's memory cannot be proven from inside the runner
 Common and role prompt identities; explicit source packet identity: `agents/reviewers/README.md` and the role file at the reviewed head; packets named the head, base, prior reports and the author's dispositions
 First independent result; later reconciliation/correction exposure: the role reports linked below are the first results, byte-identical to the reviewer output
 Shared-source/provider isolation limits; final inspected-source hash check: same model provider for author and reviewers
 
 The role reports are pinned to commits on this PR's history (`06289f6e` holds
-rounds 1–3, `a6cd1246` holds round 4) and are not kept in the final tree: the
-repository sits at the Repository Intelligence total hash bound (265,000,000
-bytes; 27 bytes of margin at `b8d19784`), a separate problem reported to the
-owner. The pre-implementation requirements reviews are pinned the same way at
+rounds 1–3, `a6cd1246` round 4 and `bb3eb2c0` rounds 5–6) and are not kept in the final tree: the
+repository sits close to the Repository Intelligence total hash bound
+(265,000,000 bytes: 27 bytes of margin at `b8d19784`, about 53 KB at the final
+head after the change below). The bound is a separate problem (F4-07), reported
+to the owner in the project thread on 2026-11-28. The pre-implementation requirements reviews are pinned the same way at
 `06289f6e`: [preflight](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-preflight.md), [delta](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta.md),
 [delta 2](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta2.md), [delta 3](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta3.md) and
 [delta 4](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta4.md).
@@ -27,6 +28,32 @@ owner. The pre-implementation requirements reviews are pinned the same way at
 | 2 | `ea724283` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration2-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration2-code.md), [whitebox](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration2-whitebox.md), [exploratory](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration2-exploratory.md) | changes required; one blocker (W2-01) |
 | 3 | `e7c0b243` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration3-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration3-code.md), [whitebox](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration3-whitebox.md), [exploratory](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-iteration3-exploratory.md) | changes required, no blocker; Exploratory approved |
 | 4 | `5503e527` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-code.md), [whitebox](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-whitebox.md), [exploratory](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-exploratory.md) | changes required; one blocker (E4-01) |
+| 5 | `b8d19784` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration5-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration5-code.md), [exploratory](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration5-exploratory.md); no White-box | no blocker; F5-01 blocked Ready; Exploratory approved |
+| 6 | `9639975d` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration6-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration6-code.md), [whitebox](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration6-whitebox.md); Exploratory not rerun (approved in round 5) | no blocker; Code approves with nits and judges the guide accurate |
+
+## Intent and acceptance
+
+Issue 221 makes site delivery one automatic path: staging only when the built
+public output differs (AC01), automatic staging and admission (AC02, AC03),
+no `strict` requirement (AC04), automatic production with one owner Approve
+(AC05) and guides that describe this path (AC06). This PR implements AC01, AC03
+and the AC06 subset for them; AC02, AC04 and AC05 follow in later iterations.
+
+## Independent role executions
+
+All launches: Agent tool, `subagent_type: general-purpose`, a written packet
+naming the head, base, prior reports and the author's dispositions. Round 1
+handles were not kept.
+
+| Round (head) | Requirements | Code | White-box | Exploratory |
+| --- | --- | --- | --- | --- |
+| 2 (`ea724283`) | `aa9822f6315edc261` | `ad91b117fde62f09d` | `a35a23dfed946d3ad` | `a72b9ba78a1b52b95` |
+| 3 (`e7c0b243`) | `a0bb674ee6dd26f94` | `a6e5cd8ec24a89d37` | `a323a29165ab46b6a` | `adf1ece56b78d6021` |
+| 4 (`5503e527`) | `ad0828aa11975c170` | `af052fd2cedee447c` | `a2cee7f8e14f8573e` | `a79392cea13aa91da` |
+| 5 (`b8d19784`) | `a1c8bab105cd6d231` | `a3963882ed01e3889` | not run | `a6624010a3bae46cd` |
+| 6 (`9639975d`) | `ab49801339dad83ee` | `adc91b05f03fb215e` (also the guide verdict) | `afed07a2c8bf89231` | not run |
+
+The requirements preflight was `a8401a41039131eab`.
 
 ## Iterations 1 and 2 in short
 
@@ -102,3 +129,70 @@ owner. The pre-implementation requirements reviews are pinned the same way at
 C2-05 (mitigated by the per-PR concurrency group), C2-07, C2-08, C2-09 (this PR
 widened the exposure by dropping the current-main check; recorded for AC04),
 F2-06 (prerequisite of the RULESET gate), W2-06 (REPRO and CI-RUN).
+
+## Dispositions of round 5 findings
+
+| Finding | Disposition |
+| --- | --- |
+| F5-01 RI margin | Fixed in `0750206d`: the five requirements reports are pinned at `06289f6e`. |
+| C5-01 merged-record proof coupling | Option (b): the scan names the unproved record and its reason on stderr and still fails closed. The note beside `CONTROL_FILES` was dropped, because `tools/check_ri_ci.py` has a bandit-pinned source hash. |
+| C5-02, C5-03, C5-08, F5-07 guide wording | Fixed. |
+| C5-04 / C5-05 route and lane of a blocked publish | Fixed and tested. |
+| C5-06, C5-07, C5-09 | Fixed. |
+| F5-02 record | Fixed in this file: execution table, isolation basis, template sections. The anchor is the issue comment linked from the PR. |
+| F5-03, F5-04, F5-06 policy and trust | Fixed: ENV-PROTECTION, FIRST-RELEASE, AC05 intent and TRUST gate; CONTRIBUTING forbids agent deployment reviews. |
+| F5-05 checksum scope | Scope decision below and in the issue; AC06 names it. |
+| F5-08 R19 baseline | Recorded below. |
+| E5-01 stale-head runs share the group | Open for AC02, which changes when admission starts. |
+| E5-02, E5-04 App check text and `plain()` residuals | Partly fixed (lane and `://`); the rest is carried with C6-01 and C6-04. |
+| E5-03, E5-05 wording | E5-05 fixed with C5-03 and C5-08; E5-03 open (cosmetic). |
+
+## Dispositions of round 6 findings
+
+The round 6 Code verdict covers the guide at `9639975d`. Code changes after it
+would need a new verdict, so the nits below are carried to the next iteration
+(AC02) and this PR changes only the records after round 6.
+
+| Finding | Disposition |
+| --- | --- |
+| W6-01 merged-record proof needs a two-parent merge and full history | Accepted for now: the six merged records still have ledger rows, and the owner merges with a merge commit, which the postmerge identity check expects. Restricting merge methods is an owner setting, recorded for AC04. |
+| W6-02 / C6-03 diagnostic causes and test | Carried to AC02. |
+| W6-03 route kept for a rejected snapshot | Carried to AC02: the check still fails, and only the summary text is affected. |
+| W6-04 / C6-01 "Lane: unclassified" in the check text | Carried to AC02. |
+| W6-05 / C6-04 `plain()` residuals | Carried to AC02 (wrap the reason in a code span). |
+| W6-06 / C6-02 test gaps | Carried to AC02. |
+| W6-07, W6-08 grafts, buffer | Carried to AC02 (Nit). |
+| F6-01 margin | Fixed above. |
+| F6-02 new base | Fixed: the header and the guide record use `14b73ac0`. |
+| F6-03 "its checker" | Kept: the Code verdict judged the row accurate; `generated-checksums.cjs` is listed as an oracle input in SITE-CHECK-PROFILES. |
+
+## Decisions
+
+- 2026-11-28, maintainer: production publishes automatically after an accepted
+  merge and waits for one Approve click (AC05). Agents never approve, reject or
+  review deployments.
+- TRUST covers both the owner merge and the deployment approval. The owner
+  accepts the residual risk in their own words before the first merge.
+- Scope decision 2026-11-28: the secrets scan proves workflow guide records
+  already merged into main, so a guide record needs no ledger row. This changes
+  a secret-scanning exemption and is covered by CONTROL.
+
+## Acceptance evidence
+
+At `9639975d`: delivery-admission, observation and prototype suites 104/104,
+quality-sources 44/44, `test_issue221_acceptance` 4/4, RI and RI/CI verify fresh,
+repository-only security scan exit 0 (108 s locally), and the issue policy run
+automated-pass for AC01, AC03 and AC06. Hosted runs, the ruleset and
+environments were not observed by the reviewers.
+
+R19 baseline (F5-08): numbered list items in the five delivery guides at
+`2fee1a33` are 35 (SITE-STAGING 20, SITE-PRODUCTION 11, SITE-RELEASE-GATES 4,
+REPOSITORY-WORKFLOW and SITE-CHECK-PROFILES 0), unchanged at `14b73ac0` and at
+this head. The count is mechanical; the AC06 guide pass decides which of them
+are owner steps.
+
+## Issue synopsis
+
+AC01 and AC03 are implemented and reviewed; their human gates stay open. AC02,
+AC04 and AC05 are later iterations. Owner steps: TRUST, CONTROL, the merge,
+RULESET, ENV-PROTECTION and FIRST-RELEASE.

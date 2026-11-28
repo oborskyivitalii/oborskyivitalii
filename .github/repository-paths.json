@@ -8547,7 +8547,13 @@
     },
     "review/issue-221/2026-11-28-review-rounds.md": {
       "kind": "file",
-      "purpose": "Issue221 four-role review rounds 1-4 on PR 222, pinned first results and dispositions.",
+      "purpose": "Issue221 review rounds 1-6 on PR 222, pinned first results, dispositions and decisions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue221 workflow guide review record bound to the PR 222 merge-base.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
