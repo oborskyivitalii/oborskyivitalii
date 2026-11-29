@@ -488,7 +488,7 @@ test('prepublication preserves inner source timeout evidence before its distinct
       }),
       execute: (_command, args, execution) => {
         if (args[0] !== 'tools/quality/source-tests.cjs') {
-          otherDeadlines.push(execution.timeout);
+          otherDeadlines.push([args.join(' '), execution.timeout]);
           return { status: 0, stdout: '', stderr: '' };
         }
         sourceDeadline = execution.timeout;
@@ -525,7 +525,14 @@ test('prepublication preserves inner source timeout evidence before its distinct
     // One bounded native batch retains a separate 30-second reporting grace.
     assert.equal(sourceDeadline, 630000);
     assert.ok(otherDeadlines.length > 0);
-    assert.ok(otherDeadlines.every((timeout) => timeout === 180000));
+    // Issue 221: only the security scan has the longer 300-second deadline.
+    assert.ok(
+      otherDeadlines.every(
+        ([command, timeout]) =>
+          timeout === (/scanners\.cjs security$/.test(command) ? 300000 : 180000)
+      ),
+      JSON.stringify(otherDeadlines)
+    );
     const raw = JSON.parse(fs.readFileSync(runnerReport, 'utf8')),
       wrapper = result.checks.find((row) => row.id === 'source-tests');
     assert.equal(raw.pass, false);
