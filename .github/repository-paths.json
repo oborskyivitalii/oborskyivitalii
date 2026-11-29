@@ -8707,6 +8707,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-217/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue217 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-219": {
       "kind": "directory",
       "purpose": "Issue219 development-environment independent review and dispositions.",

@@ -98,6 +98,18 @@ in [#167](https://github.com/oborskyivitalii/oborskyivitalii/issues/167) and
 See the [review lifecycle](../CONTRIBUTING.md#independent-quality-agents) and
 [launch contract](../agents/reviewers/README.md).
 
+Editorial work has its own route. AGENTS.md sends article, PDF, talk and post
+authoring to the [editorial workflow skill](../.agents/skills/editorial-workflow/SKILL.md).
+Under [editorial orchestration](EDITORIAL-ORCHESTRATION.md)
+([#217](https://github.com/oborskyivitalii/oborskyivitalii/issues/217)) the parent
+session launches fresh source researcher, problem analyst and hypothesis critic
+workers, then independent Editorial reviewers, each without forked context. Role
+skills and model tiers are declared in `agents/editorial/` and checked by
+`tools/orchestration/editorial-roles.cjs`; runners map tiers to models in
+`tools/dev/agent-models.json`. These roles supplement the four review roles above.
+Accepted material continues through the [article workflow](ARTICLE-WORKFLOW.md#authoring-and-publication-sequence)
+and its publication gates.
+
 Any runner works from the same sources. The [development environment](DEV-ENVIRONMENT.md)
 ([#219](https://github.com/oborskyivitalii/oborskyivitalii/issues/219)) is an
 open-spec container with pinned optional OpenCode and Codex CLI runners. Both read

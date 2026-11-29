@@ -31,3 +31,5 @@ Reviewers: seven fresh nonauthor subagents without the author's conversation. Th
 ## Evidence and remaining gates
 
 On `36cdc027`: `node tools/dev/cli.cjs check` pass; orchestration, article-delivery and dev-environment suites 56/56; RI/CI, RI, acceptance and style tests pass; policy validates AC01–AC09. Native CI, NATIVE and MODELS (actual runner models per role, maintainer-confirmed map) remain. AC09 stays open. Diversity is warn-only.
+
+Workflow guide (2026-11-29, after merging main 349cc150): a fresh nonauthor reviewer found `guides/REPOSITORY-WORKFLOW.md` lacked the editorial route; the suggested paragraph was added under Agents and orchestration (receipt `workflow-guide-evidence.json`).

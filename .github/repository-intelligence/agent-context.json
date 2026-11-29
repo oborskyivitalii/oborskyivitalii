@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "ee58d49a44dea70c3acdc4a5ccce78bc0ac85b145c77e8cfe55fbb7d44dc2527",
+    "digest": "675e40d845a9c3743e87eda6a37fecea0cd99f0bacbeeca2d72af9099215cc41",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -381,12 +381,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "f408b6fdcd567ed8359ee39b27d424f74c83f386751243c0e32cf80077575925"
+        "sha256": "2b26502b6af3cbdafb9adaef5f0bb5d65985f97b0a39934fe25633ca003813eb"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "d00a1416d77be422cc560c2ff064ee0c7c7f00466a2e807aae8b139daee78f32"
+        "sha256": "7d55cb580eb68fccaa5f8c3925a9d395aeab03c2de08cd534c819dcbe0025b3b"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1540,7 +1540,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "5db7984affc90f38ac333721f93b45ddfed53bbbe71f74cba759ec52bec35864"
+        "sha256": "0915c2d9ca9776001d8869c444d51536c6666f8b9b028c13841d02f340e9d9f6"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -5753,7 +5753,12 @@
       {
         "path": "review/issue-217/2026-11-28-model-tiers-review.md",
         "identity_mode": "content",
-        "sha256": "3aa0424b48d4b507a117939bdeaf684707500074ac43950ae9041ad6ccadddef"
+        "sha256": "843dbcf099923e97a22cea396dbf313426958fb8314c9e4f41b927eef8f1783f"
+      },
+      {
+        "path": "review/issue-217/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "05bbd20f2bf17bbc6e326723021e0d91234ae9b92b6cd708f4525386e9e769e5"
       },
       {
         "path": "review/issue-219/2026-11-28-codex-review.md",
@@ -29233,6 +29238,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 217 — 2026-11-28 review: role declarations and model tiers (AC09)"
+    },
+    {
+      "path": "review/issue-217/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue217 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-219/2026-11-28-codex-review.md",
