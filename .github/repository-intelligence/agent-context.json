@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "6d841a370dd8023f5d18b797b628fac28938d82581ca29ffbba0304a0202cdfe",
+    "digest": "77990dd1c2141952f793600265d00ea56c317a7e010096e01948dc1142d888c3",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -13271,7 +13271,7 @@
       {
         "path": "tests/delivery-observation.test.cjs",
         "identity_mode": "content",
-        "sha256": "c12cafade0e95a153333673959e77d4ad9e3abf70cc6d7d427495298318a78c0"
+        "sha256": "922ebc4b6b5304795b55736388fdb60201acd34a7799129937b43363d112c196"
       },
       {
         "path": "tests/dev-environment.test.cjs",

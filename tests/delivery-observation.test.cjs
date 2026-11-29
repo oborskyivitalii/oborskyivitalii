@@ -1061,7 +1061,7 @@ test('issue 221 route table: an unknown path wins over protected and equal rows'
   });
   assert.equal(observer.selection(f.directory, f.base, f.head, comparison(f)).output.row, 1);
 });
-test('issue 221 route table: quality oracle is closed by default; only listed repository tools are open', (t) => {
+test('issue 221 route table: quality oracle is closed by default; only listed repository tools are open', () => {
   for (const file of ['tools/quality/analytics.cjs', 'tools/quality/new-gate.cjs'])
     assert.equal(routing.protectedOutputPath(file, {}), 'oracle', file);
   for (const file of [
