@@ -12,7 +12,6 @@ const { spawnSync } = require('node:child_process');
 
 const ref = 'refs/tags/staging-alias-lock';
 const prefix = 'staging-alias-lock-v1 ';
-const emptyTree = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 const staleUnreadableMs = 2 * 60 * 60 * 1000;
 
 function positive(value) {
@@ -101,10 +100,14 @@ function push(repo, expected, source) {
   return repo.run(['push', '--quiet', '--porcelain', lease, 'origin', source + ':' + ref]);
 }
 
+// The empty tree, written by git itself rather than spelled as a literal.
+function emptyTree(repo) {
+  return repo.must(['hash-object', '-w', '-t', 'tree', '--stdin'], { input: '' }).trim();
+}
 function lockCommit(repo, value, now) {
   const seconds = '@' + String(Math.floor(now / 1000)) + ' +0000';
   return repo
-    .must(['commit-tree', emptyTree, '-m', holderLine(value)], {
+    .must(['commit-tree', emptyTree(repo), '-m', holderLine(value)], {
       env: {
         ...process.env,
         GIT_AUTHOR_NAME: 'staging-lock',

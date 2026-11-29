@@ -79,7 +79,17 @@ test('the lock waits while the holder runs, stops when the head moves and waits 
   execFileSync('git', ['init', '--quiet', scratch]);
   const bad = execFileSync(
     'git',
-    ['-C', scratch, 'commit-tree', '4b825dc642cb6eb9a060e54bf8d69288fbee4904', '-m', 'junk'],
+    [
+      '-C',
+      scratch,
+      'commit-tree',
+      execFileSync('git', ['-C', scratch, 'hash-object', '-w', '-t', 'tree', '--stdin'], {
+        input: '',
+        encoding: 'utf8',
+      }).trim(),
+      '-m',
+      'junk',
+    ],
     {
       encoding: 'utf8',
       env: {
