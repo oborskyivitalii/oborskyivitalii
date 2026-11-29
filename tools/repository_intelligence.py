@@ -48,6 +48,8 @@ DEFAULT_PAGE_LIMIT = 20
 MAX_PAGE_LIMIT = 100
 RESPONSE_ADVISORY_BYTES = 65_536
 HASH_HEADROOM_ADVISORY = 10_000_000
+# Tracked binary files under this prefix are identified by their Git blob ID.
+BLOB_PREFIX = "review/"
 SCRIPT = "tools/repository_intelligence.py"
 ROLES = {
     "guide",
@@ -195,12 +197,115 @@ def repository_files(root, outputs):
             yield relative, path
 
 
+def git_lines(root, args, data=None, keep_empty=False):
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *args],
+            input=data,
+            capture_output=True,
+            check=False,
+            timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if result.returncode != 0:
+        return None
+    fields = result.stdout.decode("utf-8").split("\0")
+    if keep_empty:
+        # Attribute values may be empty; only the final terminator is dropped.
+        return fields[:-1] if fields[-1] == "" else None
+    return [x for x in fields if x]
+
+
+def blob_identities(root):
+    """Index blob IDs for unchanged tracked binary review evidence (issue 224).
+
+    Git already identifies these committed bytes, so RI does not re-read them.
+    Only entries Git stores without text conversion qualify (binary in both
+    index and worktree under a `-text` or `text=auto` attribute); entries flagged assume-unchanged or
+    skip-worktree, entries with a `filter`, `ident` or `working-tree-encoding`
+    attribute, files that
+    differ from the index, untracked and text files keep content hashing. When
+    Git is unavailable or the root is not the repository top, the result is None
+    and every file keeps content hashing. Git's stat cache decides "unchanged",
+    with its usual same-second racy-entry limit.
+    """
+    prefix = git_lines(root, ["rev-parse", "--show-prefix"])
+    if prefix is None or "".join(prefix).strip():
+        return None
+    scope = ["--", BLOB_PREFIX]
+    staged = git_lines(root, ["ls-files", "--stage", "-z", *scope])
+    tags = git_lines(root, ["ls-files", "-v", "-z", *scope])
+    eols = git_lines(root, ["ls-files", "--eol", "-z", *scope])
+    changed = git_lines(root, ["diff", "--name-only", "-z", *scope])
+    if None in (staged, tags, eols, changed):
+        return None
+    flagged = {item[2:] for item in tags if item[0].islower() or item[0] == "S"}
+    binary = set()
+    for item in eols:
+        info, relative = item.split("\t", 1)
+        fields = info.split()
+        attribute = " ".join(fields[2:])
+        # Binary in index and worktree, and Git applies no text conversion.
+        if fields[:2] == ["i/-text", "w/-text"] and attribute.startswith(
+            ("attr/-text", "attr/text=auto")
+        ):
+            binary.add(relative)
+    seen = set()
+    if binary:
+        attrs = git_lines(
+            root,
+            ["check-attr", "-z", "--stdin", "filter", "ident", "working-tree-encoding"],
+            "".join(f"{x}\0" for x in sorted(binary)).encode("utf-8"),
+            keep_empty=True,
+        )
+        if attrs is None or len(attrs) % 3:
+            return None
+        # check-attr prints `unset`/`unspecified` both for absent attributes and
+        # for filter drivers with those names; such drivers make it ambiguous.
+        names = git_lines(root, ["config", "-z", "--name-only", "--list"])
+        if names is None or any(
+            name.startswith(("filter.unset.", "filter.unspecified.")) for name in names
+        ):
+            return None
+        for index in range(0, len(attrs), 3):
+            relative, _, value = attrs[index : index + 3]
+            if relative not in binary and relative not in seen:
+                return None
+            seen.add(relative)
+            if value not in {"unspecified", "unset"}:
+                binary.discard(relative)
+    blobs = {}
+    for item in staged:
+        metadata, relative = item.split("\t", 1)
+        mode, blob, stage = metadata.split()
+        if (
+            stage == "0"
+            and mode in {"100644", "100755"}
+            and relative in binary
+            and relative not in flagged
+            and PurePosixPath(relative).suffix.lower() not in TEXT_SUFFIXES
+        ):
+            blobs[relative] = blob
+    for relative in changed:
+        blobs.pop(relative, None)
+    return blobs
+
+
 def scan(root, outputs):
     """Hash every input, decode bounded navigation text, then admit tracked paths."""
     records, texts, size_total, hash_total = [], {}, 0, 0
+    blobs = blob_identities(root) or {}
     for relative, path in repository_files(root, outputs):
         if len(records) >= MAX_FILES - len(outputs):
             raise ValueError("RI file bound exceeded; use direct repository reading")
+        if relative in blobs:
+            if not path.is_file():
+                raise ValueError(f"Unsupported input: {relative}")
+            if path.stat().st_size > MAX_HASH_FILE_BYTES:
+                raise ValueError(f"RI content hash bound exceeded at {relative}")
+            records.append({"path": relative, "identity_mode": "git-blob", "blob": blobs[relative]})
+            continue
         size = path.stat().st_size
         hash_total += size
         if size > MAX_HASH_FILE_BYTES or hash_total > MAX_HASH_TOTAL_BYTES:
@@ -584,9 +689,11 @@ def build(root, config_path):
             "Lexical miss or untranslated query does not establish absence.",
         ],
         "source_identity": {
-            "algorithm": "sha256-path-content-v2",
+            "algorithm": "sha256-path-content-blob-v3",
+            # Blob IDs bind into the digest only; the published inputs carry no
+            # bare 40-hex object names (issue 224).
             "digest": digest(canonical(records).encode()),
-            "inputs": records,
+            "inputs": [{k: v for k, v in x.items() if k != "blob"} for x in records],
         },
         "producer": {
             "path": SCRIPT,
@@ -613,7 +720,12 @@ def verify(root, config_path):
     if not path.is_file():
         raise ValueError("Missing RI context; build it or use direct repository reading")
     if path.read_bytes() != serialize_json(expected).encode("utf-8"):
-        raise ValueError("Stale or altered RI context; rebuild or use direct repository reading")
+        hint = ""
+        if blob_identities(root) is None:
+            hint = " (Git unavailable or root is not the repository top: binary review evidence is identified by Git blob, so verify needs the Git checkout)"
+        raise ValueError(
+            f"Stale or altered RI context; rebuild or use direct repository reading{hint}"
+        )
     readable = safe_path(root, config["map_output"])
     if not readable.is_file() or readable.read_bytes() != render_map(expected).encode("utf-8"):
         raise ValueError("Missing, stale or altered repository map; rebuild")
@@ -819,20 +931,24 @@ def capacity(root, outputs):
     are one byte/file for accessibility, not unbounded over-limit content loads.
     Unsafe/missing/unreadable inputs fail visibly rather than receiving a report.
     """
-    sizes = []
+    sizes, blob_files = [], []
+    blobs = blob_identities(root) or {}
     for relative, path in repository_files(root, outputs):
         with path.open("rb") as stream:
             stream.read(1)
-        sizes.append({"path": relative, "bytes": path.stat().st_size})
-    check_tracked_inputs(root, {x["path"] for x in sizes} | set(outputs))
+        row = {"path": relative, "bytes": path.stat().st_size}
+        (blob_files if relative in blobs else sizes).append(row)
+    check_tracked_inputs(
+        root, {x["path"] for x in sizes} | {x["path"] for x in blob_files} | set(outputs)
+    )
     parsed = [x for x in sizes if PurePosixPath(x["path"]).suffix.lower() in TEXT_SUFFIXES]
 
     def largest(rows):
         return max(rows, key=lambda x: (x["bytes"], x["path"]), default={"path": None, "bytes": 0})
 
-    hash_max, text_max = largest(sizes), largest(parsed)
+    hash_max, text_max = largest(sizes + blob_files), largest(parsed)
     values = {
-        "files": (len(sizes) + len(outputs), MAX_FILES),
+        "files": (len(sizes) + len(blob_files) + len(outputs), MAX_FILES),
         "hash_total_bytes": (sum(x["bytes"] for x in sizes), MAX_HASH_TOTAL_BYTES),
         "hash_file_bytes": (hash_max["bytes"], MAX_HASH_FILE_BYTES),
         "text_total_bytes": (sum(x["bytes"] for x in parsed), MAX_TOTAL_BYTES),
@@ -857,6 +973,8 @@ def capacity(root, outputs):
         "within_hard_limits": not violations,
         "hard_limit_violations": violations,
         "hash_input_files": len(sizes),
+        "blob_identified_files": len(blob_files),
+        "blob_identified_bytes": sum(x["bytes"] for x in blob_files),
         "metrics": metrics,
         "largest_hash_input": hash_max,
         "largest_parsed_text": text_max,

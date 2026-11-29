@@ -1,0 +1,23 @@
+{
+  "base_sha": "14b73ac095b411bdee281182f84e8cbe9399efa2",
+  "scope_sha256": "7de2b0f251679898261af76139c48b08f4a28936cd7bd5d8367a9e55ac1c0d04",
+  "paths": [
+    ".github/REPOSITORY-INTELLIGENCE.md",
+    ".github/ri-ci-map.json",
+    "tests/test_repository_intelligence.py",
+    "tools/quality/bandit-policy.json",
+    "tools/quality/secrets-publication.json",
+    "tools/repository_intelligence.py"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Harness and ownership",
+    "Agents and orchestration",
+    "Keeping this guide current",
+    "Site architecture",
+    "Delivery routes and controls",
+    "Evidence from shipped changes"
+  ],
+  "rationale": "The guide describes RI only at a high level: the producer still verifies the full indexed input set, now by SHA-256 or by an index blob ID bound into the source digest. It does not describe the hash algorithm, bounds, secret-ledger rows or Bandit policy; those live in .github/REPOSITORY-INTELLIGENCE.md and the scanner policies, so no guide statement becomes inaccurate.",
+  "reviewer_execution": "review/issue-224/2026-11-28-ri-blob-identity-review.md: fresh nonauthor subagents read the whole guide at 428d77aa and again at adedf34d with the scanner and Bandit paths, and found no inaccurate statement."
+}

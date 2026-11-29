@@ -211,6 +211,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-224.json": {
+      "kind": "file",
+      "purpose": "Issue224 acceptance policy mapping RI Git-blob identity and hash budget criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01–AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -8530,6 +8536,24 @@
     "review/issue-219/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue219 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-224": {
+      "kind": "directory",
+      "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-224/2026-11-28-ri-blob-identity-review.md": {
+      "kind": "file",
+      "purpose": "Issue224 independent role reviews of RI Git-blob identity, finding dispositions and executed checks.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-224/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
