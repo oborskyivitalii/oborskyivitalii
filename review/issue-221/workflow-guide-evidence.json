@@ -1,6 +1,6 @@
 {
   "base_sha": "61dcabdc29a1c1c39d7ff7a9f327ec36a4f72dba",
-  "scope_sha256": "ad114ee2e1f3f7222c669ef385420a9fe9de1fa789e0de5258928422d21b8781",
+  "scope_sha256": "6c5bf47655ecd8e57a33b789b6e4432be9110b910fb47d000bbe8f8a28054efd",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -16,7 +16,9 @@
     "guides/SITE-STAGING.md",
     "tests/content-baseline.test.cjs",
     "tests/delivery-admission.test.cjs",
+    "tests/prepublication-reuse.test.cjs",
     "tests/prototype-admission.test.cjs",
+    "tests/publication-records.test.cjs",
     "tests/quality-sources.test.cjs",
     "tests/release-controller.test.cjs",
     "tests/test_issue221_acceptance.py",
@@ -25,6 +27,7 @@
     "tools/quality/delivery-observation.cjs",
     "tools/quality/delivery-routing.cjs",
     "tools/quality/generated-checksums.cjs",
+    "tools/quality/local.cjs",
     "tools/quality/output-digest.cjs",
     "tools/quality/test-profiles.json",
     "tools/staging/admission.cjs"
@@ -34,6 +37,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "The guide describes the in-tree record that protected Change admission recomputes against the merge-base of main and the PR head, the secretless public output comparison whose route rows decide when staging is waived, Change admission starting automatically with dispatch only as an owner retry, and the owner's manual merge as the trust decision. The later deltas (owner-merge fixtures, the pinned media interpreter, the hosted review oracles and their recording helper, and the merge of PR 225) are covered by that wording; oracle details are in SITE-CHECK-PROFILES. The round 8 Code Reviewer checked both sections against the code at a1c84425 and found them accurate.",
-  "reviewer_execution": "review/issue-221/2026-11-28-review-rounds.md: round 8 Code Reviewer (agent ad7ac65407e6b63c5), a fresh general-purpose launch without this conversation, judged the guide accurate at a1c84425 against base 61dcabdc; its report is pinned at 884c92fd."
+  "rationale": "The guide describes the in-tree record that protected Change admission recomputes against the merge-base of main and the PR head, the secretless public output comparison whose route rows decide when staging is waived, Change admission starting automatically with dispatch only as an owner retry, and the owner's manual merge as the trust decision. The later deltas (owner-merge fixtures, the pinned media interpreter, the hosted review oracles and their recording helper, the merge of PR 225, and the 300-second prepublication security deadline in the protected tools/quality oracle group) are covered by that wording; oracle details are in SITE-CHECK-PROFILES. The round 9 Code Reviewer checked both sections against the code at c202ffcf and found them accurate.",
+  "reviewer_execution": "review/issue-221/2026-11-28-review-rounds.md: round 9 Code Reviewer (agent a759b8c04438b7275), a fresh general-purpose launch without this conversation, judged the guide accurate at c202ffcf against base 61dcabdc; its report is pinned at 3b7ba82c."
 }
