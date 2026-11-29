@@ -866,6 +866,196 @@ function analyze(records, sources, base, candidate, activateRepository = false) 
   };
 }
 
+// Issue 221 output route. Equal public output can waive staging only when no
+// rights, publishing controller or hosted oracle input changed.
+const repositoryWorkflows = new Set([
+  '.github/workflows/issue-acceptance.yml',
+  '.github/workflows/navigation.yml',
+  '.github/workflows/delivery-observation.yml',
+  '.github/workflows/dev-environment.yml',
+]);
+const protectedOutputInputs = Object.freeze({
+  rights: [
+    'site/rights.json',
+    'site/retained/**',
+    'site/publications/**',
+    'site/publication-evidence/**',
+    'site/output-lock.json',
+    'LICENSE*',
+    'LICENSING.md',
+    'NOTICE*',
+  ],
+  controller: [
+    '.github/workflows/site-color-review.yml',
+    '.github/workflows/site-staging*.yml',
+    '.github/workflows/site-production.yml',
+    '.github/workflows/site-release-*.yml',
+    '.github/workflows/site-pages-migration.yml',
+    '.github/workflows/browser-archives.yml',
+    '.github/actions/**',
+    'tools/staging/**',
+    'tools/release/**',
+    'tools/pages/**',
+    // Staging edition inputs: the edition embeds commit identity, so its
+    // bytes cannot be compared and its inputs are protected instead.
+    'site/effects/**',
+    'tools/site/effects.cjs',
+    // Issue 221 iteration 2: staging and production edition inputs applied after
+    // the compared build, so the digest never sees them.
+    'tools/site/edition*.cjs',
+    'tools/site/analytics.cjs',
+    'tools/site/social-image.cjs',
+    'tools/site/snapshot.cjs',
+    'site/content/production-social.json',
+  ],
+  // Fail closed: every quality tool is a hosted-oracle input unless it is
+  // listed in repositoryQualityTools (routing, admission, formatting).
+  oracle: [
+    'tools/quality/**',
+    'tools/run_repository_tests.py',
+    // Hosted review oracles that controller workflows run outside tools/quality.
+    'tools/capture_site_review.cjs',
+    'tools/check_site_contrast.cjs',
+    'tools/build_site_contact_sheets.py',
+    'tools/compact_site_recordings.cjs',
+  ],
+});
+const repositoryQualityTools = [
+  'tools/quality/README.md',
+  'tools/quality/delivery-*.cjs',
+  'tools/quality/output-digest.cjs',
+  'tools/quality/format.cjs',
+  'tools/quality/format-scope.json',
+  'tools/quality/format-parity*',
+  'tools/quality/prettier.config.json',
+  'tools/quality/eslint.config.cjs',
+  'tools/quality/test-profiles.json',
+];
+const hostedRowProfiles = ['preview', 'staging', 'production'];
+const hostedSourceProfiles = ['staging', 'production'];
+function hostedRows(registry) {
+  return new Map(
+    (registry?.tests || [])
+      .filter((row) => row.profiles?.some((name) => hostedRowProfiles.includes(name)))
+      .map((row) => [row.path, row])
+  );
+}
+// Registry members of the hosted oracle: changed hosted rows protect both the
+// registry and the test file each row names.
+function hostedRegistryChanges(before, after) {
+  const changed = new Set();
+  const pick = (registry) => ({
+    hosted: registry?.hosted_profiles ?? null,
+    source: hostedSourceProfiles.map((name) => registry?.source_profiles?.[name] ?? null),
+  });
+  if (!isDeepStrictEqual(pick(before), pick(after))) changed.add(registryPath);
+  const old = hostedRows(before),
+    next = hostedRows(after);
+  for (const file of new Set([...old.keys(), ...next.keys()]))
+    if (!isDeepStrictEqual(old.get(file), next.get(file))) {
+      changed.add(registryPath);
+      changed.add(file);
+    }
+  return changed;
+}
+// Test-side inputs of hosted rows (fixtures, helpers) are hosted-oracle inputs.
+function hostedTestInputs(registry) {
+  return [...hostedRows(registry).values()].flatMap((row) =>
+    (row.inputs || []).filter((item) => item.startsWith('tests/'))
+  );
+}
+function protectedOutputPath(file, sources) {
+  for (const [group, patterns] of Object.entries(protectedOutputInputs))
+    if (
+      patterns.some((item) => matches(file, item)) &&
+      !(group === 'oracle' && repositoryQualityTools.some((item) => matches(file, item)))
+    )
+      return group;
+  for (const side of [sources.base, sources.candidate])
+    if (hostedTestInputs(side?.registry).some((item) => matches(file, item))) return 'oracle';
+  for (const side of [sources.base, sources.candidate])
+    if (side?.rights?.has(file) && !side.repositoryNotices?.has(file)) return 'rights';
+  if (
+    hostedRows(sources.base?.registry).has(file) ||
+    hostedRows(sources.candidate?.registry).has(file)
+  )
+    return 'oracle';
+  return null;
+}
+function unknownOutputPath(record) {
+  if (
+    [record.oldMode, record.newMode]
+      .filter(Boolean)
+      .some((mode) => !['100644', '100755'].includes(mode))
+  )
+    return true;
+  return [record.oldPath, record.newPath].some(
+    (file) =>
+      file &&
+      /^\.github\/workflows\/[^/]+\.ya?ml$/.test(file) &&
+      !repositoryWorkflows.has(file) &&
+      !protectedOutputInputs.controller.some((item) => matches(file, item))
+  );
+}
+// Rows apply in order; the first match wins (issue 221 AC01 table).
+function outputRoute(records, sources, output) {
+  const paths = [...new Set(records.flatMap((row) => [row.oldPath, row.newPath]).filter(Boolean))];
+  const result = (row, route, waived, reason, extra = {}) => ({
+    row,
+    route,
+    waived,
+    reason,
+    digests: output ? { base: output.base.digest, head: output.head.digest } : null,
+    ...extra,
+  });
+  const unknown = records.filter(unknownOutputPath).map((row) => row.newPath || row.oldPath);
+  if (unknown.length)
+    return result(1, 'website', false, 'Unknown path fails closed.', { paths: unknown });
+  if (!output || output.status !== 'equal')
+    return result(
+      2,
+      'selector',
+      false,
+      output ? 'Public output ' + output.status + '.' : 'No output comparison.'
+    );
+  const protectedPaths = paths
+    .map((file) => [file, protectedOutputPath(file, sources)])
+    .filter(([, group]) => group);
+  const registry = paths.includes(registryPath)
+    ? [...hostedRegistryChanges(sources.base.registry, sources.candidate.registry)]
+    : [];
+  if (protectedPaths.length || registry.length)
+    return result(3, 'selector', false, 'A protected output input changed.', {
+      paths: [...new Set([...protectedPaths.map(([file]) => file), ...registry])].sort(compare),
+    });
+  if (paths.some((file) => file.startsWith('site/')))
+    return result(
+      4,
+      'selector',
+      true,
+      'Equal public output; site source changed without protected inputs.'
+    );
+  return result(5, 'repository', true, 'Equal public output; no site or protected input changed.');
+}
+function waiveHostedObligations(obligations, route) {
+  for (const row of obligations)
+    if (['H-PREVIEW', 'H', 'H-PREFLIGHT', 'H-SOURCE'].includes(row.id)) {
+      row.required = false;
+      row.inapplicable = outputReason(route);
+    }
+}
+function outputReason(route) {
+  return (
+    'Equal public output at base ' +
+    route.digests.base +
+    ' and head ' +
+    route.digests.head +
+    ' (issue 221 row ' +
+    route.row +
+    ').'
+  );
+}
+
 module.exports = {
   registryPath,
   policyPath,
@@ -881,4 +1071,11 @@ module.exports = {
   technicalSelection,
   repositoryObligations,
   riIdentityCompatible,
+  protectedOutputInputs,
+  repositoryWorkflows,
+  protectedOutputPath,
+  hostedRegistryChanges,
+  outputRoute,
+  outputReason,
+  waiveHostedObligations,
 };

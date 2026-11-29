@@ -1,0 +1,42 @@
+{
+  "base_sha": "61dcabdc29a1c1c39d7ff7a9f327ec36a4f72dba",
+  "scope_sha256": "6c5bf47655ecd8e57a33b789b6e4432be9110b910fb47d000bbe8f8a28054efd",
+  "paths": [
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/change-admission.yml",
+    ".github/workflows/issue-acceptance.yml",
+    ".github/workflows/site-checks.yml",
+    ".github/workflows/site-color-review.yml",
+    ".github/workflows/site-staging-merge.yml",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "guides/SITE-CHECK-PROFILES.md",
+    "guides/SITE-RELEASE-GATES.md",
+    "guides/SITE-STAGING.md",
+    "tests/content-baseline.test.cjs",
+    "tests/delivery-admission.test.cjs",
+    "tests/prepublication-reuse.test.cjs",
+    "tests/prototype-admission.test.cjs",
+    "tests/publication-records.test.cjs",
+    "tests/quality-sources.test.cjs",
+    "tests/release-controller.test.cjs",
+    "tests/test_issue221_acceptance.py",
+    "tools/quality/delivery-admission-issuer.cjs",
+    "tools/quality/delivery-admission.cjs",
+    "tools/quality/delivery-observation.cjs",
+    "tools/quality/delivery-routing.cjs",
+    "tools/quality/generated-checksums.cjs",
+    "tools/quality/local.cjs",
+    "tools/quality/output-digest.cjs",
+    "tools/quality/test-profiles.json",
+    "tools/staging/admission.cjs"
+  ],
+  "disposition": "updated",
+  "sections": [
+    "Keeping this guide current",
+    "Delivery routes and controls"
+  ],
+  "rationale": "The guide describes the in-tree record that protected Change admission recomputes against the merge-base of main and the PR head, the secretless public output comparison whose route rows decide when staging is waived, Change admission starting automatically with dispatch only as an owner retry, and the owner's manual merge as the trust decision. The later deltas (owner-merge fixtures, the pinned media interpreter, the hosted review oracles and their recording helper, the merge of PR 225, and the 300-second prepublication security deadline in the protected tools/quality oracle group) are covered by that wording; oracle details are in SITE-CHECK-PROFILES. The round 9 Code Reviewer checked both sections against the code at c202ffcf and found them accurate.",
+  "reviewer_execution": "review/issue-221/2026-11-28-review-rounds.md: round 9 Code Reviewer (agent a759b8c04438b7275), a fresh general-purpose launch without this conversation, judged the guide accurate at c202ffcf against base 61dcabdc; its report is pinned at 3b7ba82c."
+}

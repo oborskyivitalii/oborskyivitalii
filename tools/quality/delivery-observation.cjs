@@ -177,7 +177,10 @@ function contentInputs(root, revision, entries) {
 }
 // Run from the protected base checkout. Candidate inputs are inert Git blobs;
 // neither its classifier nor its executable registry is loaded as code.
-function selection(root, base, head) {
+// An optional output digest comparison (issue 221) is untrusted head evidence:
+// it can only waive hosted staging work, never authorize publication.
+function selection(root, base, head, comparison = null) {
+  const output = require('./output-digest.cjs').validate(comparison, base, head);
   const before = git.resolve(root, base),
     candidate = git.resolve(root, head);
   const records = git.parseRaw(
@@ -190,20 +193,36 @@ function selection(root, base, head) {
   const result = routing.analyze(records, sources, base, head);
   const content = routing.contentSelection(records, sources);
   const technical = routing.technicalSelection(records, sources);
-  const repositoryOnly =
+  const outputRoute = routing.outputRoute(records, sources, output);
+  const routedRepository =
     result.analysis.status === 'complete' &&
     (technical.eligible ||
       (!technical.rejected.length &&
         result.analysis.control === false &&
         result.analysis.proposedLane === 'repository'));
-  if (repositoryOnly)
+  // With an output comparison the route table decides: an unknown path, a
+  // different or failed output, or a protected input (rows 1 to 3) keeps
+  // staging even where the older technical route would skip it. The issuer and
+  // the postmerge job always pass a report (a failed one when none finished);
+  // only callers that pass none, such as the advisory observation, keep the
+  // existing route.
+  const outputRepository = outputRoute.route === 'repository';
+  const repositoryOnly = output
+    ? outputRepository || (routedRepository && outputRoute.row === 4)
+    : routedRepository;
+  if (repositoryOnly) {
+    // Equal-output repository work keeps the Python suite and scanners in Basic.
     routing.repositoryObligations(
       result.obligations,
       result.analysis.reasons,
       base,
       head,
-      technical.eligible
+      technical.eligible || outputRepository
     );
+    if (outputRoute.waived)
+      for (const row of result.obligations)
+        if (row.inapplicable) row.inapplicable += ' ' + routing.outputReason(outputRoute);
+  } else if (outputRoute.waived) routing.waiveHostedObligations(result.obligations, outputRoute);
   return {
     base: before,
     candidate,
@@ -213,6 +232,8 @@ function selection(root, base, head) {
     contentOnly: content.eligible,
     technical,
     technicalRepository: technical.eligible,
+    output: outputRoute,
+    stagingInapplicable: repositoryOnly || outputRoute.waived,
     repositoryOnly,
   };
 }

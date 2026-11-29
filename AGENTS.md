@@ -36,8 +36,7 @@ Enduring rules and task routing. Issues own intent; PRs own execution;
 6. For PR work inspect the complete diff, base/head, commits, feedback, unresolved
    review, checks and Draft state. Continue work already authorized by the user.
 7. Edit authored owners; regenerate `docs/`, output locks and dependent previews.
-   For article, PDF, talk or post authoring, use the
-   [editorial workflow](.agents/skills/editorial-workflow/SKILL.md) within the owning issue.
+   Author articles, PDFs, talks and posts via the [editorial workflow](.agents/skills/editorial-workflow/SKILL.md).
    Article distribution follows the [planned-link/site-first sequence](guides/ARTICLE-WORKFLOW.md#site-first-distribution).
    Generated output is never an editing source. Preserve provenance and edition rights.
    Follow repository ownership: site copies, recognition, RI and green CI cannot
@@ -82,7 +81,8 @@ Enduring rules and task routing. Issues own intent; PRs own execution;
 14. Use the existing CI/controller for authorized previews/staging. Preserve
     source/tree/artifact binding, profile cases and original budgets. Merge,
     production activation, domain/DNS and public release need the applicable
-    maintainer decision; passing checks do not supply it. Report active-source conflicts.
+    maintainer decision; passing checks do not supply it. Agents never merge, enable
+    auto-merge or review deployments: owner merge and Approve are trust decisions. Report conflicts.
 
 ## Checkpoint between sessions
 

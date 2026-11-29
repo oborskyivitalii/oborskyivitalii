@@ -742,10 +742,11 @@ extension. The protected selector can set `technicalRepository: true` for regula
 Every existing registry row and every other policy field stays equal; added rows
 must identify newly added tests. Full source validation/affected Node and enduring
 Python run, plus source-bound locked security/advisories, lint/style/RI/owning.
-Tests remain executable controls requiring the exact reviewed_sha; source selection
+Tests remain executable controls decided by the owner's manual merge; source selection
 code is unchanged in an eligible future delta. Test removal/rename/mode/type,
 selection/worker/runner/registry-policy edits, publication workflows/actions,
-admission/classifier/issuer and locks stay full.
+admission/classifier/issuer and locks stay full, unless the issue 221 route table
+below waives staging for equal public output.
 This enabling PR uses the old-main full route before any operational activation.
 The advisory D09 proposal remains conservative; only protected selection's explicit
 complete technical disposition can omit hosted obligations.
@@ -766,7 +767,8 @@ Existing alternatives, all other workflow bytes, jobs, commands, permissions and
 pins remain equal after predicate folding normalization; unknown changed syntax
 refuses. Scanner ledgers remain reviewed controls, never scanner-rule exemptions.
 Full source allocation, enduring Python, locked security/advisories, RI/owning,
-independent review and exact control-head admission remain required. Repository
+independent review and admission of the exact control head (decided by the owner's
+manual merge since issue 221) remain required. Repository
 Basic in issue189 now uses the real-Git routing/admission suites instead of building
 the unchanged site; global source/style checks still run through their normal owners.
 
@@ -781,6 +783,24 @@ The accepted selector checks every parent edge from S to C, authenticates reposi
 merges, and records explicit full-platform fallback for incompatible or unavailable proof.
 Actual independent content/recovery and final reporting are source-bound external
 acceptance in the live #122 owner, separate from this scheduling contract.
+
+Issue 221 adds an output route table in front of this selection. A secretless
+job builds the public site at the merge-base and at the PR head and compares
+sorted path and SHA-256 manifests. The first matching row wins: (1) an unknown
+path, an unclassified workflow or an unsupported mode keeps the website route;
+(2) a different or failed comparison keeps the selector route and cancels any
+repository route, technical or not; Change admission records a comparison that never reached the
+issuer as failed, so it also keeps staging; (3) a rights, staging, release,
+edition, effects or test-oracle input, or a hosted test row, keeps staging and
+cancels any repository route; (4) equal output with a `site/` change keeps its
+lane with hosting waived; (5) otherwise the repository route applies. Waived
+obligations record both digests and the row. Callers that pass no comparison at
+all, such as the advisory observation, keep the earlier selector route. The oracle group covers `tools/quality/**` except a short list of
+repository tools, plus the hosted review scripts that controller workflows run
+outside it (`tools/capture_site_review.cjs`, `tools/check_site_contrast.cjs`,
+`tools/build_site_contact_sheets.py`, `tools/compact_site_recordings.cjs`). The output comparison builds with the
+pinned media interpreter. Basic now runs the enduring Python suite and source-bound
+security scanners on every pull request.
 
 ### Worked decisions and future test oracles
 

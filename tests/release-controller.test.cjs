@@ -1514,6 +1514,8 @@ function stagingAuthenticationFixture() {
       number: 88,
       merged: true,
       merge_commit_sha: 'c'.repeat(40),
+      // Issue 221: an accepted merge is the owner's manual merge.
+      merged_by: { login: 'oborskyivitalii' },
       head: { sha: 'a'.repeat(40), repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
       base: { ref: 'main', repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
     },
@@ -1569,6 +1571,7 @@ function stagingAuthenticationFixture() {
   const api = {
     rest: {
       pulls: { get: async () => ({ data: state.pr }) },
+      issues: { listEventsForTimeline: 'timeline' },
       repos: {
         getCommit: async ({ ref }) => ({
           data: {
@@ -1586,6 +1589,7 @@ function stagingAuthenticationFixture() {
     paginate: async (endpoint) => {
       if (endpoint === 'checks') return [state.check];
       if (endpoint === 'jobs') return state.jobs;
+      if (endpoint === 'timeline') return [{ event: 'merged' }];
       assert.equal(endpoint, 'artifacts');
       return state.artifacts;
     },

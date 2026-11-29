@@ -960,7 +960,7 @@ test('current guide checksum proof follows real committed scope and rejects stal
     fs.writeFileSync(path.join(directory, file), JSON.stringify(changed));
     git('add', file);
     git('commit', '--quiet', '-m', 'Controlled stale scope');
-    assert.equal(collect().size, 0);
+    assert.equal(collect().has(file), false);
     git('reset', '--hard', baseline);
     const mapFile = '.github/ri-ci-map.json';
     const map = JSON.parse(read(mapFile));
@@ -968,10 +968,64 @@ test('current guide checksum proof follows real committed scope and rejects stal
     fs.writeFileSync(path.join(directory, mapFile), JSON.stringify(map));
     git('add', mapFile);
     git('commit', '--quiet', '-m', 'Controlled changed source');
-    assert.equal(collect().size, 0, 'changed control source invalidates old scope');
+    assert.equal(collect().has(file), false, 'changed control source invalidates old scope');
     git('reset', '--hard', baseline);
     git('update-ref', '-d', 'refs/remotes/origin/main');
     assert.equal(collect().size, 0, 'missing main identity supplies no authority');
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('issue 221: a guide record already merged into main stays proved at its tested head', (t) => {
+  if (cp.spawnSync('git', ['cat-file', '-e', '2fee1a33^2^{commit}'], { cwd: root }).status !== 0)
+    return t.skip('PR 220 merge is not in this checkout');
+  const os = require('node:os'),
+    crypto = require('node:crypto');
+  const helper = require('../tools/quality/generated-checksums.cjs');
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-merged-'));
+  const file = 'review/issue-219/workflow-guide-evidence.json';
+  const git = (...args) =>
+    cp.execFileSync('git', args, { cwd: directory, encoding: 'utf8' }).trim();
+  try {
+    cp.execFileSync('git', ['clone', '--shared', '--quiet', root, directory]);
+    git('config', 'user.email', 'fixture@example.invalid');
+    git('config', 'user.name', 'Checksum fixture');
+    // PR 220's merge commit: its tested head carries the issue 219 record.
+    git('checkout', '--quiet', '--detach', '2fee1a33');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    const modules = 'tools/publishing/toolchain/node_modules';
+    fs.symlinkSync(path.join(root, modules), path.join(directory, modules), 'junction');
+    const read = (name) => fs.readFileSync(path.join(directory, name), 'utf8');
+    const collect = () => helper.collectGuideChecksumFields(directory, read);
+    const record = JSON.parse(read(file));
+    const hash = crypto.createHash('sha1').update(record.scope_sha256).digest('hex');
+    assert.ok(collect().get(file)?.locations.has(hash), 'merged record is proved');
+    // A record changed outside a merge of its tested head supplies no proof.
+    fs.writeFileSync(
+      path.join(directory, file),
+      JSON.stringify({ ...record, rationale: 'edited' })
+    );
+    git('add', file);
+    git('commit', '--quiet', '-m', 'Controlled direct edit');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    assert.equal(collect().has(file), false);
+    // An evil merge: a two-parent merge whose record differs from its tested head.
+    git('checkout', '--quiet', '-b', 'side', '2fee1a33');
+    fs.writeFileSync(path.join(directory, 'fixture.txt'), 'side\n');
+    git('add', 'fixture.txt');
+    git('commit', '--quiet', '-m', 'Side change');
+    git('checkout', '--quiet', '--detach', '2fee1a33');
+    git('merge', '--quiet', '--no-ff', '--no-commit', 'side');
+    fs.writeFileSync(
+      path.join(directory, file),
+      JSON.stringify({ ...record, rationale: 'evil merge' })
+    );
+    git('add', file);
+    git('commit', '--quiet', '-m', 'Evil merge');
+    assert.equal(git('rev-list', '--parents', '-n', '1', 'HEAD').split(' ').length, 3);
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    assert.equal(collect().has(file), false);
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
   }

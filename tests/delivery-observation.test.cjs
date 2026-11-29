@@ -876,3 +876,456 @@ test('existing receipt symlinks and inside-source output are rejected without mu
   assert.equal(result.status, 1);
   assert.ok(!fs.existsSync(output));
 });
+// Issue 221 AC01: equal public output waives staging only through the route table.
+const outputDigest = require('../tools/quality/output-digest.cjs');
+function comparison(f, status = 'equal') {
+  const digest = (seed) => require('node:crypto').createHash('sha256').update(seed).digest('hex');
+  return {
+    kind: outputDigest.kind,
+    version: outputDigest.version,
+    algorithm: outputDigest.algorithm,
+    status,
+    base: { commit: f.base, status: 'built', digest: digest('a') },
+    head: {
+      commit: f.head,
+      status: status === 'failed' ? 'failed' : 'built',
+      digest: status === 'equal' ? digest('a') : status === 'different' ? digest('b') : null,
+    },
+  };
+}
+function routed(t, files, status = 'equal', prepare = () => {}) {
+  const f = fixture(t, prepare, (directory) => {
+    for (const file of files) write(directory, file, 'changed for issue 221\n');
+  });
+  return observer.selection(f.directory, f.base, f.head, comparison(f, status));
+}
+test('issue 221 route table: equal output with tool, guide or dotfile changes is repository-only', (t) => {
+  for (const files of [
+    ['tools/dev/cli.cjs'],
+    ['guides/DEV-ENVIRONMENT.md', '.gitignore'],
+    ['.devcontainer/devcontainer.json'],
+    ['.github/workflows/dev-environment.yml'],
+  ]) {
+    const plan = routed(t, files);
+    assert.equal(plan.output.row, 5, files.join());
+    assert.equal(plan.repositoryOnly, true, files.join());
+    assert.equal(plan.stagingInapplicable, true);
+    assert.deepEqual(Object.keys(plan.output.digests), ['base', 'head']);
+    for (const id of ['H', 'H-PREVIEW', 'H-PREFLIGHT'])
+      assert.equal(plan.obligations.find((row) => row.id === id)?.required ?? false, false, id);
+  }
+});
+test('issue 221 route table: equal output with a site source change keeps its lane and waives hosting', (t) => {
+  const plan = routed(t, ['site/README.md']);
+  assert.equal(plan.output.row, 4);
+  assert.equal(plan.output.waived, true);
+  assert.equal(plan.repositoryOnly, false);
+  assert.equal(plan.stagingInapplicable, true);
+  const hosted = plan.obligations.find((row) => row.id === 'H');
+  assert.equal(hosted.required, false);
+  assert.match(
+    hosted.inapplicable,
+    /Equal public output at base [a-f0-9]{64} and head [a-f0-9]{64}/
+  );
+});
+test('issue 221 route table: protected rights, controller and oracle inputs keep staging', (t) => {
+  for (const file of [
+    'LICENSING.md',
+    'site/retained/fixture.txt',
+    'tools/release/fixture.cjs',
+    '.github/actions/browser-archive/action.yml',
+    'tools/quality/budgets.json',
+    'tools/quality/toolchain/package.json',
+    'tools/staging/fixture.cjs',
+  ]) {
+    const plan = routed(t, [file]);
+    assert.equal(plan.output.row, 3, file);
+    assert.equal(plan.stagingInapplicable, false, file);
+    assert.deepEqual(plan.output.paths, [file]);
+  }
+});
+test('issue 221 route table: a hosted test row protects its registry and test file', (t) => {
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'tools/quality/test-profiles.json')));
+  const hosted = registry.tests.find((row) => row.profiles.includes('staging'));
+  const plan = routed(t, [hosted.path]);
+  assert.equal(plan.output.row, 3);
+  const changed = structuredClone(registry);
+  changed.hosted_profiles.staging = { ...changed.hosted_profiles.staging, fixture: true };
+  assert.deepEqual(
+    [...routing.hostedRegistryChanges(registry, changed)],
+    ['tools/quality/test-profiles.json']
+  );
+  const row = structuredClone(registry);
+  row.tests.find((item) => item.path === hosted.path).purpose = 'weakened';
+  assert.deepEqual(
+    [...routing.hostedRegistryChanges(registry, row)].sort(),
+    ['tools/quality/test-profiles.json', hosted.path].sort()
+  );
+  const local = structuredClone(registry);
+  const pr = local.tests.find(
+    (item) => !item.profiles.some((name) => ['staging', 'production'].includes(name))
+  );
+  pr.purpose = 'local only';
+  assert.deepEqual([...routing.hostedRegistryChanges(registry, local)], []);
+});
+test('issue 221 route table: different, failed or missing output keeps the selector route', (t) => {
+  for (const status of ['different', 'failed']) {
+    const plan = routed(t, ['site/README.md'], status);
+    assert.equal(plan.output.row, 2, status);
+    assert.equal(plan.stagingInapplicable, false);
+  }
+  const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));
+  const plan = observer.selection(f.directory, f.base, f.head);
+  assert.equal(plan.output.row, 2);
+  assert.equal(plan.output.digests, null);
+});
+test('issue 221 route table: a protected input overrides the technical route even with equal output', (t) => {
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'tools/quality/test-profiles.json')));
+  const hosted = registry.tests.find((row) => row.profiles.includes('staging'));
+  const plan = routed(t, [hosted.path]);
+  assert.equal(plan.output.row, 3);
+  assert.equal(plan.repositoryOnly, false);
+  assert.equal(plan.stagingInapplicable, false);
+});
+test('issue 221 route table: different or failed output overrides the technical route', (t) => {
+  for (const status of ['different', 'failed']) {
+    const plan = routed(t, ['tools/repository_intelligence.py'], status);
+    assert.equal(plan.technicalRepository, true, status);
+    assert.equal(plan.output.row, 2, status);
+    assert.equal(plan.repositoryOnly, false, status);
+    assert.equal(plan.stagingInapplicable, false, status);
+  }
+  // Without a report the existing technical route is kept.
+  const f = fixture(t, null, (directory) =>
+    write(directory, 'tools/repository_intelligence.py', 'x\n')
+  );
+  assert.equal(observer.selection(f.directory, f.base, f.head).repositoryOnly, true);
+});
+test('issue 221 route table: unclassified workflows and unsupported modes fail closed', (t) => {
+  const plan = routed(t, ['.github/workflows/new-helper.yml']);
+  assert.equal(plan.output.row, 1);
+  assert.equal(plan.output.route, 'website');
+  assert.equal(plan.stagingInapplicable, false);
+  const f = fixture(t, null, (directory) => {
+    fs.symlinkSync('README.md', path.join(directory, 'link.md'));
+  });
+  assert.equal(observer.selection(f.directory, f.base, f.head, comparison(f)).output.row, 1);
+});
+test('issue 221 route table: deleting or renaming a protected input keeps staging', (t) => {
+  const prepare = (directory) => write(directory, 'tools/release/fixture.cjs', 'x\n');
+  const deleted = fixture(t, prepare, (directory) =>
+    fs.rmSync(path.join(directory, 'tools/release/fixture.cjs'))
+  );
+  const gone = observer.selection(
+    deleted.directory,
+    deleted.base,
+    deleted.head,
+    comparison(deleted)
+  );
+  assert.equal(gone.output.row, 3);
+  assert.deepEqual(gone.output.paths, ['tools/release/fixture.cjs']);
+  const renamed = fixture(t, prepare, (directory) => {
+    fs.mkdirSync(path.join(directory, 'tools/dev'), { recursive: true });
+    git(directory, 'mv', 'tools/release/fixture.cjs', 'tools/dev/fixture.cjs');
+  });
+  const moved = observer.selection(
+    renamed.directory,
+    renamed.base,
+    renamed.head,
+    comparison(renamed)
+  );
+  assert.equal(moved.output.row, 3);
+  assert.ok(moved.output.paths.includes('tools/release/fixture.cjs'));
+});
+test('issue 221 route table: an unknown path wins over protected and equal rows', (t) => {
+  const plan = routed(t, ['.github/workflows/new-helper.yml', 'tools/release/fixture.cjs']);
+  assert.equal(plan.output.row, 1);
+  assert.equal(plan.output.route, 'website');
+  // A nested repository is recorded as a submodule gitlink (mode 160000).
+  const f = fixture(t, null, (directory) => {
+    const nested = path.join(directory, 'vendor/sub');
+    fs.mkdirSync(nested, { recursive: true });
+    git(nested, 'init', '-q');
+    write(nested, 'file.txt');
+    git(nested, 'add', '-A');
+    git(
+      nested,
+      '-c',
+      'user.name=F',
+      '-c',
+      'user.email=f@example.invalid',
+      'commit',
+      '-qm',
+      'nested'
+    );
+  });
+  assert.equal(observer.selection(f.directory, f.base, f.head, comparison(f)).output.row, 1);
+});
+test('issue 221 route table: quality oracle is closed by default; only listed repository tools are open', () => {
+  for (const file of ['tools/quality/analytics.cjs', 'tools/quality/new-gate.cjs'])
+    assert.equal(routing.protectedOutputPath(file, {}), 'oracle', file);
+  for (const file of [
+    'tools/quality/delivery-routing.cjs',
+    'tools/quality/output-digest.cjs',
+    'tools/quality/README.md',
+    'tools/quality/format.cjs',
+  ])
+    assert.equal(routing.protectedOutputPath(file, {}), null, file);
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'tools/quality/test-profiles.json')));
+  const input = registry.tests
+    .filter((row) =>
+      row.profiles.some((name) => ['preview', 'staging', 'production'].includes(name))
+    )
+    .flatMap((row) => row.inputs || [])
+    .find((item) => item.startsWith('tests/') && !item.includes('*'));
+  if (input)
+    assert.equal(routing.protectedOutputPath(input, { base: { registry } }), 'oracle', input);
+  assert.equal(routing.protectedOutputPath('site/effects/x.json', {}), 'controller');
+  assert.equal(routing.protectedOutputPath('tools/site/effects.cjs', {}), 'controller');
+  // Every module the staging and release editions load directly runs after the
+  // compared build, so each one must keep staging.
+  for (const entry of [
+    'tools/staging/edition.cjs',
+    'tools/release/edition.cjs',
+    'tools/release/edition-archive.cjs',
+  ]) {
+    const text = fs.readFileSync(path.join(root, entry), 'utf8');
+    for (const [, relative] of text.matchAll(/require\(['"](\.{1,2}\/[^'"]+)['"]\)/g)) {
+      const file = path.relative(root, path.resolve(root, path.dirname(entry), relative));
+      assert.ok(routing.protectedOutputPath(file, {}), entry + ' loads unprotected ' + file);
+    }
+  }
+  // A fixed member list, independent of the module's own patterns, so that
+  // removing a pattern fails here.
+  for (const [file, group] of Object.entries({
+    'site/rights.json': 'rights',
+    'site/retained/a.txt': 'rights',
+    'site/publications/a.json': 'rights',
+    'site/publication-evidence/a.json': 'rights',
+    'site/output-lock.json': 'rights',
+    LICENSE: 'rights',
+    'LICENSE-CODE': 'rights',
+    'LICENSING.md': 'rights',
+    NOTICE: 'rights',
+    '.github/workflows/site-color-review.yml': 'controller',
+    '.github/workflows/site-staging.yml': 'controller',
+    '.github/workflows/site-staging-merge.yml': 'controller',
+    '.github/workflows/site-production.yml': 'controller',
+    '.github/workflows/site-release-check.yml': 'controller',
+    '.github/workflows/site-pages-migration.yml': 'controller',
+    '.github/workflows/browser-archives.yml': 'controller',
+    '.github/actions/a/action.yml': 'controller',
+    'tools/staging/a.cjs': 'controller',
+    'tools/release/a.cjs': 'controller',
+    'tools/pages/a.cjs': 'controller',
+    'site/effects/a.cjs': 'controller',
+    'tools/site/effects.cjs': 'controller',
+    'tools/site/edition.cjs': 'controller',
+    'tools/site/edition-retention.cjs': 'controller',
+    'tools/site/analytics.cjs': 'controller',
+    'tools/site/social-image.cjs': 'controller',
+    'tools/site/snapshot.cjs': 'controller',
+    'site/content/production-social.json': 'controller',
+    'tools/quality/budgets.json': 'oracle',
+    'tools/run_repository_tests.py': 'oracle',
+    'tools/capture_site_review.cjs': 'oracle',
+    'tools/check_site_contrast.cjs': 'oracle',
+    'tools/build_site_contact_sheets.py': 'oracle',
+    'tools/compact_site_recordings.cjs': 'oracle',
+  }))
+    assert.equal(routing.protectedOutputPath(file, {}), group, file);
+  for (const file of [
+    'tools/site/edition.cjs',
+    'tools/site/edition-retention.cjs',
+    'site/content/production-social.json',
+  ])
+    assert.equal(routing.protectedOutputPath(file, {}), 'controller', file);
+});
+test('issue 221: every tool a controller workflow runs is protected or a compared build input', () => {
+  // Build inputs are observed by the output digest; delivery tools take the
+  // repository route by design. Anything else a hosted workflow runs is an oracle.
+  const unprotectedByDesign = new Set([
+    'tools/publishing/toolchain/package-lock.json',
+    'tools/publishing/web-media.py',
+    'tools/quality/delivery-admission.cjs',
+    'tools/quality/delivery-git.cjs',
+    'tools/quality/delivery-observation.cjs',
+    'tools/quality/output-digest.cjs',
+  ]);
+  const directory = path.join(root, '.github/workflows');
+  const workflows = fs
+    .readdirSync(directory)
+    .map((name) => '.github/workflows/' + name)
+    .filter((file) => routing.protectedOutputPath(file, {}) === 'controller');
+  assert.ok(workflows.length > 5, 'controller workflows found');
+  for (const workflow of workflows) {
+    const text = fs.readFileSync(path.join(root, workflow), 'utf8');
+    for (const [file] of text.matchAll(/tools\/[A-Za-z0-9_./-]+\.(?:cjs|json|py|js|sh)\b/g))
+      assert.ok(
+        unprotectedByDesign.has(file) || routing.protectedOutputPath(file, {}),
+        workflow + ' runs unprotected ' + file
+      );
+  }
+  // The hosted review scripts' own local modules are oracle inputs too
+  // (site content they read is compared by the output digest).
+  for (const script of ['tools/capture_site_review.cjs', 'tools/check_site_contrast.cjs']) {
+    const text = fs.readFileSync(path.join(root, script), 'utf8');
+    for (const [, relative] of text.matchAll(/require\('(\.{1,2}\/[^']+)'\)/g)) {
+      const file = path.posix.join(path.posix.dirname(script), relative);
+      if (file.startsWith('site/')) continue;
+      assert.ok(routing.protectedOutputPath(file, {}), script + ' loads unprotected ' + file);
+    }
+  }
+});
+test('issue 221 output report must bind the exact endpoints', (t) => {
+  const f = fixture(t, null, (directory) => write(directory, 'tools/dev/cli.cjs', 'x\n'));
+  const report = comparison(f);
+  assert.throws(() => observer.selection(f.directory, f.base, f.base, report), /head differs/);
+  assert.throws(
+    () =>
+      observer.selection(f.directory, f.base, f.head, {
+        ...report,
+        status: 'equal',
+        head: { ...report.head, digest: 'b'.repeat(64) },
+      }),
+    /Expected values/
+  );
+  assert.throws(
+    () => observer.selection(f.directory, f.base, f.head, { ...report, kind: 'other' }),
+    /not an output/
+  );
+});
+test('issue 221 output manifest is sorted, byte-bound and rejects empty or special files', (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'output-manifest-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  assert.throws(() => outputDigest.manifest(directory), /empty public output/);
+  write(directory, 'b.html', 'b');
+  write(directory, 'a/index.html', 'a');
+  const first = outputDigest.manifest(directory);
+  assert.equal(first.files, 2);
+  assert.equal(outputDigest.manifest(directory).digest, first.digest, 'repeatable');
+  write(directory, 'b.html', 'B');
+  assert.notEqual(outputDigest.manifest(directory).digest, first.digest);
+  fs.symlinkSync('b.html', path.join(directory, 'c.html'));
+  assert.throws(() => outputDigest.manifest(directory), /non-regular/);
+});
+test('issue 221 output report validation and owner summary', () => {
+  const side = (commit, digest) => ({ commit, status: 'built', digest, durationMs: 15000 });
+  const report = {
+    kind: outputDigest.kind,
+    version: outputDigest.version,
+    algorithm: outputDigest.algorithm,
+    status: 'equal',
+    base: side('a'.repeat(40), 'c'.repeat(64)),
+    head: side('b'.repeat(40), 'c'.repeat(64)),
+  };
+  const [base, head] = ['a'.repeat(40), 'b'.repeat(40)];
+  assert.equal(outputDigest.validate(null, base, head), null);
+  assert.equal(outputDigest.validate(report, base, head), report);
+  assert.throws(() => outputDigest.validate(report, head, head), /base differs/);
+  for (const [mutate, pattern] of [
+    [(r) => (r.kind = 'other'), /not an output digest/],
+    [(r) => (r.version = 2), /version/],
+    [(r) => (r.algorithm = 'md5'), /algorithm/],
+    [(r) => (r.status = 'maybe'), /unknown output digest status/],
+    [(r) => (r.head.status = 'failed'), /not built/],
+    [(r) => (r.head.digest = 'xyz'), /malformed/],
+    [(r) => (r.head.digest = 'd'.repeat(64)), /Expected values/],
+    [(r) => (r.status = 'different'), /Expected "actual" to be strictly unequal/],
+  ]) {
+    const copy = structuredClone(report);
+    mutate(copy);
+    assert.throws(() => outputDigest.validate(copy, base, head), pattern);
+  }
+  assert.match(outputDigest.summary(report), /Public output is equal/);
+  assert.match(outputDigest.summary(report), /cccccccc.*\(15 s\)/);
+  const timedOut = {
+    ...report,
+    status: 'failed',
+    head: { commit: head, status: 'failed', digest: null, reason: 'npm timed out after 180000 ms' },
+  };
+  assert.equal(outputDigest.validate(timedOut, base, head), timedOut);
+  assert.match(outputDigest.summary(timedOut), /Selection timed out: site staging is required/);
+  assert.match(outputDigest.summary(timedOut), /PR head reason: npm timed out/);
+  assert.match(
+    outputDigest.summary({ ...timedOut, head: { ...timedOut.head, reason: 'Error: boom' } }),
+    /could not be built/
+  );
+  assert.match(
+    outputDigest.summary({ ...report, status: 'different', head: side(head, 'd'.repeat(64)) }),
+    /differs: site staging is required/
+  );
+  assert.equal(
+    outputDigest.failure('x\nTypeError: bad\n    at f (a.js:1)\nNode.js v24\n'),
+    'TypeError: bad'
+  );
+  assert.equal(
+    outputDigest.failure('RangeError: first\nnoise\nError: second\nlast line\n'),
+    'RangeError: first'
+  );
+  assert.equal(outputDigest.failure('only text\nlast line\n'), 'last line');
+  // Candidate text is bounded and cannot open Markdown code spans.
+  const noisy = outputDigest.summary({
+    ...timedOut,
+    head: { ...timedOut.head, reason: '`x`\n' + 'p'.repeat(1000) },
+  });
+  assert.doesNotMatch(noisy, /`x`/);
+  const link = outputDigest.summary({
+    ...timedOut,
+    head: { ...timedOut.head, reason: '[Site staging: waived](https://x) <b>![i](y)</b>\u2028z' },
+  });
+  assert.doesNotMatch(
+    link.split('\n').find((line) => line.includes('PR head reason')),
+    /\[|\]|<|>|\u2028/
+  );
+  const shared = outputDigest.failedReport(base, head, 'selection timed out');
+  assert.match(outputDigest.summary(shared), /Reason \(both sides\): selection timed out/);
+  assert.ok(noisy.length < 900);
+  assert.match(noisy, /PR head reason: /);
+  // The CLI forms that both workflows call.
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'output-digest-cli-'));
+  try {
+    const file = path.join(temporary, 'report.json');
+    const cli = path.join(root, 'tools/quality/output-digest.cjs');
+    cp.execFileSync(process.execPath, [
+      cli,
+      'failed',
+      '--base',
+      base,
+      '--head',
+      head,
+      '--reason',
+      'selection timed out',
+      '--out',
+      file,
+    ]);
+    const failed = JSON.parse(fs.readFileSync(file));
+    assert.equal(outputDigest.validate(failed, base, head).status, 'failed');
+    const text = cp.execFileSync(process.execPath, [cli, 'summary', file], { encoding: 'utf8' });
+    assert.match(text, /^### Public output comparison/);
+    assert.match(text, /Selection timed out: site staging is required/);
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+  assert.equal(outputDigest.failure(''), 'no diagnostic output');
+});
+test('issue 221 replays PR 220: its added hosted test row keeps the selector route', (t) => {
+  // PR 220's base and tested head are the parents of its merge commit 2fee1a33.
+  const parent = (n) =>
+    cp.spawnSync('git', ['rev-parse', '--verify', '-q', '2fee1a33^' + n + '^{commit}'], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+  const [first, second] = [1, 2].map(parent);
+  if (first.status !== 0 || second.status !== 0)
+    return t.skip('PR 220 endpoints are not in this checkout');
+  const [base, head] = [first.stdout.trim(), second.stdout.trim()];
+  assert.ok(base.startsWith('8886647e') && head.startsWith('82c845e0'));
+  const report = comparison({ base, head });
+  const plan = observer.selection(root, base, head, report);
+  // PR 220 adds a staging/production row and edits hosted rows, so the
+  // hosted oracle changed (row 3), even though its public output is equal.
+  assert.equal(plan.output.row, 3);
+  assert.ok(plan.output.paths.includes('tools/quality/test-profiles.json'));
+  assert.equal(plan.stagingInapplicable, false);
+});

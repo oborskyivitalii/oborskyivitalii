@@ -133,7 +133,7 @@ async function serve(args) {
   const options = serveOptions(args);
   const { start } = require('../quality/serve.cjs');
   const publicDir = path.join(root, 'docs');
-  const { url } = await start({ publicDir, localOnly: true, ...options });
+  const { url } = await start({ publicDir, localOnly: true, cache: false, ...options });
   process.stdout.write(`Serving docs/ at ${url} (Ctrl+C stops)\n`);
 }
 

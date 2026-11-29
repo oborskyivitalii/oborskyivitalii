@@ -557,7 +557,11 @@ function preparePrepublication(level, directory, options = {}) {
       timeout: (task) =>
         task.id === 'source-tests' && !options.sourceShards
           ? sourceTests.wrapperTimeout(root, task.args[task.args.indexOf('--profile') + 1])
-          : 180000,
+          : // Issue 221: the security scan ran past 180 s next to the other
+            // prepublication tasks (116 s alone in Site basic checks).
+            task.id === 'security'
+            ? 300000
+            : 180000,
     },
     dispose: () => fs.rmSync(temporary, { recursive: true, force: true }),
     finish: () => {

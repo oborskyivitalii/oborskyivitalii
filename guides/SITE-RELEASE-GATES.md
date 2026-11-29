@@ -237,7 +237,9 @@ the same exact tuple/schema/duplicate and 2 MB guards; the four older ledgers
 stay unchanged. Its source-bound triage proof covers public identifiers only.
 The current workflow-guide receipt admits only the exact base/scope fields after
 the maintained guide checker recomputes the committed scope against the actual
-main ancestor. Dirty, stale, ambiguous or unrelated receipts do not provide this
+main ancestor. Records already merged into main stay proved while their bytes
+equal the tested head of the two-parent merge that last changed them; the
+checker recomputes their scope at that head. Dirty, stale, ambiguous or unrelated receipts do not provide this
 checksum proof. Ledger entries never authorize neighboring files or new values.
 
 New untriaged findings fail the relevant check until classified. A real release
