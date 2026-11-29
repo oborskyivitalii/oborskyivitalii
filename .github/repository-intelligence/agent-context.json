@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "bc41a1a8ef420f9038967df8f00fafa2bebdd8be519de1704940000d52295b27",
+    "digest": "6d841a370dd8023f5d18b797b628fac28938d82581ca29ffbba0304a0202cdfe",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -306,12 +306,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "0e3bcaef8e7d7ff6df9a17b8297b5299f44fa72e5ea43054967a8e9aa7fe6966"
+        "sha256": "09ca5bb1aa041d23303b1a0f1457b7b9556e000a8769c80a5331e2a2cca3ede6"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "64fd603251e2b43363fea0c61c4942b89fbaafe73020437c601d3f7b0510da84"
+        "sha256": "14f0850342468896527996998c942d93c7927d919a26d6468b75580a04f81bae"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5673,12 +5673,12 @@
       {
         "path": "review/issue-221/2026-11-28-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "bdae9d98461edae650cc35ce93e346afe37ee7d07c0f445f183d7a05780ebd92"
+        "sha256": "651160b310a44f3a64a8d9f05c5b0398a58615c4af57f41a80561c81d784bfe0"
       },
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "2196a1bb685716e36801aed4cf2b68d1359982e42cc37d78c72e056e24ed1946"
+        "sha256": "a310ec8c6762e1fd881e965698c179193fcad84e246f2d26728f9a7c777d9d41"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -28920,7 +28920,7 @@
     {
       "path": "review/issue-221/2026-11-28-review-rounds.md",
       "kind": "file",
-      "purpose": "Issue221 review rounds 1-6 on PR 222, pinned first results, dispositions and decisions.",
+      "purpose": "Issue221 review rounds 1-8 on PR 222, pinned first results, dispositions and decisions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

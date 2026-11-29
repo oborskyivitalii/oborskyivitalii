@@ -4,8 +4,8 @@ Owning issue and dated anchor: https://github.com/oborskyivitalii/oborskyivitali
 Owning PR and exact artifact/section permalink: https://github.com/oborskyivitalii/oborskyivitalii/pull/222, this file
 Reviewer/model role; independent review or self-analysis: four independent roles per round; this file is the author's reconciliation, not a role result
 Iteration/checkpoint and separate reviewer subagent identity (not its implementer): fresh general-purpose subagents, one per role and round, launched by the implementing session with a written packet and no forked conversation
-Inspected commit/tree or explicitly dirty prepared state: round 1 `6b1fd63f`, round 2 `ea724283`, round 3 `e7c0b243`, round 4 `5503e527`, round 5 `b8d19784`, round 6 `9639975d` (all clean commits)
-Base/candidate diff identity and final re-reviewed identity: base `2fee1a3377c5f6c2afabb999c4749d5ce9946ac9` for rounds 1–5; merge `7663edf4` brought main (PR 223) in, so round 6 and the guide record use base `14b73ac095b411bdee281182f84e8cbe9399efa2`; rounds 3–6 reviewed the delta from the previous round's head. If main moves again before the merge, the guide record is bound again
+Inspected commit/tree or explicitly dirty prepared state: round 1 `6b1fd63f`, round 2 `ea724283`, round 3 `e7c0b243`, round 4 `5503e527`, round 5 `b8d19784`, round 6 `9639975d`, round 7 `6fdd6cef`, round 8 `a1c84425` (all clean commits)
+Base/candidate diff identity and final re-reviewed identity: base `2fee1a3377c5f6c2afabb999c4749d5ce9946ac9` for rounds 1–5; merge `7663edf4` brought main (PR 223) in, so round 6 used base `14b73ac095b411bdee281182f84e8cbe9399efa2`; merge `a1c84425` brought in main with PR 225, so round 8 and the guide record use base `61dcabdc29a1c1c39d7ff7a9f327ec36a4f72dba`; rounds 3–6 reviewed the delta from the previous round's head. If main moves again before the merge, the guide record is bound again
 Materials read, checks actually executed and access limits: see each role report; none observed hosted runs, the ruleset or environment settings (proxy limits)
 Actual fork/memory mode and requested/accepted launch evidence reference: every execution is a Claude Code Agent tool launch with `subagent_type: general-purpose`, no model override, no worktree option and no fork. The runner documents that such a fresh agent knows only its prompt, while only the `fork` type inherits the conversation; identities are in the execution table. Isolation from the launching session's memory cannot be proven from inside the runner
 Common and role prompt identities; explicit source packet identity: `agents/reviewers/README.md` and the role file at the reviewed head; packets named the head, base, prior reports and the author's dispositions
@@ -13,11 +13,10 @@ First independent result; later reconciliation/correction exposure: the role rep
 Shared-source/provider isolation limits; final inspected-source hash check: same model provider for author and reviewers
 
 The role reports are pinned to commits on this PR's history (`06289f6e` holds
-rounds 1–3, `a6cd1246` round 4 and `bb3eb2c0` rounds 5–6) and are not kept in the final tree: the
+rounds 1–3, `a6cd1246` round 4, `bb3eb2c0` rounds 5–6 and `884c92fd` rounds 7–8) and are not kept in the final tree: the
 repository sits close to the Repository Intelligence total hash bound
-(265,000,000 bytes: 27 bytes of margin at `b8d19784`, about 53 KB at the final
-head after the change below). The bound is a separate problem (F4-07), reported
-to the owner in the project thread on 2026-11-28. The pre-implementation requirements reviews are pinned the same way at
+(265,000,000 bytes: 27 bytes of margin at `b8d19784`). PR 225 (issue 224) fixed
+the bound for unchanged binaries; after merging it the margin is about 154 MB. The pre-implementation requirements reviews are pinned the same way at
 `06289f6e`: [preflight](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-preflight.md), [delta](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta.md),
 [delta 2](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta2.md), [delta 3](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta3.md) and
 [delta 4](https://github.com/oborskyivitalii/oborskyivitalii/blob/06289f6e78fcb9f1620d5950321002e2366aeaf7/review/issue-221/2026-11-28-requirements-delta4.md).
@@ -30,6 +29,8 @@ to the owner in the project thread on 2026-11-28. The pre-implementation require
 | 4 | `5503e527` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-code.md), [whitebox](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-whitebox.md), [exploratory](https://github.com/oborskyivitalii/oborskyivitalii/blob/a6cd1246b81627084c28e27be797c6cabb608646/review/issue-221/2026-11-28-iteration4-exploratory.md) | changes required; one blocker (E4-01) |
 | 5 | `b8d19784` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration5-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration5-code.md), [exploratory](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration5-exploratory.md); no White-box | no blocker; F5-01 blocked Ready; Exploratory approved |
 | 6 | `9639975d` | [requirements](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration6-requirements.md), [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration6-code.md), [whitebox](https://github.com/oborskyivitalii/oborskyivitalii/blob/bb3eb2c0622dd605253f26742faa7fee74928461/review/issue-221/2026-11-28-iteration6-whitebox.md); Exploratory not rerun (approved in round 5) | no blocker; Code approves with nits and judges the guide accurate |
+| 7 | `6fdd6cef` | Code only (delta after Codex and fixture fixes): [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/884c92fdf14b2a3a44e867be78bbc0a8bdfed057/review/issue-221/2026-11-28-iteration7-code.md) | approved; C7-01 low |
+| 8 | `a1c84425` | Code only (C7-01 fix and main merge, guide verdict): [code](https://github.com/oborskyivitalii/oborskyivitalii/blob/884c92fdf14b2a3a44e867be78bbc0a8bdfed057/review/issue-221/2026-11-29-iteration8-code.md) | approved; guide accurate at base `61dcabdc` |
 
 ## Intent and acceptance
 
@@ -51,7 +52,9 @@ handles were not kept.
 | 3 (`e7c0b243`) | `a0bb674ee6dd26f94` | `a6e5cd8ec24a89d37` | `a323a29165ab46b6a` | `adf1ece56b78d6021` |
 | 4 (`5503e527`) | `ad0828aa11975c170` | `af052fd2cedee447c` | `a2cee7f8e14f8573e` | `a79392cea13aa91da` |
 | 5 (`b8d19784`) | `a1c8bab105cd6d231` | `a3963882ed01e3889` | not run | `a6624010a3bae46cd` |
-| 6 (`9639975d`) | `ab49801339dad83ee` | `adc91b05f03fb215e` (also the guide verdict) | `afed07a2c8bf89231` | not run |
+| 6 (`9639975d`) | `ab49801339dad83ee` | `adc91b05f03fb215e` | `afed07a2c8bf89231` | not run |
+| 7 (`6fdd6cef`) | not run | `a8dc8707fa4776126` | not run | not run |
+| 8 (`a1c84425`) | not run | `ad7ac65407e6b63c5` (the guide verdict) | not run | not run |
 
 The requirements preflight was `a8401a41039131eab`.
 
@@ -149,9 +152,8 @@ F2-06 (prerequisite of the RULESET gate), W2-06 (REPRO and CI-RUN).
 
 ## Dispositions of round 6 findings
 
-The round 6 Code verdict covers the guide at `9639975d`. Code changes after it
-would need a new verdict, so the nits below are carried to the next iteration
-(AC02) and this PR changes only the records after round 6.
+The nits below are carried to the next iteration (AC02). Changes after round 6
+were reviewed in rounds 7 and 8.
 
 | Finding | Disposition |
 | --- | --- |
@@ -196,3 +198,24 @@ are owner steps.
 AC01 and AC03 are implemented and reviewed; their human gates stay open. AC02,
 AC04 and AC05 are later iterations. Owner steps: TRUST, CONTROL, the merge,
 RULESET, ENV-PROTECTION and FIRST-RELEASE.
+
+## After round 6: hosted checks, Codex review and rounds 7–8
+
+| Item | Disposition |
+| --- | --- |
+| Hosted Site basic checks at `aed2b05c`: content-baseline and release-controller fixtures lacked the owner merge | Fixed in `5d707401`; round 7 judged the owner rule correct for all three callers. |
+| Codex code review P1: output jobs lacked the pinned media interpreter | Fixed in `dfb98dca`. |
+| Codex code review P2: hosted review scripts outside `tools/quality` unprotected | Fixed in `dfb98dca`, with a closure test. |
+| Codex security review | Completed with no findings. |
+| C7-01 recording helper unprotected | Fixed in `285bd1af`. |
+| C7-02 closure test reads literal paths one level deep | Carried to AC02. |
+| C7-03 main's media pin versus an older merge-base | Accepted: it fails closed (staging required until rebase). |
+| C8-01 / C8-02 record binding | Done in this record commit. |
+
+TRUST: the owner accepted the residual risk in the project thread on
+2026-11-28 at 21:24 UTC («Погоджую …»), recorded in the issue.
+
+Acceptance evidence at `a1c84425`: 196/196 node tests across the delivery,
+content-baseline, release-controller and quality-sources suites,
+`test_issue221_acceptance` and `test_repository_intelligence` pass, RI and RI/CI
+verify fresh.

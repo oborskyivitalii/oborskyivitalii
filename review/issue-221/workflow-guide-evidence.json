@@ -1,6 +1,6 @@
 {
-  "base_sha": "14b73ac095b411bdee281182f84e8cbe9399efa2",
-  "scope_sha256": "86c85dc9bba7417e046ea1e4f102af9e0d7eeff2687b02c0637332be26256a3d",
+  "base_sha": "61dcabdc29a1c1c39d7ff7a9f327ec36a4f72dba",
+  "scope_sha256": "ad114ee2e1f3f7222c669ef385420a9fe9de1fa789e0de5258928422d21b8781",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -14,9 +14,11 @@
     "guides/SITE-CHECK-PROFILES.md",
     "guides/SITE-RELEASE-GATES.md",
     "guides/SITE-STAGING.md",
+    "tests/content-baseline.test.cjs",
     "tests/delivery-admission.test.cjs",
     "tests/prototype-admission.test.cjs",
     "tests/quality-sources.test.cjs",
+    "tests/release-controller.test.cjs",
     "tests/test_issue221_acceptance.py",
     "tools/quality/delivery-admission-issuer.cjs",
     "tools/quality/delivery-admission.cjs",
@@ -32,6 +34,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "The guide now describes the in-tree record that protected Change admission recomputes against the merge-base of main and the PR head, the secretless public output comparison whose route rows decide when staging is waived, Change admission starting automatically with dispatch only as an owner retry, and the owner's manual merge as the trust decision; the round 6 Code Reviewer checked both sections against the code and route probes and found them accurate.",
-  "reviewer_execution": "review/issue-221/2026-11-28-review-rounds.md: round 6 Code Reviewer (agent adc91b05f03fb215e), a fresh general-purpose launch without this conversation, judged the guide accurate at 9639975d; its report is pinned at bb3eb2c0."
+  "rationale": "The guide describes the in-tree record that protected Change admission recomputes against the merge-base of main and the PR head, the secretless public output comparison whose route rows decide when staging is waived, Change admission starting automatically with dispatch only as an owner retry, and the owner's manual merge as the trust decision. The later deltas (owner-merge fixtures, the pinned media interpreter, the hosted review oracles and their recording helper, and the merge of PR 225) are covered by that wording; oracle details are in SITE-CHECK-PROFILES. The round 8 Code Reviewer checked both sections against the code at a1c84425 and found them accurate.",
+  "reviewer_execution": "review/issue-221/2026-11-28-review-rounds.md: round 8 Code Reviewer (agent ad7ac65407e6b63c5), a fresh general-purpose launch without this conversation, judged the guide accurate at a1c84425 against base 61dcabdc; its report is pinned at 884c92fd."
 }
