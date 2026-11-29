@@ -186,6 +186,8 @@
         ".github/acceptance/issue-213.json",
         ".github/acceptance/issue-219.json",
         "tests/test_issue219_acceptance.py",
+        ".github/acceptance/issue-221.json",
+        "tests/test_issue221_acceptance.py",
         ".github/acceptance/issue-224.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
@@ -476,11 +478,12 @@
     },
     {
       "id": "delivery-admission-preparation",
-      "purpose": "Manual owner/main-only single-PR App snapshot; ordinary refusals stay failed checks, controller faults fail workflow, original main requirements retain authority.",
+      "purpose": "Automatic and owner-retry single-PR App snapshot bound to the merge-base with a secretless public output comparison; ordinary refusals stay failed checks, controller faults fail workflow.",
       "paths": [
         ".github/workflows/change-admission.yml",
         "tools/quality/delivery-admission.cjs",
         "tools/quality/delivery-admission-issuer.cjs",
+        "tools/quality/output-digest.cjs",
         "tests/delivery-admission.test.cjs",
         ".github/workflows/site-color-review.yml"
       ],
@@ -772,7 +775,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "ed6c697f809a9a888307a104568a62fb734ac7af2e803da2a6368e1f4425afa7",
+    "digest": "3da173ba0be70043d5fd2e8760af8f3821a5a69e1bf10dc5b6ab2676bdaffa59",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -883,6 +886,10 @@
         "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
       {
+        "path": ".github/acceptance/issue-221.json",
+        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
+      },
+      {
         "path": ".github/acceptance/issue-224.json",
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
@@ -976,7 +983,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "870c5521c309fe119b39e3b51e07b3b5c775c093a2d54b72fd084a2353b2f77c"
+        "sha256": "09ca5bb1aa041d23303b1a0f1457b7b9556e000a8769c80a5331e2a2cca3ede6"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -984,7 +991,7 @@
       },
       {
         "path": ".github/workflows/change-admission.yml",
-        "sha256": "40598b1476f3d6e03050be2e18f02fa2aabcf62c5cdb9554bfd7dfbc1612eff8"
+        "sha256": "7970e6085f8fd44379de9f9f20ef038e922f546094eedca4b0872d172bb8de56"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -1000,7 +1007,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "78d6d4899c7a039b5dadadfed23beb3d2c87da78bdcfc154829f6f08715f33df"
+        "sha256": "9498d45dc6260f6d681c0b40f4ce8fafd0b5749207f1996e87391329dda951ba"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1024,11 +1031,11 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "79b271f62d4d936118fe8da1c144ae8646fb857ccc418ce2ea0246b92ef8d5b7"
+        "sha256": "fca500009f5cdc2b12a0d34947a0e0b6079fb5cda3d21779d24d390ba29cf738"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "9996b69a03f164aec768d2e1d00e548e4605d9b726fca6eabc17a6d8a50b6090"
+        "sha256": "746fa5e80b2655b298121a20e751ab6685b05168b3773c7d2c44c485b65b4a5d"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1064,7 +1071,7 @@
       },
       {
         "path": ".github/workflows/site-staging-merge.yml",
-        "sha256": "89dbe30d6b7b3b12e358ba446ac5e3d2d6257bed3c23cb3b22a37906ada61813"
+        "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
       },
       {
         "path": ".github/workflows/site-staging.yml",
@@ -1076,11 +1083,11 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "1f94a459b1beb4701bc3d366b4048bbcde5dcaaa931a4deb109658050a3868ef"
+        "sha256": "639e3168db8a3c5a396cc7e137df439f9fe22fc95aee15311f52262a53b7ec1f"
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "ec10d92c6f861e9c6de32b79eaf428fb6d4ce3b5091d000bc680bfc5ca29d30f"
+        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1112,7 +1119,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "8fd38f4ebef3c3c65f7b21ba5ebd8d0328fb83caef2e5acc6dd6834a0759beb8"
+        "sha256": "3b5fd2157571b7d2716a599008c0f38a7e17448a991b25eff1a2e74547364e2f"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -1177,6 +1184,10 @@
       {
         "path": "tests/test_issue219_acceptance.py",
         "sha256": "2cdb564751e76d4bcdeba675fccc7725e502751a041f7c4d27cccfb0634629b2"
+      },
+      {
+        "path": "tests/test_issue221_acceptance.py",
+        "sha256": "28d179a8c6f4e4717949ac4505013914e793936c9b1de98bae36836b9690eb51"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1276,7 +1287,7 @@
       },
       {
         "path": "tools/quality/local.cjs",
-        "sha256": "c13b8e4dbebe0d850201d9af2278cab16b3fd0dd0a4d627703985746a3eced7b"
+        "sha256": "5e1a40296233c88dcfada37d693c6115586250a578314c5459fb3ffbcf35cb4b"
       },
       {
         "path": "tools/quality/source-tests.cjs",
@@ -1292,7 +1303,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "965600a6623dbb555a227256fae6313efee9423d33a819ff3280461851c570c1"
+        "sha256": "a11af3545b6952e1108eb988cbac182b9ecc3d26404644a6c71d84e0fd37a7eb"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

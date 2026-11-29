@@ -93,6 +93,14 @@ Guard success does not establish full architecture, formatting or performance co
 Draft, implemented, merged, reviewed, staged, published and deployed remain separate.
 Green CI/issue closure cannot change scientific/source-verification state. Merge,
 production activation, domain/DNS and public release retain their maintainer decisions.
+The owner's own manual merge of the exact admitted head is the control trust
+decision: agents never merge, enable auto-merge, bypass a ruleset, or approve, reject or
+review pending deployments, and the postmerge identity check fails any other merge.
+Agents act with the owner's GitHub token, so a merge or deployment approval an
+agent made with it would look like the owner's own; the postmerge check and the
+environment cannot tell them apart. The owner must accept that residual risk,
+or name another control, in their own words before the first merge under this rule
+(issue 221 TRUST gate).
 
 ### Archive completed production work
 

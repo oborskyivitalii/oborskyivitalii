@@ -179,17 +179,21 @@ test('merge admission is written only for current owner source accepted on Cloud
     }),
     /head moved/
   );
+  // Issue 221: a PR behind main stays admissible; drift is checked postmerge.
   const behind = github();
-  behind.rest.repos.compareCommitsWithBasehead = async () => ({
-    data: { merge_base_commit: { sha: source }, behind_by: 1 },
-  });
-  await assert.rejects(
-    admission.publishMergeAdmission(behind, context, pr(), main, source, {
-      promote: 'success',
-    }),
-    /current main/
+  behind.rest.repos.compareCommitsWithBasehead = () => assert.fail('no current-main comparison');
+  const behindId = await admission.beginMergeAdmission(behind, context, pr(), main, '1');
+  const accepted = await admission.publishMergeAdmission(
+    behind,
+    context,
+    pr(),
+    main,
+    source,
+    { promote: 'success' },
+    behindId,
+    '1'
   );
-  assert.equal(behind.writes.length, 0);
+  assert.equal(accepted.conclusion, 'success');
 });
 
 test('a fresh staging attempt supersedes old success and failure completes only its own check', async () => {
@@ -289,14 +293,22 @@ test('actual merge identity requires the complete tested tree and the real lates
         }),
       },
       checks: { listForRef: 'checks' },
+      issues: { listEventsForTimeline: 'timeline' },
       actions: {
         getWorkflowRun: async () => ({ data: r }),
         listJobsForWorkflowRunAttempt: 'jobs',
       },
     },
-    paginate: async (method) => (method === 'checks' ? [check] : jobs),
+    paginate: async (method) =>
+      method === 'checks' ? [check] : method === 'timeline' ? timeline : jobs,
   };
-  const p = { ...pr(), merged: true, merge_commit_sha: mainSHA };
+  const timeline = [{ event: 'ready_for_review' }];
+  const p = {
+    ...pr(),
+    merged: true,
+    merge_commit_sha: mainSHA,
+    merged_by: { login: context.repo.owner },
+  };
   const record = await admission.verifyMerge(api, context, p);
   assert.equal(record.publicBytesUnchanged, true);
   assert.equal(record.testedSource, source);
@@ -308,6 +320,22 @@ test('actual merge identity requires the complete tested tree and the real lates
   mergedTree = mainSHA;
   await assert.rejects(admission.verifyMerge(api, context, p), /tree differs/);
   mergedTree = tree;
+  // Issue 221: only the owner's own manual merge is accepted.
+  assert.deepEqual((await admission.verifyMerge(api, context, p)).ownerMerge, {
+    mergedBy: context.repo.owner,
+    autoMerge: false,
+  });
+  p.merged_by = { login: 'agent-bot' };
+  await assert.rejects(admission.verifyMerge(api, context, p), /not made by the owner/);
+  p.merged_by = { login: context.repo.owner };
+  for (const event of ['auto_merge_enabled', 'auto_squash_enabled', 'auto_rebase_enabled']) {
+    timeline.push({ event });
+    await assert.rejects(admission.verifyMerge(api, context, p), /auto-merge was enabled/, event);
+    timeline.pop();
+  }
+  timeline.push({ event: 'auto_merge_disabled' }, { event: 'review_requested' });
+  assert.equal((await admission.verifyMerge(api, context, p)).ownerMerge.autoMerge, false);
+  timeline.length -= 2;
   for (const mutate of [
     () => (check.conclusion = 'failure'),
     () => (check.app.id = 1),
@@ -382,7 +410,11 @@ test('Draft admission stays deferred; article selection allows PR79/170 while bo
 });
 
 function stagedPRFixture() {
-  const p = { ...pr(), merge_commit_sha: 'd'.repeat(40) };
+  const p = {
+    ...pr(),
+    merge_commit_sha: 'd'.repeat(40),
+    merged_by: { login: context.repo.owner },
+  };
   p.base.sha = mainSHA;
   const main = { protected: true, commit: { sha: mainSHA } };
   const c = {
@@ -429,9 +461,11 @@ function stagedPRFixture() {
       return checks;
     }
     if (method === 'stage-jobs') return jobs;
+    if (method === 'timeline') return [];
     return sourcePaginate(method, args);
   };
   api.rest.checks.listForRef = 'staged-checks';
+  api.rest.issues = { listEventsForTimeline: 'timeline' };
   api.rest.actions.listJobsForWorkflowRunAttempt = 'stage-jobs';
   api.rest.actions.getWorkflowRun = async () => ({ data: stagingRun });
   api.rest.repos.getCommit = async () => ({
@@ -468,7 +502,6 @@ test('PR staging proof rejects stale source, actor, controller, attempt, jobs, c
     (f) => (f.c.payload.pull_request.head.sha = mainSHA),
     (f) => (f.p.draft = true),
     (f) => (f.p.head.repo.full_name = 'another/repo'),
-    (f) => (f.p.base.sha = source),
     (f) => (f.main.protected = false),
     (f) => (f.checks.length = 0),
     (f) => (f.checkpoint.app.id = 1),
@@ -499,18 +532,15 @@ test('PR staging proof rejects stale source, actor, controller, attempt, jobs, c
       (f.api.rest.actions.listWorkflowRuns = async () => ({
         data: { workflow_runs: [{ ...run(), conclusion: 'failure' }] },
       })),
-    (f) =>
-      (f.api.rest.repos.compareCommitsWithBasehead = async () => ({
-        data: { merge_base_commit: { sha: mainSHA }, behind_by: 1 },
-      })),
-    (f) =>
-      (f.api.rest.repos.getCommit = async ({ ref }) => ({
-        data: { commit: { tree: { sha: ref } } },
-      })),
-    (f) =>
-      (f.api.rest.repos.getBranch = async () => ({
-        data: { protected: true, commit: { sha: source } },
-      })),
+    (f) => {
+      // A staging controller outside merge-base..main history is refused.
+      f.stagingRun.head_sha = 'e'.repeat(40);
+      f.api.rest.repos.compareCommitsWithBasehead = async ({ basehead }) => ({
+        data: basehead.startsWith(mainSHA + '...' + source)
+          ? { merge_base_commit: { sha: mainSHA }, behind_by: 0 }
+          : { status: 'diverged', behind_by: 2 },
+      });
+    },
     (f) =>
       (f.api.rest.pulls.get = async () => ({
         data: { ...f.p, head: { ...f.p.head, sha: mainSHA } },
@@ -529,6 +559,26 @@ test('PR staging proof rejects stale source, actor, controller, attempt, jobs, c
     await assert.rejects(admission.verifyPR(f.api, f.c, f.p, f.main));
     assert.deepEqual(f.api.writes, []);
   }
+});
+
+test('issue 221: a PR behind main keeps its staging from a merge-base controller', async () => {
+  const f = stagedPRFixture();
+  const mergeBase = 'a'.repeat(40);
+  f.p.base.sha = mergeBase;
+  f.stagingRun.head_sha = mergeBase;
+  const calls = [];
+  f.api.rest.repos.compareCommitsWithBasehead = async ({ basehead }) => {
+    calls.push(basehead);
+    return {
+      data: basehead.endsWith('...' + source)
+        ? { merge_base_commit: { sha: mergeBase }, behind_by: 3 }
+        : { status: 'ahead', behind_by: 0 },
+    };
+  };
+  const record = await admission.verifyPR(f.api, f.c, f.p, f.main);
+  assert.equal(record.mergeBase, mergeBase);
+  assert.equal(record.protectedMain, mainSHA);
+  assert.deepEqual(calls, [mainSHA + '...' + source, mergeBase + '...' + mainSHA]);
 });
 
 test('source-admission refresh waits boundedly for running jobs but never retries missing or failed evidence', async () => {

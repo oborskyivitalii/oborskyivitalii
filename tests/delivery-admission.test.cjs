@@ -537,7 +537,7 @@ function fakeIssuer() {
     },
   };
 }
-test('manual admission selects one owner PR and has no automatic workflow triggers', async () => {
+test('admission starts from completed owner PR workflows; dispatch stays an owner retry', async () => {
   const context = {
     repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' },
     ref: 'refs/heads/main',
@@ -546,13 +546,25 @@ test('manual admission selects one owner PR and has no automatic workflow trigge
     actor: 'oborskyivitalii',
     payload: { inputs: { pr_number: '79' } },
   };
+  const author = { login: 'oborskyivitalii' };
+  const head = { sha: source, repo: { full_name: admission.repository } };
   const github = {
-    rest: { pulls: { list: () => assert.fail('must not list other PRs') } },
+    rest: {
+      pulls: {
+        list: () => assert.fail('must not list other PRs'),
+        get: async ({ pull_number }) => ({
+          data: {
+            number: pull_number,
+            user: author,
+            head,
+          },
+        }),
+      },
+    },
   };
   assert.deepEqual(await admission.targets(github, context), [79]);
-  for (const eventName of ['push', 'workflow_run', 'issue_comment']) {
-    await assert.rejects(admission.targets(github, { ...context, eventName }), /manual dispatch/);
-  }
+  for (const eventName of ['push', 'issue_comment'])
+    await assert.rejects(admission.targets(github, { ...context, eventName }), /workflow_run/);
   await assert.rejects(
     admission.targets(github, { ...context, actor: 'other-owner' }),
     /only owner/
@@ -567,6 +579,100 @@ test('manual admission selects one owner PR and has no automatic workflow trigge
       payload: { inputs: { pr_number: '79,117' } },
     })
   );
+  const pullRequest = (number, headSha = source, repo = admission.repository) => ({
+    number,
+    head: { sha: headSha },
+    // The real workflow_run payload has no full_name in its repository objects.
+    base: {
+      repo: {
+        id: repo === admission.repository ? 7 : 8,
+        name: repo.split('/')[1],
+        url: 'https://api.github.com/repos/' + repo,
+      },
+    },
+  });
+  const automatic = (workflowRun) => ({
+    ...context,
+    eventName: 'workflow_run',
+    actor: 'any-writer',
+    payload: {
+      repository: { id: 7, full_name: admission.repository },
+      workflow_run: {
+        event: 'pull_request',
+        head_sha: source,
+        head_repository: { full_name: admission.repository },
+        pull_requests: [pullRequest(79)],
+        ...workflowRun,
+      },
+    },
+  });
+  assert.deepEqual(await admission.targets(github, automatic({})), [79]);
+  await assert.rejects(admission.targets(github, automatic({ event: 'push' })), /pull_request/);
+  await assert.rejects(
+    admission.targets(github, automatic({ head_repository: { full_name: 'fork/repo' } })),
+    /foreign/
+  );
+  await assert.rejects(
+    admission.targets(github, automatic({ pull_requests: [pullRequest(79, base)] })),
+    /exactly one/
+  );
+  await assert.rejects(
+    admission.targets(github, automatic({ pull_requests: [pullRequest(79), pullRequest(80)] })),
+    /exactly one/
+  );
+  // A PR whose base is another repository is never selected, by id or by URL.
+  await assert.rejects(
+    admission.targets(github, automatic({ pull_requests: [pullRequest(79, source, 'fork/repo')] })),
+    /exactly one/
+  );
+  const urlOnly = pullRequest(79);
+  delete urlOnly.base.repo.id;
+  assert.deepEqual(await admission.targets(github, automatic({ pull_requests: [urlOnly] })), [79]);
+  const idOnly = pullRequest(79);
+  delete idOnly.base.repo.url;
+  assert.deepEqual(await admission.targets(github, automatic({ pull_requests: [idOnly] })), [79]);
+  // A superseded head is not evaluated; the newer head's workflows start it.
+  head.sha = 'c'.repeat(40);
+  await assert.rejects(admission.targets(github, automatic({})), /stale workflow head/);
+  head.sha = source;
+  // A completed main-owned staging run names its PR in the display title.
+  const staging = (overrides) =>
+    automatic({
+      event: 'issue_comment',
+      head_branch: 'main',
+      head_sha: base,
+      path: '.github/workflows/site-color-review.yml',
+      pull_requests: [],
+      display_title: 'Site staging PR #79',
+      triggering_actor: { login: 'oborskyivitalii' },
+      conclusion: 'success',
+      ...overrides,
+    });
+  assert.deepEqual(await admission.targets(github, staging({})), [79]);
+  assert.deepEqual(await admission.targets(github, staging({ event: 'workflow_dispatch' })), [79]);
+  await assert.rejects(
+    admission.targets(github, staging({ head_branch: 'candidate' })),
+    /main-owned/
+  );
+  // Bot or contributor comments and skipped runs start no admission.
+  await assert.rejects(
+    admission.targets(github, staging({ triggering_actor: { login: 'linear-code[bot]' } })),
+    /not an owner attempt/
+  );
+  await assert.rejects(
+    admission.targets(github, staging({ conclusion: 'skipped' })),
+    /not an owner attempt/
+  );
+  await assert.rejects(
+    admission.targets(github, staging({ path: '.github/workflows/site-checks.yml' })),
+    /main-owned/
+  );
+  await assert.rejects(
+    admission.targets(github, staging({ display_title: 'Site staging PR #79 extra' })),
+    /exactly one/
+  );
+  author.login = 'contributor';
+  await assert.rejects(admission.targets(github, automatic({})), /owner PRs only/);
   const workflow = fs.readFileSync(
     path.join(__dirname, '../.github/workflows/change-admission.yml'),
     'utf8'
@@ -574,8 +680,9 @@ test('manual admission selects one owner PR and has no automatic workflow trigge
   const triggers = workflow.match(/^on:\n([\s\S]*?)^permissions:/m)[1];
   assert.deepEqual(
     [...triggers.matchAll(/^ {2}([a-z_]+):$/gm)].map((match) => match[1]),
-    ['workflow_dispatch']
+    ['workflow_run', 'workflow_dispatch']
   );
+  assert.doesNotMatch(workflow, /reviewed_sha|guide_reviewed_sha|guide_review_evidence/);
 });
 test('ordinary evidence refusals keep a failed App check while controller and storage faults reject', async () => {
   const previous = process.env.GITHUB_RUN_ATTEMPT;
@@ -692,6 +799,47 @@ test('a head moved after selection refuses the originally bound check instead of
     assert.equal(reports[0].candidate.commit, source);
     assert.match(reports[0].error, /head moved/);
     assert.ok(!issuer.writes.some((item) => item.conclusion === 'success'));
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_RUN_ATTEMPT;
+    else process.env.GITHUB_RUN_ATTEMPT = previous;
+  }
+});
+test('issue 221: a blocked publish keeps the route decision and lane in the retained record', async () => {
+  const previous = process.env.GITHUB_RUN_ATTEMPT;
+  process.env.GITHUB_RUN_ATTEMPT = '2';
+  const output = { row: 2, status: 'failed', base: {}, head: {} };
+  try {
+    // A block thrown by collect after selection carries its route.
+    const thrown = new admission.AdmissionBlocked('staging evidence missing', 'Stage the head.');
+    thrown.route = { output, stagingInapplicable: false, lane: 'current-full-route' };
+    // A head move is found in publish itself, after a snapshot with a route.
+    const moved = { ...snapshot(), output, stagingInapplicable: false, lane: 'repository' };
+    moved.candidate = { commit: 'c'.repeat(40) };
+    for (const [evaluate, lane] of [
+      [
+        async () => {
+          throw thrown;
+        },
+        'current-full-route',
+      ],
+      [async () => moved, 'repository'],
+    ]) {
+      const issuer = fakeIssuer(),
+        reports = [];
+      const result = await issuing.publish(
+        issuer,
+        { runId: 90, sha: base },
+        122,
+        source,
+        evaluate,
+        async (report) => reports.push(report)
+      );
+      assert.equal(result.conclusion, 'failure');
+      assert.equal(reports[0].state, 'blocked');
+      assert.equal(reports[0].output.row, 2);
+      assert.equal(reports[0].lane, lane);
+      assert.match(admission.stagingDecision(reports[0]), /^Site staging: required/);
+    }
   } finally {
     if (previous === undefined) delete process.env.GITHUB_RUN_ATTEMPT;
     else process.env.GITHUB_RUN_ATTEMPT = previous;
@@ -883,19 +1031,35 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     const technicalHead = git('rev-parse', 'HEAD');
     pr.head.sha = technicalHead;
     git('checkout', '-q', main);
-    const unreviewed = await admission.collect(github, context, 122, root);
-    assert.deepEqual(unreviewed.blockers, ['review-exact-control-head']);
-    assert.match(unreviewed.nextAction, /Website staging is inapplicable/);
-    context.eventName = 'workflow_dispatch';
-    context.actor = 'oborskyivitalii';
-    context.payload = { inputs: { reviewed_sha: head } };
-    assert.equal((await admission.collect(github, context, 122, root)).state, 'blocked');
-    context.payload.inputs.reviewed_sha = technicalHead;
+    // Issue 221: the owner's merge is the control trust decision; no reviewed_sha.
     const technical = await admission.collect(github, context, 122, root);
     assert.equal(technical.state, 'eligible-snapshot');
+    assert.deepEqual(technical.controlReview, {
+      decision: 'owner-merge',
+      changed: ['tests/delivery-observation.test.cjs'],
+    });
     assert.equal(technical.selection.technicalRepository, true);
     assert.equal(technical.lane, 'repository');
     assert.equal(technical.evidence.length, 3, 'no hosted workflow or staging API is required');
+    // Without a comparison the technical route would waive staging; a missing
+    // report keeps it (staging evidence is requested), and a blocked snapshot
+    // still names the route.
+    const kept = await admission.collect(github, context, 122, root, 'missing');
+    assert.equal(kept.stagingInapplicable, false);
+    assert.equal(kept.output.row, 2);
+    assert.equal(kept.evidence.length, 4);
+    failedSource = true;
+    await assert.rejects(admission.collect(github, context, 122, root, 'missing'), (error) => {
+      assert.ok(error instanceof admission.AdmissionBlocked, error.message);
+      assert.equal(error.route.output.row, 2);
+      assert.equal(error.route.stagingInapplicable, false);
+      assert.match(
+        admission.stagingDecision(error.route),
+        /required \(route row 2, the public output could not be compared/
+      );
+      return true;
+    });
+    failedSource = false;
     git('checkout', '-q', technicalHead);
     fs.mkdirSync(path.join(root, 'review/issue-999'), { recursive: true });
     fs.writeFileSync(path.join(root, 'review/issue-999/archive-index.json'), '{}\n');
@@ -917,10 +1081,6 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     const maintenanceHead = git('rev-parse', 'HEAD');
     pr.head.sha = maintenanceHead;
     git('checkout', '-q', main);
-    assert.deepEqual((await admission.collect(github, context, 122, root)).blockers, [
-      'review-exact-control-head',
-    ]);
-    context.payload.inputs.reviewed_sha = maintenanceHead;
     const maintenance = await admission.collect(github, context, 122, root);
     assert.equal(maintenance.state, 'eligible-snapshot');
     assert.equal(maintenance.lane, 'repository');
@@ -930,37 +1090,88 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
     await assert.rejects(admission.collect(github, context, 122, root), /required workflow failed/);
     failedSource = false;
     pr.head.sha = head;
-    context.eventName = 'workflow_run';
-    delete context.payload;
-    failedSource = true;
-    await assert.rejects(admission.collect(github, context, 122, root), /required workflow failed/);
-    failedSource = false;
-    pr.base.sha = 'a'.repeat(40);
-    await assert.rejects(
-      admission.collect(github, context, 122, root),
-      (error) => error instanceof admission.AdmissionBlocked && /PR base moved/.test(error.message)
-    );
-    pr.base.sha = main;
+    // A PR behind main is admitted against its merge-base without an update.
+    fs.writeFileSync(path.join(root, 'MAIN-ONLY.md'), 'main moved\n');
+    git('add', '.');
+    git('commit', '-qm', 'main advances');
+    const advanced = git('rev-parse', 'HEAD');
+    context.sha = advanced;
+    const behind = await admission.collect(github, context, 122, root);
+    assert.equal(behind.state, 'eligible-snapshot');
+    assert.equal(behind.mergeBase, main);
+    assert.equal(behind.controller.commit, advanced);
+    assert.equal(behind.selection.base.commit, main, 'selection uses the merge-base');
     git('checkout', '-q', head);
     fs.writeFileSync(path.join(root, 'tools/wrapper.cjs'), 'process.exit(0);\n');
     git('add', '.');
     git('commit', '-qm', 'successful no-op wrapper');
     pr.head.sha = git('rev-parse', 'HEAD');
-    git('checkout', '-q', main);
-    const blocked = await admission.collect(github, context, 122, root);
-    assert.equal(blocked.state, 'blocked');
-    assert.deepEqual(blocked.blockers, ['review-exact-control-head']);
-    assert.match(blocked.nextAction, /Full checks and staging are still required/);
-    assert.deepEqual(blocked.policy.changed, ['tools/wrapper.cjs']);
-    context.eventName = 'workflow_dispatch';
-    context.actor = 'oborskyivitalii';
-    context.payload = { inputs: { reviewed_sha: head } };
-    assert.equal((await admission.collect(github, context, 122, root)).state, 'blocked');
-    context.payload.inputs.reviewed_sha = pr.head.sha;
+    git('checkout', '-q', advanced);
+    // Control code changes keep full checks and staging; staging from the
+    // merge-base controller stays valid after main advanced.
     const reviewed = await admission.collect(github, context, 122, root);
     assert.equal(reviewed.state, 'eligible-snapshot');
     assert.equal(reviewed.lane, 'current-full-route');
-    assert.equal(reviewed.evidence.length, 5);
+    assert.deepEqual(reviewed.policy.changed, ['tools/wrapper.cjs']);
+    assert.equal(
+      reviewed.evidence.length,
+      4,
+      'source, navigation, owning and the direct staging run'
+    );
+    assert.equal(reviewed.evidence[3].controller, main);
+    // Issue 221: the secretless output job's report narrows the route only when
+    // it binds the merge-base and the exact head and both builds are equal.
+    const outputDigest = require('../tools/quality/output-digest.cjs');
+    const report = (status, headSha = pr.head.sha) => ({
+      kind: outputDigest.kind,
+      version: outputDigest.version,
+      algorithm: outputDigest.algorithm,
+      status,
+      base: { commit: main, status: 'built', digest: 'a'.repeat(64) },
+      head: {
+        commit: headSha,
+        status: 'built',
+        digest: (status === 'equal' ? 'a' : 'b').repeat(64),
+      },
+    });
+    const equal = await admission.collect(github, context, 122, root, report('equal'));
+    assert.equal(equal.stagingInapplicable, true);
+    assert.equal(equal.output.row, 5);
+    assert.equal(equal.evidence.length, 3, 'equal output requests no staging evidence');
+    const different = await admission.collect(github, context, 122, root, report('different'));
+    assert.equal(different.stagingInapplicable, false);
+    assert.equal(different.evidence.length, 4);
+    await assert.rejects(
+      admission.collect(github, context, 122, root, report('equal', head)),
+      /head differs/
+    );
+    // No report reached the issuer: staging stays required (row 2).
+    const missing = await admission.collect(github, context, 122, root, 'missing');
+    assert.equal(missing.output.row, 2);
+    assert.equal(missing.stagingInapplicable, false);
+    assert.equal(missing.evidence.length, 4);
+    assert.match(admission.stagingDecision(missing), /^Site staging: required \(route row 2/);
+    assert.match(
+      admission.stagingDecision(equal),
+      /^Site staging: waived \(route row 5, equal public output\)/
+    );
+    assert.match(admission.stagingDecision(equal), /Merge-base a{64}, PR head a{64}/);
+    assert.match(admission.stagingDecision({ state: 'blocked' }), /no route decision/);
+    assert.match(
+      admission.stagingDecision({
+        stagingInapplicable: false,
+        output: { row: 3, paths: ['LICENSE'] },
+      }),
+      /protected input changed: LICENSE/
+    );
+    stage.head_sha = 'f'.repeat(40);
+    await assert.rejects(
+      admission.collect(github, context, 122, root),
+      (error) =>
+        error instanceof admission.AdmissionBlocked &&
+        /staging attempt from a controller outside/.test(error.message)
+    );
+    stage.head_sha = main;
     failedSource = true;
     await assert.rejects(admission.collect(github, context, 122, root), /required workflow failed/);
     failedSource = false;
@@ -998,9 +1209,21 @@ test('repository consumers require the dedicated App and exact protected control
   check.conclusion = 'failure';
   await assert.rejects(admission.issuedCheck(github, {}, stagePR, base), /failed/);
   check.conclusion = 'success';
+  // Issue 221: an older protected main controller is accepted; anything else is refused.
+  let relation = { status: 'ahead', behind_by: 0 };
+  github.rest.repos = { compareCommitsWithBasehead: async () => ({ data: relation }) };
   controller.head_sha = source;
-  await assert.rejects(admission.issuedCheck(github, {}, stagePR, base), /base differs/);
+  assert.equal((await admission.issuedCheck(github, {}, stagePR, base)).controller, source);
+  relation = { status: 'diverged', behind_by: 1 };
+  await assert.rejects(admission.issuedCheck(github, {}, stagePR, base), /protected main history/);
   controller.head_sha = base;
+  controller.event = 'workflow_run';
+  controller.actor = { login: 'any-writer' };
+  assert.equal((await admission.issuedCheck(github, {}, stagePR, base)).check, 12);
+  controller.event = 'push';
+  await assert.rejects(admission.issuedCheck(github, {}, stagePR, base), /unexpected issuer event/);
+  controller.event = 'workflow_dispatch';
+  controller.actor = { login: 'oborskyivitalii' };
   controller.run_attempt = 3;
   await assert.rejects(admission.issuedCheck(github, {}, stagePR, base), /attempt moved/);
 });
@@ -1047,7 +1270,7 @@ test('eligible App checks stay pending until durable upload and a fresh bound fi
   }
 });
 
-test('protected workflow guide admission checks the immutable candidate and requires separate owner attestation', (t) => {
+test('protected workflow guide admission binds the in-tree review record to the merge-base and guide scope', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'workflow-guide-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const git = (...args) => cp.execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -1112,12 +1335,8 @@ test('protected workflow guide admission checks the immutable candidate and requ
       .trim();
   assert.equal(selectParser(content), '');
   assert.equal(selectParser(missing), 'ci --prefix tools/publishing/toolchain --ignore-scripts');
-  const context = {
-    sha: protectedHead,
-    eventName: 'workflow_dispatch',
-    actor: 'oborskyivitalii',
-    payload: { inputs: { reviewed_sha: missing } },
-  };
+  // Issue 221: the base argument is the PR merge-base; no dispatch attestation.
+  const context = protectedHead;
   assert.equal(
     admission.workflowGuideReview(root, context, content).report.decision,
     'inapplicable'
@@ -1151,25 +1370,14 @@ test('protected workflow guide admission checks the immutable candidate and requ
   );
   const reviewed = commit();
   git('checkout', '--detach', '-q', protectedHead);
-  context.payload.inputs.reviewed_sha = reviewed;
-  assert.equal(
-    admission.workflowGuideReview(root, context, reviewed).blocker,
-    'attest-exact-workflow-guide-review'
-  );
-  context.payload.inputs.guide_reviewed_sha = reviewed;
-  assert.equal(
-    admission.workflowGuideReview(root, context, reviewed).blocker,
-    'attest-exact-workflow-guide-review'
-  );
-  const evidence = 'https://github.com/oborskyivitalii/oborskyivitalii/issues/199#issuecomment-1';
-  context.payload.inputs.guide_review_evidence = evidence;
   const accepted = admission.workflowGuideReview(root, context, reviewed).report;
   assert.equal(accepted.decision, 'reviewed-unchanged');
-  assert.deepEqual(accepted.attestation, {
-    reviewer: 'oborskyivitalii',
-    reviewedHead: reviewed,
-    evidence,
-  });
+  assert.equal(accepted.attestation, undefined);
+  // A record bound to another base is refused.
+  assert.equal(
+    admission.workflowGuideReview(root, content, reviewed).blocker,
+    'workflow-guide-review'
+  );
   git('checkout', '--detach', '-q', reviewed);
   write('guides/REPOSITORY-WORKFLOW.md', '# Guide\n\n## Workflows\n\nCheck current source. 👩‍💻\n');
   const formattingDraft = commit();
@@ -1186,11 +1394,6 @@ test('protected workflow guide admission checks the immutable candidate and requ
   const formatting = commit();
   git('checkout', '--detach', '-q', protectedHead);
   assert.equal(
-    admission.workflowGuideReview(root, context, formatting).blocker,
-    'attest-exact-workflow-guide-review'
-  );
-  context.payload.inputs.guide_reviewed_sha = formatting;
-  assert.equal(
     admission.workflowGuideReview(root, context, formatting).report.decision,
     'reviewed-unchanged'
   );
@@ -1198,7 +1401,6 @@ test('protected workflow guide admission checks the immutable candidate and requ
   write('guides/REPOSITORY-WORKFLOW.md', '# Guide\n\n## Workflows\n\nVerify current source.\n');
   const updateDraft = commit();
   git('checkout', '--detach', '-q', protectedHead);
-  context.payload.inputs.guide_reviewed_sha = updateDraft;
   assert.equal(
     admission.workflowGuideReview(root, context, updateDraft).blocker,
     'workflow-guide-review'
@@ -1217,18 +1419,7 @@ test('protected workflow guide admission checks the immutable candidate and requ
   const updated = commit();
   git('checkout', '--detach', '-q', protectedHead);
   assert.equal(
-    admission.workflowGuideReview(root, context, updated).blocker,
-    'attest-exact-workflow-guide-review'
-  );
-  context.payload.inputs.guide_reviewed_sha = updated;
-  assert.equal(
     admission.workflowGuideReview(root, context, updated).report.decision,
     'reviewed-updated'
-  );
-  context.payload.inputs.guide_reviewed_sha = reviewed;
-  context.actor = 'somebody-else';
-  assert.equal(
-    admission.workflowGuideReview(root, context, reviewed).blocker,
-    'attest-exact-workflow-guide-review'
   );
 });

@@ -215,8 +215,8 @@ test('actual preflight producer and consumer agree on complete source guards and
     );
     assert.equal(
       result.checks.find((row) => row.id === 'security').timeoutMs,
-      180000,
-      'scanner deadlines remain unchanged'
+      300000,
+      'the security scan has its own 300-second deadline (issue 221)'
     );
     assert.deepEqual(result.checks.find((row) => row.id === 'python-tests').command, [
       path.join(

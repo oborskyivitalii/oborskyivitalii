@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 221,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/221",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Staging runs only when the public output, rights inputs, staging controller or hosted oracle changes.",
+      "automated_scope": "ROUTE verifies the route table and its precedence, every listed protected pattern, every module the staging and release editions load directly, the digest manifest, report validation, the failed report for a missing comparison, the owner summary and endpoint binding with real-Git fixtures; OUTPUT verifies the secretless output jobs and their summaries. Still open: a same-tree build-twice reproducibility test on a real runner (REPRO) and three real runs each under 15 minutes (CI-RUN). Callers outside the issuer and the postmerge identity job pass no comparison and keep the earlier selector route (dated 2026-11-28).",
+      "checks": ["ROUTE", "OUTPUT"],
+      "gates": ["REVIEW", "CI-RUN", "REPRO"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Staging starts automatically for owner same-repository Ready PRs without /stage, dispatch or PR-body edits.",
+      "automated_scope": "Not implemented in this iteration.",
+      "checks": [],
+      "gates": ["REVIEW", "CI-RUN", "CONTROL"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Change admission is issued automatically from completed PR workflows; the owner's merge is the control trust decision.",
+      "automated_scope": "ADMISSION verifies workflow_run targets (owner PR, exact head, main-owned staging title), merge-base binding, no reviewed_sha inputs, in-tree guide record binding, older-controller acceptance and the owner-merge check (merged by the owner, no auto-merge). A visible PR and issue status and a restage after a violation are not implemented here; they are carried by the VIOLATION gate.",
+      "checks": ["ADMISSION"],
+      "gates": ["REVIEW", "CI-RUN", "CONTROL", "TRUST", "VIOLATION"]
+    },
+    {
+      "id": "AC04",
+      "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
+      "automated_scope": "Not implemented in this iteration. The merge-base binding that it depends on is covered by ADMISSION under AC03; strict stays on until the merge-drift restage lands.",
+      "checks": [],
+      "gates": ["REVIEW", "RULESET"]
+    },
+    {
+      "id": "AC05",
+      "intent": "Production publishes automatically after an accepted merge or AC04 restage and waits for one owner Approve click on a required reviewer of a GitHub environment; nothing else is manual (maintainer decision 2026-11-28: automatic plus an Approve button).",
+      "automated_scope": "Not implemented in this iteration. Open questions for the implementation: which environment carries the required reviewer (the existing production environment also gates recovery), how the Approve click binds the rights acceptance, whether SITE_PRODUCTION_AUTO_ENABLED stays as a kill switch, and how a newer accepted merge supersedes a run still waiting for approval.",
+      "checks": [],
+      "gates": ["ENV-PROTECTION", "FIRST-RELEASE", "REVIEW", "TRUST"]
+    },
+    {
+      "id": "AC06",
+      "intent": "Guides, registries, RI and code style describe and enforce the single path.",
+      "automated_scope": "BASIC, RI-CI and STYLE prove only their enforced subsets (tests, RI/CI coupling, code style). Guide accuracy for the admission and route changes is a REVIEW gate backed by the workflow guide record; guides for AC02, AC04 and AC05 follow their implementation. Scope decision 2026-11-28: the secrets scan also proves workflow guide records already merged into main (generated-checksums.cjs), so a guide record needs no ledger row; Local navigation checks run its quality-sources test.",
+      "checks": ["BASIC", "RI-CI", "STYLE"],
+      "gates": ["REVIEW"]
+    }
+  ],
+  "checks": {
+    "ROUTE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_output_route_table_and_digest"
+    },
+    "OUTPUT": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_secretless_output_jobs"
+    },
+    "ADMISSION": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_change_admission"
+    },
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    },
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Independent nonauthor review of the exact PR head by all four roles (Requirements & Acceptance, Code, White-box QA, Exploratory QA) under agents/reviewers/README.md, with recorded findings and dispositions."
+    },
+    "CI-RUN": {
+      "kind": "human",
+      "description": "Three observed automatic output comparisons on real PRs, each under 15 minutes, and one observed automatic Change admission after merge; each recorded with its exact head SHA, run ID and duration."
+    },
+    "CONTROL": {
+      "kind": "merge",
+      "description": "Maintainer accepts the workflow, admission and routing control changes and decides the merge."
+    },
+    "RULESET": {
+      "kind": "human",
+      "description": "Owner edits protect-main: strict off, Staging admission removed from required checks, merge commits only. Only after the AC04 merge-drift restage lands and Navigation binds the guide record to the merge-base instead of the PR event base."
+    },
+    "TRUST": {
+      "kind": "human",
+      "description": "The owner, in their own words in the project thread (a GitHub comment would use the same shared token), accepts the residual risk that an agent acting with the owner's token is indistinguishable from the owner's own manual merge for the postmerge check and from the owner's own production deployment approval, or names another control, before the first merge under this rule."
+    },
+    "VIOLATION": {
+      "kind": "human",
+      "description": "A failed owner-merge check posts a visible status on the PR and the issue and triggers a restage of the merged tree; implemented and observed once, or explicitly moved to AC04 with a dated scope decision in the issue."
+    },
+    "REPRO": {
+      "kind": "human",
+      "description": "The same tree built twice on a real runner yields the same public output digest, recorded with the commit SHA, both run IDs and both digests, or replaced by an automated test."
+    },
+    "ENV-PROTECTION": {
+      "kind": "human",
+      "description": "Owner configures the publishing environment (required reviewer: the owner, self-review allowed, deployments from main only, no admin bypass, no wait timer, production publish secrets stored only as secrets of this environment) and records the settings."
+    },
+    "FIRST-RELEASE": {
+      "kind": "human",
+      "description": "One automatic production run after a real accepted merge reaches the waiting state with no dispatch, the owner approves it, and live verification passes; the run ID, the approval (reviewer and time), the released SHA and the tag are recorded."
+    }
+  }
+}

@@ -253,7 +253,16 @@ async function selectedRun(github, repo, pr, file, names) {
     jobs: completeJobs(run, jobs, names),
   };
 }
-async function latestStage(github, repo, base, pr) {
+// Issue 221: staging stays valid when main advances. A controller is
+// accepted when accept(controllerSha) holds (default: exactly base).
+async function latestStage(
+  github,
+  repo,
+  base,
+  pr,
+  accept = (controller) => controller === base,
+  older = () => true
+) {
   const definition = (
     await github.rest.actions.getWorkflow({
       ...repo,
@@ -267,7 +276,8 @@ async function latestStage(github, repo, base, pr) {
     {
       ...repo,
       workflow_id: definition.id,
-      head_sha: base,
+      branch: 'main',
+      created: '>=' + String(pr.created_at || '1970-01-01').slice(0, 10),
     },
     'workflow_runs'
   );
@@ -279,9 +289,20 @@ async function latestStage(github, repo, base, pr) {
       run.display_title !== 'Site staging PR #' + positive(pr.number)
     )
       continue;
+    // An attempt for this PR outside the accepted controllers is either older
+    // than the PR merge-base (stale, skipped) or from a newer controller,
+    // which blocks an older green result.
+    if (!accept(run.head_sha)) {
+      requireEvidence(
+        older(run.head_sha),
+        'staging attempt from a controller outside the merge-base..main range',
+        'Admission runs again after staging from current main completes.'
+      );
+      continue;
+    }
     assert.equal(run.path, stageWorkflow);
     assert.equal(run.workflow_id, definition.id);
-    assert.equal(run.head_sha, base);
+    sha(run.head_sha);
     assert.equal(run.head_repository?.full_name, repository);
     assert.equal(run.triggering_actor?.login, owner);
     const jobs = await pages(
@@ -331,7 +352,7 @@ async function latestStage(github, repo, base, pr) {
       );
       const binding = json.parse(Buffer.from(lines[0][1]));
       assert.equal(binding.pr, pr.number);
-      assert.equal(binding.base, base);
+      assert.equal(binding.base, run.head_sha);
       assert.equal(binding.run, run.id);
       assert.equal(binding.attempt, run.run_attempt);
       sha(binding.source);
@@ -355,12 +376,12 @@ function runtime(context) {
   );
   sha(context.sha);
 }
-function workflowGuideReview(root, context, head) {
+function workflowGuideReview(root, base, head) {
   // The rollout PR is checked by Navigation. A protected base owns subsequent evaluations.
   const checker = 'tools/check_ri_ci.py';
   const result = spawnSync(
     'python3',
-    [path.join(root, checker), 'guide-review', '--base-sha', context.sha, '--head-sha', head],
+    [path.join(root, checker), 'guide-review', '--base-sha', base, '--head-sha', head],
     { cwd: root, encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024 }
   );
   if (result.status !== 0)
@@ -370,43 +391,40 @@ function workflowGuideReview(root, context, head) {
         result.stderr?.trim() || 'Restore the protected workflow guide checker and dispatch again.',
     };
   const report = JSON.parse(result.stdout);
-  assert.equal(report.base_sha, context.sha);
+  assert.equal(report.base_sha, base);
   assert.equal(report.head_sha, head);
   assert.ok(['inapplicable', 'reviewed-updated', 'reviewed-unchanged'].includes(report.decision));
-  if (report.decision !== 'inapplicable') {
-    const evidence = context.payload?.inputs?.guide_review_evidence;
-    const attested =
-      context.eventName === 'workflow_dispatch' &&
-      context.actor === owner &&
-      context.payload?.inputs?.guide_reviewed_sha === head &&
-      typeof evidence === 'string' &&
-      evidence.length <= 500 &&
-      evidence.startsWith('https://github.com/' + repository + '/') &&
-      !/\s/.test(evidence);
-    if (!attested)
-      return {
-        report,
-        blocker: 'attest-exact-workflow-guide-review',
-        nextAction:
-          'Verify the independent guide review receipt, then dispatch with guide_reviewed_sha=' +
-          head +
-          ' and its GitHub link in guide_review_evidence.',
-      };
-    report.attestation = { reviewer: context.actor, reviewedHead: head, evidence };
-  }
+  // Issue 221: the checker already binds the in-tree record to this base and
+  // the guide-scope digest; no dispatch attestation is required.
   return { report };
 }
-async function collect(github, context, number, root = path.resolve(__dirname, '../..')) {
+function ancestor(root, older, newer) {
+  return git.invoke(root, ['merge-base', '--is-ancestor', older, newer]).status === 0;
+}
+// Issue 221: the PR is bound to its merge-base with protected main, not to the
+// current main tip. Merge-time drift is handled after the merge.
+async function collect(
+  github,
+  context,
+  number,
+  root = path.resolve(__dirname, '../..'),
+  comparison = null
+) {
+  const route = {};
+  try {
+    return await collectRoute(route, github, context, number, root, comparison);
+  } catch (error) {
+    // A blocked snapshot still tells the owner whether staging is required.
+    if (error instanceof AdmissionBlocked && route.output) error.route = { ...route };
+    throw error;
+  }
+}
+async function collectRoute(route, github, context, number, root, comparison) {
   runtime(context);
   const repo = context.repo;
   const main = (await github.rest.repos.getBranch({ ...repo, branch: 'main' })).data;
   assert.equal(main.protected, true, 'main is unprotected');
   sha(main.commit.sha);
-  requireEvidence(
-    main.commit.sha === context.sha,
-    'controller main moved',
-    'Dispatch this PR again from the current main.'
-  );
   git.clean(root, context.sha);
   const pr = (await github.rest.pulls.get({ ...repo, pull_number: positive(number) })).data;
   assert.ok(['open', 'closed'].includes(pr.state), 'unknown PR state');
@@ -417,11 +435,6 @@ async function collect(github, context, number, root = path.resolve(__dirname, '
     assert.equal(side.repo?.full_name, repository, 'foreign PR repository');
   sha(pr.head.sha);
   sha(pr.base.sha);
-  requireEvidence(
-    pr.base.sha === main.commit.sha,
-    'PR base moved',
-    'Update this PR from current main, finish its checks, then dispatch it again.'
-  );
   if (git.invoke(root, ['cat-file', '-e', pr.head.sha + '^{commit}']).status !== 0) {
     const remote = git.text(git.git(root, ['remote', 'get-url', 'origin'])).trim();
     assert.ok(
@@ -429,51 +442,56 @@ async function collect(github, context, number, root = path.resolve(__dirname, '
     );
     git.git(root, ['fetch', '--no-tags', 'origin', pr.head.sha]);
   }
+  const base = git.text(git.git(root, ['merge-base', context.sha, pr.head.sha])).trim();
+  sha(base);
   const candidate = git.resolve(root, pr.head.sha),
     controller = git.resolve(root, context.sha);
-  const selection = observation.selection(root, context.sha, pr.head.sha);
-  const baseTree = git.tree(root, context.sha);
+  // 'missing': the output job ran no comparison that reached the issuer, so
+  // staging stays required (issue 221 AC01 row 2) instead of the older route.
+  if (comparison === 'missing')
+    comparison = require('./output-digest.cjs').failedReport(
+      base,
+      pr.head.sha,
+      'no output comparison reached the issuer'
+    );
+  const selection = observation.selection(root, base, pr.head.sha, comparison);
+  route.output = selection.output;
+  route.stagingInapplicable = selection.stagingInapplicable;
+  route.lane = selection.repositoryOnly
+    ? 'repository'
+    : selection.contentOnly
+      ? 'content'
+      : 'current-full-route';
+  const baseTree = git.tree(root, base);
   const policy = definitions(baseTree, git.tree(root, pr.head.sha), selection.contentOnly);
   const result = {
     kind: 'change-admission-snapshot',
-    version: 1,
+    version: 2,
     authority: { merge: false, deploy: false, reuseEvidence: false },
     controller,
+    mergeBase: base,
     candidate,
     policy,
+    // The owner's own merge of this exact head is the control trust decision.
     controlReview: policy.changed.length
-      ? { reviewedSHA: context.payload?.inputs?.reviewed_sha || null, reviewer: context.actor }
+      ? { decision: 'owner-merge', changed: policy.changed }
       : null,
     pr: pr.number,
     state: 'blocked',
-    lane: selection.repositoryOnly
-      ? 'repository'
-      : selection.contentOnly
-        ? 'content'
-        : 'current-full-route',
+    lane: route.lane,
+    stagingInapplicable: selection.stagingInapplicable,
+    output: selection.output,
     selection,
-    nextAction: 'Resolve the listed blockers, then dispatch this PR again from current main.',
+    nextAction: 'Resolve the listed blockers; admission runs again when the checks finish.',
     evidence: [],
     blockers: [],
     freshness:
       'Snapshot and final lease only; asynchronous invalidation is not a synchronous merge guarantee.',
   };
   if (pr.draft) result.blockers.push('Draft-deferred');
-  if (policy.changed.length && !reviewedControl(context, pr.head.sha)) {
-    result.blockers.push('review-exact-control-head');
-    result.nextAction =
-      'Review the control diff, then dispatch this PR with reviewed_sha=' +
-      pr.head.sha +
-      (selection.repositoryOnly
-        ? '. Source, security, RI and owning checks remain required. Website staging is inapplicable.'
-        : '. Full checks and staging are still required.');
-  }
-  if (git.invoke(root, ['merge-base', '--is-ancestor', context.sha, pr.head.sha]).status !== 0) {
-    result.blockers.push('update-from-current-main');
-  }
   if (result.blockers.length) return result;
   if (baseTree.has('guides/REPOSITORY-WORKFLOW.md')) {
-    const guide = workflowGuideReview(root, context, pr.head.sha);
+    const guide = workflowGuideReview(root, base, pr.head.sha);
     if (guide.report) result.workflowGuideReview = guide.report;
     if (guide.blocker) {
       result.blockers.push(guide.blocker);
@@ -481,18 +499,35 @@ async function collect(github, context, number, root = path.resolve(__dirname, '
       return result;
     }
   }
-  const selectedRoutes = selection.repositoryOnly ? routes.slice(0, 3) : routes;
-  for (const [file, name] of selectedRoutes)
+  // Issue 221: the PR-event Staging admission job is not evidence. It fails
+  // before staging exists, and this issuer re-posts that check itself; the
+  // staging run is verified directly below.
+  for (const [file, name] of routes.slice(0, 3))
     result.evidence.push(await selectedRun(github, repo, pr, file, [name]));
-  if (!selection.repositoryOnly) {
+  if (!selection.stagingInapplicable) {
     // A candidate-created Actions check cannot choose the authoritative staging run.
-    const { run, jobs, artifacts } = await latestStage(github, repo, context.sha, pr);
+    // Any protected controller from the merge-base up to this controller is accepted.
+    const known = (controllerSha) => /^[a-f0-9]{40}$/.test(controllerSha || '');
+    const accept = (controllerSha) =>
+      known(controllerSha) &&
+      ancestor(root, base, controllerSha) &&
+      ancestor(root, controllerSha, context.sha);
+    const older = (controllerSha) => known(controllerSha) && ancestor(root, controllerSha, base);
+    const { run, jobs, artifacts } = await latestStage(
+      github,
+      repo,
+      context.sha,
+      pr,
+      accept,
+      older
+    );
     const required = completeJobs(run, jobs, stageJobs);
-    const receipt = stageReceipt(artifacts, run, jobs, pr, context.sha);
+    const receipt = stageReceipt(artifacts, run, jobs, pr, run.head_sha);
     result.evidence.push({
       workflow: stageWorkflow,
       run: run.id,
       attempt: run.run_attempt,
+      controller: run.head_sha,
       jobs: required,
       receipt,
       unselected: jobs
@@ -505,32 +540,22 @@ async function collect(github, context, number, root = path.resolve(__dirname, '
         })),
     });
   }
-  const currentMain = (await github.rest.repos.getBranch({ ...repo, branch: 'main' })).data;
   const currentPR = (await github.rest.pulls.get({ ...repo, pull_number: pr.number })).data;
-  assert.equal(currentMain.protected, true);
-  sha(currentMain.commit.sha);
   sha(currentPR.head.sha);
-  sha(currentPR.base.sha);
   assert.ok(['open', 'closed'].includes(currentPR.state), 'unknown PR state');
   assert.equal(typeof currentPR.draft, 'boolean', 'invalid PR draft state');
   requireEvidence(
-    currentMain.commit.sha === context.sha && currentPR.base.sha === context.sha,
-    'main or PR base moved during collection',
-    'Dispatch this PR again from current main.'
-  );
-  requireEvidence(
     currentPR.state === 'open' && currentPR.draft === false,
     'PR is no longer ready',
-    'Finish the open PR, mark it ready, then dispatch it again.'
+    'Finish the open PR and mark it ready; admission runs again automatically.'
   );
   requireEvidence(
     currentPR.head.sha === pr.head.sha,
     'PR head moved during collection',
-    'Finish checks on the new head, then dispatch this PR again.'
+    'Admission runs again when the checks on the new head finish.'
   );
   result.state = 'eligible-snapshot';
-  result.nextAction =
-    'Continue protected merge with this exact head and current base; no deployment is authorized.';
+  result.nextAction = 'Continue protected merge with this exact head; no deployment is authorized.';
   return result;
 }
 function sameSnapshot(first, last) {
@@ -545,14 +570,6 @@ function sameSnapshot(first, last) {
     'source, policy or selected evidence moved',
     'Dispatch this PR again from current main.'
   );
-}
-function reviewedControl(context, head) {
-  const value = context.payload?.inputs?.reviewed_sha;
-  if (!value) return false;
-  assert.equal(context.eventName, 'workflow_dispatch', 'control review requires manual dispatch');
-  assert.equal(context.actor, owner, 'only the owner can attest a reviewed control head');
-  sha(value);
-  return value === head;
 }
 async function issuedCheck(github, repo, pr, base) {
   const checks = await pages(
@@ -576,21 +593,118 @@ async function issuedCheck(github, repo, pr, base) {
   const run = (await github.rest.actions.getWorkflowRun({ ...repo, run_id: positive(identity[1]) }))
     .data;
   assert.equal(run.path, workflow);
-  assert.equal(run.head_sha, sha(base), 'admission controller base differs');
+  sha(run.head_sha);
+  sha(base);
+  // Issue 221: the issuer controller may be any protected main at or before base.
+  if (run.head_sha !== base) {
+    const relation = (
+      await github.rest.repos.compareCommitsWithBasehead({
+        ...repo,
+        basehead: run.head_sha + '...' + base,
+      })
+    ).data;
+    assert.ok(
+      ['identical', 'ahead'].includes(relation.status) && relation.behind_by === 0,
+      'admission controller is not protected main history'
+    );
+  }
   assert.equal(run.head_branch, 'main');
   assert.equal(run.head_repository?.full_name, repository);
-  assert.equal(run.event, 'workflow_dispatch');
-  assert.equal(run.actor?.login, owner);
-  assert.equal(run.triggering_actor?.login, owner);
+  assert.ok(['workflow_dispatch', 'workflow_run'].includes(run.event), 'unexpected issuer event');
+  if (run.event === 'workflow_dispatch') {
+    assert.equal(run.actor?.login, owner);
+    assert.equal(run.triggering_actor?.login, owner);
+  }
   assert.equal(run.run_attempt, positive(identity[2]), 'admission attempt moved');
   completed(run, 'dedicated issuer workflow');
-  return { check: check.id, run: run.id, attempt: run.run_attempt, protectedMain: base };
+  return {
+    check: check.id,
+    run: run.id,
+    attempt: run.run_attempt,
+    controller: run.head_sha,
+    protectedMain: base,
+  };
 }
+// Issue 221: one plain sentence for the owner on whether site staging was
+// waived, taken from the retained snapshot.
+function stagingDecision(snapshot) {
+  const output = snapshot?.output;
+  if (!output) return 'Site staging: no route decision was recorded.';
+  const digests =
+    output.digests?.base && output.digests?.head
+      ? ' Merge-base ' + output.digests.base + ', PR head ' + output.digests.head + '.'
+      : '';
+  if (snapshot.stagingInapplicable)
+    return (
+      'Site staging: waived (route row ' +
+      output.row +
+      (output.waived ? ', equal public output' : ', existing technical route') +
+      ').' +
+      digests
+    );
+  const why =
+    {
+      1: 'an unknown path or workflow changed',
+      2:
+        output.digests?.base && output.digests?.head
+          ? 'the public output differs'
+          : 'the public output could not be compared (build failure, timeout or no report)',
+      3:
+        'a protected input changed: ' +
+        (output.paths || []).slice(0, 5).join(', ') +
+        ((output.paths || []).length > 5 ? ' and ' + (output.paths.length - 5) + ' more' : ''),
+    }[output.row] || 'the selected route needs it';
+  return 'Site staging: required (route row ' + output.row + ', ' + why + ').' + digests;
+}
+// Issue 221: admission starts automatically when a required PR workflow
+// completes. A manual dispatch remains only as an owner retry.
 async function targets(github, context) {
   runtime(context);
-  assert.equal(context.eventName, 'workflow_dispatch', 'manual dispatch required');
-  assert.equal(context.actor, owner, 'only owner dispatch can request refresh');
-  return [positive(context.payload.inputs?.pr_number)];
+  if (context.eventName === 'workflow_dispatch') {
+    assert.equal(context.actor, owner, 'only owner dispatch can request refresh');
+    return [positive(context.payload.inputs?.pr_number)];
+  }
+  assert.equal(context.eventName, 'workflow_run', 'automatic admission requires workflow_run');
+  const source = context.payload.workflow_run;
+  assert.equal(source?.head_repository?.full_name, repository, 'foreign PR repository');
+  sha(source.head_sha);
+  let numbers,
+    expectedHead = null;
+  if (source.event === 'pull_request') {
+    numbers = (source.pull_requests || [])
+      // workflow_run carries a minimal repository object ({id, url, name}).
+      .filter(
+        (item) =>
+          ((Number.isInteger(item.base?.repo?.id) &&
+            item.base.repo.id === context.payload.repository?.id) ||
+            item.base?.repo?.url === 'https://api.github.com/repos/' + repository) &&
+          item.head?.sha === source.head_sha
+      )
+      .map((item) => positive(item.number));
+    expectedHead = source.head_sha;
+  } else {
+    // A completed main-owned staging run names its PR in its trusted run name.
+    assert.ok(
+      source.path === stageWorkflow &&
+        source.head_branch === 'main' &&
+        ['issue_comment', 'workflow_dispatch'].includes(source.event),
+      'admission follows pull_request workflows or main-owned staging only'
+    );
+    // A comment by anyone else, or a skipped run, starts no admission.
+    assert.ok(
+      source.triggering_actor?.login === owner && source.conclusion !== 'skipped',
+      'staging run was not an owner attempt'
+    );
+    const match = String(source.display_title || '').match(/^Site staging PR #([1-9][0-9]*)$/);
+    numbers = match ? [positive(match[1])] : [];
+  }
+  assert.equal(numbers.length, 1, 'automatic admission needs exactly one same-repository PR');
+  const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: numbers[0] })).data;
+  assert.equal(pr.user?.login, owner, 'automatic admission covers owner PRs only');
+  assert.equal(pr.head.repo?.full_name, repository, 'foreign PR repository');
+  // A superseded head is evaluated when the workflows of the newer head finish.
+  if (expectedHead) assert.equal(pr.head.sha, expectedHead, 'stale workflow head');
+  return numbers;
 }
 async function stageIdentity(github, context, number, expectedSource) {
   runtime(context);
@@ -610,7 +724,6 @@ async function stageIdentity(github, context, number, expectedSource) {
   assert.equal(pr.head.repo?.full_name, repository);
   assert.equal(pr.base.repo?.full_name, repository);
   assert.equal(pr.base.ref, 'main');
-  assert.equal(pr.base.sha, context.sha);
   assert.equal(pr.head.sha, sha(expectedSource));
   return {
     kind: 'independent-stage-identity',
@@ -636,11 +749,11 @@ module.exports = {
   repository,
   workflow,
   routes,
+  stagingDecision,
   stageJobs,
   receiptStep,
   positive,
   executionPath,
-  reviewedControl,
   workflowGuideReview,
   issuedCheck,
   definitions,

@@ -677,6 +677,8 @@ function historyFixture(t, { legacyAncestor = false } = {}) {
     merged: true,
     merged_at: '2026-10-24T00:00:00Z',
     merge_commit_sha: main,
+    // Issue 221: an accepted repository merge is the owner's manual merge.
+    merged_by: { login: 'oborskyivitalii' },
     base: { ref: 'main', repo: { full_name: repository } },
     head: { sha: tested, repo: { full_name: repository } },
   };
@@ -691,7 +693,9 @@ function historyFixture(t, { legacyAncestor = false } = {}) {
   };
   const repo = { owner: 'oborskyivitalii', repo: 'oborskyivitalii' };
   const github = {
+    paginate: async (method) => method(),
     rest: {
+      issues: { listEventsForTimeline: () => [{ event: 'merged' }] },
       pulls: { get: async () => ({ data: pr }) },
       repos: {
         getCommit: async ({ ref }) => ({

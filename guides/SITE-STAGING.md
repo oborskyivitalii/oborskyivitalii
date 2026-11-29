@@ -157,11 +157,18 @@ adds no publisher or general control certifier. The enabling PR uses the origina
 full route. Live activation and real lane outcomes belong to the owning issue;
 source preparation alone does not establish protected-main delivery.
 
-#### R1: one explicit admission request
+#### R1: automatic admission request
 
-In Actions, select **Change admission preparation**, **Run workflow**, branch
-**main**, and enter one PR number. Only the repository owner can request it.
-Push/comment/upstream events never dispatch admission or enumerate other PRs.
+Since issue 221, Change admission starts by `workflow_run` when Site basic
+checks, Local navigation checks, Issue acceptance evidence or the staging
+workflow completes. For a PR workflow it evaluates exactly one same-repository
+owner PR whose head equals the completed run's head. A staging run is matched by
+its `Site staging PR #N` title and must be an owner attempt that was not skipped;
+the staged source is bound to the head through the staging receipt. A bot or
+contributor comment starts nothing and, because it gets its own concurrency
+group, cannot cancel an admission in progress. A stale head or any other PR is ignored. An owner
+dispatch of **Change admission preparation** with one PR number remains a retry.
+Push and comment events never enumerate other PRs.
 The App job checks out protected main and reads candidate Git objects as data.
 It never loads candidate modules or installs candidate dependencies.
 
@@ -174,12 +181,13 @@ A green evaluation workflow is not a green admission check.
 
 #### R2: selected repository route and reviewed controls
 
-| Delta against current protected main | Work and operator action |
+| Delta against the merge-base with protected main | Work and operator action |
 | --- | --- |
-| Complete explicitly owned rules/review/RI metadata only | Basic formatting/lint/architecture and affected source tests; existing navigation/RI and owning acceptance. No website build/package/preview/staging/alias/publisher work. After these checks, dispatch the PR number once. |
+| Complete explicitly owned rules/review/RI metadata only | Basic formatting/lint/architecture and affected source tests; existing navigation/RI and owning acceptance. No website build/package/preview/staging/alias/publisher work. Admission follows automatically after these checks. |
 | Compatible authored content/media with an authenticated accepted baseline | Current content source/RI/owning checks, exact generation reconstruction and `compatible-content-v1` gate with current scanners, hosted bytes and affected content-browser observations. Owner `/stage` permits stable staging; `staging-regression` records isolated evidence only. |
-| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging, then refresh PR admission and dispatch. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
-| Executable tools/tests, workflows/actions/acceptance or declared controls outside the bounded technical class below | Same full route, plus explicit review of the complete diff and **reviewed_sha** equal to the full current head. A missing/wrong/old SHA refuses. It cannot waive any failed/missing full obligation or grant the repository exemption. |
+| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging; the completed staging run starts admission. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
+| Executable tools/tests, workflows/actions/acceptance or declared controls outside the bounded technical class below | Same full route, plus explicit review of the complete diff. Issue 221 replaced the dispatch `reviewed_sha` with the owner's own manual merge of the admitted head, which the postmerge check verifies (merged by the owner, no auto-merge). Agents use the owner's token, so an agent merge would pass that check; see the TRUST gate of issue 221. It cannot waive any failed/missing full obligation. |
+| Any change whose built public output equals the merge-base output and touches no protected input (issue 221) | Site staging is waived with both digests recorded. Rights, staging, release, edition, effects and test-oracle inputs, hosted test rows and unknown workflows keep staging on the selected route. Source, navigation, owning and security checks still run. |
 
 The issue169 technical extension separates executable trust from hosted dependency.
 After its old-main bootstrap integration, `technicalRepository: true` selects
@@ -193,7 +201,7 @@ mode/type changes, site/publication/public-rights/unknown/mixed input, source ru
 worker/selector or registry policy edits, locks, publication workflows/actions
 and admission/issuer/classifier remain full. This enabling PR is not exempt.
 
-Executable controls retain control=true and exact reviewed_sha. Existing source CI
+Executable controls retain control=true and the owner-merge decision. Existing source CI
 runs affected Node plus enduring Python, format/architecture/lint and source-bound
 security/advisories with the full locked toolchain; navigation/RI/coupling and
 owning acceptance remain required. Website work is explicitly inapplicable,
@@ -262,8 +270,10 @@ up-to-date enabled and no bypass actors. Preserve PR/deletion/force-push rules.
 2. Prepare the one meaningful repository-only acceptance PR and its exact source,
    independent roles, Basic/RI/owning results and genuine App check. Its old
    `Staging admission` consumer authenticates that App check rather than creating
-   a site exemption without trusted admission. After dispatch completes, edit the PR description once to trigger the existing
-   `edited` admission/owning refresh (for example, add the exact run link).
+   a site exemption without trusted admission. Historical procedure (before
+   issue 221): after dispatch completed, the owner edited the PR description once
+   to trigger the `edited` admission/owning refresh. Since issue 221 admission
+   runs automatically and posts the check itself.
 3. Add **Change admission from App5453173** and the already executed Actions15368
    **Owning issue deterministic acceptance mapping** context. Retain the original
    three required contexts, including the now conditional `Staging admission`.
@@ -273,19 +283,22 @@ up-to-date enabled and no bypass actors. Preserve PR/deletion/force-push rules.
 4. Observe actual repository postmerge and unchanged accepted site source/artifact.
    Save exact native runs/settings and queue/setup/execution observations in #122.
 
-Each manual evaluation first creates its own source/base-bound Actions aggregate
+Since issue 221 these evaluations run automatically; a manual dispatch is a retry.
+Each evaluation first creates its own head-bound Actions aggregate
 checkpoint before App authentication. Eligible App results remain in progress until
 native report upload and a fresh bound evaluation. The last aggregate operation runs
 after App finalization and credential revocation, updates only its recorded check ID,
-and fails if any preceding step or final head/base lease failed. Cancellation leaves
+and fails if any preceding step or the final head and readiness check failed. Cancellation leaves
 non-success; another request's or stage's checkpoint is never completed by this run.
 The eligible PR consumer authenticates the completed issuer workflow and current
 source/owning evidence. These existing contexts add no website work for repository PRs.
 
-Manual refresh alone cannot synchronously revoke an old green. The actual strict
-up-to-date protected rule rejects a head lacking current main; the issuer checks
-current head/base before and after collection and again before success. A moved
-head/base requires fresh checks and dispatch. Expected-head merge prevents
+A refresh alone cannot synchronously revoke an old green. The `strict`
+up-to-date protected rule, which stays on until issue 221 AC04, rejects a head
+lacking current main. Since issue 221 the issuer binds only the PR head and its
+readiness before and after collection and again before success; the PR base is
+the merge-base. A moved head gets fresh checks, and admission runs again
+automatically when they complete. Expected-head merge prevents
 following a changed candidate. These controls do not authorize public release.
 
 **App outage / control repair:** first restore the original three Actions15368
@@ -357,7 +370,8 @@ recovery route must be resolved before the later authoritative lane transition.
 App registration, setup and native proof are not established by unit fixtures.
 
 If source work is running, wait for it. Correct failed work and use the existing
-full staging retry route, then the owner dispatch described above; never mix attempts. If issuance is
+full staging retry route; admission then runs again automatically, and the owner
+dispatch described above is only a retry. Never mix attempts. If issuance is
 interrupted, restore the environment-only key/installation or event route and
 repeat the single-PR dispatch from current main. Inspect the named controller run and retained
 blocking diagnostics. The adapter uses a repository-scoped short-lived token,
@@ -641,12 +655,14 @@ staging admission. Failed/cancelled attempts remain failed; previous green check
 cannot admit a new attempt.
 
 GitHub does not accept Actions checks from `issue_comment` or `workflow_dispatch`
-as required PR checks. After the successful staging attempt, record its exact
-result in the PR body through the owner's normal GitHub session or connector.
-The existing workflow handles that `pull_request: edited` event with a separate,
-read-only `Staging admission` job. It authenticates the actual latest owner-main
-attempt, source admission, promotion, current protected main and identical
-prospective merge tree. It ignores ordinary same-name jobs as evidence and
+as required PR checks. Since issue 221, the completed staging run starts Change
+admission, whose issuer verifies the staging run directly and posts the
+`Staging admission` check on the PR head itself, so no PR-body edit is needed.
+The PR-event job (every PR event except labeled) still exists as a
+fallback: a separate, read-only `Staging admission` job. It authenticates the App admission when one
+exists, otherwise the actual latest owner-main attempt, source admission and
+promotion. Since issue 221 it no longer requires current main or an identical
+prospective merge tree; `strict` still enforces an up-to-date head. It ignores ordinary same-name jobs as evidence and
 rejects a newer failed/incomplete attempt. A bounded wait covers an owning-policy
 run started by the same edit; missing or failed proof is never retried as success.
 This refresh does not build, publish, scan or rerun browser tests. It has its own

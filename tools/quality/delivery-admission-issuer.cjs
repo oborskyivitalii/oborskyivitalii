@@ -187,15 +187,29 @@ async function publish(issuer, context, pr, source, snapshot, retain, options = 
     });
   } catch (error) {
     const refused = error instanceof admission.AdmissionBlocked;
+    // Keep the route decision for blocks thrown after selection too, such as
+    // a head move found here or a controller failure.
+    const route =
+      (refused && error.route) ||
+      (result?.output
+        ? {
+            output: result.output,
+            stagingInapplicable: result.stagingInapplicable,
+            lane: result.lane,
+          }
+        : {});
     let retentionError;
     try {
       await retain({
         state: 'blocked',
-        lane: result?.lane || 'unclassified',
+        lane: route.lane || result?.lane || 'unclassified',
         pr,
         candidate: { commit: source },
         controller: { commit: context.sha },
         error: error.message,
+        ...(route.output
+          ? { output: route.output, stagingInapplicable: route.stagingInapplicable }
+          : {}),
         nextAction: refused ? error.nextAction : 'Repair the controller failure before retrying.',
         authority: { merge: false },
       });
