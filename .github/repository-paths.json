@@ -8565,7 +8565,7 @@
     },
     "review/issue-221/workflow-guide-evidence.json": {
       "kind": "file",
-      "purpose": "Issue221 workflow guide review record bound to the PR 222 merge-base.",
+      "purpose": "Issue221 workflow guide review record bound to the current PR merge-base (PR 229, AC02).",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },

@@ -775,7 +775,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "1fdfcaec7849ec8293b54dac2ee945ff958c506ecbf14c53702b4651e6328449",
+    "digest": "d7eb067f2be7e088339d3c7b49b83e579bfe5c18857014c85dd7b5d7f4908953",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -983,7 +983,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "d41e6e82ef39e5b3c9d2be70a4c87952ad631bd62c26edc30fafd13545b7b8f2"
+        "sha256": "706d1e78aaf2496f90ce62eaa0a788ca32884274098d88a5e8a8be4a636aeeee"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1303,7 +1303,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "68e760848203df0d54c24ce7132d14dfd837e6ca77641d025d92f290ad306689"
+        "sha256": "43748ee3946ad508dfa86e8aab6b64bba23e22d88c59c28e28f04bcce2d479e1"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

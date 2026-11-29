@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "e1aa66cd65bc91e6e6dc69e79bbb0d4cc428cb3cfe9f786d4de23be4224132cd",
+    "digest": "c4a06f42662573160ae18eeea2d4855de47b92dcf81c2ad1a51b557440b5e204",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -306,12 +306,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "d41e6e82ef39e5b3c9d2be70a4c87952ad631bd62c26edc30fafd13545b7b8f2"
+        "sha256": "706d1e78aaf2496f90ce62eaa0a788ca32884274098d88a5e8a8be4a636aeeee"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "b7b897ec2e121c13afe30fdf88d153664298b3c373b21b25c9cd48e69b611525"
+        "sha256": "3def1eef3add5e976ea7fa7871982a869acd856a81c72f1430cb62cb424b4a5a"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -13176,7 +13176,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "83cc69e019c3c767acaf9b1a76fed684a44480aae57f61119db2fc279b891513"
+        "sha256": "94e2b07581c09f671c36eab751326718dd9d237fa190b30d04200f407a76541c"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
@@ -14626,7 +14626,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "68e760848203df0d54c24ce7132d14dfd837e6ca77641d025d92f290ad306689"
+        "sha256": "43748ee3946ad508dfa86e8aab6b64bba23e22d88c59c28e28f04bcce2d479e1"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -15001,7 +15001,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "a0231560b4c2a7e915d691dbf82561b1ae2ca2376e9ea9c473b65feb0f575e1a"
+        "sha256": "ea126b7e3c6932e2e67157ef05ad2928ef840e33316e9c16e6097734cae5e941"
       },
       {
         "path": "tools/staging/selftest.cjs",
@@ -28962,7 +28962,7 @@
     {
       "path": "review/issue-221/workflow-guide-evidence.json",
       "kind": "file",
-      "purpose": "Issue221 workflow guide review record bound to the PR 222 merge-base.",
+      "purpose": "Issue221 workflow guide review record bound to the current PR merge-base (PR 229, AC02).",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

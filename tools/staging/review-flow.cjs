@@ -92,11 +92,7 @@ function lease(pr, source) {
     repository,
     'fork previews cannot access deployment credentials'
   );
-  assert.equal(
-    pr.head.sha,
-    source,
-    'PR head moved: this run ends without deploying and the new head stages on its own'
-  );
+  assert.equal(pr.head.sha, source, 'PR head moved: this run ends without deploying');
   sha(source);
   return true;
 }

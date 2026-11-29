@@ -618,3 +618,50 @@ test('a failed or running staging run tells the owner about staging and /stage',
     (error) => /Repair the selected checks/.test(error.nextAction)
   );
 });
+
+test('a lock object without a readable creation time is never taken over', async (t) => {
+  const remote = bareRemote(t);
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'lock-blob-'));
+  t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
+  execFileSync('git', ['init', '--quiet', scratch]);
+  const blob = execFileSync('git', ['-C', scratch, 'hash-object', '-w', '--stdin'], {
+    input: 'junk',
+    encoding: 'utf8',
+  }).trim();
+  execFileSync('git', ['-C', scratch, 'push', '--quiet', remote, blob + ':' + lock.ref]);
+  const muchLater = Date.now() + 100 * 24 * 60 * 60 * 1000;
+  assert.deepEqual(
+    await lock.acquire({
+      remote,
+      holder: holder(2),
+      isStale: async () => true,
+      clock: () => muchLater,
+      deadlineMs: 0,
+    }),
+    { acquired: false, reason: 'timed out' }
+  );
+});
+
+test('a failed staging job, not only the run, names /stage', () => {
+  const stagingRun = {
+    id: 5,
+    run_attempt: 1,
+    path: '.github/workflows/site-color-review.yml',
+    status: 'completed',
+    conclusion: 'success',
+  };
+  const jobs = [
+    {
+      id: 9,
+      run_id: 5,
+      run_attempt: 1,
+      name: 'target',
+      status: 'completed',
+      conclusion: 'failure',
+    },
+  ];
+  assert.throws(
+    () => admission.completeJobs(stagingRun, jobs, ['target']),
+    (error) => /post \/stage to retry/.test(error.nextAction)
+  );
+});

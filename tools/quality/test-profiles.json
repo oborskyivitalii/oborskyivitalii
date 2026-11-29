@@ -1837,7 +1837,10 @@
         "tools/quality/output-digest.cjs",
         ".github/workflows/site-color-review.yml",
         ".github/workflows/change-admission.yml",
-        ".github/workflows/site-checks.yml"
+        ".github/workflows/site-checks.yml",
+        ".github/workflows/site-staging.yml",
+        "tools/pages/controller.cjs",
+        "tools/pages/migration.cjs"
       ]
     },
     {
