@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "2e6d7565ba006eff8e46fcad75337b8cc6a996050bdf08b4f4ac205c4750e803",
+    "digest": "36e733fe03a835ec447f34f42b7b75ee3be7f6a4bd221dacd3f598fed3303042",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -172,7 +172,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
+        "sha256": "40e0aade1fb91d9d81185b72900dbef59a8c3e641b3e0418c4a3f6c1b1f95b37"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -306,12 +306,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "09ca5bb1aa041d23303b1a0f1457b7b9556e000a8769c80a5331e2a2cca3ede6"
+        "sha256": "f0dad35c1679e064745bdf113d94d7aa08dc203f45d912c79f9d62594c1cc7c9"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "e19cb6c4224e03498ad1e289f4692fd88beeeb17c2395f2af6b9464b6774a886"
+        "sha256": "489265a49b6928491f3fca73b52130f9fc7af143dafa197a5c80529d5ed3eb8b"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -376,7 +376,7 @@
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "746fa5e80b2655b298121a20e751ab6685b05168b3773c7d2c44c485b65b4a5d"
+        "sha256": "436bc07d715105d868b43946a0a3826f292d204db5e8870546872c0623532d1a"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1445,7 +1445,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "5db7984affc90f38ac333721f93b45ddfed53bbbe71f74cba759ec52bec35864"
+        "sha256": "880911c8535870a9151dca15ea9cc5d39660768ef69ba966d73305dd338fd506"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1455,7 +1455,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "3b5fd2157571b7d2716a599008c0f38a7e17448a991b25eff1a2e74547364e2f"
+        "sha256": "d93f6443cb229afbb3058362f3e8fbc614daa2d56988af3dc12b3372cb13daf8"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
@@ -1505,7 +1505,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "f7436083b27eedf50585c86e0d0df7a58c6b706295eeec50aed290c3cd077cf8"
+        "sha256": "cc102039fcfc55d58e71e1dfda5b54b2205d64a5cdec9bba6a3437c0521b3bbb"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -13169,6 +13169,11 @@
         "sha256": "a88f857081e50fc446f9901eeda2dcc500f6c2734190de0826e71ff660708d83"
       },
       {
+        "path": "tests/auto-stage.test.cjs",
+        "identity_mode": "content",
+        "sha256": "0058dbb3fbe43302cf07a045ffddfdde38562961bc3d58e86d7dfca31dabb0bf"
+      },
+      {
         "path": "tests/browser-gate-diagnostics.test.cjs",
         "identity_mode": "content",
         "sha256": "da637a4148f6285a385d634f1ca2e6844a698473c7c4e66eab45f9162378826a"
@@ -13266,7 +13271,7 @@
       {
         "path": "tests/delivery-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "a45deadb6c953411c4c4b55c0bd85f7f72a74d1f53c892a2bc2a1c99b98fea62"
+        "sha256": "55816b9366e5605c9b976fde0a2a806a4ba92a5d4c009e7d220576983637b5e2"
       },
       {
         "path": "tests/delivery-observation.test.cjs",
@@ -13466,7 +13471,7 @@
       {
         "path": "tests/prototype-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "a68f33d75a28deeaeafac57f8c7262bb947a651cfae423bac775dab3bf32bfa6"
+        "sha256": "6c1224b6e3c72c55d9d079cc91017bb8fa46dd3cdbfb21e37eb34bd8202f16d3"
       },
       {
         "path": "tests/publication-records.test.cjs",
@@ -13531,7 +13536,7 @@
       {
         "path": "tests/release-controller.test.cjs",
         "identity_mode": "content",
-        "sha256": "73fa356ff2691afe75ce0b24f476ca8be679d707eb1649285f7fc10d276d2d50"
+        "sha256": "36eff3a172deb4501e1971512edb482e1a582d626693732b678dfc35935aa1a6"
       },
       {
         "path": "tests/release-rights.test.cjs",
@@ -13686,7 +13691,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "28d179a8c6f4e4717949ac4505013914e793936c9b1de98bae36836b9690eb51"
+        "sha256": "bf90de163682ea2b5fea2cb7b397d19bf8d1eaa935f56bb8725674e7bb7c262f"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -13971,7 +13976,7 @@
       {
         "path": "tools/pages/controller.cjs",
         "identity_mode": "content",
-        "sha256": "c2be4996a632a934fc6c2cda3eb40f175c1e917759c03e7eca22eb87053b3484"
+        "sha256": "83affee5091a70b95cec8ecad537c222a4037a50fe2b4d28d91089826422efbc"
       },
       {
         "path": "tools/pages/http.cjs",
@@ -13981,7 +13986,7 @@
       {
         "path": "tools/pages/migration.cjs",
         "identity_mode": "content",
-        "sha256": "8f09e40c464acb3960e7b2400f8b7c22ded55b4cfcff35e23ae8a2c3e168fc98"
+        "sha256": "d695869a153d306e1a02973f464054391547470a15fd0650a8716ce5c22f8b88"
       },
       {
         "path": "tools/pages/package.cjs",
@@ -14306,7 +14311,7 @@
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "978a1383716c57648487098e5f24af5a6a1dfa9cbe535b089e2ad3f07db56db4"
+        "sha256": "5b9b2a476526eee2a6d2e89f88534c8a22ea44d0f12398e543ad20282543e495"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
@@ -14326,7 +14331,7 @@
       {
         "path": "tools/quality/delivery-routing.cjs",
         "identity_mode": "content",
-        "sha256": "994d962bda5ea4efaee5faab244476c5cc0e19ba70961b6331725890dfd43d54"
+        "sha256": "3ab453ff92d084c6e62f0ae6e29cc2a43ffb8e464b284d3ee3e392ae5fcad0d9"
       },
       {
         "path": "tools/quality/deploy-pages.example.yml",
@@ -14616,7 +14621,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "a11af3545b6952e1108eb988cbac182b9ecc3d26404644a6c71d84e0fd37a7eb"
+        "sha256": "973545598e702df37f61612f2899bcaf5a4be2c1a0f0c80bb9e6ac73cc16d923"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -14956,7 +14961,12 @@
       {
         "path": "tools/staging/admission.cjs",
         "identity_mode": "content",
-        "sha256": "3180e2e5c63e9004bca373c4c401fbf56bedf5f9faf3c31da0767808bb9405cd"
+        "sha256": "62b476598edfc8c580503b4868fb6289d811eab82533b70fef3e696957b485d7"
+      },
+      {
+        "path": "tools/staging/auto-stage.cjs",
+        "identity_mode": "content",
+        "sha256": "f6f84b72e17548df3b3c30bc110ba64cd39ba7654539a4c1976cd78764d7ea9b"
       },
       {
         "path": "tools/staging/color.cjs",
@@ -14974,6 +14984,11 @@
         "sha256": "ef6a901bfb6412c2127177cb00fed9db1bf31289515bac20115eba212e73665e"
       },
       {
+        "path": "tools/staging/lock.cjs",
+        "identity_mode": "content",
+        "sha256": "75b7e226061e11c8b34fd52e0438cd3e40547486927c6f6c33d7b62e145cf8c6"
+      },
+      {
         "path": "tools/staging/package.cjs",
         "identity_mode": "content",
         "sha256": "45ab43941be4173797bb656f8e8f2340bed3ed36a85c59c9a36ef67045cb9403"
@@ -14981,7 +14996,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "bbd2d4888721b5364e2b26719c3ee91a3eea7a520e4e8f0350dfa2c634a04acc"
+        "sha256": "61bd611767ec7d43ee8016efcf2a63f5813be994b63aead26309360a1040688a"
       },
       {
         "path": "tools/staging/selftest.cjs",
@@ -46243,6 +46258,17 @@
       "title": "article-tags.test.cjs"
     },
     {
+      "path": "tests/auto-stage.test.cjs",
+      "kind": "file",
+      "purpose": "Automatic staging eligibility, staging alias lock and automatic-route static policy regressions.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "auto-stage.test.cjs"
+    },
+    {
       "path": "tests/browser-gate-diagnostics.test.cjs",
       "kind": "file",
       "purpose": "Private causal-screen plan, CLI bounds, source lineage, raw trace completeness and honest failed-row reporting Retained for explicit diagnostic replay and relevant changed-source tests, excluded from routine staging/production.",
@@ -50181,6 +50207,17 @@
       "title": "admission.cjs"
     },
     {
+      "path": "tools/staging/auto-stage.cjs",
+      "kind": "file",
+      "purpose": "Issue 221 AC02 automatic staging eligibility from main: owner Ready PR, green checks, one attempt per head.",
+      "role": "source",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "auto-stage.cjs"
+    },
+    {
       "path": "tools/staging/color.cjs",
       "kind": "file",
       "purpose": "Authored Color variant lineage, package construction and source preflight.",
@@ -50212,6 +50249,17 @@
         "AGENTS.md"
       ],
       "title": "hosted.cjs"
+    },
+    {
+      "path": "tools/staging/lock.cjs",
+      "kind": "file",
+      "purpose": "Issue 221 AC02 compare-and-swap staging alias lock on a tag; acquire, hold check, stale steal and release.",
+      "role": "source",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "lock.cjs"
     },
     {
       "path": "tools/staging/package.cjs",

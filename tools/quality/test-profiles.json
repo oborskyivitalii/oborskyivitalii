@@ -1819,6 +1819,23 @@
       ]
     },
     {
+      "path": "tests/auto-stage.test.cjs",
+      "language": "javascript",
+      "purpose": "Issue 221 AC02: automatic staging eligibility, one attempt per head, comparison-only waiver, staging alias lock exclusivity/stale steal/holder-only release and automatic-route static secret/write-token policy",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "lifecycle": "permanent",
+      "profiles": ["pr-targeted", "staging", "production"],
+      "disposition": "retain independent failure surfaces for the automatic staging route",
+      "surviving_route": "node tools/quality/source-tests.cjs --profile production",
+      "inputs": [
+        "tests/auto-stage.test.cjs",
+        "tools/staging/auto-stage.cjs",
+        "tools/staging/lock.cjs",
+        "tools/quality/delivery-admission.cjs",
+        ".github/workflows/site-color-review.yml"
+      ]
+    },
+    {
       "path": "tests/pages-delivery.test.cjs",
       "language": "javascript",
       "purpose": "Hashed root/project staging, confined hosted bytes, production root, accepted recovery and authenticated unaccepted first-publication negatives; production-only root/licensing and retired staging path 404 rejection",

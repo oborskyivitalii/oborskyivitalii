@@ -937,7 +937,8 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
         repo: { full_name: admission.repository },
       },
     };
-    const files = admission.routes.map(([file]) => file);
+    // Issue 221 AC02: the staging workflow is no longer a source route.
+    const files = [...admission.routes.map(([file]) => file), 'site-color-review.yml'];
     const stage = { ...run(200), head_sha: main };
     let failedSource = false;
     const github = {

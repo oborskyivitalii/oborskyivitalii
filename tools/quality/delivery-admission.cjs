@@ -16,8 +16,17 @@ const routes = [
   ['site-checks.yml', 'checks'],
   ['navigation.yml', 'Local navigation and RI freshness'],
   ['issue-acceptance.yml', 'Owning issue deterministic acceptance mapping'],
-  ['site-color-review.yml', 'Staging admission'],
 ];
+// Issue 221 AC02: an automatic (workflow_run) staging run is an attempt only
+// once its begin-admission job exists and is not skipped; declined runs never
+// revoke an earlier result.
+function automaticAttempt(jobs) {
+  const begins = jobs.filter((job) => job.name === 'begin-admission');
+  assert.ok(begins.length <= 1, 'ambiguous begin-admission job');
+  return (
+    begins.length === 1 && !(begins[0].status === 'completed' && begins[0].conclusion === 'skipped')
+  );
+}
 const stageJobs = [
   'target',
   'begin-admission',
@@ -28,6 +37,7 @@ const stageJobs = [
   'full / host',
   'full / staging',
   'full / gate',
+  'deploy-lock',
   'promote',
   'merge-admission',
   'change-admission-receipt',
@@ -283,7 +293,7 @@ async function latestStage(
   );
   for (const run of runs.sort((a, b) => b.id - a.id)) {
     if (
-      !['issue_comment', 'workflow_dispatch'].includes(run.event) ||
+      !['issue_comment', 'workflow_dispatch', 'workflow_run'].includes(run.event) ||
       run.head_branch !== 'main' ||
       run.actor?.login !== owner ||
       run.display_title !== 'Site staging PR #' + positive(pr.number)
@@ -314,6 +324,7 @@ async function latestStage(
       },
       'jobs'
     );
+    if (run.event === 'workflow_run' && !automaticAttempt(jobs)) continue;
     const targets = jobs.filter((job) => job.name === 'target');
     assert.ok(targets.length <= 1, 'latest owner workflow has ambiguous target jobs');
     // Only a completed harmless comment with no executed work is inapplicable.
@@ -502,7 +513,7 @@ async function collectRoute(route, github, context, number, root, comparison) {
   // Issue 221: the PR-event Staging admission job is not evidence. It fails
   // before staging exists, and this issuer re-posts that check itself; the
   // staging run is verified directly below.
-  for (const [file, name] of routes.slice(0, 3))
+  for (const [file, name] of routes)
     result.evidence.push(await selectedRun(github, repo, pr, file, [name]));
   if (!selection.stagingInapplicable) {
     // A candidate-created Actions check cannot choose the authoritative staging run.
@@ -687,9 +698,21 @@ async function targets(github, context) {
     assert.ok(
       source.path === stageWorkflow &&
         source.head_branch === 'main' &&
-        ['issue_comment', 'workflow_dispatch'].includes(source.event),
+        ['issue_comment', 'workflow_dispatch', 'workflow_run'].includes(source.event),
       'admission follows pull_request workflows or main-owned staging only'
     );
+    if (source.event === 'workflow_run') {
+      const jobs = await pages(
+        github.rest.actions.listJobsForWorkflowRunAttempt,
+        {
+          ...context.repo,
+          run_id: positive(source.id),
+          attempt_number: positive(source.run_attempt),
+        },
+        'jobs'
+      );
+      assert.ok(automaticAttempt(jobs), 'declined automatic staging run');
+    }
     // A comment by anyone else, or a skipped run, starts no admission.
     assert.ok(
       source.triggering_actor?.login === owner && source.conclusion !== 'skipped',
@@ -708,7 +731,7 @@ async function targets(github, context) {
 }
 async function stageIdentity(github, context, number, expectedSource) {
   runtime(context);
-  assert.ok(['issue_comment', 'workflow_dispatch'].includes(context.eventName));
+  assert.ok(['issue_comment', 'workflow_dispatch', 'workflow_run'].includes(context.eventName));
   assert.equal(context.actor, owner);
   const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
   assert.equal(main.protected, true);
@@ -749,6 +772,7 @@ module.exports = {
   repository,
   workflow,
   routes,
+  automaticAttempt,
   stagingDecision,
   stageJobs,
   receiptStep,

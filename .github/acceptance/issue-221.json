@@ -14,9 +14,9 @@
     {
       "id": "AC02",
       "intent": "Staging starts automatically for owner same-repository Ready PRs without /stage, dispatch or PR-body edits.",
-      "automated_scope": "Not implemented in this iteration.",
-      "checks": [],
-      "gates": ["REVIEW", "CI-RUN", "CONTROL"]
+      "automated_scope": "Automatic staging from main via workflow_run after the three PR workflows are green on the exact head, for owner Ready same-repository PRs whose AC01 output comparison leaves staging required; one automatic attempt per head (only /stage retries); stale heads finish without deploying (owner decision D-A); deploys serialize on a compare-and-swap staging alias lock (owner decision D-B); the PR-event job is an observation only; staging proofs are bound to the PR by the trusted target log. Live automatic runs, the first observed lock use and the staging environment policy stay human gates.",
+      "checks": ["AUTOSTAGE", "BASIC", "RI-CI", "STYLE"],
+      "gates": ["REVIEW", "CI-RUN", "CONTROL", "ENV-STAGING"]
     },
     {
       "id": "AC03",
@@ -70,6 +70,10 @@
     "STYLE": {
       "kind": "unittest",
       "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    },
+    "AUTOSTAGE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_staging"
     }
   },
   "gates": {
@@ -108,6 +112,10 @@
     "FIRST-RELEASE": {
       "kind": "human",
       "description": "One automatic production run after a real accepted merge reaches the waiting state with no dispatch, the owner approves it, and live verification passes; the run ID, the approval (reviewer and time), the released SHA and the tag are recorded."
+    },
+    "ENV-STAGING": {
+      "kind": "human",
+      "description": "The owner limits the staging environment's deployment branch policy to main, confirms it has no required reviewer or wait timer, and records it; before the first observed automatic staging run."
     }
   }
 }

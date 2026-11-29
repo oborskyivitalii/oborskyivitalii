@@ -775,7 +775,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "3da173ba0be70043d5fd2e8760af8f3821a5a69e1bf10dc5b6ab2676bdaffa59",
+    "digest": "d6c0438051c23328437a42d98c664dafce28054990ff1073bb323204cbcaf2a8",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -887,7 +887,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
+        "sha256": "40e0aade1fb91d9d81185b72900dbef59a8c3e641b3e0418c4a3f6c1b1f95b37"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -983,7 +983,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "09ca5bb1aa041d23303b1a0f1457b7b9556e000a8769c80a5331e2a2cca3ede6"
+        "sha256": "f0dad35c1679e064745bdf113d94d7aa08dc203f45d912c79f9d62594c1cc7c9"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1035,7 +1035,7 @@
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "746fa5e80b2655b298121a20e751ab6685b05168b3773c7d2c44c485b65b4a5d"
+        "sha256": "436bc07d715105d868b43946a0a3826f292d204db5e8870546872c0623532d1a"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1119,7 +1119,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "3b5fd2157571b7d2716a599008c0f38a7e17448a991b25eff1a2e74547364e2f"
+        "sha256": "d93f6443cb229afbb3058362f3e8fbc614daa2d56988af3dc12b3372cb13daf8"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -1187,7 +1187,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "28d179a8c6f4e4717949ac4505013914e793936c9b1de98bae36836b9690eb51"
+        "sha256": "bf90de163682ea2b5fea2cb7b397d19bf8d1eaa935f56bb8725674e7bb7c262f"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1303,7 +1303,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "a11af3545b6952e1108eb988cbac182b9ecc3d26404644a6c71d84e0fd37a7eb"
+        "sha256": "973545598e702df37f61612f2899bcaf5a4be2c1a0f0c80bb9e6ac73cc16d923"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

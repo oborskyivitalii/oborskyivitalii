@@ -63,11 +63,19 @@ function previewEvidence(context) {
   return true;
 }
 function controller(context, main) {
+  // Issue 221 AC02: workflow_run is the automatic route; tools/staging/auto-stage.cjs
+  // decides eligibility before target resolves it.
   assert.ok(
-    ['workflow_dispatch', 'issue_comment'].includes(context.eventName),
-    'staging requires explicit workflow dispatch or owner /stage command'
+    ['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(context.eventName),
+    'staging requires the automatic route, workflow dispatch or owner /stage command'
   );
   if (context.eventName === 'issue_comment') stageComment(context);
+  if (context.eventName === 'workflow_run')
+    assert.equal(
+      context.payload.workflow_run?.triggering_actor?.login,
+      context.repo.owner,
+      'automatic staging needs an owner-triggered source run'
+    );
   assert.equal(context.ref, 'refs/heads/main', 'staging controller must run from main');
   assert.equal(main?.protected, true, 'protect main before enabling staging');
   assert.equal(main.commit.sha, context.sha, 'main controller moved; start a fresh run');
@@ -448,7 +456,7 @@ async function findRecovery(github, context) {
   for (const run of runs) {
     if (
       String(run.id) === String(context.runId) ||
-      !['workflow_dispatch', 'issue_comment'].includes(run.event)
+      !['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(run.event)
     )
       continue;
     assert.equal(run.path, workflow);
