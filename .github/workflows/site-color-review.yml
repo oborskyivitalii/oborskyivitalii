@@ -918,7 +918,7 @@ jobs:
               stillWanted:()=>lock.headCurrent(github,context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE),
             });
             core.info('staging-alias-lock '+JSON.stringify(result));
-            if(!result.acquired)throw Error(result.reason==='head moved'?'No staging deploy: the PR head moved, so this run ends without deploying; the new head stages on its own.':'No staging deploy: another staging deploy held the alias for 60 minutes. Post /stage to retry.');
+            if(!result.acquired)throw Error(result.reason==='head moved'?'No staging deploy: the PR head moved, so this run ends without deploying; the new head stages on its own.':'No staging deploy: the staging alias lock was not free for 60 minutes (another deploy, or an unreadable tag staging-alias-lock that the owner may delete). Post /stage to retry.');
   promote:
     needs: [target, build, publish, smoke, full, deploy-lock]
     if: >-
@@ -1194,16 +1194,16 @@ jobs:
           script: |
             const n=JSON.parse(process.env.REVIEW_RESULTS),preview=process.env.REVIEW_MODE==='preview',evidence=process.env.REVIEW_EVIDENCE==='true';
             let status='Deployment is disabled; complete the owner setup in guides/SITE-STAGING.md.';
-            if(n.target.outputs.repository_only==='true')status='Repository-only: website build, preview and deployment are inapplicable. Complete source/RI/owning checks, then dispatch Change admission for this PR.';
+            if(n.target.outputs.repository_only==='true')status='Repository-only: website build, preview and deployment are inapplicable. Complete source/RI/owning checks; Change admission follows automatically.';
             if(n.target.outputs.enabled==='true'){
-              if(n.build.result!=='success'||n.publish.result!=='success')status='Build/deployment failed; no accepted update.';
+              if(n.build.result!=='success'||n.publish.result!=='success')status='Build/deployment failed or stopped; no accepted update.'+(preview?'':' If the PR head moved, the new head stages on its own; otherwise post /stage to retry.');
               else if(evidence)status=n['stage-evidence'].result==='success'?'Bounded staging regression passed for these preview bytes; stable staging was not promoted.':'Bounded staging evidence failed or is incomplete; stable staging was not changed.';
               else if(preview&&n.smoke.result!=='success')status='Hosted smoke failed; no accepted update.';
               else if(preview)status=process.env.REVIEW_PROTOTYPE==='true'?'Prototype build/package and HTTP identity passed. Source, issue and browser admission deferred until visual approval.':'Minimal hosted smoke passed. Staging regression has not run.';
-              else if(n.full.result!=='success')status='Bounded staging regression failed or is incomplete; staging was not promoted.';
+              else if(n.full.result!=='success')status='Bounded staging regression failed or is incomplete; staging was not promoted. Fix and push (the new head stages on its own), or post /stage to retry this head.';
               else if(n['deploy-lock'].result!=='success')status='Bounded staging regression passed, but no deploy was attempted: the staging alias lock was not taken (the head moved or another deploy held it). A newer head stages on its own; otherwise post /stage to retry.';
               else if(n.promote.result==='success')status=n['merge-admission'].result==='success'?'Bounded staging regression, Cloudflare stable verification and exact-head admission passed.':'Cloudflare staging promoted, but exact-head merge admission failed or is incomplete.';
-              else status='Bounded staging regression passed, but promotion failed.'+(n.promote.outputs.rollback==='success'?' Previous staging restored and verified.':' Check recovery evidence.')+' Post /stage to retry.';
+              else status='Bounded staging regression passed, but promotion failed.'+(n.promote.outputs.rollback==='success'?' Previous staging restored and verified.':' Check recovery evidence.')+' If the PR head moved, the new head stages on its own; otherwise post /stage to retry.';
             }
             await require('./tools/staging/review-flow.cjs').updateComment(github,context,{source:process.env.REVIEW_SOURCE,url:n.publish.outputs.url||'',alias:preview?(n.publish.outputs.alias||''):(n.promote.result==='success'?n.promote.outputs.stable:''),status,run:`https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`});
   change-admission-receipt:

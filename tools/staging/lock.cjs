@@ -85,7 +85,12 @@ function readOnce(repo) {
   assert.match(object, /^[a-f0-9]{40}$/, 'unreadable lock object');
   repo.must(['fetch', '--quiet', '--no-tags', 'origin', '+' + ref + ':' + ref]);
   const type = repo.must(['cat-file', '-t', object]).trim();
-  if (type !== 'commit') return { object, holder: null, time: 0 };
+  if (type !== 'commit') {
+    // Another object (for example an annotated tag): its creation time, so a
+    // recent one is waited out; without a readable time it is never taken over.
+    const created = Number(repo.must(['for-each-ref', '--format=%(creatordate:unix)', ref]).trim());
+    return { object, holder: null, time: created > 0 ? created * 1000 : Infinity };
+  }
   const message = repo.must(['log', '-1', '--format=%B', object]);
   const time = Number(repo.must(['log', '-1', '--format=%ct', object]).trim()) * 1000;
   return { object, holder: parseHolder(message), time };
@@ -154,9 +159,9 @@ async function acquire({
   let failures = 0;
   try {
     for (;;) {
-      if (!(await stillWanted())) return { acquired: false, reason: 'head moved' };
       let object = null;
       try {
+        if (!(await stillWanted())) return { acquired: false, reason: 'head moved' };
         object = await tryOnce(repo, me, isStale, clock);
         failures = 0;
       } catch (error) {

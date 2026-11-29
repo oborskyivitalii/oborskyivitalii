@@ -74,8 +74,9 @@ protected main, PR head and predecessor leases. A newer failed, cancelled or
 running applicable staging attempt prevents using an older green attempt for
 admission. For staging, the full-attempt retry rule below remains: a new owner
 `/stage`, or Re-run all jobs of a `/stage` or dispatch run, never mixed-attempt
-partial recovery. A re-run of an automatic run declines (one automatic attempt
-per head), so post `/stage` instead.
+partial recovery. A re-run of an automatic run declines once staging has started
+for that head (one automatic attempt per head), so post `/stage` instead. A re-run
+of a successful automatic run also stops counting as that head's green attempt.
 
 ### Repository identity and accepted website identity
 
@@ -432,16 +433,19 @@ reviewing a changed staging implementation before it reaches protected main;
 the automatic and `/stage` routes still run from protected main.
 
 **Staging alias lock.** Before `promote` writes the stable alias, the secretless
-`deploy-lock` job (main checkout only, the run's only `contents: write` token)
+`deploy-lock` job (main checkout only; it and `deploy-unlock` are the run's only
+jobs with a `contents: write` token)
 creates the tag `staging-alias-lock` with `git push --force-with-lease`. The tag
 names the holder run attempt; another attempt waits up to 60 minutes, re-checking
 the PR head, and takes over only when the holder attempt has completed. `promote`
 confirms that its own attempt holds the lock before deploying and again before a
 rollback, and `deploy-unlock` deletes the tag only while it names that attempt.
 A re-run of failed jobs keeps the old lock job, so its `promote` stops and asks
-for `/stage`. An unreadable holder is waited out like a live one and taken over
-only once it is older than two hours; the owner can delete the tag. A failed lock
-read is retried, and three failed polls in a row end the wait. The wait re-checks
+for `/stage`. An unreadable holder (another commit message, or an annotated tag)
+is waited out like a live one and taken over only once its creation time is more
+than two hours old; an object without a readable time is never taken over. The
+owner can delete the tag. A failed lock read or head check is retried, and three
+failed polls in a row end the wait. The wait re-checks
 the PR head, not main: `promote` re-checks main before it deploys. The lock is
 cooperative: any token with `contents: write` can delete it.
 
@@ -571,7 +575,8 @@ repair needs the existing candidate evidence route and protected admission.
 
 For the staging controller, retry with a new owner `/stage` request, or with
 **Re-run all jobs** on a `/stage` or dispatch run. A re-run of an automatic run
-declines, because each head gets one automatic attempt. **Re-run failed jobs** is not supported: reused jobs
+declines once staging has started for that head, because each head gets one
+automatic attempt. **Re-run failed jobs** is not supported: reused jobs
 and admission outputs can belong to an earlier attempt, so they cannot prove one
 complete accepted attempt. Admission validates the actual run attempt and blocks
 mixed-attempt evidence. A retry does not reuse an earlier successful check as its
@@ -700,7 +705,7 @@ produces it through the staging run's merge-admission. A staging proof used
 after the merge (`stagingEvidence`) must name a main-owned staging run whose
 trusted target log binds this PR and head; a check that names another PR's run
 is skipped.
-This refresh does not build, publish, scan or rerun browser tests. It has its own
+The observation does not build, publish, scan or rerun browser tests. It has its own
 concurrency group, so prose edits cannot cancel a preview. Draft/inapplicable
 events use distinct deferred names; a skipped job cannot impersonate admission.
 The ordinary Ready job fails closed until the exact source is actually staged.

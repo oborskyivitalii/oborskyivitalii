@@ -138,6 +138,59 @@ test('two runs that race to steal a finished holder: the lease lets exactly one 
   assert.throws(() => lock.assertHeld({ remote, holder: holder(5 - winner) }), /does not hold/);
 });
 
+test('a transient head check failure does not end the lock wait either', async (t) => {
+  const remote = bareRemote(t);
+  await lock.acquire({ remote, holder: holder(1), isStale: async () => false });
+  let checks = 0;
+  const stillWanted = async () => {
+    checks += 1;
+    if (checks === 1) throw Object.assign(new Error('Bad Gateway'), { status: 502 });
+    return true;
+  };
+  const result = await lock.acquire({
+    remote,
+    holder: holder(2),
+    isStale: async () => true,
+    stillWanted,
+    wait: async () => {},
+    deadlineMs: 60000,
+  });
+  assert.equal(result.acquired, true);
+});
+
+test('a recent annotated tag at the lock ref is waited out, not taken over', async (t) => {
+  const remote = bareRemote(t);
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'lock-tag-'));
+  t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
+  const env = {
+    ...process.env,
+    GIT_AUTHOR_NAME: 'x',
+    GIT_AUTHOR_EMAIL: 'x@invalid',
+    GIT_COMMITTER_NAME: 'x',
+    GIT_COMMITTER_EMAIL: 'x@invalid',
+  };
+  execFileSync('git', ['init', '--quiet', scratch]);
+  execFileSync('git', ['-C', scratch, 'commit', '--quiet', '--allow-empty', '-m', 'base'], { env });
+  execFileSync('git', ['-C', scratch, 'tag', '-a', 'staging-alias-lock', '-m', 'manual'], { env });
+  execFileSync('git', ['-C', scratch, 'push', '--quiet', remote, lock.ref]);
+  assert.deepEqual(
+    await lock.acquire({ remote, holder: holder(2), isStale: async () => true, deadlineMs: 0 }),
+    { acquired: false, reason: 'timed out' }
+  );
+  const later = Date.now() + 3 * 60 * 60 * 1000;
+  assert.equal(
+    (
+      await lock.acquire({
+        remote,
+        holder: holder(2),
+        isStale: async () => false,
+        clock: () => later,
+      })
+    ).acquired,
+    true
+  );
+});
+
 test('a transient read failure does not end the lock wait, repeated failures do', async (t) => {
   const remote = bareRemote(t);
   let calls = 0;
@@ -425,7 +478,7 @@ test('static policy: the guards around the lock, the comment and the legacy writ
   const unlock = jobBlock(text, 'deploy-unlock');
   assert.match(unlock, /if: always\(\) && needs\.deploy-lock\.result == 'success'/);
   const take = jobBlock(text, 'deploy-lock');
-  assert.match(take, /timeout-minutes: 70/);
+  assert.match(take, /\n {4}timeout-minutes: 70\n/);
   assert.match(take, /persist-credentials: false/);
   assert.match(take, /github\.ref == 'refs\/heads\/main'/);
   assert.match(take, /needs\.target\.outputs\.mode == 'staging'/);
@@ -437,6 +490,12 @@ test('static policy: the guards around the lock, the comment and the legacy writ
     promote,
     /holds the staging alias lock before promotion[\s\S]*lock\.assertHeld[\s\S]*\n {6}- id: deploy\n/
   );
+  // The pre-deploy holder check is unconditional.
+  const check = promote.slice(
+    promote.indexOf('holds the staging alias lock before promotion'),
+    promote.indexOf('- id: deploy')
+  );
+  assert.doesNotMatch(check, /\n {8}if:|continue-on-error/);
   assert.match(
     promote,
     /- id: rollback-lock[\s\S]*lock\.assertHeld[\s\S]*- id: rollback\n {8}if: always\(\) && steps\.rollback-lock\.outcome == 'success'/
@@ -445,7 +504,11 @@ test('static policy: the guards around the lock, the comment and the legacy writ
   const target = jobBlock(text, 'target');
   assert.match(target, /needs\.auto\.outputs\.eligible == 'true'/);
   assert.match(target, /flow\.lease\(pr,process\.env\.REVIEW_AUTO_SOURCE\)/);
-  assert.match(target, /comparisonFor\(process\.env\.REVIEW_COMPARISON/);
+  // The comparison that comparisonFor returns is the one selection() receives.
+  assert.match(
+    target,
+    /const comparison=require\('\.\/tools\/staging\/auto-stage\.cjs'\)\.comparisonFor\(process\.env\.REVIEW_COMPARISON,base,pr\.head\.sha\);\s*plan=require\('\.\/tools\/quality\/delivery-observation\.cjs'\)\.selection\(process\.cwd\(\),base,pr\.head\.sha,comparison\);/
+  );
   assert.doesNotMatch(target, /JSON\.parse\(process\.env\.REVIEW_COMPARISON/);
   // The legacy PR staging writer in Site basic checks stays off while PR staging is on.
   const basic = fs.readFileSync(path.join(root, '.github/workflows/site-checks.yml'), 'utf8');
@@ -526,4 +589,32 @@ test('staging evidence skips a check whose run is bound to another PR, head or r
   // A pull_request-event run is never staging evidence.
   const preview = evidenceFixture([evidenceRun(10, { event: 'pull_request' })]);
   await assert.rejects(staging.stagingEvidence(preview.github, preview.context, preview.pr));
+});
+
+test('a failed or running staging run tells the owner about staging and /stage', () => {
+  const stagingRun = {
+    id: 5,
+    run_attempt: 1,
+    path: '.github/workflows/site-color-review.yml',
+    status: 'completed',
+    conclusion: 'failure',
+  };
+  assert.throws(
+    () => admission.completeJobs(stagingRun, [], ['target']),
+    (error) => /post \/stage to retry/.test(error.nextAction)
+  );
+  assert.throws(
+    () =>
+      admission.completeJobs(
+        { ...stagingRun, status: 'in_progress', conclusion: null },
+        [],
+        ['target']
+      ),
+    (error) => /Staging is running/.test(error.nextAction)
+  );
+  const checksRun = { ...stagingRun, path: '.github/workflows/site-checks.yml' };
+  assert.throws(
+    () => admission.completeJobs(checksRun, [], ['checks']),
+    (error) => /Repair the selected checks/.test(error.nextAction)
+  );
 });

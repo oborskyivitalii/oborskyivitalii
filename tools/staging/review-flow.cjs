@@ -78,7 +78,11 @@ function controller(context, main) {
     );
   assert.equal(context.ref, 'refs/heads/main', 'staging controller must run from main');
   assert.equal(main?.protected, true, 'protect main before enabling staging');
-  assert.equal(main.commit.sha, context.sha, 'main controller moved; start a fresh run');
+  assert.equal(
+    main.commit.sha,
+    context.sha,
+    'main moved during this run; post /stage to stage this head from the new main'
+  );
   sha(context.sha);
 }
 function lease(pr, source) {
@@ -88,7 +92,11 @@ function lease(pr, source) {
     repository,
     'fork previews cannot access deployment credentials'
   );
-  assert.equal(pr.head.sha, source, 'PR head moved; start a fresh run');
+  assert.equal(
+    pr.head.sha,
+    source,
+    'PR head moved: this run ends without deploying and the new head stages on its own'
+  );
   sha(source);
   return true;
 }

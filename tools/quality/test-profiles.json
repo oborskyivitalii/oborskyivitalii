@@ -1832,7 +1832,12 @@
         "tools/staging/auto-stage.cjs",
         "tools/staging/lock.cjs",
         "tools/quality/delivery-admission.cjs",
-        ".github/workflows/site-color-review.yml"
+        "tools/staging/admission.cjs",
+        "tools/staging/review-flow.cjs",
+        "tools/quality/output-digest.cjs",
+        ".github/workflows/site-color-review.yml",
+        ".github/workflows/change-admission.yml",
+        ".github/workflows/site-checks.yml"
       ]
     },
     {

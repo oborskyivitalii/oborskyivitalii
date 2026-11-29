@@ -53,7 +53,7 @@ class AdmissionBlocked extends Error {
 function requireEvidence(condition, message, nextAction) {
   if (!condition) throw new AdmissionBlocked(message, nextAction);
 }
-function completed(item, description) {
+function completed(item, description, actions = checkActions) {
   assert.ok(
     ['queued', 'in_progress', 'waiting', 'pending', 'requested', 'completed'].includes(item.status),
     'unknown ' + description + ' status'
@@ -73,17 +73,19 @@ function completed(item, description) {
     ].includes(item.conclusion),
     'unknown ' + description + ' conclusion'
   );
-  requireEvidence(
-    item.status === 'completed',
-    description + ' is running',
-    'Wait for the selected checks; admission runs again when they complete.'
-  );
-  requireEvidence(
-    item.conclusion === 'success',
-    description + ' failed',
-    'Repair the selected checks and push; admission runs again when they complete.'
-  );
+  requireEvidence(item.status === 'completed', description + ' is running', actions.running);
+  requireEvidence(item.conclusion === 'success', description + ' failed', actions.failed);
 }
+const checkActions = {
+  running: 'Wait for the selected checks; admission runs again when they complete.',
+  failed: 'Repair the selected checks and push; admission runs again when they complete.',
+};
+// Issue 221 AC02: a failed staging run is retried only by an owner /stage.
+const stagingActions = {
+  running: 'Staging is running for this head; admission runs again when it completes.',
+  failed:
+    'Staging failed for this head: post /stage to retry (a newer head stages on its own); admission runs again when staging completes.',
+};
 function positive(value) {
   assert.match(String(value), /^[1-9][0-9]*$/, 'positive decimal identity required');
   assert.ok(Number.isSafeInteger(Number(value)), 'identity exceeds safe integer range');
@@ -120,7 +122,8 @@ function definitions(before, after, contentOnly = false) {
 function completeJobs(run, jobs, names) {
   positive(run.id);
   positive(run.run_attempt);
-  completed(run, 'required workflow');
+  const actions = run.path === stageWorkflow ? stagingActions : checkActions;
+  completed(run, 'required workflow', actions);
   assert.ok(Array.isArray(jobs), 'invalid required job inventory');
   const ids = new Set();
   for (const job of jobs) {
@@ -140,7 +143,7 @@ function completeJobs(run, jobs, names) {
       'Wait for the required workflow to complete; admission runs again then.'
     );
     const job = matches[0];
-    completed(job, 'required job ' + name);
+    completed(job, 'required job ' + name, actions);
     return {
       name,
       id: job.id,
@@ -167,7 +170,7 @@ function stageReceipt(artifacts, run, jobs, pr, base) {
   requireEvidence(
     matches.length === 1,
     'missing independent staging receipt',
-    'Staging required: it starts automatically for an owner Ready PR; if that attempt failed, post /stage. Admission runs again when staging completes.'
+    'Staging required: it starts automatically for an owner Ready PR. If that attempt failed or no staging run started for this head, post /stage. Admission runs again when staging completes.'
   );
   const artifact = matches[0];
   positive(artifact.id);
@@ -376,7 +379,7 @@ async function latestStage(
   }
   throw new AdmissionBlocked(
     'missing genuine owner staging execution',
-    'Staging required: it starts automatically for an owner Ready PR; if that attempt failed, post /stage. Admission runs again when staging completes.'
+    'Staging required: it starts automatically for an owner Ready PR. If that attempt failed or no staging run started for this head, post /stage. Admission runs again when staging completes.'
   );
 }
 function runtime(context) {

@@ -119,11 +119,11 @@
     },
     "AUTO-RUN": {
       "kind": "human",
-      "description": "On a later real owner PR (this PR cannot stage itself automatically): one observed automatic staging run that deploys, its staging alias lock acquire and release, and one observed declined automatic run whose Change admission did not cancel the real one; each recorded with its exact head SHA and run ID."
+      "description": "On a later real owner PR (this PR cannot stage itself automatically): one observed automatic staging run that deploys, with its staging alias lock acquire and release, followed by an automatic Change admission that succeeds with no /stage, dispatch or PR-body edit; one observed declined automatic run whose Change admission did not cancel the real one; the final Staging admission and Change admission check states; and, after that PR merges, its postmerge identity (stagingEvidence) and recovery lookup accepting the automatic run. Each is recorded with its exact head SHA and run ID."
     },
     "AUTO-RESIDUAL": {
       "kind": "human",
-      "description": "The owner records acceptance of the AC02 residuals: candidate code runs in hosted staging without a per-run owner decision, a declined run's comparison can only waive and never authorize, and an older head's run holds the per-PR queue until it ends without deploying."
+      "description": "The owner records acceptance of the AC02 residuals: candidate code builds in main-context jobs without provider secrets and now without a per-run owner decision (the preview-secret residual); a rollback runs only after its lock holder check, so a failed lock read after a failed deploy skips the rollback, unlike AC02's 'always completes' (reads are retried; recovery evidence stays); the lock is cooperative, so any contents: write token can delete the tag; the legacy site-staging.yml writer is not locked and must stay off until AC04; an older head's run holds the per-PR queue until it ends without deploying; and admissions started by automatic runs are not serialized with PR-workflow admissions, so the newest check decides."
     }
   }
 }

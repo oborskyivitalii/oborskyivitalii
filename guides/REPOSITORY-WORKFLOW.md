@@ -241,7 +241,7 @@ test-oracle inputs keeps staging on the route the selector chooses (full, or
 content for a compatible content change). The output job summary shows both
 digests and any build failure; the admission summary starts with one line saying
 whether staging was waived or required and why, also when admission is blocked. For a website change, Ready and successful current-head
-source, navigation and owning checks precede the owner’s staging request, with
+source, navigation and owning checks precede staging (automatic, or an owner `/stage` retry), with
 visual approval where applicable. The dedicated GitHub App issues admission for
 the selected source. A PR behind main stays admissible as long as the staging
 controller lies between the merge-base and current main. Until the merge-drift

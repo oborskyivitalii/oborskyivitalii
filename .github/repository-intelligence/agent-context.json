@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "0e349c34dd7c0fadd94c9ec2528499feab81a1008d4d7f9598faf4d4c51c6835",
+    "digest": "e1aa66cd65bc91e6e6dc69e79bbb0d4cc428cb3cfe9f786d4de23be4224132cd",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -172,7 +172,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "77f0185870895f80c62979890bf53fbbf90dde1010994089e3594856fd954066"
+        "sha256": "2af386e489bf4d03fd810c10ebd6288cc1ee52340813e22dfc96e5164b8f2ee5"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -311,7 +311,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "612055acc607140a8660ffa7a05534520a058f68c8bec8c6baedb8dbce17495e"
+        "sha256": "b7b897ec2e121c13afe30fdf88d153664298b3c373b21b25c9cd48e69b611525"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -376,7 +376,7 @@
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "c9d04224c7ab9d70f8d6f98d6c2a66f943fea1156be6839718c427457a6a01ec"
+        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1445,7 +1445,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "623e5cca27cd81aa7355f3b2f1261260f4c4e5e1b8e4bc06ef8b54d58a5e4959"
+        "sha256": "23be6e8232c46433731b547c3184653ed1856970201bdd6a0ed8655d8c79a6fa"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1505,7 +1505,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "cef2b746726ca7f1fabeb0a275e3ab0c6f5ff371d7c6f8d7fe09681474bbd54c"
+        "sha256": "927c81681b5c9258f97d797980e50af8acf5b2a6c799eeefdaea8429f3eb4fb3"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -13176,7 +13176,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "18baa19a3b24ad8a760b11d528ac08f3fd203dca987efd1ad90873f7f70f3cb4"
+        "sha256": "83cc69e019c3c767acaf9b1a76fed684a44480aae57f61119db2fc279b891513"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
@@ -14316,7 +14316,7 @@
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "855d10ad7f31b190a873e38b8d1f76c1e7f90bd2c35b77a9d2497c829a074222"
+        "sha256": "720d74f6891eef029fcb844bd1f8ab9165d958bb4878eeba7b050864caa5bb0e"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
@@ -14626,7 +14626,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "973545598e702df37f61612f2899bcaf5a4be2c1a0f0c80bb9e6ac73cc16d923"
+        "sha256": "68e760848203df0d54c24ce7132d14dfd837e6ca77641d025d92f290ad306689"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -14991,7 +14991,7 @@
       {
         "path": "tools/staging/lock.cjs",
         "identity_mode": "content",
-        "sha256": "666d3a9216b90c1cfd0ef52472b7e08f77ca4c5aeb8cf3cc3653803343c9fe65"
+        "sha256": "a1d7c76de663aa0a618e35d6b1d361955cc0e309b989aaa29b8986847e6604f3"
       },
       {
         "path": "tools/staging/package.cjs",
@@ -15001,7 +15001,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "61bd611767ec7d43ee8016efcf2a63f5813be994b63aead26309360a1040688a"
+        "sha256": "a0231560b4c2a7e915d691dbf82561b1ae2ca2376e9ea9c473b65feb0f575e1a"
       },
       {
         "path": "tools/staging/selftest.cjs",

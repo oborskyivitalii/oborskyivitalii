@@ -775,7 +775,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "5f62234e4b1c3840d81723b6e6409c7c4e52c79d80a0f0b5dd934a55a826bb48",
+    "digest": "1fdfcaec7849ec8293b54dac2ee945ff958c506ecbf14c53702b4651e6328449",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -887,7 +887,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "77f0185870895f80c62979890bf53fbbf90dde1010994089e3594856fd954066"
+        "sha256": "2af386e489bf4d03fd810c10ebd6288cc1ee52340813e22dfc96e5164b8f2ee5"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1035,7 +1035,7 @@
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "c9d04224c7ab9d70f8d6f98d6c2a66f943fea1156be6839718c427457a6a01ec"
+        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1303,7 +1303,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "973545598e702df37f61612f2899bcaf5a4be2c1a0f0c80bb9e6ac73cc16d923"
+        "sha256": "68e760848203df0d54c24ce7132d14dfd837e6ca77641d025d92f290ad306689"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",
