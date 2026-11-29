@@ -813,7 +813,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "79a6e8ec3534893ed7a785289a8ae2ece8f4e6f7f0e79eb8cb59e1980e4e252d",
+    "digest": "9b850dc3fe40b49cfc6d1cefd118d0401013778a14cce52b8b7fda8604872354",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1049,7 +1049,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "9498d45dc6260f6d681c0b40f4ce8fafd0b5749207f1996e87391329dda951ba"
+        "sha256": "cf5c1caa3f580dd42c8c24b48a9c619f39175578b0514b2933fc77541e77246f"
       },
       {
         "path": ".github/workflows/navigation.yml",
