@@ -24,7 +24,7 @@ version changed. Site schema v2 is a separate local contract, not UA schema pari
 | Concern-based owners and artifact roles | Explicit query aliases plus per-path purpose, role and editing owner; history/drafts/derived files remain distinguishable. |
 | Instruction discovery | Root and directory-scoped AGENTS are routed for every file/directory. Archived AGENTS.before is evidence, not an instruction surface. |
 | Validation companions | Explicit commands/workflows for RI, site source and release tooling; suggestions never claim execution. |
-| Deterministic source identity | All source, code, asset and historical bytes are hashed; generated RI views are verified as outputs. Live PR/deployment state stays outside the projection. |
+| Deterministic source identity | All source, code, asset and historical bytes are hashed or, for unchanged tracked binary review evidence, identified by Git blob; generated RI views are verified as outputs. Live PR/deployment state stays outside the projection. |
 | Fail-visible fallback | Missing/stale/unknown paths, unsupported input and bounds fail; direct source reading remains available. |
 
 UA's semantic graph, normative metadata/research-register policy, impact
@@ -204,8 +204,19 @@ Local ignored build/cache packages are excluded; exclusions are explicit in the
 producer. Empty/untracked directories do not become repository artifacts.
 
 Every input's exact bytes are streamed into SHA-256, including JS/CSS/HTML,
-images, compressed logs and archived evidence. Bounds: 5000 files, 32 MB per
-hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
+images, compressed logs and archived evidence. Exception ([issue224](https://github.com/oborskyivitalii/oborskyivitalii/issues/224)):
+a tracked file under `review/` that Git stores without text conversion (binary
+in index and worktree under `-text` or `text=auto`), has no assume-unchanged or
+skip-worktree flag, no `filter`, `ident` or
+`working-tree-encoding` attribute and does not differ from
+the index is recorded with `git-blob` identity; its index blob ID is bound into
+the source digest rather than published per file (a bare object name would read
+as a secret candidate). It does not count toward the hash total but keeps the
+per-file bound. Other files, and
+every file when Git is unavailable or `--root` is not the repository top, are
+content-hashed, so `verify` of committed views needs the Git checkout root.
+"Unchanged" follows Git's stat cache, including its same-second racy-entry limit. Bounds: 5000
+files, 32 MB per hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
 file / 50 MB total. These site-specific streaming bounds admit the existing large
 review bundles without loading/parsing them as policy or silently dropping them.
 Unsafe paths, symlinks, unsupported source tables or bounds fail visibly.
@@ -304,3 +315,8 @@ Ordinary build/verify still reject over-limit inputs. No cap is increased and
 neither derived output is counted as hash input. Hash headroom below10,000,000
 bytes adds an advisory, without creating another hard CI gate. Complete Git
 tracked-storage accounting remains distinct from these working-tree input totals.
+Git-blob identified review evidence (issue224) is reported separately as
+blob_identified_files and blob_identified_bytes. It counts toward files,
+hash_file_bytes and largest_hash_input, because the per-file bound still
+applies, but not toward hash_total_bytes or top_hash_inputs, which list
+content-hashed inputs only.

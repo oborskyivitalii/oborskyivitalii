@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 224,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/224",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Unchanged tracked binary review evidence that Git stores without text conversion is identified by its index blob ID; every other file, and every file without Git or outside the repository top, is content-hashed, and a changed binary makes the views stale.",
+      "automated_scope": "BLOB exercises the eligible and excluded cases in a scratch Git repository; RI verifies the committed views are fresh. Git's same-second racy-entry stat cache limit is documented, not tested.",
+      "checks": ["BLOB", "RI", "RI-CI"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Capacity counts only content-hashed bytes toward the 265 MB total, reports blob-identified files separately, keeps at least 10,000,000 bytes of margin and changes no bound.",
+      "automated_scope": "BUDGET runs capacity on the real repository and pins the total bound and advisory; BLOB checks the blob fields on a scratch repository.",
+      "checks": ["BUDGET", "BLOB"],
+      "gates": ["REVIEW", "MERGE"]
+    }
+  ],
+  "checks": {
+    "BLOB": {
+      "kind": "unittest",
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_tracked_review_binaries_use_git_blob_identity"
+    },
+    "BUDGET": {
+      "kind": "unittest",
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_real_repository_hash_budget_keeps_headroom"
+    },
+    "RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Fresh nonauthor Requirements, Code and White-box results on the exact candidate with correction rechecks, recorded in review/issue-224."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of PR #225 after green CI on its head."
+    }
+  }
+}
