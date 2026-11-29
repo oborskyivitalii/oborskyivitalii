@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "0fcaa684e2b2ceff5e6e1ba07a3b441603acf4407090a80f7572e36adeaf7f95",
+    "digest": "33ec39ec67e449023c75b39b375fd103d4b02cf3df055f37c890aad482338dcf",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -5683,7 +5683,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "4c5e0f727781f4d37e779a301fbab80dbe479cdcb31f757a1fb12439d29ad2c1"
+        "sha256": "efba3da88981ec47792f1d6b2c500005545ae44256fbe7291f8d3ddd1a955adb"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -13176,7 +13176,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "94e2b07581c09f671c36eab751326718dd9d237fa190b30d04200f407a76541c"
+        "sha256": "5f1256fe4646384a22b3a41ef34e749103300636e0934a514692ceb8bea9d552"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
@@ -14991,7 +14991,7 @@
       {
         "path": "tools/staging/lock.cjs",
         "identity_mode": "content",
-        "sha256": "a1d7c76de663aa0a618e35d6b1d361955cc0e309b989aaa29b8986847e6604f3"
+        "sha256": "f48911051b4c32c8ee624ac70af721b78c307101ef42891cf2b3d95fc6908ae1"
       },
       {
         "path": "tools/staging/package.cjs",
