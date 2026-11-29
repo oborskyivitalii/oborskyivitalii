@@ -8557,6 +8557,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-221/2026-11-29-ac02-review-rounds.md": {
+      "kind": "file",
+      "purpose": "Issue221 AC02 review rounds on PR 229, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-221/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue221 workflow guide review record bound to the PR 222 merge-base.",

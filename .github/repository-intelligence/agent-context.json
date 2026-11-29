@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "20ef37c82f563cbd7b553aa0b5c51d3250707d73c0b562e092a6d5b37bff16f0",
+    "digest": "0e349c34dd7c0fadd94c9ec2528499feab81a1008d4d7f9598faf4d4c51c6835",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -306,12 +306,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "f0dad35c1679e064745bdf113d94d7aa08dc203f45d912c79f9d62594c1cc7c9"
+        "sha256": "d41e6e82ef39e5b3c9d2be70a4c87952ad631bd62c26edc30fafd13545b7b8f2"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "49d69f09fd8307b36fa6496cad2d76d4b5cc01c12aff2feaf8be3a01e9d7b0fc"
+        "sha256": "612055acc607140a8660ffa7a05534520a058f68c8bec8c6baedb8dbce17495e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5674,6 +5674,11 @@
         "path": "review/issue-221/2026-11-28-review-rounds.md",
         "identity_mode": "content",
         "sha256": "3cbf5361a6f1de788256d0a7fd8c4f7588f7dc5a360c25d212858ed1b3cf317a"
+      },
+      {
+        "path": "review/issue-221/2026-11-29-ac02-review-rounds.md",
+        "identity_mode": "content",
+        "sha256": "65ff623e0be80dda569f48622897661b3bcb243ca5a9ab734a8df4cc09103024"
       },
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
@@ -28942,6 +28947,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 — 2026-11-28 review rounds on PR 222"
+    },
+    {
+      "path": "review/issue-221/2026-11-29-ac02-review-rounds.md",
+      "kind": "file",
+      "purpose": "Issue221 AC02 review rounds on PR 229, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 — 2026-11-29 AC02 review rounds on PR 229"
     },
     {
       "path": "review/issue-221/workflow-guide-evidence.json",
