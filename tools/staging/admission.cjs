@@ -147,6 +147,28 @@ async function publishMergeAdmission(
   );
 }
 
+// Issue 221 AC02 (P2-08): a Staging admission check is evidence only when the
+// main-owned staging run it names is bound to this PR and head by its trusted
+// target log. A candidate-created check naming another PR's run is skipped.
+async function targetBinding(github, context, runId, attempt, jobs) {
+  const targets = jobs.filter((job) => job.name === 'target');
+  if (targets.length !== 1 || targets[0].conclusion !== 'success') return null;
+  const response = await github.rest.actions.downloadJobLogsForWorkflowRun({
+    ...context.repo,
+    job_id: targets[0].id,
+  });
+  const logs =
+    typeof response.data === 'string' ? response.data : Buffer.from(response.data).toString('utf8');
+  assert.ok(Buffer.byteLength(logs) <= 2 * 1024 * 1024, 'oversized trusted target log');
+  const lines = logs
+    .split(/\r?\n/)
+    .map((line) => line.match(/(?:^| )change-stage-target-v1 (\{.*\})$/))
+    .filter(Boolean);
+  if (lines.length !== 1) return null;
+  const binding = JSON.parse(lines[0][1]);
+  return binding.run === runId && binding.attempt === attempt ? binding : null;
+}
+
 async function stagingEvidence(github, context, pr) {
   const flow = require('./review-flow.cjs');
   const checks = await github.paginate(github.rest.checks.listForRef, {
@@ -156,41 +178,51 @@ async function stagingEvidence(github, context, pr) {
     filter: 'all',
     per_page: 100,
   });
-  const check = checks
+  const candidates = checks
     .filter(
-      (item) => item.name === 'Staging admission' && /^[1-9]\d*\/[1-9]\d*$/.test(item.external_id)
+      (item) =>
+        item.name === 'Staging admission' &&
+        item.app?.id === 15368 &&
+        /^[1-9]\d*\/[1-9]\d*$/.test(item.external_id)
     )
-    .sort((left, right) => right.id - left.id)[0];
-  assert.ok(check, 'missing staging admission');
-  assert.equal(check.head_sha, pr.head.sha);
-  assert.equal(check.app.id, 15368);
-  assert.equal(check.status, 'completed');
-  assert.equal(check.conclusion, 'success');
-  assert.match(check.external_id, /^[1-9]\d*\/[1-9]\d*$/);
-  const [runId, attempt] = check.external_id.split('/').map(flow.positive);
-  const run = (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: runId })).data;
-  assert.equal(run.id, runId);
-  assert.equal(run.path, flow.workflow);
-  assert.equal(run.head_branch, 'main');
-  assert.equal(run.head_repository.full_name, flow.repository);
-  assert.equal(run.actor.login, context.repo.owner);
-  assert.ok(['workflow_dispatch', 'issue_comment'].includes(run.event));
-  assert.equal(run.run_attempt, attempt);
-  assert.equal(run.status, 'completed');
-  assert.equal(run.conclusion, 'success');
-  const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
-    ...context.repo,
-    run_id: runId,
-    attempt_number: attempt,
-    per_page: 100,
-  });
-  for (const name of ['promote', 'merge-admission']) {
-    const matches = jobs.filter((job) => job.name === name);
-    assert.equal(matches.length, 1, 'missing/ambiguous merged staging job: ' + name);
-    assert.equal(matches[0].status, 'completed');
-    assert.equal(matches[0].conclusion, 'success');
+    .sort((left, right) => right.id - left.id);
+  for (const check of candidates) {
+    const [runId, attempt] = check.external_id.split('/').map(flow.positive);
+    const run = (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: runId })).data;
+    if (
+      run.id !== runId ||
+      run.path !== flow.workflow ||
+      run.head_branch !== 'main' ||
+      run.head_repository?.full_name !== flow.repository ||
+      run.display_title !== 'Site staging PR #' + pr.number ||
+      run.run_attempt !== attempt
+    )
+      continue;
+    const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+      ...context.repo,
+      run_id: runId,
+      attempt_number: attempt,
+      per_page: 100,
+    });
+    const binding = await targetBinding(github, context, runId, attempt, jobs);
+    if (!binding || binding.pr !== pr.number || binding.source !== pr.head.sha) continue;
+    // The newest bound attempt decides; an older green cannot replace it.
+    assert.equal(check.head_sha, pr.head.sha);
+    assert.equal(check.status, 'completed');
+    assert.equal(check.conclusion, 'success');
+    assert.equal(run.actor.login, context.repo.owner);
+    assert.ok(['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(run.event));
+    assert.equal(run.status, 'completed');
+    assert.equal(run.conclusion, 'success');
+    for (const name of ['promote', 'merge-admission']) {
+      const matches = jobs.filter((job) => job.name === name);
+      assert.equal(matches.length, 1, 'missing/ambiguous merged staging job: ' + name);
+      assert.equal(matches[0].status, 'completed');
+      assert.equal(matches[0].conclusion, 'success');
+    }
+    return { check, run, runId, attempt };
   }
-  return { check, run, runId, attempt };
+  throw new Error('missing staging admission');
 }
 
 // Issue 221: the owner's own manual merge is the control trust decision.

@@ -1540,6 +1540,7 @@ function stagingAuthenticationFixture() {
       event: 'issue_comment',
       status: 'completed',
       conclusion: 'success',
+      display_title: 'Site staging PR #88',
     },
     tree: 'b'.repeat(40),
     // The actual staging graph in run39028272999 skips preview smoke and
@@ -1558,7 +1559,12 @@ function stagingAuthenticationFixture() {
       'stage-evidence': 'skipped',
       promote: 'success',
       'merge-admission': 'success',
-    }).map(([name, conclusion]) => ({ name, status: 'completed', conclusion })),
+    }).map(([name, conclusion], index) => ({
+      id: 9000 + index,
+      name,
+      status: 'completed',
+      conclusion,
+    })),
   };
   const names = policy.names(800, 1);
   state.artifacts = [names.public, names.gate, ...names.reports].map((name, index) => ({
@@ -1584,6 +1590,18 @@ function stagingAuthenticationFixture() {
         getWorkflowRun: async () => ({ data: state.run }),
         listJobsForWorkflowRunAttempt: 'jobs',
         listWorkflowRunArtifacts: 'artifacts',
+        // Issue 221 AC02 (P2-08): the trusted target log binds the run to PR 88.
+        downloadJobLogsForWorkflowRun: async () => ({
+          data:
+            'change-stage-target-v1 ' +
+            JSON.stringify({
+              pr: 88,
+              source: state.pr.head.sha,
+              base: state.run.head_sha,
+              run: state.run.id,
+              attempt: state.run.run_attempt,
+            }),
+        }),
       },
     },
     paginate: async (endpoint) => {

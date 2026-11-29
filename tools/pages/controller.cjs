@@ -15,7 +15,7 @@ function controller(context, main) {
 function stagingRun(run, jobs) {
   assert.equal(run.path, flow.workflow);
   assert.equal(run.head_branch, 'main');
-  assert.ok(['workflow_dispatch', 'issue_comment'].includes(run.event));
+  assert.ok(['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(run.event));
   assert.equal(run.actor?.login, 'oborskyivitalii');
   assert.ok(['in_progress', 'completed'].includes(run.status));
   const promotions = jobs.filter((job) => job.name === 'promote');
@@ -77,7 +77,7 @@ function firstFailedPublication(run, publisher, state, production, context, atte
   assert.equal(state.production, null);
   assert.equal(run.repository?.full_name, flow.repository);
   assert.equal(run.path, flow.workflow, 'failed recovery requires the staging workflow');
-  assert.ok(['workflow_dispatch', 'issue_comment'].includes(run.event));
+  assert.ok(['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(run.event));
   assert.equal(run.triggering_actor?.login, context.repo.owner);
   assert.equal(run.status, 'completed');
   assert.equal(run.conclusion, 'failure');

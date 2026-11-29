@@ -280,8 +280,9 @@ test('actual merge identity requires the complete tested tree and the real lates
     actor: { login: context.actor },
     status: 'completed',
     conclusion: 'success',
+    display_title: 'Site staging PR #' + pr().number,
   };
-  const jobs = ['promote', 'merge-admission'].map(job);
+  const jobs = [{ ...job('target'), id: 9000 }, ...['promote', 'merge-admission'].map(job)];
   let mergedTree = tree;
   const api = {
     rest: {
@@ -297,6 +298,18 @@ test('actual merge identity requires the complete tested tree and the real lates
       actions: {
         getWorkflowRun: async () => ({ data: r }),
         listJobsForWorkflowRunAttempt: 'jobs',
+        // Issue 221 AC02 (P2-08): the trusted target log binds the run to this PR.
+        downloadJobLogsForWorkflowRun: async () => ({
+          data:
+            'change-stage-target-v1 ' +
+            JSON.stringify({
+              pr: pr().number,
+              source,
+              base: mainSHA,
+              run: 900,
+              attempt: r.run_attempt,
+            }),
+        }),
       },
     },
     paginate: async (method) =>
@@ -451,29 +464,41 @@ function stagedPRFixture() {
     triggering_actor: { login: context.actor },
     status: 'completed',
     conclusion: 'success',
+    display_title: 'Site staging PR #' + p.number,
   };
   const jobs = ['promote', 'merge-admission'].map(job),
     api = github();
+  // Issue 221 AC02 (P2-08): the trusted target log binds a run to this PR and head.
+  const binding = { pr: p.number, source, base: mainSHA, attempt: 1 };
   const sourcePaginate = api.paginate;
   api.paginate = async (method, args) => {
     if (method === 'staged-checks') {
       assert.equal(args.filter, 'all');
       return checks;
     }
-    if (method === 'stage-jobs') return jobs;
+    if (method === 'stage-jobs')
+      return [{ ...job('target'), id: args.run_id * 10, run_id: args.run_id }, ...jobs];
     if (method === 'timeline') return [];
     return sourcePaginate(method, args);
   };
   api.rest.checks.listForRef = 'staged-checks';
   api.rest.issues = { listEventsForTimeline: 'timeline' };
   api.rest.actions.listJobsForWorkflowRunAttempt = 'stage-jobs';
-  api.rest.actions.getWorkflowRun = async () => ({ data: stagingRun });
+  api.rest.actions.getWorkflowRun = async ({ run_id }) => ({
+    data: { ...stagingRun, id: run_id === 900 ? stagingRun.id : run_id },
+  });
+  api.rest.actions.downloadJobLogsForWorkflowRun = async ({ job_id }) => ({
+    data:
+      '2026-11-29T00:00:00Z change-stage-target-v1 ' +
+      JSON.stringify({ ...binding, run: job_id / 10 }) +
+      '\n',
+  });
   api.rest.repos.getCommit = async () => ({
     data: { commit: { tree: { sha: 'c'.repeat(40) } } },
   });
   api.rest.repos.getBranch = async () => ({ data: main });
   api.rest.pulls = { get: async () => ({ data: p }) };
-  return { p, main, c, checkpoint, checks, stagingRun, jobs, api };
+  return { p, main, c, checkpoint, checks, stagingRun, jobs, api, binding };
 }
 
 test('eligible read-only PR verification authenticates actual staged bytes without mistaking its own same-name job for proof', async () => {

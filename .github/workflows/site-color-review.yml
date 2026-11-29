@@ -1,6 +1,12 @@
 name: Site PR preview and staging
-run-name: "Site ${{ github.event_name == 'pull_request' && 'preview' || 'staging' }} PR #${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}"
+run-name: "Site ${{ github.event_name == 'pull_request' && 'preview' || 'staging' }} PR #${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number || github.event.workflow_run.pull_requests[0].number }}"
 on:
+  # Issue 221 AC02: staging starts automatically when the PR's checks finish.
+  # The definition and controller come from main; candidate code runs only in
+  # secretless jobs. /stage and dispatch remain owner retries.
+  workflow_run:
+    workflows: [Site basic checks, Local navigation checks, Issue acceptance evidence]
+    types: [completed]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, edited]
   issue_comment:
@@ -24,14 +30,17 @@ concurrency:
          (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
           github.event.comment.body == '/stage' && github.event.comment.user.login == github.repository_owner &&
           github.actor == github.repository_owner)) && 'site-pr-staging' ||
+        github.event_name == 'workflow_run' && github.event.workflow_run.pull_requests[0] && format('site-auto-stage-{0}', github.event.workflow_run.pull_requests[0].number) ||
         format('site-ignored-comment-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'labeled' }}
 defaults:
   run:
     shell: bash
 jobs:
+  # Issue 221 AC02: this PR-event job is an observation only. The required
+  # Staging admission context comes from the staging run and Change admission.
   pr-admission:
-    name: ${{ github.event_name != 'pull_request' && 'PR staging admission not applicable' || github.event.pull_request.draft && 'Prototype staging admission deferred' || github.event.action == 'labeled' && 'PR staging admission refresh not requested' || 'Staging admission' }}
+    name: ${{ github.event_name != 'pull_request' && 'PR staging admission not applicable' || github.event.pull_request.draft && 'Prototype staging admission deferred' || github.event.action == 'labeled' && 'PR staging admission refresh not requested' || 'Preview admission observation' }}
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false && github.event.action != 'labeled'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -65,8 +74,10 @@ jobs:
               fs.writeFileSync(file,JSON.stringify(proof,null,2)+'\n');
               core.info(JSON.stringify(proof));
             }catch(error){
+              // Observation only (issue 221 AC02): staging normally runs after this
+              // event, so a missing proof here is expected and blocks nothing.
               fs.writeFileSync(file,JSON.stringify({pass:false,source:context.payload.pull_request.head.sha,error:error.message},null,2)+'\n');
-              throw error;
+              core.notice('No staging proof yet for this head: '+error.message);
             }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
@@ -75,10 +86,96 @@ jobs:
           path: ${{ runner.temp }}/staging-admission.json
           if-no-files-found: error
           retention-days: 90
+  # Issue 221 AC02: decide from main, by API only, whether this completion starts staging.
+  auto:
+    if: github.repository == 'oborskyivitalii/oborskyivitalii' && github.event_name == 'workflow_run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
+    outputs:
+      eligible: ${{ steps.decide.outputs.eligible }}
+      number: ${{ steps.decide.outputs.number }}
+      source: ${{ steps.decide.outputs.source }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: decide
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const auto=require('./tools/staging/auto-stage.cjs');
+            const {requireAdmission}=require('./tools/staging/admission.cjs');
+            const result=await auto.eligibility(github,context,requireAdmission);
+            core.info('change-stage-auto-v1 '+JSON.stringify(result));
+            core.setOutput('eligible',String(result.eligible));
+            core.setOutput('number',result.number?String(result.number):'');
+            core.setOutput('source',result.source||'');
+            await core.summary.addRaw(result.eligible?'Automatic staging starts for this head.':'No automatic staging: '+result.reason).write();
+  # Issue 221 AC02: the head build runs candidate code, so this job has no
+  # secrets, no write token and no environment. Its result can only waive.
+  auto-output:
+    name: Public output comparison
+    needs: auto
+    if: needs.auto.outputs.eligible == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      comparison: ${{ steps.compare.outputs.comparison }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.auto.outputs.source }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: 3.12.14
+      - name: Install the pinned media interpreter
+        run: |
+          python3 -m venv "$RUNNER_TEMP/media-venv"
+          "$RUNNER_TEMP/media-venv/bin/pip" install --disable-pip-version-check --no-deps "$(python3 controller/tools/publishing/web-media.py --requirement)"
+      - name: Build merge-base and head and compare their public output
+        id: compare
+        env:
+          SITE_MEDIA_PYTHON: ${{ runner.temp }}/media-venv/bin/python
+          CONTROLLER: ${{ github.sha }}
+          SOURCE: ${{ needs.auto.outputs.source }}
+        run: |
+          base=$(git -C candidate merge-base "$CONTROLLER" "$SOURCE")
+          report="$RUNNER_TEMP/output-digest.json"
+          status=0
+          timeout 780 node controller/tools/quality/output-digest.cjs compare \
+            --repo candidate --base "$base" --head "$SOURCE" --out "$report" || status=$?
+          if [ "$status" != 0 ]; then
+            reason="selection timed out"
+            [ "$status" = 124 ] || reason="selection failed (exit $status)"
+            node controller/tools/quality/output-digest.cjs failed --base "$base" --head "$SOURCE" --reason "$reason" --out "$report"
+          fi
+          echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$report")" >> "$GITHUB_OUTPUT"
   target:
+    needs: [auto, auto-output]
     if: >-
+      always() && !cancelled() &&
       github.repository == 'oborskyivitalii/oborskyivitalii' &&
-      (github.event_name == 'workflow_dispatch' ||
+      ((github.event_name == 'workflow_run' && needs.auto.outputs.eligible == 'true') ||
+       github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'pull_request' && github.event.action != 'edited' && github.event.pull_request.head.repo.full_name == github.repository &&
         (github.event.action != 'labeled' ||
          (github.event.label.name == 'staging-regression' &&
@@ -90,6 +187,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
+      declined: ${{ steps.target.outputs.declined }}
       mode: ${{ steps.target.outputs.mode }}
       prototype: ${{ steps.target.outputs.prototype }}
       number: ${{ steps.target.outputs.number }}
@@ -109,7 +207,9 @@ jobs:
       - id: target
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
-          REVIEW_PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+          REVIEW_PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number || needs.auto.outputs.number }}
+          REVIEW_AUTO_SOURCE: ${{ needs.auto.outputs.source }}
+          REVIEW_COMPARISON: ${{ needs.auto-output.outputs.comparison }}
           REVIEW_PREVIEW_ENABLED: ${{ vars.SITE_PR_PREVIEW_ENABLED }}
           REVIEW_STAGING_ENABLED: ${{ vars.SITE_PR_STAGING_ENABLED }}
         with:
@@ -119,6 +219,26 @@ jobs:
             const number=flow.positive(process.env.REVIEW_PR);
             const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:number});
             const main=context.eventName!=='pull_request'?(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data:null;
+            if(context.eventName==='workflow_run'){
+              // Issue 221 AC02: stage only the decided head, and only when the
+              // in-workflow comparison leaves staging required (errors stage).
+              flow.lease(pr,process.env.REVIEW_AUTO_SOURCE);
+              let plan=null;
+              try{
+                require('node:child_process').execFileSync('git',['fetch','--no-tags','origin',pr.head.sha]);
+                const base=require('node:child_process').execFileSync('git',['merge-base',context.sha,pr.head.sha],{encoding:'utf8'}).trim();
+                // A missing comparison (the job failed or was cancelled) is a failed one.
+                const comparison=require('./tools/staging/auto-stage.cjs').comparisonFor(process.env.REVIEW_COMPARISON,base,pr.head.sha);
+                plan=require('./tools/quality/delivery-observation.cjs').selection(process.cwd(),base,pr.head.sha,comparison);
+              }catch(error){core.warning('Output comparison unusable; staging stays required: '+error.message);}
+              if(!require('./tools/staging/auto-stage.cjs').needsStaging(plan)){
+                core.info('change-stage-target-skip '+JSON.stringify({pr:number,source:pr.head.sha,reason:'staging inapplicable'}));
+                core.setOutput('declined','true');
+                core.setOutput('mode','declined');
+                await core.summary.addRaw('Automatic staging is inapplicable: the AC01 output comparison waives staging for this head.').write();
+                return;
+              }
+            }
             const target=flow.resolve(context,pr,main);
             target.base=pr.base.sha;
             target.evidence=String(flow.previewEvidence(context));
@@ -759,13 +879,54 @@ jobs:
       public_run_id: ${{ github.run_id }}
       public_digest: ${{ needs.build.outputs.public_digest }}
       public_upload_digest: ${{ needs.build.outputs.public_upload_digest }}
-  promote:
+  # Issue 221 AC02 (owner decision D-B): deploys wait their turn on a
+  # compare-and-swap lock instead of a GitHub concurrency group, so no pending
+  # deploy is cancelled. This job checks out only main, consumes no candidate
+  # output, holds no environment or secret and is the only one with a write token.
+  deploy-lock:
     needs: [target, build, publish, smoke, full]
     if: >-
-      always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'issue_comment') &&
-      github.ref == 'refs/heads/main' && needs.target.result == 'success' &&
+      always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'issue_comment' || github.event_name == 'workflow_run') &&
+      github.ref == 'refs/heads/main' && needs.target.result == 'success' && needs.target.outputs.mode == 'staging' &&
       needs.build.result == 'success' && needs.publish.result == 'success' &&
       needs.smoke.result == 'skipped' && needs.full.result == 'success' && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Acquire the staging alias lock
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          REVIEW_PR: ${{ needs.target.outputs.number }}
+          REVIEW_SOURCE: ${{ needs.target.outputs.source }}
+          LOCK_TOKEN: ${{ github.token }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            const result=await lock.acquire({
+              remote:lock.remote(context),
+              env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),
+              holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE),
+              isStale:(holder)=>lock.runCompleted(github,context,holder),
+              stillWanted:()=>lock.headCurrent(github,context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE),
+            });
+            core.info('staging-alias-lock '+JSON.stringify(result));
+            if(!result.acquired)throw Error(result.reason==='head moved'?'No staging deploy: the PR head moved, so this run ends without deploying; the new head stages on its own.':'No staging deploy: the staging alias lock was not free for 60 minutes (another deploy, or an unreadable tag staging-alias-lock that the owner may delete). Post /stage to retry.');
+  promote:
+    needs: [target, build, publish, smoke, full, deploy-lock]
+    if: >-
+      always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'issue_comment' || github.event_name == 'workflow_run') &&
+      github.ref == 'refs/heads/main' && needs.target.result == 'success' &&
+      needs.build.result == 'success' && needs.publish.result == 'success' &&
+      needs.smoke.result == 'skipped' && needs.full.result == 'success' &&
+      needs.deploy-lock.result == 'success' && !cancelled()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
@@ -853,6 +1014,14 @@ jobs:
             flow.lease(pr,process.env.SITE_CANDIDATE_SHA);
             flow.controller(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
             await require('./tools/staging/admission.cjs').requireAdmission(github,context,pr);
+      - name: Confirm this attempt holds the staging alias lock before promotion
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          REVIEW_PR: ${{ needs.target.outputs.number }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            lock.assertHeld({remote:lock.remote(context),holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.SITE_CANDIDATE_SHA)});
       - id: deploy
         name: Promote the same tested package to the staging branch alias
         continue-on-error: true
@@ -868,8 +1037,18 @@ jobs:
         env:
           SITE_STAGING_STABLE: 'true'
         run: node tools/staging/review-flow.cjs http-ready staging-package "$REVIEW_STABLE" staging-reports/stable-http.json
-      - id: rollback
+      - id: rollback-lock
         if: always() && steps.recovery.outputs.packageArtifactId != '' && (steps.deploy.outcome == 'failure' || steps.stable-check.outcome == 'failure')
+        name: Confirm this attempt still holds the staging alias lock before rollback
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          REVIEW_PR: ${{ needs.target.outputs.number }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            lock.assertHeld({remote:lock.remote(context),holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.SITE_CANDIDATE_SHA)});
+      - id: rollback
+        if: always() && steps.rollback-lock.outcome == 'success' && steps.recovery.outputs.packageArtifactId != '' && (steps.deploy.outcome == 'failure' || steps.stable-check.outcome == 'failure')
         continue-on-error: true
         name: Restore the previous successful staging package through CI
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
@@ -921,6 +1100,29 @@ jobs:
       - name: Keep failed promotion or recovery red
         if: always() && (steps.deploy.outcome != 'success' || steps.stable-check.outcome != 'success')
         run: exit 1
+  deploy-unlock:
+    needs: [target, deploy-lock, promote]
+    if: always() && needs.deploy-lock.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Release the staging alias lock if this attempt holds it
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          REVIEW_PR: ${{ needs.target.outputs.number }}
+          REVIEW_SOURCE: ${{ needs.target.outputs.source }}
+          LOCK_TOKEN: ${{ github.token }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            core.info('staging-alias-unlock '+JSON.stringify(lock.release({remote:lock.remote(context),env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE)})));
   merge-admission:
     needs: [target, begin-admission, promote]
     if: >-
@@ -964,10 +1166,11 @@ jobs:
         smoke,
         stage-evidence,
         full,
+        deploy-lock,
         promote,
         merge-admission,
       ]
-    if: always() && needs.target.result == 'success'
+    if: always() && needs.target.result == 'success' && needs.target.outputs.declined != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     continue-on-error: true
@@ -991,15 +1194,16 @@ jobs:
           script: |
             const n=JSON.parse(process.env.REVIEW_RESULTS),preview=process.env.REVIEW_MODE==='preview',evidence=process.env.REVIEW_EVIDENCE==='true';
             let status='Deployment is disabled; complete the owner setup in guides/SITE-STAGING.md.';
-            if(n.target.outputs.repository_only==='true')status='Repository-only: website build, preview and deployment are inapplicable. Complete source/RI/owning checks, then dispatch Change admission for this PR.';
+            if(n.target.outputs.repository_only==='true')status='Repository-only: website build, preview and deployment are inapplicable. Complete source/RI/owning checks; Change admission follows automatically.';
             if(n.target.outputs.enabled==='true'){
-              if(n.build.result!=='success'||n.publish.result!=='success')status='Build/deployment failed; no accepted update.';
+              if(n.build.result!=='success'||n.publish.result!=='success')status='Build/deployment failed or stopped; no accepted update.'+(preview?'':' If the PR head moved, the new head stages on its own; otherwise post /stage to retry.');
               else if(evidence)status=n['stage-evidence'].result==='success'?'Bounded staging regression passed for these preview bytes; stable staging was not promoted.':'Bounded staging evidence failed or is incomplete; stable staging was not changed.';
               else if(preview&&n.smoke.result!=='success')status='Hosted smoke failed; no accepted update.';
               else if(preview)status=process.env.REVIEW_PROTOTYPE==='true'?'Prototype build/package and HTTP identity passed. Source, issue and browser admission deferred until visual approval.':'Minimal hosted smoke passed. Staging regression has not run.';
-              else if(n.full.result!=='success')status='Bounded staging regression failed or is incomplete; staging was not promoted.';
+              else if(n.full.result!=='success')status='Bounded staging regression failed or is incomplete; staging was not promoted. Fix and push (the new head stages on its own), or post /stage to retry this head.';
+              else if(n['deploy-lock'].result!=='success')status='Bounded staging regression passed, but no deploy was attempted: the staging alias lock was not taken (the head moved or another deploy held it). A newer head stages on its own; otherwise post /stage to retry.';
               else if(n.promote.result==='success')status=n['merge-admission'].result==='success'?'Bounded staging regression, Cloudflare stable verification and exact-head admission passed.':'Cloudflare staging promoted, but exact-head merge admission failed or is incomplete.';
-              else status='Bounded staging regression passed, but promotion failed.'+(n.promote.outputs.rollback==='success'?' Previous staging restored and verified.':' Check recovery evidence.');
+              else status='Bounded staging regression passed, but promotion failed.'+(n.promote.outputs.rollback==='success'?' Previous staging restored and verified.':' Check recovery evidence.')+' If the PR head moved, the new head stages on its own; otherwise post /stage to retry.';
             }
             await require('./tools/staging/review-flow.cjs').updateComment(github,context,{source:process.env.REVIEW_SOURCE,url:n.publish.outputs.url||'',alias:preview?(n.publish.outputs.alias||''):(n.promote.result==='success'?n.promote.outputs.stable:''),status,run:`https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`});
   change-admission-receipt:

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "2e6d7565ba006eff8e46fcad75337b8cc6a996050bdf08b4f4ac205c4750e803",
+    "digest": "33ec39ec67e449023c75b39b375fd103d4b02cf3df055f37c890aad482338dcf",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -172,7 +172,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
+        "sha256": "2af386e489bf4d03fd810c10ebd6288cc1ee52340813e22dfc96e5164b8f2ee5"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -306,12 +306,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "09ca5bb1aa041d23303b1a0f1457b7b9556e000a8769c80a5331e2a2cca3ede6"
+        "sha256": "706d1e78aaf2496f90ce62eaa0a788ca32884274098d88a5e8a8be4a636aeeee"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "e19cb6c4224e03498ad1e289f4692fd88beeeb17c2395f2af6b9464b6774a886"
+        "sha256": "3def1eef3add5e976ea7fa7871982a869acd856a81c72f1430cb62cb424b4a5a"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -321,7 +321,7 @@
       {
         "path": ".github/workflows/change-admission.yml",
         "identity_mode": "content",
-        "sha256": "7970e6085f8fd44379de9f9f20ef038e922f546094eedca4b0872d172bb8de56"
+        "sha256": "b0a9efea180132271772ece337dfb520e9288f346ffaf752c6026991f39699ae"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -376,7 +376,7 @@
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "746fa5e80b2655b298121a20e751ab6685b05168b3773c7d2c44c485b65b4a5d"
+        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1445,7 +1445,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "5db7984affc90f38ac333721f93b45ddfed53bbbe71f74cba759ec52bec35864"
+        "sha256": "23be6e8232c46433731b547c3184653ed1856970201bdd6a0ed8655d8c79a6fa"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1455,7 +1455,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "3b5fd2157571b7d2716a599008c0f38a7e17448a991b25eff1a2e74547364e2f"
+        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
@@ -1505,7 +1505,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "f7436083b27eedf50585c86e0d0df7a58c6b706295eeec50aed290c3cd077cf8"
+        "sha256": "927c81681b5c9258f97d797980e50af8acf5b2a6c799eeefdaea8429f3eb4fb3"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -5676,9 +5676,14 @@
         "sha256": "3cbf5361a6f1de788256d0a7fd8c4f7588f7dc5a360c25d212858ed1b3cf317a"
       },
       {
+        "path": "review/issue-221/2026-11-29-ac02-review-rounds.md",
+        "identity_mode": "content",
+        "sha256": "f09ab07bffdf06a8ddd0743d2ec909e17491c27092ccc0579f398bd37a1abdda"
+      },
+      {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "9f94076bc17ee4459afaae04aa8e3868002dfadaa98bf36adff9d29fd9e47749"
+        "sha256": "efba3da88981ec47792f1d6b2c500005545ae44256fbe7291f8d3ddd1a955adb"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -13169,6 +13174,11 @@
         "sha256": "a88f857081e50fc446f9901eeda2dcc500f6c2734190de0826e71ff660708d83"
       },
       {
+        "path": "tests/auto-stage.test.cjs",
+        "identity_mode": "content",
+        "sha256": "5f1256fe4646384a22b3a41ef34e749103300636e0934a514692ceb8bea9d552"
+      },
+      {
         "path": "tests/browser-gate-diagnostics.test.cjs",
         "identity_mode": "content",
         "sha256": "da637a4148f6285a385d634f1ca2e6844a698473c7c4e66eab45f9162378826a"
@@ -13266,7 +13276,7 @@
       {
         "path": "tests/delivery-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "a45deadb6c953411c4c4b55c0bd85f7f72a74d1f53c892a2bc2a1c99b98fea62"
+        "sha256": "f7fd75061b3c62fa16d0429165a29c7f8c5eae46ed6a1cdd309760c1bae59770"
       },
       {
         "path": "tests/delivery-observation.test.cjs",
@@ -13466,7 +13476,7 @@
       {
         "path": "tests/prototype-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "a68f33d75a28deeaeafac57f8c7262bb947a651cfae423bac775dab3bf32bfa6"
+        "sha256": "6c1224b6e3c72c55d9d079cc91017bb8fa46dd3cdbfb21e37eb34bd8202f16d3"
       },
       {
         "path": "tests/publication-records.test.cjs",
@@ -13531,7 +13541,7 @@
       {
         "path": "tests/release-controller.test.cjs",
         "identity_mode": "content",
-        "sha256": "73fa356ff2691afe75ce0b24f476ca8be679d707eb1649285f7fc10d276d2d50"
+        "sha256": "36eff3a172deb4501e1971512edb482e1a582d626693732b678dfc35935aa1a6"
       },
       {
         "path": "tests/release-rights.test.cjs",
@@ -13686,7 +13696,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "28d179a8c6f4e4717949ac4505013914e793936c9b1de98bae36836b9690eb51"
+        "sha256": "bf90de163682ea2b5fea2cb7b397d19bf8d1eaa935f56bb8725674e7bb7c262f"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -13971,7 +13981,7 @@
       {
         "path": "tools/pages/controller.cjs",
         "identity_mode": "content",
-        "sha256": "c2be4996a632a934fc6c2cda3eb40f175c1e917759c03e7eca22eb87053b3484"
+        "sha256": "83affee5091a70b95cec8ecad537c222a4037a50fe2b4d28d91089826422efbc"
       },
       {
         "path": "tools/pages/http.cjs",
@@ -13981,7 +13991,7 @@
       {
         "path": "tools/pages/migration.cjs",
         "identity_mode": "content",
-        "sha256": "8f09e40c464acb3960e7b2400f8b7c22ded55b4cfcff35e23ae8a2c3e168fc98"
+        "sha256": "d695869a153d306e1a02973f464054391547470a15fd0650a8716ce5c22f8b88"
       },
       {
         "path": "tools/pages/package.cjs",
@@ -14306,7 +14316,7 @@
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "978a1383716c57648487098e5f24af5a6a1dfa9cbe535b089e2ad3f07db56db4"
+        "sha256": "720d74f6891eef029fcb844bd1f8ab9165d958bb4878eeba7b050864caa5bb0e"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
@@ -14326,7 +14336,7 @@
       {
         "path": "tools/quality/delivery-routing.cjs",
         "identity_mode": "content",
-        "sha256": "994d962bda5ea4efaee5faab244476c5cc0e19ba70961b6331725890dfd43d54"
+        "sha256": "3ab453ff92d084c6e62f0ae6e29cc2a43ffb8e464b284d3ee3e392ae5fcad0d9"
       },
       {
         "path": "tools/quality/deploy-pages.example.yml",
@@ -14616,7 +14626,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "a11af3545b6952e1108eb988cbac182b9ecc3d26404644a6c71d84e0fd37a7eb"
+        "sha256": "43748ee3946ad508dfa86e8aab6b64bba23e22d88c59c28e28f04bcce2d479e1"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -14956,7 +14966,12 @@
       {
         "path": "tools/staging/admission.cjs",
         "identity_mode": "content",
-        "sha256": "3180e2e5c63e9004bca373c4c401fbf56bedf5f9faf3c31da0767808bb9405cd"
+        "sha256": "62b476598edfc8c580503b4868fb6289d811eab82533b70fef3e696957b485d7"
+      },
+      {
+        "path": "tools/staging/auto-stage.cjs",
+        "identity_mode": "content",
+        "sha256": "080fd4c2256d702bd6a567e030eb367adfc831b53928fa7c295fef5ec8b5da04"
       },
       {
         "path": "tools/staging/color.cjs",
@@ -14974,6 +14989,11 @@
         "sha256": "ef6a901bfb6412c2127177cb00fed9db1bf31289515bac20115eba212e73665e"
       },
       {
+        "path": "tools/staging/lock.cjs",
+        "identity_mode": "content",
+        "sha256": "f48911051b4c32c8ee624ac70af721b78c307101ef42891cf2b3d95fc6908ae1"
+      },
+      {
         "path": "tools/staging/package.cjs",
         "identity_mode": "content",
         "sha256": "45ab43941be4173797bb656f8e8f2340bed3ed36a85c59c9a36ef67045cb9403"
@@ -14981,7 +15001,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "bbd2d4888721b5364e2b26719c3ee91a3eea7a520e4e8f0350dfa2c634a04acc"
+        "sha256": "ea126b7e3c6932e2e67157ef05ad2928ef840e33316e9c16e6097734cae5e941"
       },
       {
         "path": "tools/staging/selftest.cjs",
@@ -28929,9 +28949,20 @@
       "title": "Issue 221 — 2026-11-28 review rounds on PR 222"
     },
     {
+      "path": "review/issue-221/2026-11-29-ac02-review-rounds.md",
+      "kind": "file",
+      "purpose": "Issue221 AC02 review rounds on PR 229, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 — 2026-11-29 AC02 review rounds on PR 229"
+    },
+    {
       "path": "review/issue-221/workflow-guide-evidence.json",
       "kind": "file",
-      "purpose": "Issue221 workflow guide review record bound to the PR 222 merge-base.",
+      "purpose": "Issue221 workflow guide review record bound to the current PR merge-base (PR 229, AC02).",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
@@ -46243,6 +46274,17 @@
       "title": "article-tags.test.cjs"
     },
     {
+      "path": "tests/auto-stage.test.cjs",
+      "kind": "file",
+      "purpose": "Automatic staging eligibility, staging alias lock and automatic-route static policy regressions.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "auto-stage.test.cjs"
+    },
+    {
       "path": "tests/browser-gate-diagnostics.test.cjs",
       "kind": "file",
       "purpose": "Private causal-screen plan, CLI bounds, source lineage, raw trace completeness and honest failed-row reporting Retained for explicit diagnostic replay and relevant changed-source tests, excluded from routine staging/production.",
@@ -50181,6 +50223,17 @@
       "title": "admission.cjs"
     },
     {
+      "path": "tools/staging/auto-stage.cjs",
+      "kind": "file",
+      "purpose": "Issue 221 AC02 automatic staging eligibility from main: owner Ready PR, green checks, one attempt per head.",
+      "role": "source",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "auto-stage.cjs"
+    },
+    {
       "path": "tools/staging/color.cjs",
       "kind": "file",
       "purpose": "Authored Color variant lineage, package construction and source preflight.",
@@ -50212,6 +50265,17 @@
         "AGENTS.md"
       ],
       "title": "hosted.cjs"
+    },
+    {
+      "path": "tools/staging/lock.cjs",
+      "kind": "file",
+      "purpose": "Issue 221 AC02 compare-and-swap staging alias lock on a tag; acquire, hold check, stale steal and release.",
+      "role": "source",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "lock.cjs"
     },
     {
       "path": "tools/staging/package.cjs",

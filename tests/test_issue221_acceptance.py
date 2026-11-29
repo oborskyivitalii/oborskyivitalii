@@ -89,6 +89,15 @@ class Issue221AcceptanceTests(unittest.TestCase):
             "github.event.workflow_run.triggering_actor.login == github.repository_owner", workflow
         )
 
+    def test_automatic_staging(self):
+        # Issue 221 AC02: eligibility, one attempt per head, the staging alias
+        # lock and the automatic-route static policy.
+        self.assert_passed(run_node_modules("issue221", ["tests/auto-stage.test.cjs"]))
+        workflow = (ROOT / ".github/workflows/site-color-review.yml").read_text()
+        self.assertIn("workflow_run:", workflow)
+        for job in ("  auto:", "  auto-output:", "  deploy-lock:", "  deploy-unlock:"):
+            self.assertIn(job, workflow)
+
     def test_workflows_parse_without_comment_truncation(self):
         # Issue 221 iteration 4: an unquoted " #" inside a GitHub expression is a
         # YAML comment, which made change-admission.yml invalid on GitHub.
