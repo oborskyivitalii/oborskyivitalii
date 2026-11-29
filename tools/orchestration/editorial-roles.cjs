@@ -33,11 +33,11 @@ const modelName = /^[\w./:@+[\]-]{1,96}$/;
 const independent = /-(critic|editor|reviewer)$/;
 
 function frontmatter(source, file) {
-  const match = /^---\n([\s\S]*?)\n---\n/.exec(source.replace(/\r\n/g, '\n'));
+  const match = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n/);
   if (!match) throw Error(`Missing role declaration in ${file}`);
   const values = {};
   for (const line of match[1].split('\n')) {
-    const entry = /^([a-z_]+): ?(.*)$/.exec(line);
+    const entry = line.match(/^([a-z_]+): ?(.*)$/);
     if (!entry || Object.hasOwn(values, entry[1])) {
       throw Error(`Invalid role declaration line in ${file}`);
     }
@@ -46,7 +46,7 @@ function frontmatter(source, file) {
       values[entry[1]] = raw;
       continue;
     }
-    const list = /^\[(.*)\]$/.exec(raw);
+    const list = raw.match(/^\[(.*)\]$/);
     if (!list) throw Error(`Expected a [list] for ${entry[1]} in ${file}`);
     values[entry[1]] = list[1]
       .split(',')
