@@ -122,6 +122,13 @@ its own file rather than in code.
 | `model_tier` | `deep`, `standard` or `fast`, chosen by the task's difficulty and cost. |
 | `diverse_from` | A role in the same route whose model this role must differ from, or `none`. Roles named `*-critic`, `*-editor` or `*-reviewer` must declare one. |
 
+The research entry runs the source researcher, problem analyst and hypothesis
+critic. The article drafter, editorial reviewer and reference checker are
+declared for the drafting and review steps that the parent runs after the
+handoff. The parent requests their models with the same tier map and
+diversity rule. The drafter's conditional skills are independent flags, so
+both may apply in one run; code routing for these roles is a later increment.
+
 [agent-models.json](../tools/dev/agent-models.json) maps each tier to a model,
 plus an alternate, for each runner. Give `runner` in the research request to
 receive `model.requested` with each prepared launch; the request is also inside

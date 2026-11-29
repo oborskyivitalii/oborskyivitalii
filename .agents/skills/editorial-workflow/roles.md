@@ -2,6 +2,11 @@
 
 The [article problem analyst](../../../agents/editorial/problem-analyst.md)
 has a dedicated prompt and the structured model used by the article research entry.
+The [article drafter](../../../agents/editorial/article-drafter.md),
+[editorial reviewer](../../../agents/editorial/editorial-reviewer.md) and
+[reference checker](../../../agents/editorial/reference-checker.md) declare
+their skills, inputs and model tiers for the Drafter, Editorial reviewer
+and Reference checker sections below.
 
 Every response identifies its assigned role and input identities, the deliverable
 or findings, unresolved questions, and any context or files received outside
@@ -40,3 +45,10 @@ For slides, compare slide order and notes. For posts, check channel intent and
 preserve the source argument. Return `ready to sign`, `local edits` or
 `rewrite required` with changes tied to locations. Prioritize issues that
 change meaning or prevent use. A material evidence gap holds the affected claim.
+
+## Reference checker
+
+Read the exact candidate and the assigned source editions. For each citation,
+quotation, figure and credit, report whether it is verified, mismatched or
+unreachable, with its location, the source passage and what differs. Do not
+repair the candidate.

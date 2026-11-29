@@ -941,13 +941,23 @@ test('article research uses separate skill packets and hands only the approved b
 test('editorial roles declare skills, inputs, output, tools and model tiers', () => {
   const roles = loadRoles();
   assert.deepEqual(Object.keys(roles), [
+    'article-drafter',
+    'editorial-reviewer',
     'hypothesis-critic',
     'problem-analyst',
+    'reference-checker',
     'source-researcher',
   ]);
   for (const role of Object.values(roles)) assert.ok(tiers.includes(role.tier));
   assert.equal(roles['hypothesis-critic'].diverseFrom, 'problem-analyst');
   assert.equal(roles['hypothesis-critic'].output, 'critique-result');
+  assert.equal(roles['editorial-reviewer'].diverseFrom, 'article-drafter');
+  assert.deepEqual(roles['editorial-reviewer'].skills, ['copy-editing', 'humanizer']);
+  assert.equal(roles['reference-checker'].tools, 'web-read');
+  assert.deepEqual(
+    roles['article-drafter'].conditional.map(({ skill }) => skill),
+    ['ai-seo', 'schema-markup']
+  );
   assert.deepEqual(
     roles['problem-analyst'].conditional.map(({ skill }) => skill),
     ['cynefin', 'constraint-first', 'systems-thinking']

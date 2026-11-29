@@ -25,6 +25,24 @@
       "role": "guide",
       "owner": "guides/EDITORIAL-ORCHESTRATION.md"
     },
+    ".agents/skills/ai-seo": {
+      "kind": "directory",
+      "purpose": "Editorial skill for answer-engine readiness with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/ai-seo/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/ai-seo/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for answer-engine readiness.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
     ".agents/skills/competing-hypotheses": {
       "kind": "directory",
       "purpose": "Independent editorial hypothesis skill with MIT notice.",
@@ -67,6 +85,42 @@
       "role": "guide",
       "owner": ".agents/skills/EDITORIAL-SOURCES.md"
     },
+    ".agents/skills/copy-editing": {
+      "kind": "directory",
+      "purpose": "Editorial skill for focused editing passes with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/copy-editing/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/copy-editing/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for focused editing passes.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/copywriting": {
+      "kind": "directory",
+      "purpose": "Editorial skill for author drafting with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/copywriting/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/copywriting/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for author drafting.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
     ".agents/skills/cynefin": {
       "kind": "directory",
       "purpose": "Response-mode lens for uncertain cause and effect.",
@@ -103,6 +157,24 @@
       "role": "guide",
       "owner": ".agents/skills/editorial-workflow/SKILL.md"
     },
+    ".agents/skills/humanizer": {
+      "kind": "directory",
+      "purpose": "Editorial skill for AI writing pattern review with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/humanizer/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/humanizer/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for AI writing pattern review.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
     ".agents/skills/problem-space-model": {
       "kind": "directory",
       "purpose": "Source-bound scope, mechanisms and alternative explanations for an article.",
@@ -112,6 +184,36 @@
     ".agents/skills/problem-space-model/SKILL.md": {
       "kind": "file",
       "purpose": "Source-bound scope, mechanisms and alternative explanations for an article.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/reference-check": {
+      "kind": "directory",
+      "purpose": "Independently authored citation and credit verification skill.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/reference-check/SKILL.md": {
+      "kind": "file",
+      "purpose": "Reference verification steps and per-reference status return.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/schema-markup": {
+      "kind": "directory",
+      "purpose": "Editorial skill for page structured data with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/schema-markup/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/schema-markup/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for page structured data.",
       "role": "guide",
       "owner": ".agents/skills/EDITORIAL-SOURCES.md"
     },
@@ -781,6 +883,18 @@
       "role": "guide",
       "owner": "guides/EDITORIAL-ORCHESTRATION.md"
     },
+    "agents/editorial/article-drafter.md": {
+      "kind": "file",
+      "purpose": "Drafting role for manuscripts, slide copy and posts with a claim map.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md"
+    },
+    "agents/editorial/editorial-reviewer.md": {
+      "kind": "file",
+      "purpose": "Independent editing role with located changes and a verdict.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md"
+    },
     "agents/editorial/hypothesis-critic.md": {
       "kind": "file",
       "purpose": "Independent critique role and scoped verdict return.",
@@ -790,6 +904,12 @@
     "agents/editorial/problem-analyst.md": {
       "kind": "file",
       "purpose": "Native problem analyst prompt, model shape and output rules.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md"
+    },
+    "agents/editorial/reference-checker.md": {
+      "kind": "file",
+      "purpose": "Reference verification role with per-reference status.",
       "role": "guide",
       "owner": "guides/EDITORIAL-ORCHESTRATION.md"
     },
