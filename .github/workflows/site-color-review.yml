@@ -225,9 +225,10 @@ jobs:
               flow.lease(pr,process.env.REVIEW_AUTO_SOURCE);
               let plan=null;
               try{
-                const comparison=JSON.parse(process.env.REVIEW_COMPARISON||'null');
                 require('node:child_process').execFileSync('git',['fetch','--no-tags','origin',pr.head.sha]);
                 const base=require('node:child_process').execFileSync('git',['merge-base',context.sha,pr.head.sha],{encoding:'utf8'}).trim();
+                // A missing comparison (the job failed or was cancelled) is a failed one.
+                const comparison=require('./tools/staging/auto-stage.cjs').comparisonFor(process.env.REVIEW_COMPARISON,base,pr.head.sha);
                 plan=require('./tools/quality/delivery-observation.cjs').selection(process.cwd(),base,pr.head.sha,comparison);
               }catch(error){core.warning('Output comparison unusable; staging stays required: '+error.message);}
               if(!require('./tools/staging/auto-stage.cjs').needsStaging(plan)){
@@ -911,13 +912,13 @@ jobs:
             const lock=require('./tools/staging/lock.cjs');
             const result=await lock.acquire({
               remote:lock.remote(context),
-              env:lock.gitAuth(process.env.LOCK_TOKEN),
+              env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),
               holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE),
               isStale:(holder)=>lock.runCompleted(github,context,holder),
               stillWanted:()=>lock.headCurrent(github,context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE),
             });
             core.info('staging-alias-lock '+JSON.stringify(result));
-            if(!result.acquired)throw Error('No staging deploy: '+result.reason+'. Post /stage to retry.');
+            if(!result.acquired)throw Error(result.reason==='head moved'?'No staging deploy: the PR head moved, so this run ends without deploying; the new head stages on its own.':'No staging deploy: another staging deploy held the alias for 60 minutes. Post /stage to retry.');
   promote:
     needs: [target, build, publish, smoke, full, deploy-lock]
     if: >-
@@ -1121,7 +1122,7 @@ jobs:
         with:
           script: |
             const lock=require('./tools/staging/lock.cjs');
-            core.info('staging-alias-unlock '+JSON.stringify(lock.release({remote:lock.remote(context),env:lock.gitAuth(process.env.LOCK_TOKEN),holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE)})));
+            core.info('staging-alias-unlock '+JSON.stringify(lock.release({remote:lock.remote(context),env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),holder:lock.holderOf(context,process.env.REVIEW_PR,process.env.REVIEW_SOURCE)})));
   merge-admission:
     needs: [target, begin-admission, promote]
     if: >-
@@ -1165,6 +1166,7 @@ jobs:
         smoke,
         stage-evidence,
         full,
+        deploy-lock,
         promote,
         merge-admission,
       ]
@@ -1199,8 +1201,9 @@ jobs:
               else if(preview&&n.smoke.result!=='success')status='Hosted smoke failed; no accepted update.';
               else if(preview)status=process.env.REVIEW_PROTOTYPE==='true'?'Prototype build/package and HTTP identity passed. Source, issue and browser admission deferred until visual approval.':'Minimal hosted smoke passed. Staging regression has not run.';
               else if(n.full.result!=='success')status='Bounded staging regression failed or is incomplete; staging was not promoted.';
+              else if(n['deploy-lock'].result!=='success')status='Bounded staging regression passed, but no deploy was attempted: the staging alias lock was not taken (the head moved or another deploy held it). A newer head stages on its own; otherwise post /stage to retry.';
               else if(n.promote.result==='success')status=n['merge-admission'].result==='success'?'Bounded staging regression, Cloudflare stable verification and exact-head admission passed.':'Cloudflare staging promoted, but exact-head merge admission failed or is incomplete.';
-              else status='Bounded staging regression passed, but promotion failed.'+(n.promote.outputs.rollback==='success'?' Previous staging restored and verified.':' Check recovery evidence.');
+              else status='Bounded staging regression passed, but promotion failed.'+(n.promote.outputs.rollback==='success'?' Previous staging restored and verified.':' Check recovery evidence.')+' Post /stage to retry.';
             }
             await require('./tools/staging/review-flow.cjs').updateComment(github,context,{source:process.env.REVIEW_SOURCE,url:n.publish.outputs.url||'',alias:preview?(n.publish.outputs.alias||''):(n.promote.result==='success'?n.promote.outputs.stable:''),status,run:`https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`});
   change-admission-receipt:

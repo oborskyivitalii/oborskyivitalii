@@ -67,7 +67,18 @@ function scratch(remote, env = process.env) {
   return { dir, run, must, cleanup: () => fs.rmSync(dir, { recursive: true, force: true }) };
 }
 
-function read(repo) {
+// The tag can move between ls-remote and fetch (a release or a steal), and a
+// single git call can fail transiently, so a read is retried before failing.
+function read(repo, tries = 3) {
+  for (let left = tries; ; left -= 1) {
+    try {
+      return readOnce(repo);
+    } catch (error) {
+      if (left <= 1) throw error;
+    }
+  }
+}
+function readOnce(repo) {
   const listed = repo.must(['ls-remote', 'origin', ref]).trim();
   if (!listed) return null;
   const [object] = listed.split(/\s+/);
@@ -111,10 +122,7 @@ async function tryOnce(repo, me, isStale, clock) {
     const stale = current.holder
       ? await isStale(current.holder)
       : clock() - current.time > staleUnreadableMs;
-    if (!stale && !current.holder)
-      throw new Error(
-        'unreadable staging lock holder; the owner may delete tag staging-alias-lock'
-      );
+    // A recent unreadable holder is waited out like a live one (plan 3.1).
     if (!stale) return null;
     expected = current.object;
   }
@@ -138,14 +146,24 @@ async function acquire({
   clock = Date.now,
   wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   env = process.env,
+  maxFailures = 3,
 }) {
   const me = identity(holder);
   const repo = scratch(remote, env);
   const deadline = clock() + deadlineMs;
+  let failures = 0;
   try {
     for (;;) {
       if (!(await stillWanted())) return { acquired: false, reason: 'head moved' };
-      const object = await tryOnce(repo, me, isStale, clock);
+      let object = null;
+      try {
+        object = await tryOnce(repo, me, isStale, clock);
+        failures = 0;
+      } catch (error) {
+        // Transient git or API failures do not end the wait; repeated ones do.
+        failures += 1;
+        if (failures >= maxFailures) throw error;
+      }
       if (object) return { acquired: true, object };
       if (clock() >= deadline) return { acquired: false, reason: 'timed out' };
       await wait(Math.min(pollMs, Math.max(0, deadline - clock())));
@@ -195,9 +213,11 @@ function release({ remote, holder, env = process.env }) {
 function remote(context) {
   return 'https://github.com/' + context.repo.owner + '/' + context.repo.repo + '.git';
 }
-function gitAuth(token, env = process.env) {
+function gitAuth(token, env = process.env, mask = () => {}) {
   assert.ok(token, 'lock writes need the job token');
   const basic = Buffer.from('x-access-token:' + token).toString('base64');
+  // The encoded value is not the token itself, so the runner would not mask it.
+  mask(basic);
   return {
     ...env,
     GIT_CONFIG_COUNT: '1',

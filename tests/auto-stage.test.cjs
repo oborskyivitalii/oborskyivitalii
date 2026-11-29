@@ -46,7 +46,7 @@ test('the staging alias lock is exclusive, released only by its holder and stole
   assert.equal((await lock.acquire({ remote, holder: holder(3), isStale: never })).acquired, true);
 });
 
-test('the lock waits while the holder runs, stops when the head moves and fails on an unreadable holder', async (t) => {
+test('the lock waits while the holder runs, stops when the head moves and waits out a recent unreadable holder', async (t) => {
   const remote = bareRemote(t);
   await lock.acquire({ remote, holder: holder(1), isStale: async () => false });
   let now = 0,
@@ -92,12 +92,137 @@ test('the lock waits while the holder runs, stops when the head moves and fails 
     }
   ).trim();
   execFileSync('git', ['-C', scratch, 'push', '--quiet', '--force', remote, bad + ':' + lock.ref]);
-  await assert.rejects(
-    lock.acquire({ remote, holder: holder(4), isStale: async () => true, deadlineMs: 0 }),
-    /unreadable staging lock holder/
+  // A recent unreadable holder is waited out, never stolen.
+  assert.deepEqual(
+    await lock.acquire({ remote, holder: holder(4), isStale: async () => true, deadlineMs: 0 }),
+    { acquired: false, reason: 'timed out' }
   );
+  assert.equal(
+    execFileSync('git', ['ls-remote', remote, lock.ref], { encoding: 'utf8' }).split(/\s+/)[0],
+    bad
+  );
+  // After two hours without a readable holder it is taken over.
+  const later = Date.now() + 3 * 60 * 60 * 1000;
+  const taken = await lock.acquire({
+    remote,
+    holder: holder(4),
+    isStale: async () => false,
+    clock: () => later,
+  });
+  assert.equal(taken.acquired, true);
+  assert.ok(lock.assertHeld({ remote, holder: holder(4) }));
   assert.equal(lock.parseHolder('junk'), null);
   assert.deepEqual(lock.parseHolder(lock.holderLine(holder(5))), holder(5));
+});
+
+test('two runs that race to steal a finished holder: the lease lets exactly one win', async (t) => {
+  const remote = bareRemote(t);
+  await lock.acquire({ remote, holder: holder(1), isStale: async () => false });
+  // Both racers read the finished holder before either pushes.
+  let arrived = 0,
+    open;
+  const barrier = new Promise((resolve) => (open = resolve));
+  const isStale = async () => {
+    arrived += 1;
+    if (arrived === 2) open();
+    await barrier;
+    return true;
+  };
+  const results = await Promise.all([
+    lock.acquire({ remote, holder: holder(2), isStale, deadlineMs: 0 }),
+    lock.acquire({ remote, holder: holder(3), isStale, deadlineMs: 0 }),
+  ]);
+  assert.equal(results.filter((result) => result.acquired).length, 1);
+  const winner = results[0].acquired ? 2 : 3;
+  assert.ok(lock.assertHeld({ remote, holder: holder(winner) }));
+  assert.throws(() => lock.assertHeld({ remote, holder: holder(5 - winner) }), /does not hold/);
+});
+
+test('a transient read failure does not end the lock wait, repeated failures do', async (t) => {
+  const remote = bareRemote(t);
+  let calls = 0;
+  const flaky = async () => {
+    calls += 1;
+    if (calls === 1) throw new Error('transient');
+    return true;
+  };
+  await lock.acquire({ remote, holder: holder(1), isStale: async () => false });
+  const result = await lock.acquire({
+    remote,
+    holder: holder(2),
+    isStale: flaky,
+    wait: async () => {},
+    deadlineMs: 60000,
+  });
+  assert.equal(result.acquired, true);
+  const broken = async () => {
+    throw new Error('api down');
+  };
+  await assert.rejects(
+    lock.acquire({
+      remote,
+      holder: holder(3),
+      isStale: broken,
+      wait: async () => {},
+      deadlineMs: 60000,
+    }),
+    /api down/
+  );
+});
+
+test('the holder check treats a missing run as finished and a running one as live', async () => {
+  const context = { repo: { owner, repo: owner } };
+  const reply = (handler) => ({ rest: { actions: { getWorkflowRunAttempt: handler } } });
+  const notFound = Object.assign(new Error('Not Found'), { status: 404 });
+  assert.equal(
+    await lock.runCompleted(
+      reply(async () => {
+        throw notFound;
+      }),
+      context,
+      holder(1)
+    ),
+    true
+  );
+  assert.equal(
+    await lock.runCompleted(
+      reply(async () => ({ data: { status: 'completed' } })),
+      context,
+      holder(1)
+    ),
+    true
+  );
+  assert.equal(
+    await lock.runCompleted(
+      reply(async () => ({ data: { status: 'in_progress' } })),
+      context,
+      holder(1)
+    ),
+    false
+  );
+  const failure = Object.assign(new Error('boom'), { status: 500 });
+  await assert.rejects(
+    lock.runCompleted(
+      reply(async () => {
+        throw failure;
+      }),
+      context,
+      holder(1)
+    ),
+    /boom/
+  );
+  const masked = [];
+  const env = lock.gitAuth('secret-token', {}, (value) => masked.push(value));
+  assert.equal(masked.length, 1);
+  assert.ok(env.GIT_CONFIG_VALUE_0.endsWith(masked[0]));
+});
+
+test('a missing output comparison is a failed one, so staging stays required', () => {
+  const base = 'c'.repeat(40);
+  for (const raw of [undefined, '', 'null', '{bad'])
+    assert.equal(auto.comparisonFor(raw, base, head).status, 'failed');
+  const finished = { status: 'equal' };
+  assert.deepEqual(auto.comparisonFor(JSON.stringify(finished), base, head), finished);
 });
 
 function workflowRun(overrides = {}) {
@@ -169,7 +294,7 @@ test('one automatic attempt per head; a late old-head completion stages the curr
   const attempt = { name: 'Staging admission', app: { id: 15368 }, external_id: '900/1' };
   const repeated = await decide({ checks: [attempt] });
   assert.equal(repeated.eligible, false);
-  assert.match(repeated.reason, /post \/stage to retry/);
+  assert.match(repeated.reason, /post \/stage only if that attempt failed/);
   // Change admission's own check and forged foreign checks are not attempts.
   for (const check of [
     { ...attempt, external_id: 'change-admission/1/1/7/' + head },
@@ -278,4 +403,127 @@ test('static policy: every staging run consumer accepts the automatic route', ()
   // The legacy staging writer stays off the automatic path (its removal is AC04).
   const legacy = fs.readFileSync(path.join(root, '.github/workflows/site-staging.yml'), 'utf8');
   assert.doesNotMatch(legacy, /workflow_run:/);
+});
+
+test('static policy: an automatic staging completion can never cancel a real Change admission', () => {
+  const text = fs.readFileSync(path.join(root, '.github/workflows/change-admission.yml'), 'utf8');
+  const group = text.match(/\n {2}group: "change-admission-\$\{\{ (.*) \}\}"\n/);
+  assert.ok(group, 'Change admission needs one quoted group expression');
+  // The first alternative decides for every automatic (workflow_run-event)
+  // staging run, declined or not: a group unique to this admission run.
+  assert.ok(
+    group[1].startsWith(
+      "github.event.workflow_run.event == 'workflow_run' && format('automatic-staging-{0}', github.run_id) || "
+    ),
+    group[1]
+  );
+  assert.match(text, /\n {2}cancel-in-progress: true\n/);
+});
+
+test('static policy: the guards around the lock, the comment and the legacy writer stay in place', () => {
+  const text = fs.readFileSync(path.join(root, '.github/workflows/site-color-review.yml'), 'utf8');
+  const unlock = jobBlock(text, 'deploy-unlock');
+  assert.match(unlock, /if: always\(\) && needs\.deploy-lock\.result == 'success'/);
+  const take = jobBlock(text, 'deploy-lock');
+  assert.match(take, /timeout-minutes: 70/);
+  assert.match(take, /persist-credentials: false/);
+  assert.match(take, /github\.ref == 'refs\/heads\/main'/);
+  assert.match(take, /needs\.target\.outputs\.mode == 'staging'/);
+  // A declined automatic run writes no PR comment.
+  assert.match(jobBlock(text, 'status-comment'), /needs\.target\.outputs\.declined != 'true'/);
+  const promote = jobBlock(text, 'promote');
+  // The holder is re-checked right before the deploy and before any rollback.
+  assert.match(
+    promote,
+    /holds the staging alias lock before promotion[\s\S]*lock\.assertHeld[\s\S]*\n {6}- id: deploy\n/
+  );
+  assert.match(
+    promote,
+    /- id: rollback-lock[\s\S]*lock\.assertHeld[\s\S]*- id: rollback\n {8}if: always\(\) && steps\.rollback-lock\.outcome == 'success'/
+  );
+  // The target job stages only an eligible decided head and passes the comparison through comparisonFor.
+  const target = jobBlock(text, 'target');
+  assert.match(target, /needs\.auto\.outputs\.eligible == 'true'/);
+  assert.match(target, /flow\.lease\(pr,process\.env\.REVIEW_AUTO_SOURCE\)/);
+  assert.match(target, /comparisonFor\(process\.env\.REVIEW_COMPARISON/);
+  assert.doesNotMatch(target, /JSON\.parse\(process\.env\.REVIEW_COMPARISON/);
+  // The legacy PR staging writer in Site basic checks stays off while PR staging is on.
+  const basic = fs.readFileSync(path.join(root, '.github/workflows/site-checks.yml'), 'utf8');
+  assert.match(jobBlock(basic, 'staging'), /vars\.SITE_PR_STAGING_ENABLED != 'true' &&/);
+  assert.match(jobBlock(basic, 'staging'), /github\.event_name == 'workflow_dispatch'/);
+});
+
+// Staging evidence: each check is bound to its run by the trusted target log.
+function evidenceFixture(runs) {
+  const pr = { number: 7, head: { sha: head } };
+  const context = { repo: { owner, repo: owner } };
+  const checks = runs.map((run, index) => ({
+    id: index + 1,
+    name: 'Staging admission',
+    app: { id: 15368 },
+    external_id: run.id + '/1',
+    head_sha: head,
+    status: 'completed',
+    conclusion: 'success',
+  }));
+  const byId = new Map(runs.map((run) => [run.id, run]));
+  const github = {
+    paginate: async (method, options) =>
+      method === 'checks' ? checks : byId.get(options.run_id).jobs,
+    rest: {
+      checks: { listForRef: 'checks' },
+      actions: {
+        listJobsForWorkflowRunAttempt: 'jobs',
+        getWorkflowRun: async ({ run_id }) => ({ data: byId.get(run_id).run }),
+        downloadJobLogsForWorkflowRun: async ({ job_id }) => ({ data: byId.get(job_id / 10).log }),
+      },
+    },
+  };
+  return { github, context, pr };
+}
+function evidenceRun(
+  id,
+  { pr = 7, source = head, title = 'Site staging PR #7', run = id, event = 'workflow_run' } = {}
+) {
+  const ok = (name, jobId) => ({ id: jobId, name, status: 'completed', conclusion: 'success' });
+  return {
+    id,
+    run: {
+      id,
+      path: '.github/workflows/site-color-review.yml',
+      head_branch: 'main',
+      head_repository: { full_name: repository },
+      display_title: title,
+      run_attempt: 1,
+      actor: { login: owner },
+      event,
+      status: 'completed',
+      conclusion: 'success',
+    },
+    jobs: [ok('target', id * 10), ok('promote', id * 10 + 1), ok('merge-admission', id * 10 + 2)],
+    log:
+      '2026-11-29T00:00:00Z change-stage-target-v1 ' +
+      JSON.stringify({ run, attempt: 1, pr, source }),
+  };
+}
+
+test('staging evidence skips a check whose run is bound to another PR, head or run', async () => {
+  const staging = require('../tools/staging/admission.cjs');
+  const genuine = evidenceRun(10);
+  // Newer checks (higher ids) that a forged or foreign run attached to this head.
+  for (const forged of [
+    evidenceRun(20, { pr: 8 }),
+    evidenceRun(20, { source: newer }),
+    evidenceRun(20, { run: 21 }),
+    evidenceRun(20, { title: 'Site staging PR #8' }),
+  ]) {
+    const { github, context, pr } = evidenceFixture([genuine, forged]);
+    const found = await staging.stagingEvidence(github, context, pr);
+    assert.equal(found.runId, 10);
+  }
+  const { github, context, pr } = evidenceFixture([evidenceRun(20, { pr: 8 })]);
+  await assert.rejects(staging.stagingEvidence(github, context, pr), /missing staging admission/);
+  // A pull_request-event run is never staging evidence.
+  const preview = evidenceFixture([evidenceRun(10, { event: 'pull_request' })]);
+  await assert.rejects(staging.stagingEvidence(preview.github, preview.context, preview.pr));
 });

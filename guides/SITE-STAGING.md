@@ -72,8 +72,10 @@ Recompute the observation when base/head, policy/producer or relevant capability
 changes. Before side effects, the trusted controller must freshly authenticate
 protected main, PR head and predecessor leases. A newer failed, cancelled or
 running applicable staging attempt prevents using an older green attempt for
-admission. For owner staging, the existing full-attempt retry rule below remains:
-new owner `/stage` or Re-run all jobs, never mixed-attempt partial recovery.
+admission. For staging, the full-attempt retry rule below remains: a new owner
+`/stage`, or Re-run all jobs of a `/stage` or dispatch run, never mixed-attempt
+partial recovery. A re-run of an automatic run declines (one automatic attempt
+per head), so post `/stage` instead.
 
 ### Repository identity and accepted website identity
 
@@ -185,7 +187,7 @@ A green evaluation workflow is not a green admission check.
 | --- | --- |
 | Complete explicitly owned rules/review/RI metadata only | Basic formatting/lint/architecture and affected source tests; existing navigation/RI and owning acceptance. No website build/package/preview/staging/alias/publisher work. Admission follows automatically after these checks. |
 | Compatible authored content/media with an authenticated accepted baseline | Current content source/RI/owning checks, exact generation reconstruction and `compatible-content-v1` gate with current scanners, hosted bytes and affected content-browser observations. Automatic staging or an owner `/stage` permits stable staging; `staging-regression` records isolated evidence only. |
-| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full owner staging; the completed staging run starts admission. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
+| Website, incompatible content, mixed, unknown or unsupported impact | Conservative full route. Finish Basic/RI/owning checks and full staging (automatic for an owner Ready PR, `/stage` as retry); the completed staging run starts admission. Missing history or incompatible policy/platform records cannot inherit an earlier content gate. |
 | Executable tools/tests, workflows/actions/acceptance or declared controls outside the bounded technical class below | Same full route, plus explicit review of the complete diff. Issue 221 replaced the dispatch `reviewed_sha` with the owner's own manual merge of the admitted head, which the postmerge check verifies (merged by the owner, no auto-merge). Agents use the owner's token, so an agent merge would pass that check; see the TRUST gate of issue 221. It cannot waive any failed/missing full obligation. |
 | Any change whose built public output equals the merge-base output and touches no protected input (issue 221) | Site staging is waived with both digests recorded. Rights, staging, release, edition, effects and test-oracle inputs, hosted test rows and unknown workflows keep staging on the selected route. Source, navigation, owning and security checks still run. |
 
@@ -305,8 +307,9 @@ following a changed candidate. These controls do not authorize public release.
 requirements **alongside** the App; verify strict/current-base and no bypass.
 Then remove the unavailable App requirement. Do not remove old protection first.
 For a repository repair PR, explicit owner `/stage` still forces the full existing
-build/staging route even though automatic preview is inapplicable. After explicit owner staging completes, edit the PR description once to refresh
-`Staging admission` and owning acceptance. The old
+build/staging route even though automatic preview is inapplicable. The completed
+staging run refreshes `Staging admission` itself (its merge-admission job) and
+starts Change admission; the PR-event job only observes since issue 221 AC02. The old
 `Staging admission` consumer accepts only a genuine App decision or the complete
 original full staging proof; postmerge follows the same protected full fallback.
 Complete all original checks and merge normally. Restore the App alongside the full requirements after repair,
@@ -406,7 +409,8 @@ Its `auto` job reads the API only and starts staging once all three latest
 exact-head runs are green, the PR is the owner's, Ready, same-repository and
 targets main, and its current head has no earlier staging attempt of any kind.
 A secretless `auto-output` job compares the merge-base and head public output;
-the result can only waive staging, and any comparison error stages. A failed
+the result can only waive staging, and any comparison error, or a failed,
+cancelled or empty comparison job, stages. A failed
 attempt is not retried automatically: only an owner `/stage` retries that head.
 Mark the visually approved prototype ready; skipped, failed, running or missing
 jobs never admit staging. While `strict` is on, update from current main before
@@ -414,7 +418,10 @@ staging; a moved source/base invalidates merge admission.
 Automatic runs queue per PR (`site-auto-stage-N`); an older head's run is not
 cancelled, but every deploy step re-checks the head and stops (owner decision
 D-A). Deploys wait their turn on the staging alias lock below (owner decision
-D-B), so no waiting deploy is cancelled and nothing is re-dispatched.
+D-B), so no waiting deploy is cancelled and nothing is re-dispatched. Every
+automatic run completes, also when it declines, and so starts Change admission;
+those admissions get a group of their own, so a declined run can never cancel a
+real admission for the PR (a declined run admits nothing).
 Ordinary/bot PR comments never authorize staging or share its queue.
 Only a newly created exact `/stage` command whose commenter and event actor are
 the repository owner is accepted. Edited comments do not trigger a deployment.
@@ -432,8 +439,11 @@ the PR head, and takes over only when the holder attempt has completed. `promote
 confirms that its own attempt holds the lock before deploying and again before a
 rollback, and `deploy-unlock` deletes the tag only while it names that attempt.
 A re-run of failed jobs keeps the old lock job, so its `promote` stops and asks
-for `/stage`. An unreadable recent holder fails visibly; the owner can delete the
-tag. The lock is cooperative: any token with `contents: write` can delete it.
+for `/stage`. An unreadable holder is waited out like a live one and taken over
+only once it is older than two hours; the owner can delete the tag. A failed lock
+read is retried, and three failed polls in a row end the wait. The wait re-checks
+the PR head, not main: `promote` re-checks main before it deploys. The lock is
+cooperative: any token with `contents: write` can delete it.
 
 The source edition selects base or the authored Color rendition explicitly in its
 artifact. A pipeline-only PR based on main retains its unchanged source rendition. The
@@ -559,8 +569,9 @@ still required; changing a mirror does not prove identical OS package versions.
 The owner controller executes its protected-main workflow; a candidate workflow
 repair needs the existing candidate evidence route and protected admission.
 
-For the staging controller, retry with **Re-run all jobs**, or create a
-new owner `/stage` request. **Re-run failed jobs** is not supported: reused jobs
+For the staging controller, retry with a new owner `/stage` request, or with
+**Re-run all jobs** on a `/stage` or dispatch run. A re-run of an automatic run
+declines, because each head gets one automatic attempt. **Re-run failed jobs** is not supported: reused jobs
 and admission outputs can belong to an earlier attempt, so they cannot prove one
 complete accepted attempt. Admission validates the actual run attempt and blocks
 mixed-attempt evidence. A retry does not reuse an earlier successful check as its

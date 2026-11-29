@@ -27,8 +27,12 @@ concurrency:
   # A run name is trusted only for owner, not-skipped, main-owned staging runs;
   # anything else (bot or chatter comments, forks) gets its own group so it
   # cannot cancel an owner admission.
+  # Issue 221 AC02: an automatic staging run (event workflow_run) completes
+  # even when it declines, so its admission gets a group of its own and can
+  # never cancel or replace a real admission for the PR. A declined run admits
+  # nothing; an accepted one finishes long after the PR workflow admission.
   # Quoted: an unquoted " #" would start a YAML comment.
-  group: "change-admission-${{ github.event.workflow_run.pull_requests[0] && format('Site staging PR #{0}', github.event.workflow_run.pull_requests[0].number) || (github.event.workflow_run.path == '.github/workflows/site-color-review.yml' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.triggering_actor.login == github.repository_owner && github.event.workflow_run.head_repository.full_name == github.repository) && github.event.workflow_run.display_title || inputs.pr_number && format('Site staging PR #{0}', inputs.pr_number) || github.run_id }}"
+  group: "change-admission-${{ github.event.workflow_run.event == 'workflow_run' && format('automatic-staging-{0}', github.run_id) || github.event.workflow_run.pull_requests[0] && format('Site staging PR #{0}', github.event.workflow_run.pull_requests[0].number) || (github.event.workflow_run.path == '.github/workflows/site-color-review.yml' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.triggering_actor.login == github.repository_owner && github.event.workflow_run.head_repository.full_name == github.repository) && github.event.workflow_run.display_title || inputs.pr_number && format('Site staging PR #{0}', inputs.pr_number) || github.run_id }}"
   cancel-in-progress: true
 jobs:
   configuration:

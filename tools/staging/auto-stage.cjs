@@ -62,10 +62,13 @@ async function eligibility(github, context, requireAdmission) {
   const head = pr.head.sha;
   assert.match(head, /^[a-f0-9]{40}$/);
   if (await earlierAttempt(github, context, head))
-    return decline('head already has a staging attempt; post /stage to retry', {
-      number,
-      source: head,
-    });
+    return decline(
+      'head already has a staging attempt (one automatic attempt per head); post /stage only if that attempt failed',
+      {
+        number,
+        source: head,
+      }
+    );
   try {
     await requireAdmission(github, context, pr);
   } catch (error) {
@@ -83,4 +86,22 @@ function needsStaging(plan) {
   return !(plan && plan.stagingInapplicable === true);
 }
 
-module.exports = { sources, eligibility, earlierAttempt, needsStaging };
+// The comparison job's output, or a failed report when that job failed, was
+// cancelled or wrote nothing: a missing comparison must never fall back to the
+// older route, which could skip staging (R3-6).
+function comparisonFor(raw, base, head) {
+  let parsed;
+  try {
+    parsed = raw ? JSON.parse(raw) : null;
+  } catch {
+    parsed = null;
+  }
+  if (parsed && typeof parsed === 'object') return parsed;
+  return require('../quality/output-digest.cjs').failedReport(
+    base,
+    head,
+    'output comparison job did not finish'
+  );
+}
+
+module.exports = { sources, eligibility, earlierAttempt, needsStaging, comparisonFor };

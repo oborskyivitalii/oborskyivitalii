@@ -76,12 +76,12 @@ function completed(item, description) {
   requireEvidence(
     item.status === 'completed',
     description + ' is running',
-    'Wait for the selected checks, then dispatch this PR again.'
+    'Wait for the selected checks; admission runs again when they complete.'
   );
   requireEvidence(
     item.conclusion === 'success',
     description + ' failed',
-    'Repair or complete the selected checks, then dispatch this PR again.'
+    'Repair the selected checks and push; admission runs again when they complete.'
   );
 }
 function positive(value) {
@@ -137,7 +137,7 @@ function completeJobs(run, jobs, names) {
     requireEvidence(
       matches.length === 1,
       'missing required job: ' + name,
-      'Run the required workflow completely, then dispatch this PR again.'
+      'Wait for the required workflow to complete; admission runs again then.'
     );
     const job = matches[0];
     completed(job, 'required job ' + name);
@@ -167,7 +167,7 @@ function stageReceipt(artifacts, run, jobs, pr, base) {
   requireEvidence(
     matches.length === 1,
     'missing independent staging receipt',
-    'Complete owner staging for this exact PR, then dispatch it again.'
+    'Staging required: it starts automatically for an owner Ready PR; if that attempt failed, post /stage. Admission runs again when staging completes.'
   );
   const artifact = matches[0];
   positive(artifact.id);
@@ -175,7 +175,7 @@ function stageReceipt(artifacts, run, jobs, pr, base) {
   requireEvidence(
     !artifact.expired,
     'staging receipt expired',
-    'Run fresh owner staging, then dispatch this PR again.'
+    'Post /stage to stage this head again; admission runs again when staging completes.'
   );
   assert.match(artifact.digest || '', /^sha256:[a-f0-9]{64}$/, 'missing native receipt digest');
   assert.equal(artifact.workflow_run?.id, run.id, 'receipt belongs to another run');
@@ -240,7 +240,7 @@ async function selectedRun(github, repo, pr, file, names) {
   requireEvidence(
     run,
     'missing required workflow: ' + file,
-    'Run the required checks for this head, then dispatch this PR again.'
+    'Wait for the required checks on this head; admission runs again when they complete.'
   );
   assert.equal(run.workflow_id, definition.id, 'wrong workflow identity');
   assert.equal(run.path, definition.path, 'wrong workflow path');
@@ -376,7 +376,7 @@ async function latestStage(
   }
   throw new AdmissionBlocked(
     'missing genuine owner staging execution',
-    'Complete owner staging for this exact PR, then dispatch it again.'
+    'Staging required: it starts automatically for an owner Ready PR; if that attempt failed, post /stage. Admission runs again when staging completes.'
   );
 }
 function runtime(context) {
@@ -574,7 +574,8 @@ function sameSnapshot(first, last) {
   requireEvidence(
     last.state === 'eligible-snapshot',
     'latest evidence no longer passes',
-    last.nextAction || 'Resolve the blockers, then dispatch this PR again.'
+    last.nextAction ||
+      'Resolve the blockers; admission runs again when the next PR workflow or staging run completes.'
   );
   requireEvidence(
     json.canonical(first) === json.canonical(last),

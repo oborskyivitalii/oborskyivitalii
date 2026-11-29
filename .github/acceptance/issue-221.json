@@ -16,7 +16,7 @@
       "intent": "Staging starts automatically for owner same-repository Ready PRs without /stage, dispatch or PR-body edits.",
       "automated_scope": "Automatic staging from main via workflow_run after the three PR workflows are green on the exact head, for owner Ready same-repository PRs whose AC01 output comparison leaves staging required; one automatic attempt per head (only /stage retries); stale heads finish without deploying (owner decision D-A); deploys serialize on a compare-and-swap staging alias lock (owner decision D-B); the PR-event job is an observation only; staging proofs are bound to the PR by the trusted target log. Live automatic runs, the first observed lock use and the staging environment policy stay human gates.",
       "checks": ["AUTOSTAGE", "BASIC", "RI-CI", "STYLE"],
-      "gates": ["REVIEW", "CI-RUN", "CONTROL", "ENV-STAGING"]
+      "gates": ["REVIEW", "CI-RUN", "CONTROL", "ENV-STAGING", "AUTO-RUN", "AUTO-RESIDUAL"]
     },
     {
       "id": "AC03",
@@ -116,6 +116,14 @@
     "ENV-STAGING": {
       "kind": "human",
       "description": "The owner limits the staging environment's deployment branch policy to main, confirms it has no required reviewer or wait timer, and records it; before the first observed automatic staging run."
+    },
+    "AUTO-RUN": {
+      "kind": "human",
+      "description": "On a later real owner PR (this PR cannot stage itself automatically): one observed automatic staging run that deploys, its staging alias lock acquire and release, and one observed declined automatic run whose Change admission did not cancel the real one; each recorded with its exact head SHA and run ID."
+    },
+    "AUTO-RESIDUAL": {
+      "kind": "human",
+      "description": "The owner records acceptance of the AC02 residuals: candidate code runs in hosted staging without a per-run owner decision, a declined run's comparison can only waive and never authorize, and an older head's run holds the per-PR queue until it ends without deploying."
     }
   }
 }

@@ -775,7 +775,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "d6c0438051c23328437a42d98c664dafce28054990ff1073bb323204cbcaf2a8",
+    "digest": "d6f67caadfaab00152819f3181d5466f7f21df92bd08f1b2a5d571b2e8afd424",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -887,7 +887,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "40e0aade1fb91d9d81185b72900dbef59a8c3e641b3e0418c4a3f6c1b1f95b37"
+        "sha256": "77f0185870895f80c62979890bf53fbbf90dde1010994089e3594856fd954066"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -991,7 +991,7 @@
       },
       {
         "path": ".github/workflows/change-admission.yml",
-        "sha256": "7970e6085f8fd44379de9f9f20ef038e922f546094eedca4b0872d172bb8de56"
+        "sha256": "b0a9efea180132271772ece337dfb520e9288f346ffaf752c6026991f39699ae"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -1035,7 +1035,7 @@
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "436bc07d715105d868b43946a0a3826f292d204db5e8870546872c0623532d1a"
+        "sha256": "c9d04224c7ab9d70f8d6f98d6c2a66f943fea1156be6839718c427457a6a01ec"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1119,7 +1119,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "d93f6443cb229afbb3058362f3e8fbc614daa2d56988af3dc12b3372cb13daf8"
+        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
