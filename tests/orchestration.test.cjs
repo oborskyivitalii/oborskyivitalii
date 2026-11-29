@@ -536,7 +536,7 @@ test('article research uses separate skill packets and hands only the approved b
   const researcher = launch('research');
   assert.equal(researcher.launch.fork_turns, 'none');
   assert.match(researcher.launch.message, /source-research\/SKILL\.md/);
-  assert.doesNotMatch(researcher.launch.message, /pending  approval/);
+  assert.doesNotMatch(researcher.launch.message, /pending {2}approval/);
   const receipt = ({ packet, scope }, handle, result) => ({
     packet,
     scope,
@@ -580,7 +580,7 @@ test('article research uses separate skill packets and hands only the approved b
     packetBody(analyst).skills.map(({ file }) => file),
     ['.agents/skills/problem-space-model/SKILL.md']
   );
-  assert.doesNotMatch(analyst.launch.message, /pending  approval/);
+  assert.doesNotMatch(analyst.launch.message, /pending {2}approval/);
   const analysis = receipt(analyst, '/root/analyst', modeled(research.result));
   const [firstAlternative, secondAlternative] = analysis.result.model.alternatives;
   const duplicateAlternatives = {
@@ -675,7 +675,7 @@ test('article research uses separate skill packets and hands only the approved b
   }
   const critic = launch('critique', { research });
   assert.match(critic.launch.message, /competing-hypotheses\/SKILL\.md/);
-  assert.match(critic.launch.message, /pending  approval/);
+  assert.match(critic.launch.message, /pending {2}approval/);
   assert.match(critic.launch.message, /An allowlist entry may suffice/);
   assert.doesNotMatch(critic.launch.message, /allowlist alone|has not observed review/);
   const critique = receipt(critic, '/root/critic', {
@@ -807,7 +807,7 @@ test('article research uses separate skill packets and hands only the approved b
     writing.blueprint,
     /Existing article materials|An unreviewed file is shown|Explain the candidate mechanism/
   );
-  assert.match(writing.blueprint, /A pending  approval excludes the file\./);
+  assert.match(writing.blueprint, /A pending {2}approval excludes the file\./);
   assert.match(writing.blueprint, /https:\/\/example.org\/review/);
   assert.doesNotMatch(writing.blueprint, /A listing is sufficient|allowlist alone/);
   assert.throws(
@@ -869,7 +869,8 @@ test('article research uses separate skill packets and hands only the approved b
     /The mechanism and alternatives below are hypotheses to test/
   );
   assert.match(supported.candidate.blueprint, /Existing article materials/);
-  const { analysis: ignored, ...historical } = supported.candidate;
+  const historical = { ...supported.candidate };
+  delete historical.analysis;
   const historicalEvent = {
     ...supported.event,
     artifact: createHash('sha256').update(JSON.stringify(historical)).digest('hex'),

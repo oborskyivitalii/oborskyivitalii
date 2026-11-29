@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "40d49d59fcf03d015392ec23ffbe1f913babf153391dfc112bb5c32064507aad",
+    "digest": "4187014749c72951984a57c049a46ba50b75f067fe95a076c599f1728bab6053",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5828,7 +5828,7 @@
       {
         "path": "review/issue-217/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "924d38d6b3de19f0a3a6dbe06b0cfcc69d1da629534c56d6933d385b41cbc3f3"
+        "sha256": "40ffef6dc9ba43b0a152254ec74cb64e63edcdadddfd75a73e96f0edff1bbe9e"
       },
       {
         "path": "review/issue-219/2026-11-28-codex-review.md",
@@ -13606,7 +13606,7 @@
       {
         "path": "tests/orchestration.test.cjs",
         "identity_mode": "content",
-        "sha256": "80b593b8ccd271766630b16ce2de0647a7f90152e7d834a074c263e210b6a336"
+        "sha256": "88157330dda190fd4660e02a39d502c21221d233c8e21ea7230395805fe4fb31"
       },
       {
         "path": "tests/pages-delivery.test.cjs",
@@ -14136,7 +14136,7 @@
       {
         "path": "tools/orchestration/editorial-article.cjs",
         "identity_mode": "content",
-        "sha256": "2cb4b3a4a7f37a00071f857dcba6ff124389ff514d1a04d84508de891d296f56"
+        "sha256": "f05c46e0113d5e0b03439cc36921c86ba89f705e2a27cbe4d4564025a6c912ae"
       },
       {
         "path": "tools/orchestration/editorial-renditions.cjs",

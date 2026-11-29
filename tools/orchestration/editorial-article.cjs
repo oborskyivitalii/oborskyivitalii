@@ -60,7 +60,7 @@ function accepted(current, review) {
   return current?.decision?.choice === 'accept' && current.review === review;
 }
 
-function evaluate(text) {
+function parseInput(text) {
   if (typeof text !== 'string' || Buffer.byteLength(text) > maxBytes) {
     throw new Error('invalid editorial input size');
   }
@@ -80,89 +80,103 @@ function evaluate(text) {
   ) {
     throw new Error('invalid editorial plan');
   }
+  return input;
+}
 
-  let brief = null;
-  let manuscript = null;
-  let writingStarted = false;
-  let artifacts = {};
-  const scope = [input.run, input.author, [...input.outputs].sort()];
+function applyBrief(state, event, sequence) {
+  requireShape(event, ['type', 'artifact', 'previous']);
+  const next = retain(
+    state.brief,
+    [...state.scope, 'brief'],
+    event.artifact,
+    sequence,
+    event.previous
+  );
+  if (next !== state.brief) {
+    state.manuscript = null;
+    state.artifacts = {};
+  }
+  state.brief = next;
+}
 
-  for (const [sequence, event] of input.events.entries()) {
-    if (brief?.decision?.choice === 'stop') throw new Error('research stopped');
-    switch (event?.type) {
-      case 'brief': {
-        requireShape(event, ['type', 'artifact', 'previous']);
-        const next = retain(brief, [...scope, 'brief'], event.artifact, sequence, event.previous);
-        if (next !== brief) {
-          manuscript = null;
-          artifacts = {};
-        }
-        brief = next;
-        break;
-      }
-      case 'manuscript': {
-        requireShape(event, ['type', 'brief', 'artifact', 'previous']);
-        if (!accepted(brief, event.brief)) throw new Error('brief decision required');
-        const next = retain(
-          manuscript,
-          [brief.review, 'manuscript'],
-          event.artifact,
-          sequence,
-          event.previous
-        );
-        if (next !== manuscript) artifacts = {};
-        manuscript = next;
-        writingStarted = true;
-        break;
-      }
-      case 'render': {
-        requireShape(event, ['type', 'manuscript', 'output', 'artifact', 'previous']);
-        if (!accepted(manuscript, event.manuscript))
-          throw new Error('manuscript decision required');
-        if (!input.outputs.includes(event.output)) throw new Error('output not requested');
-        artifacts[event.output] = retain(
-          artifacts[event.output],
-          [manuscript.review, event.output],
-          event.artifact,
-          sequence,
-          event.previous
-        );
-        break;
-      }
-      case 'decision': {
-        if (event.scope === 'brief') {
-          const choices = writingStarted ? ['accept', 'return'] : ['accept', 'return', 'stop'];
-          decide(brief, event, input.author, choices, sequence);
-          if (event.choice !== 'accept') {
-            manuscript = null;
-            artifacts = {};
-          }
-        } else if (event.scope === 'manuscript') {
-          decide(manuscript, event, input.author, ['accept', 'return'], sequence);
-          if (event.choice !== 'accept') artifacts = {};
-        } else {
-          if (!input.outputs.includes(event.scope)) throw new Error('unknown editorial scope');
-          decide(
-            artifacts[event.scope],
-            event,
-            input.author,
-            ['accept', 'return', 'defer'],
-            sequence
-          );
-        }
-        break;
-      }
-      default:
-        throw new Error('invalid editorial event');
+function applyManuscript(state, event, sequence) {
+  requireShape(event, ['type', 'brief', 'artifact', 'previous']);
+  if (!accepted(state.brief, event.brief)) throw new Error('brief decision required');
+  const next = retain(
+    state.manuscript,
+    [state.brief.review, 'manuscript'],
+    event.artifact,
+    sequence,
+    event.previous
+  );
+  if (next !== state.manuscript) state.artifacts = {};
+  state.manuscript = next;
+  state.writingStarted = true;
+}
+
+function applyRender(state, event, sequence) {
+  requireShape(event, ['type', 'manuscript', 'output', 'artifact', 'previous']);
+  if (!accepted(state.manuscript, event.manuscript)) {
+    throw new Error('manuscript decision required');
+  }
+  if (!state.input.outputs.includes(event.output)) throw new Error('output not requested');
+  state.artifacts[event.output] = retain(
+    state.artifacts[event.output],
+    [state.manuscript.review, event.output],
+    event.artifact,
+    sequence,
+    event.previous
+  );
+}
+
+function applyDecision(state, event, sequence) {
+  const { author, outputs: requested } = state.input;
+  if (event.scope === 'brief') {
+    const choices = state.writingStarted ? ['accept', 'return'] : ['accept', 'return', 'stop'];
+    decide(state.brief, event, author, choices, sequence);
+    if (event.choice !== 'accept') {
+      state.manuscript = null;
+      state.artifacts = {};
     }
+  } else if (event.scope === 'manuscript') {
+    decide(state.manuscript, event, author, ['accept', 'return'], sequence);
+    if (event.choice !== 'accept') state.artifacts = {};
+  } else {
+    if (!requested.includes(event.scope)) throw new Error('unknown editorial scope');
+    decide(state.artifacts[event.scope], event, author, ['accept', 'return', 'defer'], sequence);
+  }
+}
+
+const handlers = {
+  brief: applyBrief,
+  manuscript: applyManuscript,
+  render: applyRender,
+  decision: applyDecision,
+};
+
+function evaluate(text) {
+  const input = parseInput(text);
+  const state = {
+    input,
+    scope: [input.run, input.author, [...input.outputs].sort()],
+    brief: null,
+    manuscript: null,
+    writingStarted: false,
+    artifacts: {},
+  };
+  for (const [sequence, event] of input.events.entries()) {
+    if (state.brief?.decision?.choice === 'stop') throw new Error('research stopped');
+    const type = event?.type;
+    if (!Object.hasOwn(handlers, type)) throw new Error('invalid editorial event');
+    handlers[type](state, event, sequence);
   }
 
   return {
     scope: 'synthetic-editorial-review',
-    stopped: brief?.decision?.choice === 'stop',
-    brief,
-    manuscript,
-    artifacts,
+    stopped: state.brief?.decision?.choice === 'stop',
+    brief: state.brief,
+    manuscript: state.manuscript,
+    artifacts: state.artifacts,
   };
 }
 
