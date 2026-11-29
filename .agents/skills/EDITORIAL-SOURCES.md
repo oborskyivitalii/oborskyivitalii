@@ -1,0 +1,25 @@
+# Author-site editorial skill inventory
+
+Issue [#217](https://github.com/oborskyivitalii/oborskyivitalii/issues/217)
+owns the phased inventory. The [article research entry](../../guides/EDITORIAL-ORCHESTRATION.md#article-research-entry)
+uses the following packages for research, problem analysis and critique.
+The drafting and review packages that follow serve the declared drafter,
+editorial reviewer and reference checker roles.
+
+| Skill and provenance | Prompt | Trigger and output |
+| --- | --- | --- |
+| [source-research](source-research/SKILL.md), independently authored here under the repository's code license | [Article source researcher](../../agents/editorial/source-researcher.md) | New article or changed thesis. Returns a proposed argument, outline and literal source excerpts. |
+| [problem-space-model](problem-space-model/SKILL.md), independently authored here under the repository's code license | [Article problem analyst](../../agents/editorial/problem-analyst.md) | After source research. Returns a bounded model, candidate thesis, alternatives and discriminating observations. |
+| [systems-thinking](systems-thinking/SKILL.md), [pinned upstream](https://github.com/ironyjk/strategy-frameworks/blob/146aa1c4dfe0eccc51a77c25a32f3e1958773f6c/systems-thinking/SKILL.md), [MIT license](systems-thinking/LICENSE) | Article problem analyst | Feedback or accumulation. Retains loop/stock-flow reasoning and removes general editing and tool instructions. |
+| [constraint-first](constraint-first/SKILL.md), [pinned upstream](https://github.com/glebis/claude-skills/blob/ea4ef38c40bb5e1541624e2f333d4c736378ef20/the-goal/SKILL.md), [MIT license](constraint-first/LICENSE) | Article problem analyst | Suspected throughput constraint. Adapts the focusing steps for an evidence-bounded article; requires no upstream scoring, UI or automation scripts. |
+| [cynefin](cynefin/SKILL.md), [pinned upstream](https://github.com/tjboudreaux/cc-thinking-skills/blob/7b8fece345dfaa11773be7152ccd194589cb5437/skills/thinking-cynefin/SKILL.md), [MIT license](cynefin/LICENSE) | Article problem analyst | Uncertain response mode. Adapts domain selection and the reclassification test into the article problem model. |
+| [competing-hypotheses](competing-hypotheses/SKILL.md), [upstream pin and MIT notice](competing-hypotheses/SOURCES.md) | [Independent article hypothesis critic](../../agents/editorial/hypothesis-critic.md) | Independently tests the current proposed argument. Returns a disposition and evidence. Narrowing supplies the new thesis and outline. |
+| [copywriting](copywriting/SKILL.md), [pinned upstream](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/copywriting/SKILL.md), [MIT license](copywriting/LICENSE) | [Article drafter](../../agents/editorial/article-drafter.md) | Accepted brief. Keeps the input diagnosis (upstream credits Profound's MIT improved-copywriting skill), supportable-claim and AI-tell rules; removes conversion, pricing and landing-page guidance. |
+| [ai-seo](ai-seo/SKILL.md), [pinned upstream](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ai-seo/SKILL.md), [MIT license](ai-seo/LICENSE) | Article drafter | Search readiness requested. Keeps only the structure and citability pillars, bounded by the site's SEO guide. |
+| [schema-markup](schema-markup/SKILL.md), [pinned upstream](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/schema/SKILL.md), [MIT license](schema-markup/LICENSE) | Article drafter | Structured data requested. Keeps accuracy-first JSON-LD as a template proposal; replaces product examples with article and talk types and excludes review and rating markup. |
+| [copy-editing](copy-editing/SKILL.md), [pinned upstream](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/copy-editing/SKILL.md), [MIT license](copy-editing/LICENSE) | [Independent editorial reviewer](../../agents/editorial/editorial-reviewer.md) | Exact candidate. Six passes: drops heightened emotion, recasts zero risk as reader risk and leaves AI tells to humanizer; removes expert-panel scoring and marketing-context files. |
+| [humanizer](humanizer/SKILL.md), [pinned upstream](https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md), [MIT license](humanizer/LICENSE) | Independent editorial reviewer | Exact candidate. Keeps the pattern families, fact, qualifier and scope preservation and voice exceptions; removes return modes. |
+| [reference-check](reference-check/SKILL.md), independently authored here under the repository's code license | [Reference checker](../../agents/editorial/reference-checker.md) | Exact candidate. Returns verified, mismatch or unreachable for each citation, quote, figure and credit. |
+
+The [issue review](../../review/issue-217/2026-11-27-editorial-review.md)
+records the native role execution, exact identities and handoff results.

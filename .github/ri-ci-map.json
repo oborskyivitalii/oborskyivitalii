@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "review": {
-    "issue": "https://github.com/oborskyivitalii/oborskyivitalii/issues/224",
+    "issue": "https://github.com/oborskyivitalii/oborskyivitalii/issues/217",
     "date": "2026-11-28",
-    "summary": "Identify unchanged tracked binary review evidence by Git blob while retaining all existing RI checks and workflow routes."
+    "summary": "Map the editorial orchestration layer after merging main while retaining all existing RI checks and workflow routes."
   },
   "layers": [
     {
@@ -538,6 +538,44 @@
       "checks": ["site-basic", "test-profile-regressions", "acceptance-policy", "ri-freshness"]
     },
     {
+      "id": "editorial-orchestration",
+      "purpose": "Native editorial workflow and exact article decisions with maintained checks and live acceptance.",
+      "paths": [
+        ".agents/skills/EDITORIAL-SOURCES.md",
+        ".agents/skills/problem-space-model/SKILL.md",
+        ".agents/skills/systems-thinking/SKILL.md",
+        ".agents/skills/constraint-first/SKILL.md",
+        ".agents/skills/cynefin/SKILL.md",
+        ".agents/skills/source-research/SKILL.md",
+        ".agents/skills/competing-hypotheses/SKILL.md",
+        ".agents/skills/competing-hypotheses/SOURCES.md",
+        ".agents/skills/copywriting/SKILL.md",
+        ".agents/skills/copy-editing/SKILL.md",
+        ".agents/skills/humanizer/SKILL.md",
+        ".agents/skills/ai-seo/SKILL.md",
+        ".agents/skills/schema-markup/SKILL.md",
+        ".agents/skills/reference-check/SKILL.md",
+        "agents/editorial/source-researcher.md",
+        "agents/editorial/problem-analyst.md",
+        "agents/editorial/hypothesis-critic.md",
+        "agents/editorial/article-drafter.md",
+        "agents/editorial/editorial-reviewer.md",
+        "agents/editorial/reference-checker.md",
+        ".agents/skills/editorial-workflow/SKILL.md",
+        ".agents/skills/editorial-workflow/roles.md",
+        "guides/EDITORIAL-ORCHESTRATION.md",
+        "tools/orchestration/editorial-article.cjs",
+        "tools/orchestration/editorial-research.cjs",
+        "tools/orchestration/editorial-roles.cjs",
+        "tools/dev/agent-models.json",
+        "tools/orchestration/editorial-renditions.cjs",
+        "tests/orchestration.test.cjs",
+        "tests/article-delivery.test.cjs",
+        ".github/acceptance/issue-217.json"
+      ],
+      "checks": ["site-basic", "acceptance-policy", "ri-freshness"]
+    },
+    {
       "id": "development-environment",
       "purpose": "Vendor-neutral devcontainer image, single command entry and its container workflow; pins mirror CI and every step delegates to existing locked owners.",
       "paths": [
@@ -775,7 +813,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "d7eb067f2be7e088339d3c7b49b83e579bfe5c18857014c85dd7b5d7f4908953",
+    "digest": "a9aacf80575d8126d09e7177965b06425fa6af1cf929bad995a6f8fc35f42ceb",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -882,6 +920,10 @@
         "sha256": "551f6b898d0889296b786b8b89cd6b8467d19e007a2875679396786a3eca4898"
       },
       {
+        "path": ".github/acceptance/issue-217.json",
+        "sha256": "f149f58721bb40e4290589a8ecbdcf4e6d1fb00d84e82da619616f4c2852fa72"
+      },
+      {
         "path": ".github/acceptance/issue-219.json",
         "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
       },
@@ -979,11 +1021,11 @@
       },
       {
         "path": ".github/repository-layout.json",
-        "sha256": "1025976edf6496eb21ace6b02ee5951011000233275be9b579e9aba7f7e63cee"
+        "sha256": "0fe276f9d85a9fc7d1012906dd6f87cff1e3af8f26955d3d4f72afcfd2ee4a9c"
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "706d1e78aaf2496f90ce62eaa0a788ca32884274098d88a5e8a8be4a636aeeee"
+        "sha256": "3ec823b6b4347f37a81590e65d6a5331695616b31cdca0318a96acf1cfa0729f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1007,7 +1049,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "9498d45dc6260f6d681c0b40f4ce8fafd0b5749207f1996e87391329dda951ba"
+        "sha256": "cf5c1caa3f580dd42c8c24b48a9c619f39175578b0514b2933fc77541e77246f"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1083,7 +1125,7 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "639e3168db8a3c5a396cc7e137df439f9fe22fc95aee15311f52262a53b7ec1f"
+        "sha256": "46031d11a70a14d4cf358094aa37506fc4eda2d89c1d568b171bcd2fde6f58b2"
       },
       {
         "path": "CONTRIBUTING.md",
@@ -1263,7 +1305,7 @@
       },
       {
         "path": "tests/test_ri_ci.py",
-        "sha256": "0a6bd3bb73e6170ac1c917ce491a3b09d543a7cdc88cbe29b1ff753011f29086"
+        "sha256": "286959cd27aafed5f17f316db04dcbc11ae76d9f8210d8f658a133408889ca7a"
       },
       {
         "path": "tests/test_root_layout.py",
@@ -1303,7 +1345,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "43748ee3946ad508dfa86e8aab6b64bba23e22d88c59c28e28f04bcce2d479e1"
+        "sha256": "9d06242b1c20cc0e9e507af911b1a47a3e1bdda88c243574713123bd0c934070"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

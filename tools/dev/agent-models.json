@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "note": "Runner wiring for issue217 AC09: maps the vendor-neutral model_tier of agents/editorial roles to a model per runner. An alternate is requested when a role's diverse_from rule would otherwise request the same model. null keeps the runner's session model (recorded as inherited). Values are a proposal until the maintainer confirms which runners and plans are available; a different vendor for independent roles is preferred where available.",
+  "runners": {
+    "claude": {
+      "models": {
+        "deep": "claude-opus-5-5",
+        "standard": "claude-sonnet-5-5",
+        "fast": "claude-haiku-5-5"
+      },
+      "alternates": {
+        "deep": "claude-sonnet-5-5",
+        "standard": "claude-opus-5-5",
+        "fast": "claude-sonnet-5-5"
+      }
+    },
+    "codex": {
+      "models": {
+        "deep": null,
+        "standard": null,
+        "fast": null
+      },
+      "alternates": {
+        "deep": null,
+        "standard": null,
+        "fast": null
+      }
+    },
+    "opencode": {
+      "models": {
+        "deep": null,
+        "standard": null,
+        "fast": null
+      },
+      "alternates": {
+        "deep": null,
+        "standard": null,
+        "fast": null
+      }
+    }
+  }
+}

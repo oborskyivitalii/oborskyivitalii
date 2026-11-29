@@ -17,8 +17,133 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "33ec39ec67e449023c75b39b375fd103d4b02cf3df055f37c890aad482338dcf",
+    "digest": "225d9b724820f029d9fca30753ec4a037025acb966bd303e65ac960eb0a1a64b",
     "inputs": [
+      {
+        "path": ".agents/skills/EDITORIAL-SOURCES.md",
+        "identity_mode": "content",
+        "sha256": "358a066dbb9ac095440cb0cf1b43c7eabdfcb6a30180c525bb307c0252f4d517"
+      },
+      {
+        "path": ".agents/skills/ai-seo/LICENSE",
+        "identity_mode": "content",
+        "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+      },
+      {
+        "path": ".agents/skills/ai-seo/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "042ea81cb07187751c6d9ecf95f3839eacfe7f689b1585a46a2a7a7591dd979e"
+      },
+      {
+        "path": ".agents/skills/competing-hypotheses/LICENSE",
+        "identity_mode": "content",
+        "sha256": "41f47abf7be896c870173738e108e902b49497807a2c8b040c8144bf7128f01c"
+      },
+      {
+        "path": ".agents/skills/competing-hypotheses/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "1245bea44155da01187f262e09907248c94362f7d3069cfeb3fdd70b3b2244bc"
+      },
+      {
+        "path": ".agents/skills/competing-hypotheses/SOURCES.md",
+        "identity_mode": "content",
+        "sha256": "9be6844ce98bfa1ad68beecd5f70b482ee128aae7d8ecf3442d33ff33ed42003"
+      },
+      {
+        "path": ".agents/skills/constraint-first/LICENSE",
+        "identity_mode": "content",
+        "sha256": "c865f0594f9e986f4d635fe7d7d1dd091d344cc06116207e216c6160bb3ed2bb"
+      },
+      {
+        "path": ".agents/skills/constraint-first/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "0385f59672b32f1b2c8675dc463d9fdd840c6f74f24420b104e3b019d6a4937a"
+      },
+      {
+        "path": ".agents/skills/copy-editing/LICENSE",
+        "identity_mode": "content",
+        "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+      },
+      {
+        "path": ".agents/skills/copy-editing/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "2b4aec1f2e146d6174d504bbb5bd53bef2da533d5f9c3dd40c7b6cafd98f44b5"
+      },
+      {
+        "path": ".agents/skills/copywriting/LICENSE",
+        "identity_mode": "content",
+        "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+      },
+      {
+        "path": ".agents/skills/copywriting/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "a86e091b3162d86072e32a543f4b925dc886741078c004c1bedb6a7851904f8e"
+      },
+      {
+        "path": ".agents/skills/cynefin/LICENSE",
+        "identity_mode": "content",
+        "sha256": "41f47abf7be896c870173738e108e902b49497807a2c8b040c8144bf7128f01c"
+      },
+      {
+        "path": ".agents/skills/cynefin/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "7a6f91cb087cff64ae0dcb95755b95a26a90f0df4945ad656e2503a76d0f191c"
+      },
+      {
+        "path": ".agents/skills/editorial-workflow/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "d5e0986978d59cf2b8f2f13d0f0c9d0469ddd43290639bc70c309eeeb356cfae"
+      },
+      {
+        "path": ".agents/skills/editorial-workflow/roles.md",
+        "identity_mode": "content",
+        "sha256": "fc924d35d78488e73170ed84b8a049d03e30e8cf489dbca4872cdc0abf864082"
+      },
+      {
+        "path": ".agents/skills/humanizer/LICENSE",
+        "identity_mode": "content",
+        "sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96"
+      },
+      {
+        "path": ".agents/skills/humanizer/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "20330e14b39873572921854962006965c89f5cd7003485c96b286dae47247c8b"
+      },
+      {
+        "path": ".agents/skills/problem-space-model/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "b915b24ca021b26a53ae4a449c436efa8a967f2266b534f79f7c670203260ccf"
+      },
+      {
+        "path": ".agents/skills/reference-check/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "a2312dd9d2ead5d90852a8e1bb66005fc95cda8f33625ef2a24ede095fc9e02f"
+      },
+      {
+        "path": ".agents/skills/schema-markup/LICENSE",
+        "identity_mode": "content",
+        "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+      },
+      {
+        "path": ".agents/skills/schema-markup/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "1225cffe4726b9c74fbd2a363c927eeaf67f2f91cf923eacae5bfaf915c6c980"
+      },
+      {
+        "path": ".agents/skills/source-research/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "c8cfe22e8e8f578d69528ebc6afa7d12c634702949ecf2e9c4775aad69b9a716"
+      },
+      {
+        "path": ".agents/skills/systems-thinking/LICENSE",
+        "identity_mode": "content",
+        "sha256": "7445eb5acc11ae2ad4727260c28d6be2ff7c878fe4d2881991431e11378b7e3e"
+      },
+      {
+        "path": ".agents/skills/systems-thinking/SKILL.md",
+        "identity_mode": "content",
+        "sha256": "5b52b48f372daf98f4b2182ed096bd4cd92c585991b901caf950e65fe0de9dd8"
+      },
       {
         "path": ".devcontainer/Containerfile",
         "identity_mode": "content",
@@ -165,6 +290,11 @@
         "sha256": "551f6b898d0889296b786b8b89cd6b8467d19e007a2875679396786a3eca4898"
       },
       {
+        "path": ".github/acceptance/issue-217.json",
+        "identity_mode": "content",
+        "sha256": "f149f58721bb40e4290589a8ecbdcf4e6d1fb00d84e82da619616f4c2852fa72"
+      },
+      {
         "path": ".github/acceptance/issue-219.json",
         "identity_mode": "content",
         "sha256": "a8ee9d133a0cef201f82d7b6fa881e378599a1add41fddce42d74b7474e2a922"
@@ -301,17 +431,17 @@
       {
         "path": ".github/repository-layout.json",
         "identity_mode": "content",
-        "sha256": "1025976edf6496eb21ace6b02ee5951011000233275be9b579e9aba7f7e63cee"
+        "sha256": "0fe276f9d85a9fc7d1012906dd6f87cff1e3af8f26955d3d4f72afcfd2ee4a9c"
       },
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "706d1e78aaf2496f90ce62eaa0a788ca32884274098d88a5e8a8be4a636aeeee"
+        "sha256": "3ec823b6b4347f37a81590e65d6a5331695616b31cdca0318a96acf1cfa0729f"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "3def1eef3add5e976ea7fa7871982a869acd856a81c72f1430cb62cb424b4a5a"
+        "sha256": "b7f3663270c7edb670a2162eaea76d99d457626ee1cef110009e07aa82c3417e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -341,7 +471,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "9498d45dc6260f6d681c0b40f4ce8fafd0b5749207f1996e87391329dda951ba"
+        "sha256": "cf5c1caa3f580dd42c8c24b48a9c619f39175578b0514b2933fc77541e77246f"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -441,7 +571,7 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "639e3168db8a3c5a396cc7e137df439f9fe22fc95aee15311f52262a53b7ec1f"
+        "sha256": "46031d11a70a14d4cf358094aa37506fc4eda2d89c1d568b171bcd2fde6f58b2"
       },
       {
         "path": "CONTRIBUTING.md",
@@ -466,7 +596,7 @@
       {
         "path": "MEMORY.md",
         "identity_mode": "content",
-        "sha256": "f9c6cc47b094a16ab49065526a93de681608b40ea4899de2021007eef53806df"
+        "sha256": "d24105ce70d69ee13875d865e94bad8779a44771e24b4e8ea6bbdc2177023019"
       },
       {
         "path": "NOTICE.md",
@@ -486,6 +616,36 @@
       {
         "path": "REPOSITORY-MAP.md",
         "identity_mode": "derived"
+      },
+      {
+        "path": "agents/editorial/article-drafter.md",
+        "identity_mode": "content",
+        "sha256": "e2c4648862fcef11e51f3e1d5d3a83516bec457c7f2cee9ed2c678a82fc172cc"
+      },
+      {
+        "path": "agents/editorial/editorial-reviewer.md",
+        "identity_mode": "content",
+        "sha256": "4ea63af4b38e3b217b10612baa738c775e7f05720a92905858acaf78e89289e3"
+      },
+      {
+        "path": "agents/editorial/hypothesis-critic.md",
+        "identity_mode": "content",
+        "sha256": "9e0a310e61e08063c9eb4a7f5f6d6b9f0b4fa9c0773b4a27cba3c21bf94b4881"
+      },
+      {
+        "path": "agents/editorial/problem-analyst.md",
+        "identity_mode": "content",
+        "sha256": "9b8622bdfedf50ce0027be15edd00a17e6629729f76e04ae678e83dacfda5138"
+      },
+      {
+        "path": "agents/editorial/reference-checker.md",
+        "identity_mode": "content",
+        "sha256": "dfa45e555bc7167b2126fe341ec379990f4cced41b17159f60460eb148d4d301"
+      },
+      {
+        "path": "agents/editorial/source-researcher.md",
+        "identity_mode": "content",
+        "sha256": "ec18bc5136b3f34564e41fbcc6d3de9d6f4a85e169b5a6c8a23f2071e320a30f"
       },
       {
         "path": "agents/reviewers/README.md",
@@ -1410,12 +1570,12 @@
       {
         "path": "guides/ARTICLE-MATERIALS.md",
         "identity_mode": "content",
-        "sha256": "1a84030b98385cc7db1770443f6a0add23d5e931664c8a4d85ef33819ded5bf6"
+        "sha256": "55575b3bc257e9049ec85025990f22360b49eb758ee21ce05dca83b975df1778"
       },
       {
         "path": "guides/ARTICLE-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "253efab7f399a5623ec5e50016fd451b83c9b3eb0dab9c566e63e000bd728c43"
+        "sha256": "df5a8e32ad216a82d77aaeaacaa4b61b97c91a91e87f3e80ef2d777d11e0170c"
       },
       {
         "path": "guides/BROWSER-ARCHIVES.md",
@@ -1433,6 +1593,11 @@
         "sha256": "ca09f7cc5e0e28fb7fcc6b376755cdb5e0c51283d402a2a7be09a2f48df2537d"
       },
       {
+        "path": "guides/EDITORIAL-ORCHESTRATION.md",
+        "identity_mode": "content",
+        "sha256": "d099462e97d168dd775106686b018d377731aca8454393a4a7a806449ccc22c7"
+      },
+      {
         "path": "guides/README.md",
         "identity_mode": "content",
         "sha256": "4ab21408f77aaab8d9ce09026e847985b7509007b10b11788b7c09f378a71261"
@@ -1445,7 +1610,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "23be6e8232c46433731b547c3184653ed1856970201bdd6a0ed8655d8c79a6fa"
+        "sha256": "c7b3a21cc8bdc45b156178b099eb7544a7b99855e6323a5422e19156dd0d727d"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -5649,6 +5814,21 @@
         "path": "review/issue-213/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "ec1264e64e1f9cdd2d946785782fd76d916496caffc10f2efc300e9965943e37"
+      },
+      {
+        "path": "review/issue-217/2026-11-27-editorial-review.md",
+        "identity_mode": "content",
+        "sha256": "ab1495a2d13a3ecd97d61b3c5f389b1e25f04a76ec69d69c28924634be7b039a"
+      },
+      {
+        "path": "review/issue-217/2026-11-28-model-tiers-review.md",
+        "identity_mode": "content",
+        "sha256": "76f00f2049b84cab0f1994dec6b09264d704140c7e3f2b8e132e4bf21b925f68"
+      },
+      {
+        "path": "review/issue-217/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "b12a10fb8b7b7a866235d4f6613b579fcab1179d7811016d9b0b1b4dc302b428"
       },
       {
         "path": "review/issue-219/2026-11-28-codex-review.md",
@@ -10181,7 +10361,7 @@
       {
         "path": "site/README.md",
         "identity_mode": "content",
-        "sha256": "b88cd8e1597563430d68b1baea0c14ef768ff70e62a2ffb0276f59110971ab0f"
+        "sha256": "c352f8d59a3ea7dc0fd2eb9acfe678fbcd109a656d32e83974917e702e66cd78"
       },
       {
         "path": "site/analytics.json",
@@ -13151,7 +13331,7 @@
       {
         "path": "tests/article-delivery.test.cjs",
         "identity_mode": "content",
-        "sha256": "1b60122c6fb63238dcffab7e4b0725e36be0d2ccbd1343f7eb82ec38cf88f97e"
+        "sha256": "b96b099db60a1fcd982dd3ba6e79cdebdbd114e01d2eeff536bbc7943ffc2205"
       },
       {
         "path": "tests/article-materials.test.cjs",
@@ -13436,7 +13616,7 @@
       {
         "path": "tests/orchestration.test.cjs",
         "identity_mode": "content",
-        "sha256": "1da3cb3d941cb27d2d4253776b02b89c9274ec9807d389fd17e9d706af9cbb6d"
+        "sha256": "88157330dda190fd4660e02a39d502c21221d233c8e21ea7230395805fe4fb31"
       },
       {
         "path": "tests/pages-delivery.test.cjs",
@@ -13801,7 +13981,7 @@
       {
         "path": "tests/test_ri_ci.py",
         "identity_mode": "content",
-        "sha256": "0a6bd3bb73e6170ac1c917ce491a3b09d543a7cdc88cbe29b1ff753011f29086"
+        "sha256": "286959cd27aafed5f17f316db04dcbc11ae76d9f8210d8f658a133408889ca7a"
       },
       {
         "path": "tests/test_root_layout.py",
@@ -13929,6 +14109,11 @@
         "sha256": "e237d23acc21844768a3bf334066bfc8efe410d123b8cbc98aae3aff3a5abc65"
       },
       {
+        "path": "tools/dev/agent-models.json",
+        "identity_mode": "content",
+        "sha256": "a1d3e78b0607194665a4112cb0b0e33dc5dbc3e7092ad0e914ed9087c259ff92"
+      },
+      {
         "path": "tools/dev/agents/package-lock.json",
         "identity_mode": "content",
         "sha256": "bc41ae2e7e22d3d8616e2fccb18cde808087072af8f96c4d6e44f5c7fcaa11cc"
@@ -13957,6 +14142,26 @@
         "path": "tools/orchestration/contract.json",
         "identity_mode": "content",
         "sha256": "e3cd3d9a08f438764857b3b294eb6e5a1eec93f3a46e6622d364b2031e9c1110"
+      },
+      {
+        "path": "tools/orchestration/editorial-article.cjs",
+        "identity_mode": "content",
+        "sha256": "f05c46e0113d5e0b03439cc36921c86ba89f705e2a27cbe4d4564025a6c912ae"
+      },
+      {
+        "path": "tools/orchestration/editorial-renditions.cjs",
+        "identity_mode": "content",
+        "sha256": "b3af74d4e2c418302c9f23d52cdb8f31ae1ce9127ac9071be449e1d0e449abb5"
+      },
+      {
+        "path": "tools/orchestration/editorial-research.cjs",
+        "identity_mode": "content",
+        "sha256": "35fc4507394665c764bb8a9649efeac0332ba56694e378fed069daa1a3ff784f"
+      },
+      {
+        "path": "tools/orchestration/editorial-roles.cjs",
+        "identity_mode": "content",
+        "sha256": "a9b4faa90d34e698a768ec9f0b41065649d7043e5b6eae9218c9ef1efd6162da"
       },
       {
         "path": "tools/orchestration/reducer.cjs",
@@ -14626,7 +14831,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "43748ee3946ad508dfa86e8aab6b64bba23e22d88c59c28e28f04bcce2d479e1"
+        "sha256": "9d06242b1c20cc0e9e507af911b1a47a3e1bdda88c243574713123bd0c934070"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -15452,6 +15657,281 @@
   ],
   "artifacts": [
     {
+      "path": ".agents/skills/EDITORIAL-SOURCES.md",
+      "kind": "file",
+      "purpose": "Editorial skill packages and first-increment provenance.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Author-site editorial skill inventory"
+    },
+    {
+      "path": ".agents/skills/ai-seo/LICENSE",
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/ai-seo/SKILL.md",
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for answer-engine readiness.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "AI search readiness"
+    },
+    {
+      "path": ".agents/skills/competing-hypotheses/LICENSE",
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/competing-hypotheses/SKILL.md",
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned hypothesis differential.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Competing hypotheses"
+    },
+    {
+      "path": ".agents/skills/competing-hypotheses/SOURCES.md",
+      "kind": "file",
+      "purpose": "Pinned upstream source, attribution and adaptation scope.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Competing hypotheses provenance"
+    },
+    {
+      "path": ".agents/skills/constraint-first/LICENSE",
+      "kind": "file",
+      "purpose": "Exact upstream MIT license for constraint-first.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/constraint-first/SKILL.md",
+      "kind": "file",
+      "purpose": "Throughput-constraint lens for article hypotheses.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Constraint first"
+    },
+    {
+      "path": ".agents/skills/copy-editing/LICENSE",
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/copy-editing/SKILL.md",
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for focused editing passes.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Copy editing"
+    },
+    {
+      "path": ".agents/skills/copywriting/LICENSE",
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/copywriting/SKILL.md",
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for author drafting.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Copywriting"
+    },
+    {
+      "path": ".agents/skills/cynefin/LICENSE",
+      "kind": "file",
+      "purpose": "Exact upstream MIT license for cynefin.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/cynefin/SKILL.md",
+      "kind": "file",
+      "purpose": "Response-mode lens for uncertain cause and effect.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Cynefin"
+    },
+    {
+      "path": ".agents/skills/editorial-workflow/SKILL.md",
+      "kind": "file",
+      "purpose": "Choose and execute the article, PDF, talk or post workflow in the parent session.",
+      "role": "guide",
+      "owner": ".agents/skills/editorial-workflow/SKILL.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Editorial workflow"
+    },
+    {
+      "path": ".agents/skills/editorial-workflow/roles.md",
+      "kind": "file",
+      "purpose": "Independent editorial role instructions and expected return contents.",
+      "role": "guide",
+      "owner": ".agents/skills/editorial-workflow/SKILL.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Editorial roles"
+    },
+    {
+      "path": ".agents/skills/humanizer/LICENSE",
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/humanizer/SKILL.md",
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for AI writing pattern review.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Humanizer"
+    },
+    {
+      "path": ".agents/skills/problem-space-model/SKILL.md",
+      "kind": "file",
+      "purpose": "Source-bound scope, mechanisms and alternative explanations for an article.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Problem space model"
+    },
+    {
+      "path": ".agents/skills/reference-check/SKILL.md",
+      "kind": "file",
+      "purpose": "Reference verification steps and per-reference status return.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Reference check"
+    },
+    {
+      "path": ".agents/skills/schema-markup/LICENSE",
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/schema-markup/SKILL.md",
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for page structured data.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Schema markup"
+    },
+    {
+      "path": ".agents/skills/source-research/SKILL.md",
+      "kind": "file",
+      "purpose": "Source evidence, proposed thesis and documentary limits.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Source research"
+    },
+    {
+      "path": ".agents/skills/systems-thinking/LICENSE",
+      "kind": "file",
+      "purpose": "Exact upstream MIT license for systems-thinking.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "LICENSE"
+    },
+    {
+      "path": ".agents/skills/systems-thinking/SKILL.md",
+      "kind": "file",
+      "purpose": "Feedback and accumulation lens for recurring editorial problems.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Systems thinking"
+    },
+    {
       "path": ".devcontainer/Containerfile",
       "kind": "file",
       "purpose": "Digest-bound Python 3.12.14 base plus checksum-verified Node 24.19.0; single owner of development toolchain versions.",
@@ -15769,6 +16249,17 @@
         "AGENTS.md"
       ],
       "title": "issue-213.json"
+    },
+    {
+      "path": ".github/acceptance/issue-217.json",
+      "kind": "file",
+      "purpose": "Issue 217 editorial orchestration source checks and outstanding runtime and author gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-217.json"
     },
     {
       "path": ".github/acceptance/issue-219.json",
@@ -16484,6 +16975,72 @@
         "AGENTS.md"
       ],
       "title": "REPOSITORY-MAP.md"
+    },
+    {
+      "path": "agents/editorial/article-drafter.md",
+      "kind": "file",
+      "purpose": "Drafting role for manuscripts, slide copy and posts with a claim map.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Article drafter"
+    },
+    {
+      "path": "agents/editorial/editorial-reviewer.md",
+      "kind": "file",
+      "purpose": "Independent editing role with located changes and a verdict.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Independent editorial reviewer"
+    },
+    {
+      "path": "agents/editorial/hypothesis-critic.md",
+      "kind": "file",
+      "purpose": "Independent critique role and scoped verdict return.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Independent article hypothesis critic"
+    },
+    {
+      "path": "agents/editorial/problem-analyst.md",
+      "kind": "file",
+      "purpose": "Native problem analyst prompt, model shape and output rules.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Article problem analyst"
+    },
+    {
+      "path": "agents/editorial/reference-checker.md",
+      "kind": "file",
+      "purpose": "Reference verification role with per-reference status.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Reference checker"
+    },
+    {
+      "path": "agents/editorial/source-researcher.md",
+      "kind": "file",
+      "purpose": "Native researcher role and structured article evidence return.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Article source researcher"
     },
     {
       "path": "agents/reviewers/README.md",
@@ -18563,6 +19120,17 @@
         "AGENTS.md"
       ],
       "title": "Development environment"
+    },
+    {
+      "path": "guides/EDITORIAL-ORCHESTRATION.md",
+      "kind": "file",
+      "purpose": "Parent-session editorial routing, native agent dispatch and exact article decisions.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Editorial orchestration"
     },
     {
       "path": "guides/README.md",
@@ -28886,6 +29454,39 @@
       "path": "review/issue-213/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Source-bound independent workflow-guide review disposition for issue213 covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-217/2026-11-27-editorial-review.md",
+      "kind": "file",
+      "purpose": "Issue 217 native capability preflight and synthetic editorial decision implementation evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue #217 — initial editorial decision component"
+    },
+    {
+      "path": "review/issue-217/2026-11-28-model-tiers-review.md",
+      "kind": "file",
+      "purpose": "Independent role results, findings and local evidence for declared editorial roles and model tiers (AC09).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 217 — 2026-11-28 review: role declarations and model tiers (AC09)"
+    },
+    {
+      "path": "review/issue-217/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue217 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -46848,7 +47449,7 @@
     {
       "path": "tests/orchestration.test.cjs",
       "kind": "file",
-      "purpose": "Permanent behavioral positive/negative coverage of fixture-only orchestration state and recovery proposals.",
+      "purpose": "Offline WEB fixture behavior and synthetic editorial review decision regressions.",
       "role": "test",
       "owner": "guides/WEB-ORCHESTRATION.md",
       "instructions": [
@@ -47935,6 +48536,17 @@
       "title": "compact_site_recordings.cjs"
     },
     {
+      "path": "tools/dev/agent-models.json",
+      "kind": "file",
+      "purpose": "Runner wiring that maps vendor-neutral editorial model tiers to a model per runner; null keeps the session model.",
+      "role": "configuration",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "agent-models.json"
+    },
+    {
       "path": "tools/dev/agents/package-lock.json",
       "kind": "file",
       "purpose": "Pinned agent-runner dependency lock: package-lock.json.",
@@ -47999,6 +48611,50 @@
         "AGENTS.md"
       ],
       "title": "contract.json"
+    },
+    {
+      "path": "tools/orchestration/editorial-article.cjs",
+      "kind": "file",
+      "purpose": "Bounded article R1/R2/R3 decision replay with independent output and source identity.",
+      "role": "source",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "editorial-article.cjs"
+    },
+    {
+      "path": "tools/orchestration/editorial-renditions.cjs",
+      "kind": "file",
+      "purpose": "Verify and bind a native site alias or publisher PDF to an accepted local manuscript for R3.",
+      "role": "source",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "editorial-renditions.cjs"
+    },
+    {
+      "path": "tools/orchestration/editorial-research.cjs",
+      "kind": "file",
+      "purpose": "Prepare scoped native research and critic packets and gate the existing blueprint handoff on author acceptance.",
+      "role": "source",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "editorial-research.cjs"
+    },
+    {
+      "path": "tools/orchestration/editorial-roles.cjs",
+      "kind": "file",
+      "purpose": "Parse and validate editorial role declarations, resolve their model tier per runner and compare receipt models under diversity rules.",
+      "role": "source",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "editorial-roles.cjs"
     },
     {
       "path": "tools/orchestration/reducer.cjs",
@@ -50345,6 +51001,156 @@
       ]
     },
     {
+      "path": ".agents",
+      "kind": "directory",
+      "purpose": "Repository-scoped agent capabilities.",
+      "role": "guide",
+      "owner": ".agents/skills/editorial-workflow/SKILL.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills",
+      "kind": "directory",
+      "purpose": "Repository skills discoverable by supported coding sessions.",
+      "role": "guide",
+      "owner": ".agents/skills/editorial-workflow/SKILL.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/ai-seo",
+      "kind": "directory",
+      "purpose": "Editorial skill for answer-engine readiness with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/competing-hypotheses",
+      "kind": "directory",
+      "purpose": "Independent editorial hypothesis skill with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/constraint-first",
+      "kind": "directory",
+      "purpose": "Throughput-constraint lens for article hypotheses.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/copy-editing",
+      "kind": "directory",
+      "purpose": "Editorial skill for focused editing passes with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/copywriting",
+      "kind": "directory",
+      "purpose": "Editorial skill for author drafting with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/cynefin",
+      "kind": "directory",
+      "purpose": "Response-mode lens for uncertain cause and effect.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/editorial-workflow",
+      "kind": "directory",
+      "purpose": "Repository-scoped authoring workflow and editorial role instructions.",
+      "role": "guide",
+      "owner": ".agents/skills/editorial-workflow/SKILL.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/humanizer",
+      "kind": "directory",
+      "purpose": "Editorial skill for AI writing pattern review with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/problem-space-model",
+      "kind": "directory",
+      "purpose": "Source-bound scope, mechanisms and alternative explanations for an article.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/reference-check",
+      "kind": "directory",
+      "purpose": "Independently authored citation and credit verification skill.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/schema-markup",
+      "kind": "directory",
+      "purpose": "Editorial skill for page structured data with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/source-research",
+      "kind": "directory",
+      "purpose": "Original article primary-source research skill.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/systems-thinking",
+      "kind": "directory",
+      "purpose": "Feedback and accumulation lens for recurring editorial problems.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
       "path": ".devcontainer",
       "kind": "directory",
       "purpose": "Open-spec development container used by any devcontainer host, agent and CI.",
@@ -50440,6 +51246,16 @@
       "purpose": "Repository agent role prompts and shared launch contracts; not installed skills.",
       "role": "guide",
       "owner": "agents/reviewers/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "agents/editorial",
+      "kind": "directory",
+      "purpose": "Specialized article evidence and independent hypothesis prompts.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md",
       "instructions": [
         "AGENTS.md"
       ]
@@ -52298,6 +53114,16 @@
       "path": "review/issue-213/search-baseline",
       "kind": "directory",
       "purpose": "Issue213 source-bound discovery analysis, review, baseline, PDF parity or exact historical recovery evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-217",
+      "kind": "directory",
+      "purpose": "Source-bound editorial pilot review and capability evidence.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

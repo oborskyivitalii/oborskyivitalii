@@ -36,6 +36,7 @@ Enduring rules and task routing. Issues own intent; PRs own execution;
 6. For PR work inspect the complete diff, base/head, commits, feedback, unresolved
    review, checks and Draft state. Continue work already authorized by the user.
 7. Edit authored owners; regenerate `docs/`, output locks and dependent previews.
+   Author articles, PDFs, talks and posts via the [editorial workflow](.agents/skills/editorial-workflow/SKILL.md).
    Article distribution follows the [planned-link/site-first sequence](guides/ARTICLE-WORKFLOW.md#site-first-distribution).
    Generated output is never an editing source. Preserve provenance and edition rights.
    Follow repository ownership: site copies, recognition, RI and green CI cannot

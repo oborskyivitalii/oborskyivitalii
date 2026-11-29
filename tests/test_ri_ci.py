@@ -103,6 +103,7 @@ class RICICouplingTests(unittest.TestCase):
                 "development-environment",
                 "reviewer-prompts",
                 "offline-web-orchestration",
+                "editorial-orchestration",
                 "reviewer-admission",
                 "intent-acceptance",
                 "path-catalog",

@@ -1,0 +1,32 @@
+{
+  "base_sha": "6d39f8934af3b81448f79222a7b2f71c6e9adcf7",
+  "scope_sha256": "5f250554bdf523f8bcf212041a507b49d82631e3929c90d4e9d332123d227b6f",
+  "paths": [
+    ".github/repository-layout.json",
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    "AGENTS.md",
+    "agents/editorial/article-drafter.md",
+    "agents/editorial/editorial-reviewer.md",
+    "agents/editorial/hypothesis-critic.md",
+    "agents/editorial/problem-analyst.md",
+    "agents/editorial/reference-checker.md",
+    "agents/editorial/source-researcher.md",
+    "guides/ARTICLE-WORKFLOW.md",
+    "tests/article-delivery.test.cjs",
+    "tests/orchestration.test.cjs",
+    "tests/test_ri_ci.py",
+    "tools/orchestration/editorial-article.cjs",
+    "tools/orchestration/editorial-renditions.cjs",
+    "tools/orchestration/editorial-research.cjs",
+    "tools/orchestration/editorial-roles.cjs",
+    "tools/quality/test-profiles.json"
+  ],
+  "disposition": "updated",
+  "sections": [
+    "Agents and orchestration"
+  ],
+  "rationale": "The PR adds an editorial orchestration route with declared role skills and model tiers and routes article, PDF, talk and post authoring there from AGENTS.md; the guide's agent section described only the four review roles, so a short paragraph now names the editorial route and its owners. The drafting wave adds drafter, editorial reviewer and reference checker roles, so the paragraph now names them.",
+  "reviewer_execution": "review/issue-217/2026-11-28-model-tiers-review.md: fresh nonauthor subagent read the whole guide at the main-merge head and requested this paragraph; its wording was applied. Drafting-wave wording checked by a fresh nonauthor reviewer of the wave diff; see the same record."
+}
