@@ -1,42 +1,31 @@
 {
-  "base_sha": "61dcabdc29a1c1c39d7ff7a9f327ec36a4f72dba",
-  "scope_sha256": "6c5bf47655ecd8e57a33b789b6e4432be9110b910fb47d000bbe8f8a28054efd",
+  "base_sha": "349cc1503b64a92ff3e60706d50b3ec34443ea18",
+  "scope_sha256": "2a1e2543cd0a68f6ea86468ab832b8df69db077773f1f9445276c685693c6497",
   "paths": [
     ".github/repository-paths.json",
-    ".github/ri-ci-map.json",
     ".github/workflows/change-admission.yml",
-    ".github/workflows/issue-acceptance.yml",
-    ".github/workflows/site-checks.yml",
     ".github/workflows/site-color-review.yml",
-    ".github/workflows/site-staging-merge.yml",
-    "AGENTS.md",
-    "CONTRIBUTING.md",
     "guides/SITE-CHECK-PROFILES.md",
-    "guides/SITE-RELEASE-GATES.md",
     "guides/SITE-STAGING.md",
-    "tests/content-baseline.test.cjs",
+    "tests/auto-stage.test.cjs",
     "tests/delivery-admission.test.cjs",
-    "tests/prepublication-reuse.test.cjs",
     "tests/prototype-admission.test.cjs",
-    "tests/publication-records.test.cjs",
-    "tests/quality-sources.test.cjs",
     "tests/release-controller.test.cjs",
     "tests/test_issue221_acceptance.py",
-    "tools/quality/delivery-admission-issuer.cjs",
+    "tools/pages/controller.cjs",
+    "tools/pages/migration.cjs",
     "tools/quality/delivery-admission.cjs",
-    "tools/quality/delivery-observation.cjs",
     "tools/quality/delivery-routing.cjs",
-    "tools/quality/generated-checksums.cjs",
-    "tools/quality/local.cjs",
-    "tools/quality/output-digest.cjs",
     "tools/quality/test-profiles.json",
-    "tools/staging/admission.cjs"
+    "tools/staging/admission.cjs",
+    "tools/staging/auto-stage.cjs",
+    "tools/staging/lock.cjs",
+    "tools/staging/review-flow.cjs"
   ],
   "disposition": "updated",
   "sections": [
-    "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "The guide describes the in-tree record that protected Change admission recomputes against the merge-base of main and the PR head, the secretless public output comparison whose route rows decide when staging is waived, Change admission starting automatically with dispatch only as an owner retry, and the owner's manual merge as the trust decision. The later deltas (owner-merge fixtures, the pinned media interpreter, the hosted review oracles and their recording helper, the merge of PR 225, and the 300-second prepublication security deadline in the protected tools/quality oracle group) are covered by that wording; oracle details are in SITE-CHECK-PROFILES. The round 9 Code Reviewer checked both sections against the code at c202ffcf and found them accurate.",
-  "reviewer_execution": "review/issue-221/2026-11-28-review-rounds.md: round 9 Code Reviewer (agent a759b8c04438b7275), a fresh general-purpose launch without this conversation, judged the guide accurate at c202ffcf against base 61dcabdc; its report is pinned at 3b7ba82c."
+  "rationale": "Issue 221 AC02: staging now starts automatically from protected main through a workflow_run trigger once Site basic checks, Local navigation checks and Issue acceptance evidence are green on the current head of an owner Ready same-repository PR targeting main, the head has no earlier staging attempt, and the secretless AC01 output comparison leaves staging required (a failed, cancelled or missing comparison stages). Each head gets one automatic attempt; an owner /stage or dispatch is the retry. Automatic runs queue per PR and an older head's run ends without deploying (owner decision D-A); deploys serialize on the compare-and-swap tag staging-alias-lock taken by deploy-lock, confirmed by promote before deploy and rollback and released by deploy-unlock, with unreadable holders aged by creation time (owner decision D-B). The PR-event job is only an observation; Staging admission comes from the staging run and Change admission, and an automatic staging completion gets its own Change admission group so a declined run cannot cancel a real admission. The \"Delivery routes and controls\" rows for this guide's enforcement and for preview and staging, and its admission paragraph, describe this; SITE-STAGING and SITE-CHECK-PROFILES own the details. The later delta e0eedb73 (lease message, tests, test inputs, this record's catalog purpose) changes no guide text.",
+  "reviewer_execution": "review/issue-221/2026-11-29-ac02-review-rounds.md: round 3 Code Reviewer (agent a7fbf4f1ef8d66dc4), a fresh general-purpose launch without this conversation, judged the guide accurate at 7f09fc42 against base 349cc150; its report is pinned at 42b87801."
 }

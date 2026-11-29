@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "c4a06f42662573160ae18eeea2d4855de47b92dcf81c2ad1a51b557440b5e204",
+    "digest": "0fcaa684e2b2ceff5e6e1ba07a3b441603acf4407090a80f7572e36adeaf7f95",
     "inputs": [
       {
         "path": ".devcontainer/Containerfile",
@@ -5678,12 +5678,12 @@
       {
         "path": "review/issue-221/2026-11-29-ac02-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "65ff623e0be80dda569f48622897661b3bcb243ca5a9ab734a8df4cc09103024"
+        "sha256": "f09ab07bffdf06a8ddd0743d2ec909e17491c27092ccc0579f398bd37a1abdda"
       },
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "9f94076bc17ee4459afaae04aa8e3868002dfadaa98bf36adff9d29fd9e47749"
+        "sha256": "4c5e0f727781f4d37e779a301fbab80dbe479cdcb31f757a1fb12439d29ad2c1"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
