@@ -16,8 +16,17 @@ const routes = [
   ['site-checks.yml', 'checks'],
   ['navigation.yml', 'Local navigation and RI freshness'],
   ['issue-acceptance.yml', 'Owning issue deterministic acceptance mapping'],
-  ['site-color-review.yml', 'Staging admission'],
 ];
+// Issue 221 AC02: an automatic (workflow_run) staging run is an attempt only
+// once its begin-admission job exists and is not skipped; declined runs never
+// revoke an earlier result.
+function automaticAttempt(jobs) {
+  const begins = jobs.filter((job) => job.name === 'begin-admission');
+  assert.ok(begins.length <= 1, 'ambiguous begin-admission job');
+  return (
+    begins.length === 1 && !(begins[0].status === 'completed' && begins[0].conclusion === 'skipped')
+  );
+}
 const stageJobs = [
   'target',
   'begin-admission',
@@ -28,6 +37,7 @@ const stageJobs = [
   'full / host',
   'full / staging',
   'full / gate',
+  'deploy-lock',
   'promote',
   'merge-admission',
   'change-admission-receipt',
@@ -43,7 +53,7 @@ class AdmissionBlocked extends Error {
 function requireEvidence(condition, message, nextAction) {
   if (!condition) throw new AdmissionBlocked(message, nextAction);
 }
-function completed(item, description) {
+function completed(item, description, actions = checkActions) {
   assert.ok(
     ['queued', 'in_progress', 'waiting', 'pending', 'requested', 'completed'].includes(item.status),
     'unknown ' + description + ' status'
@@ -63,17 +73,19 @@ function completed(item, description) {
     ].includes(item.conclusion),
     'unknown ' + description + ' conclusion'
   );
-  requireEvidence(
-    item.status === 'completed',
-    description + ' is running',
-    'Wait for the selected checks, then dispatch this PR again.'
-  );
-  requireEvidence(
-    item.conclusion === 'success',
-    description + ' failed',
-    'Repair or complete the selected checks, then dispatch this PR again.'
-  );
+  requireEvidence(item.status === 'completed', description + ' is running', actions.running);
+  requireEvidence(item.conclusion === 'success', description + ' failed', actions.failed);
 }
+const checkActions = {
+  running: 'Wait for the selected checks; admission runs again when they complete.',
+  failed: 'Repair the selected checks and push; admission runs again when they complete.',
+};
+// Issue 221 AC02: a failed staging run is retried only by an owner /stage.
+const stagingActions = {
+  running: 'Staging is running for this head; admission runs again when it completes.',
+  failed:
+    'Staging failed for this head: post /stage to retry (a newer head stages on its own); admission runs again when staging completes.',
+};
 function positive(value) {
   assert.match(String(value), /^[1-9][0-9]*$/, 'positive decimal identity required');
   assert.ok(Number.isSafeInteger(Number(value)), 'identity exceeds safe integer range');
@@ -110,7 +122,8 @@ function definitions(before, after, contentOnly = false) {
 function completeJobs(run, jobs, names) {
   positive(run.id);
   positive(run.run_attempt);
-  completed(run, 'required workflow');
+  const actions = run.path === stageWorkflow ? stagingActions : checkActions;
+  completed(run, 'required workflow', actions);
   assert.ok(Array.isArray(jobs), 'invalid required job inventory');
   const ids = new Set();
   for (const job of jobs) {
@@ -127,10 +140,10 @@ function completeJobs(run, jobs, names) {
     requireEvidence(
       matches.length === 1,
       'missing required job: ' + name,
-      'Run the required workflow completely, then dispatch this PR again.'
+      'Wait for the required workflow to complete; admission runs again then.'
     );
     const job = matches[0];
-    completed(job, 'required job ' + name);
+    completed(job, 'required job ' + name, actions);
     return {
       name,
       id: job.id,
@@ -157,7 +170,7 @@ function stageReceipt(artifacts, run, jobs, pr, base) {
   requireEvidence(
     matches.length === 1,
     'missing independent staging receipt',
-    'Complete owner staging for this exact PR, then dispatch it again.'
+    'Staging required: it starts automatically for an owner Ready PR. If that attempt failed or no staging run started for this head, post /stage. Admission runs again when staging completes.'
   );
   const artifact = matches[0];
   positive(artifact.id);
@@ -165,7 +178,7 @@ function stageReceipt(artifacts, run, jobs, pr, base) {
   requireEvidence(
     !artifact.expired,
     'staging receipt expired',
-    'Run fresh owner staging, then dispatch this PR again.'
+    'Post /stage to stage this head again; admission runs again when staging completes.'
   );
   assert.match(artifact.digest || '', /^sha256:[a-f0-9]{64}$/, 'missing native receipt digest');
   assert.equal(artifact.workflow_run?.id, run.id, 'receipt belongs to another run');
@@ -230,7 +243,7 @@ async function selectedRun(github, repo, pr, file, names) {
   requireEvidence(
     run,
     'missing required workflow: ' + file,
-    'Run the required checks for this head, then dispatch this PR again.'
+    'Wait for the required checks on this head; admission runs again when they complete.'
   );
   assert.equal(run.workflow_id, definition.id, 'wrong workflow identity');
   assert.equal(run.path, definition.path, 'wrong workflow path');
@@ -283,7 +296,7 @@ async function latestStage(
   );
   for (const run of runs.sort((a, b) => b.id - a.id)) {
     if (
-      !['issue_comment', 'workflow_dispatch'].includes(run.event) ||
+      !['issue_comment', 'workflow_dispatch', 'workflow_run'].includes(run.event) ||
       run.head_branch !== 'main' ||
       run.actor?.login !== owner ||
       run.display_title !== 'Site staging PR #' + positive(pr.number)
@@ -314,6 +327,7 @@ async function latestStage(
       },
       'jobs'
     );
+    if (run.event === 'workflow_run' && !automaticAttempt(jobs)) continue;
     const targets = jobs.filter((job) => job.name === 'target');
     assert.ok(targets.length <= 1, 'latest owner workflow has ambiguous target jobs');
     // Only a completed harmless comment with no executed work is inapplicable.
@@ -365,7 +379,7 @@ async function latestStage(
   }
   throw new AdmissionBlocked(
     'missing genuine owner staging execution',
-    'Complete owner staging for this exact PR, then dispatch it again.'
+    'Staging required: it starts automatically for an owner Ready PR. If that attempt failed or no staging run started for this head, post /stage. Admission runs again when staging completes.'
   );
 }
 function runtime(context) {
@@ -502,7 +516,7 @@ async function collectRoute(route, github, context, number, root, comparison) {
   // Issue 221: the PR-event Staging admission job is not evidence. It fails
   // before staging exists, and this issuer re-posts that check itself; the
   // staging run is verified directly below.
-  for (const [file, name] of routes.slice(0, 3))
+  for (const [file, name] of routes)
     result.evidence.push(await selectedRun(github, repo, pr, file, [name]));
   if (!selection.stagingInapplicable) {
     // A candidate-created Actions check cannot choose the authoritative staging run.
@@ -563,7 +577,8 @@ function sameSnapshot(first, last) {
   requireEvidence(
     last.state === 'eligible-snapshot',
     'latest evidence no longer passes',
-    last.nextAction || 'Resolve the blockers, then dispatch this PR again.'
+    last.nextAction ||
+      'Resolve the blockers; admission runs again when the next PR workflow or staging run completes.'
   );
   requireEvidence(
     json.canonical(first) === json.canonical(last),
@@ -687,9 +702,21 @@ async function targets(github, context) {
     assert.ok(
       source.path === stageWorkflow &&
         source.head_branch === 'main' &&
-        ['issue_comment', 'workflow_dispatch'].includes(source.event),
+        ['issue_comment', 'workflow_dispatch', 'workflow_run'].includes(source.event),
       'admission follows pull_request workflows or main-owned staging only'
     );
+    if (source.event === 'workflow_run') {
+      const jobs = await pages(
+        github.rest.actions.listJobsForWorkflowRunAttempt,
+        {
+          ...context.repo,
+          run_id: positive(source.id),
+          attempt_number: positive(source.run_attempt),
+        },
+        'jobs'
+      );
+      assert.ok(automaticAttempt(jobs), 'declined automatic staging run');
+    }
     // A comment by anyone else, or a skipped run, starts no admission.
     assert.ok(
       source.triggering_actor?.login === owner && source.conclusion !== 'skipped',
@@ -708,7 +735,7 @@ async function targets(github, context) {
 }
 async function stageIdentity(github, context, number, expectedSource) {
   runtime(context);
-  assert.ok(['issue_comment', 'workflow_dispatch'].includes(context.eventName));
+  assert.ok(['issue_comment', 'workflow_dispatch', 'workflow_run'].includes(context.eventName));
   assert.equal(context.actor, owner);
   const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
   assert.equal(main.protected, true);
@@ -749,6 +776,7 @@ module.exports = {
   repository,
   workflow,
   routes,
+  automaticAttempt,
   stagingDecision,
   stageJobs,
   receiptStep,

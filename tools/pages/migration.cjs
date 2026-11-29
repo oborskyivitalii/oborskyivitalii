@@ -90,7 +90,7 @@ async function prepare(github, context, main, pages, fetcher = fetch) {
     })
   ).data;
   ownerRun(run, context, flow.workflow, previous.runId, previous.attempt);
-  assert.ok(['workflow_dispatch', 'issue_comment'].includes(run.event));
+  assert.ok(['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(run.event));
   assert.equal(run.head_sha, previous.state.publication.controller);
   const item = (
     await github.rest.actions.getArtifact({

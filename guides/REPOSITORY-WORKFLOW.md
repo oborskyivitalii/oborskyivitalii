@@ -235,7 +235,7 @@ flowchart TD
 | An article update with a compatible platform | The content/media route authenticates an accepted baseline and relevant history, then uses the same assembler to rebuild affected outputs and prove platform bytes stayed exact. The content gate runs current scanners, checks affected hosted bytes and desktop/mobile reading with JavaScript on and off, and records inherited platform evidence. |
 | The same article update with a missing or incompatible baseline | The selector falls back to full assembly and staging. A passing preview supplies neither baseline provenance nor platform acceptance. |
 | A shared template or engine change | The full route verifies shared behavior, with bounded browser, failure, navigation and performance cases in staging. Mixed or unknown effects also fall back to this route. |
-| This guide and its enforcement | The owning policy, checker and admission workflow change controls. When the PR changes the Change admission workflow it is an unknown-path row and the full route applies: finish current-head checks and owner staging. A change only to this guide or its checker, with equal public output, takes the repository route. Change admission follows automatically and the owner's manual merge is the control decision. |
+| This guide and its enforcement | The owning policy, checker and admission workflow change controls. When the PR changes the Change admission workflow it is an unknown-path row and the full route applies: finish current-head checks and staging (automatic for an owner Ready PR, `/stage` as retry). A change only to this guide or its checker, with equal public output, takes the repository route. Change admission follows automatically and the owner's manual merge is the control decision. |
 
 Before advancing, review test impact against the full current diff. A failure
 stops advancement. Preserve the first failure and its source, diagnose the
@@ -254,7 +254,7 @@ test-oracle inputs keeps staging on the route the selector chooses (full, or
 content for a compatible content change). The output job summary shows both
 digests and any build failure; the admission summary starts with one line saying
 whether staging was waived or required and why, also when admission is blocked. For a website change, Ready and successful current-head
-source, navigation and owning checks precede the owner’s staging request, with
+source, navigation and owning checks precede staging (automatic, or an owner `/stage` retry), with
 visual approval where applicable. The dedicated GitHub App issues admission for
 the selected source. A PR behind main stays admissible as long as the staging
 controller lies between the merge-base and current main. Until the merge-drift
@@ -281,7 +281,7 @@ own these details. These are the main workflow entry points.
 | Stage | Workflow and responsibility |
 | --- | --- |
 | PR feedback and acceptance | [Source checks](../.github/workflows/site-checks.yml), [navigation](../.github/workflows/navigation.yml) and [owning acceptance](../.github/workflows/issue-acceptance.yml) report applicable results on the PR source. [Delivery observation](../.github/workflows/delivery-observation.yml) reports obligations and evidence state. |
-| Preview and staging | [Site PR preview and staging](../.github/workflows/site-color-review.yml) handles Cloudflare previews and owner staging requests, including `/stage`. It calls the [site release checks](../.github/workflows/site-release-checks.yml) and verifies the matching candidate and gate before promotion. The source workflow also has a [separate trusted staging entry](../.github/workflows/site-staging.yml). |
+| Preview and staging | [Site PR preview and staging](../.github/workflows/site-color-review.yml) handles Cloudflare previews and staging. Since issue 221 staging starts automatically when an owner Ready PR's checks finish and the output comparison leaves staging required; `/stage` is an owner retry. Deploys wait on a staging alias lock. It calls the [site release checks](../.github/workflows/site-release-checks.yml) and verifies the matching candidate and gate before promotion. The source workflow also has a [separate trusted staging entry](../.github/workflows/site-staging.yml). |
 | Repository admission and merge | [Change admission](../.github/workflows/change-admission.yml) runs from protected main for a specific PR and binds the selected obligations to its current source. [Post-merge verification](../.github/workflows/site-staging-merge.yml) records repository or website identity after merge. |
 | Production | [Release candidate](../.github/workflows/site-release-candidate.yml) freezes the authenticated edition. [Authorized production](../.github/workflows/site-production.yml) publishes or rolls back a complete admitted package. |
 

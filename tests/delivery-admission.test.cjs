@@ -383,6 +383,15 @@ test('cancelled skipped targets and dispatch skips cannot reuse older green stag
   assert.equal((await admission.latestStage(github, {}, base, stagePR)).run.id, 21);
   jobs.pop();
   assert.equal((await admission.latestStage(github, {}, base, stagePR)).run.id, 20);
+  // Issue 221 AC02: a declined automatic run (no begin-admission work) is not
+  // an attempt and keeps the older selection; a started one supersedes it.
+  Object.assign(recent, { event: 'workflow_run', conclusion: 'success' });
+  assert.equal((await admission.latestStage(github, {}, base, stagePR)).run.id, 20);
+  jobs.push({ ...job('begin-admission', 33, 21), conclusion: 'skipped' });
+  assert.equal((await admission.latestStage(github, {}, base, stagePR)).run.id, 20);
+  jobs[jobs.length - 1].conclusion = 'failure';
+  Object.assign(recent, { conclusion: 'failure' });
+  assert.equal((await admission.latestStage(github, {}, base, stagePR)).run.id, 21);
 });
 test('authentication revokes minted tokens after readback request or scope validation fails', async () => {
   const { privateKey } = crypto.generateKeyPairSync('rsa', {
@@ -650,6 +659,20 @@ test('admission starts from completed owner PR workflows; dispatch stays an owne
     });
   assert.deepEqual(await admission.targets(github, staging({})), [79]);
   assert.deepEqual(await admission.targets(github, staging({ event: 'workflow_dispatch' })), [79]);
+  // Issue 221 AC02: an automatic staging run admits only when it was an attempt.
+  let automaticJobs = [{ id: 61, name: 'auto', status: 'completed', conclusion: 'success' }];
+  github.rest.actions = {
+    ...github.rest.actions,
+    listJobsForWorkflowRunAttempt: async () => ({
+      data: { jobs: automaticJobs, total_count: automaticJobs.length },
+    }),
+  };
+  const automaticStage = staging({ event: 'workflow_run', id: 501, run_attempt: 1 });
+  await assert.rejects(admission.targets(github, automaticStage), /declined automatic staging run/);
+  automaticJobs = [{ id: 62, name: 'begin-admission', status: 'completed', conclusion: 'skipped' }];
+  await assert.rejects(admission.targets(github, automaticStage), /declined automatic staging run/);
+  automaticJobs = [{ id: 63, name: 'begin-admission', status: 'completed', conclusion: 'success' }];
+  assert.deepEqual(await admission.targets(github, automaticStage), [79]);
   await assert.rejects(
     admission.targets(github, staging({ head_branch: 'candidate' })),
     /main-owned/
@@ -937,7 +960,8 @@ test('real Git collection keeps candidate bytes as data and rejects an otherwise
         repo: { full_name: admission.repository },
       },
     };
-    const files = admission.routes.map(([file]) => file);
+    // Issue 221 AC02: the staging workflow is no longer a source route.
+    const files = [...admission.routes.map(([file]) => file), 'site-color-review.yml'];
     const stage = { ...run(200), head_sha: main };
     let failedSource = false;
     const github = {

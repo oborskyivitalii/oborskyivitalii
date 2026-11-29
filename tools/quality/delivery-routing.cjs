@@ -294,7 +294,7 @@ function common(base, candidate) {
       'admission',
       policyPath,
       'DELIVERY',
-      workflow('site-color-review', 'pr-admission')
+      workflow('site-color-review', 'merge-admission')
     ),
     gate('REQUIREMENTS', 'external', policyPath, 'REQUIREMENTS'),
     gate('REVIEW', 'external', policyPath, 'REVIEW'),

@@ -813,7 +813,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9b850dc3fe40b49cfc6d1cefd118d0401013778a14cce52b8b7fda8604872354",
+    "digest": "a9aacf80575d8126d09e7177965b06425fa6af1cf929bad995a6f8fc35f42ceb",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -929,7 +929,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "207b60e84085fd7b4915e205b89df2209b43e75d2c4f64ce86d42d0334cb5bff"
+        "sha256": "2af386e489bf4d03fd810c10ebd6288cc1ee52340813e22dfc96e5164b8f2ee5"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1025,7 +1025,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "6e7c027c636cba4a5a52678573d57d51155d811297db905ae7be6ba91bfb1761"
+        "sha256": "3ec823b6b4347f37a81590e65d6a5331695616b31cdca0318a96acf1cfa0729f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1033,7 +1033,7 @@
       },
       {
         "path": ".github/workflows/change-admission.yml",
-        "sha256": "7970e6085f8fd44379de9f9f20ef038e922f546094eedca4b0872d172bb8de56"
+        "sha256": "b0a9efea180132271772ece337dfb520e9288f346ffaf752c6026991f39699ae"
       },
       {
         "path": ".github/workflows/control-runner-probe.yml",
@@ -1077,7 +1077,7 @@
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "746fa5e80b2655b298121a20e751ab6685b05168b3773c7d2c44c485b65b4a5d"
+        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
       },
       {
         "path": ".github/workflows/site-gtk-native-probe.yml",
@@ -1161,7 +1161,7 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "3b5fd2157571b7d2716a599008c0f38a7e17448a991b25eff1a2e74547364e2f"
+        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -1229,7 +1229,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "28d179a8c6f4e4717949ac4505013914e793936c9b1de98bae36836b9690eb51"
+        "sha256": "bf90de163682ea2b5fea2cb7b397d19bf8d1eaa935f56bb8725674e7bb7c262f"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1345,7 +1345,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "0f8f92c0a352e2216aa6506d4bc37547b9a833a8af9cd757dbb709a02c31c622"
+        "sha256": "9d06242b1c20cc0e9e507af911b1a47a3e1bdda88c243574713123bd0c934070"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",
