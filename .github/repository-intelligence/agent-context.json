@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "810a35a58fe61a7d0323347446a87f265541b697b760d8300428e426fb20b9b0",
+    "digest": "057a4337d421232cb8a9fe9a6f235f63b75526cf1d2bd625559b87e3810ee052",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5036,7 +5036,7 @@
       {
         "path": "review/issue-172/2026-11-30-reading-pdf.md",
         "identity_mode": "content",
-        "sha256": "1a3b912fe144768dc056cadae32c62167f8f669008093b058fe205693297aea5"
+        "sha256": "34451a32a910e07af7043fc59062c9d8b58b993f8a8f46cf52331fc10a3d2763"
       },
       {
         "path": "review/issue-172/figures/cover.svg",
@@ -5076,7 +5076,7 @@
       {
         "path": "review/issue-172/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "f7df44d01c507cb3ce6a89b9766905c0da3f5b9c1c5d775bfa675182d81b668a"
+        "sha256": "e18149dc7d112a6045c71dbd473142fcf0512dabbbf3a3d89648b0e027d1ab60"
       },
       {
         "path": "review/issue-177/2026-11-08-article-analytics.md",

@@ -1,9 +1,13 @@
 {
   "base_sha": "f4405e49fbfe0698e1101cd604dd35b65c5de2ec",
-  "scope_sha256": "d66f660461f16c8a8848ab1b2b85e4cc8210b42a6bab9c1d30a9420da1a71dc6",
+  "scope_sha256": "5100c9f8b97f0df1ec1b855206691d7aaee7852cf1df5497b41071da2359b752",
   "paths": [
     "guides/ARTICLE-WORKFLOW.md",
-    "tests/publishing.test.cjs"
+    "tests/publishing.test.cjs",
+    "tools/publishing/toolchain/package-lock.json",
+    "tools/quality/scanners.cjs",
+    "tools/quality/secrets-issue172.json",
+    "tools/quality/secrets-publication.json"
   ],
   "disposition": "unchanged",
   "sections": [
@@ -12,6 +16,6 @@
     "Delivery routes and controls",
     "Keeping this guide current"
   ],
-  "rationale": "ARTICLE-WORKFLOW.md gains one required step inside the article publication sequence: export the reading PDF from the frozen edition and select it in the materials allowlist. The workflow guide links that sequence and already describes tools/publishing as producing separate PDF and platform candidates; the reading-PDF producer is one more such build-time adapter whose output is committed as a selected material. The publishing test adds one case to an existing permanent suite; shard count, profiles, route selection, waivers and admission are unchanged and no workflow file changed. The environment-conditional byte re-export is a test-level limit documented in ARTICLE-MATERIALS, not a delivery-control change.",
-  "reviewer_execution": "Fresh nonauthor subagent a44d321e6756b7ed8 read the whole guide, ran guide-scope at 68045543 (scope d66f6604...) and judged it unchanged. The first pass at a8774175 was reviewed by acaece864bf5fb571 (same disposition). See review/issue-172/2026-11-30-reading-pdf.md."
+  "rationale": "ARTICLE-WORKFLOW.md gains one required step inside the article publication sequence: export the reading PDF and select it in the materials allowlist; the guide links that sequence. tools/publishing is already described as producing separate PDF candidates at build time, and the exact-pinned DejaVu font package in the publisher lock is one more build-only input; no workflow, install step or route changed. The publishing test adds export cases to an existing permanent suite. The two secret ledgers only append exact path/rule/hash rows, and scanners.cjs only appends two exact article-snapshot directory tuples to the existing reviewedInventoryPaths set; rules, closed inputs, limits and bounds are unchanged. Changed public output and rights keep staging as the guide already states.",
+  "reviewer_execution": "Fresh nonauthor subagents read the whole guide and judged it unchanged: ac935cfb0e0df4513 at a954753a and aec4eb1383b1383e8 at 686f18a3; the latter prescribed the 13 snapshot rows and two inventory tuples applied in 37ec5c95. Earlier passes: acaece864bf5fb571 (a8774175), a44d321e6756b7ed8 (68045543). See review/issue-172/2026-11-30-reading-pdf.md."
 }
