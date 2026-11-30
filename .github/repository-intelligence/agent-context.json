@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "84140dd10545f887656186f06d6937bed396fb96f12a5051a902b5731cb58cac",
+    "digest": "e8be35317fa92f561c049ec018c5b8f6004a0c184ddc5099ca753e37ae20d4c2",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -491,12 +491,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "a2b6c316f06d7d959c4e5259953914a5190b8b20e96de98a3351e06809de792e"
+        "sha256": "5325f4f549e6170e3929b6d4d0b2ac3e7f73b5f224f0ac949a98c755a152bd73"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "0dda7362897f570a8b871c3ee2b5673d0a1b4d9843b0a57f2b33508936029155"
+        "sha256": "64a9ac0b3ce73fab68a8f654d7a4ecf6b0a9e4af17d4f06d64832c39f2d51fef"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6034,6 +6034,11 @@
         "path": "review/issue-224/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "d6b2d243d2fe9ab8d4c76039df1e83cae8aef23837784850f12eae892d6376de"
+      },
+      {
+        "path": "review/issue-232/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -30196,6 +30201,17 @@
       "title": "workflow-guide-evidence.json"
     },
     {
+      "path": "review/issue-232/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue232 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
       "path": "review/issue-31/2026-10-07-analysis.md",
       "kind": "file",
       "purpose": "Issue 31 acceptance/handoff/RI-CI/bootstrap analysis, AC-linked findings and ordered execution tasks.",
@@ -54124,6 +54140,16 @@
       "path": "review/issue-224",
       "kind": "directory",
       "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-232",
+      "kind": "directory",
+      "purpose": "Issue232 numbered reference-style independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
