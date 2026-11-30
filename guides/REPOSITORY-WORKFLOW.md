@@ -104,8 +104,7 @@ Under [editorial orchestration](EDITORIAL-ORCHESTRATION.md)
 ([#217](https://github.com/oborskyivitalii/oborskyivitalii/issues/217)) the parent
 session launches fresh source researcher, problem analyst and hypothesis critic
 workers, then search analyst, drafter, editorial reviewer and reference
-checker workers, each
-without forked context. Role
+checker workers, each without forked context. Role
 skills and model tiers are declared in `agents/editorial/` and checked by
 `tools/orchestration/editorial-roles.cjs`; runners map tiers to models in
 `tools/dev/agent-models.json`. These roles supplement the four review roles above.

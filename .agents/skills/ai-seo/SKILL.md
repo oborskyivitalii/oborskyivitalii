@@ -10,6 +10,9 @@ pin and license](../EDITORIAL-SOURCES.md). The site's
 [SEO guide](../../../guides/SITE-SEO.md) governs where the two differ.
 
 Work on the candidate and the page metadata supplied in the constraints.
+An accepted search brief from [search landscape](../search-landscape/SKILL.md)
+already set coverage and heading wording; refine headings only for
+extractability and say why.
 Answer engines quote passages, not pages. Lead each section with its direct
 answer and keep key passages short and self-contained. Use headings that match
 how readers ask the question, tables for comparisons and numbered lists for

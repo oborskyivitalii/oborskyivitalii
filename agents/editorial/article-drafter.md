@@ -22,7 +22,8 @@ credits. When the parent requests search readiness, apply ai-seo; when it
 requests structured data, apply schema-markup. Page metadata arrives in the
 constraints; list a missing value as a need instead of inferring it. When
 the parent supplies a search brief, use its question phrasings, terms and
-heading proposals only where they fit claims the brief already makes.
+heading proposals only where they fit claims the brief already makes. The
+search brief is optional; without it, work from the brief alone.
 
 Return one JSON object with `draft`, `claims` (objects with `claim`, exact
 `source` ID and `quote`), `authorDecisions` (strings), `needs` (strings for

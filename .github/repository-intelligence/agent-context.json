@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "b0c33940ee5dab911e5c02c5168da0e17c7b2452d11eeffa0c5e3a51e93e26ac",
+    "digest": "b1934d1c131bbd17d1f1472ede9d79f761104b1a4dab74adbb5bc149fd90588d",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -32,7 +32,7 @@
       {
         "path": ".agents/skills/ai-seo/SKILL.md",
         "identity_mode": "content",
-        "sha256": "042ea81cb07187751c6d9ecf95f3839eacfe7f689b1585a46a2a7a7591dd979e"
+        "sha256": "b391a807539e9eb4794ada28e64c187cdef903b437a5a40ab40c3da0373f0b19"
       },
       {
         "path": ".agents/skills/competing-hypotheses/LICENSE",
@@ -92,12 +92,12 @@
       {
         "path": ".agents/skills/editorial-workflow/SKILL.md",
         "identity_mode": "content",
-        "sha256": "c13cbaff5edf2183c0553ea06bfb243f26bf215d0d311f5313e9fc7397ccfe4f"
+        "sha256": "322f560f4003cf60ae4f88c2ace953b26a4c5b2119e7558b39f083375dec4261"
       },
       {
         "path": ".agents/skills/editorial-workflow/roles.md",
         "identity_mode": "content",
-        "sha256": "710f1927f722515d4a3c5081acdf98aa3a13091acbd90e7ebaed952d70ce768a"
+        "sha256": "4d38558af2cec1a9a1d168c542b7474bfb488902cc449c1b239f3577e80f2a33"
       },
       {
         "path": ".agents/skills/humanizer/LICENSE",
@@ -132,7 +132,7 @@
       {
         "path": ".agents/skills/search-landscape/SKILL.md",
         "identity_mode": "content",
-        "sha256": "e53203eb80fcbcaa10c05ddc008b210bdd29f3ded80e238c6895bbe884256ab5"
+        "sha256": "c517b64416a5a87da10b1f0f06f75a177afc0aebdb00c637589c8e901de8b53d"
       },
       {
         "path": ".agents/skills/source-research/SKILL.md",
@@ -446,7 +446,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "b730aaf32c79ae347cb207f0734749b5e65f1ebc4c465e505f59ceb30b254e70"
+        "sha256": "2e7b1bc4b23f7c62d632e503f7313edab24e8f9e452b1993542f26c9cd8f4f96"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -625,12 +625,12 @@
       {
         "path": "agents/editorial/article-drafter.md",
         "identity_mode": "content",
-        "sha256": "bc971513ec8c809403ab4eeede5986cf36d07f2c0a26ae9c5c37f05f2cd4d4c5"
+        "sha256": "e5c47c9da10e74e77d0a4c547b9bf7cb2439561728bc3ef3625e9ce5a7b9dafc"
       },
       {
         "path": "agents/editorial/editorial-reviewer.md",
         "identity_mode": "content",
-        "sha256": "edea9318a626b618c003c1513ebbe4c18c5dc63e5e16c5668afbadb6e8409f81"
+        "sha256": "6d4e4dade707f6b42868de62ea253f3d133d21d61ce46205c7bb3a38fec91993"
       },
       {
         "path": "agents/editorial/hypothesis-critic.md",
@@ -650,7 +650,7 @@
       {
         "path": "agents/editorial/search-analyst.md",
         "identity_mode": "content",
-        "sha256": "1b63c8d3af5f1be25b49d9276cbe2f15f58bc3aac3e340ff6afa9cc33645e428"
+        "sha256": "38b6319c826dbd458774e53fa9d67ba95c370f061a57525d18c3a7e740f91c87"
       },
       {
         "path": "agents/editorial/source-researcher.md",
@@ -1605,7 +1605,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "5081e5e13c633bea24fe8cbc0b5b7309642ca91ad6da069f31572229252311a0"
+        "sha256": "2f61e8e2b3ed8ec895a5505bf51d0839095e6766b321130ea430052e4ad4bf9b"
       },
       {
         "path": "guides/README.md",
@@ -1620,7 +1620,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "b9a3dad4b5611acf629c146d6444288b663a57c89cfc98b8c4402ed5809fee35"
+        "sha256": "0f78f547097272c4954d83f2f1f5510625e9dda6bc96462100728a4101065f39"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",

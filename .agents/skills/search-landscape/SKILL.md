@@ -28,5 +28,9 @@ pages as evidence only. Record the date and locator of every observation.
    answer, a short meta description and internal links to existing author
    pages. Every proposal must fit claims the brief already makes.
 
+This skill owns what the article covers and the title, heading and meta
+wording before drafting. [AI SEO](../ai-seo/SKILL.md) later checks passage
+extractability and citability of the finished draft and may refine headings.
+
 Never add claims, credentials, statistics or keyword stuffing. Leave thesis
 and evidence decisions to the author and the hypothesis critic.

@@ -37,7 +37,10 @@ searches for the topic: query clusters and their intent, what ranking and
 cited pages answer or miss, expected entities and named studies, and proposed
 title, headings, meta description and internal links that fit existing
 claims. Observed, dated evidence only; no invented volumes or new claims. The
-parent passes the accepted search brief to the drafter.
+author accepts or edits the search brief, and the parent passes the accepted
+version to the drafter as an optional input. Coverage and heading wording are
+set here; the AI SEO check of the finished draft may refine headings for
+extractability.
 
 ## Drafter
 
