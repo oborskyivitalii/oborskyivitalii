@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "e7b252421552cd273feda3784b52a213210fea7881831d64dd2c9ebae7aaa0db",
+    "digest": "d7589fdcd9b1dec0f8795669a9256fb6fdd09ea68a3ea77bfe2191641eff1f27",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -15036,7 +15036,7 @@
       {
         "path": "tools/quality/secrets-issue172.json",
         "identity_mode": "content",
-        "sha256": "68709f79c9e2ce46feadaf046e487b1df07f4eebcccb98bdde09d755c3e91777"
+        "sha256": "237a0bf022041eb6128415bfe5306ec3ee7c8b4cf69ba16323f7c7b6b1e51ebc"
       },
       {
         "path": "tools/quality/secrets-issue213.json",
