@@ -1,0 +1,19 @@
+Your AI strategy depends on experienced engineers. Where will the next ones get their experience?
+
+That is a question I would bring into an AI productivity discussion.
+
+A team can generate more code and still need people who can diagnose an unfamiliar failure, challenge a plausible answer, and decide which risks are acceptable.
+
+AI may help people learn those skills. But if it takes over work that previously gave them practice, the organisation needs to be deliberate about what replaces that practice.
+
+For a CTO or engineering leader, I would make three things explicit:
+
+• Which problems should engineers still work through themselves?
+• Who has time to review decisions and help people learn from them?
+• How will we know someone can handle an unfamiliar failure when the tool cannot?
+
+The aim is to develop judgment as we improve throughput.
+
+My new article explores how cheaper code generation could coexist with scarcer, more expensive accountable engineering. That outcome is conditional: better training and reliable automated verification could change it.
+
+The full argument, evidence and limitations are in the article below.
