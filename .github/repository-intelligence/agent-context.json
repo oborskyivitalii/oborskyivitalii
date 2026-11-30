@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "36bb74d94815e32aa1e0d682333988a9a4b8f05f48a2f8855820c4c4e3399cae",
+    "digest": "f5c723498b8a723994a4776994a4daef687a6ac130ee0b027299e4d231f26980",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -486,12 +486,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "cf3491ef4499b4d1961ac637db29851dc209ea9e0c82111c23bf9faacbfb8ff4"
+        "sha256": "6c4f81e47732050ef14816b8fb914668489230fda229a74381e03af997b7544e"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "0a9a0872b3e87457336895544d0ff3be03e210769cce7efe6e0b771b3184271c"
+        "sha256": "728f4c25e69612095f27a0992f6b849cb77dfdda46d5413547ee6473c94134ae"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -45036,7 +45036,7 @@
       "kind": "file",
       "purpose": "Public materials allowlist for the cheaper-code article reading PDF.",
       "role": "source",
-      "owner": "guides/ARTICLE-MATERIALS.md",
+      "owner": "guides/ARTICLE-WORKFLOW.md",
       "instructions": [
         "AGENTS.md"
       ],

@@ -18011,7 +18011,7 @@
       "kind": "file",
       "purpose": "Public materials allowlist for the cheaper-code article reading PDF.",
       "role": "source",
-      "owner": "guides/ARTICLE-MATERIALS.md"
+      "owner": "guides/ARTICLE-WORKFLOW.md"
     },
     "site/publications/cheaper-code-engineers/materials/reviews": {
       "kind": "directory",
