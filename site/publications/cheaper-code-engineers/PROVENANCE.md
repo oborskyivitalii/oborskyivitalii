@@ -44,3 +44,16 @@ After reviewing the staging preview, the author asked for two changes: an image 
 - **Unchanged.** All citation numbers, reference links, figures, headings, byline, About section and rights line are unchanged.
 
 A fresh editorial reviewer checked the draft against the accepted edition. It found misattributed quotes, causal verbs replacing statistical findings, some lost hedges and a few cuts beyond source detail. All findings were corrected. A second fresh re-check confirmed the corrections and three remaining local edits, which were also applied. No new facts or sources were added.
+
+## External link re-check: 30 November 2026
+
+At the author's request, the reference-checker role opened every external link again (59 unique URLs) and compared each with the claim it supports. The successor edition `cheaper-code-engineers-en-20261130-r3` applies these corrections:
+
+- **[13] Chen & Stratton.** The 56.1% is the time from review submission to merge, not to approval. The body, the annotation, the fig03 alt text and the fig03 label now say so. The figure was re-rendered from its SVG master.
+- **[5] Benioff.** The Register reports a "30 percent productivity increase on engineering", without "about". The wording now follows the source.
+- **[24] Narayanan & Feigh.** The abstract says the dependencies "led to heightened workload". The earlier claim that workload did not differ was wrong and is corrected.
+- **[33] Simkute et al.** The paper is published in the *International Journal of Human–Computer Interaction* (2024). It is now cited by DOI as peer-reviewed, with the arXiv version kept as a secondary link.
+- **[43] PwC.** The 62% premium is calculated across 16 sectors. The "since 2021" comparison comes from the Global findings PDF, now linked.
+- **Bibliographic details.** These were completed: the date and full title for [15], volume and pages for [28], a DOI as the primary link for [31] with the full-text mirror kept, the year and title punctuation for [38], and full titles for [9], [10], [12] and [37]. For [44], the unverified revision date was removed, and it is now cited as May 2025. For [23], "RAW-TLX" became "TLX".
+
+No new sources were added, and the citation numbering is unchanged.
