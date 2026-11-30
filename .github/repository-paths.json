@@ -21793,6 +21793,12 @@
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
+    "tools/quality/secrets-issue172.json": {
+      "kind": "file",
+      "purpose": "Issue172 finite exact public-identifier secret-scan dispositions for the native Cheaper Code article; checksum-only, closed-ledger limits unchanged.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
     "tools/quality/secrets-issue213.json": {
       "kind": "file",
       "purpose": "Issue213 finite exact public-identifier secret-scan dispositions, source-bound proof and unchanged closed-ledger limits.",

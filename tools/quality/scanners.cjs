@@ -436,6 +436,7 @@ const secretReviewInputs = Object.freeze([
   'tools/quality/secrets-reviewed-checksums.json',
   'tools/quality/secrets-publication.json',
   'tools/quality/secrets-issue213.json',
+  'tools/quality/secrets-issue172.json',
 ]);
 function secretReviewMetadata(review, file) {
   const baseline = file === secretReviewInputs[0];
@@ -505,7 +506,10 @@ const reviewedInventoryPaths = new Set([
   '.github/repository-paths.json:Base64 High Entropy String:f342395b311a6e77ce58bb8e7f0aab8ef3d9c08e',
 ]);
 function secretReviewEntry(entry, file) {
-  const checksumOnly = file === secretReviewInputs[2] || file === secretReviewInputs[4];
+  const checksumOnly =
+    file === secretReviewInputs[2] ||
+    file === secretReviewInputs[4] ||
+    file === secretReviewInputs[5];
   const rules = checksumOnly
     ? ['Hex High Entropy String']
     : ['Hex High Entropy String', 'Secret Keyword', 'Basic Auth Credentials'];

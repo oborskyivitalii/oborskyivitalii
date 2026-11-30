@@ -273,6 +273,7 @@
         "tests/release-controller.test.cjs",
         "tools/release/staging-policy.cjs",
         "tools/quality/secrets-issue213.json",
+        "tools/quality/secrets-issue172.json",
         "tools/quality/generated-checksums.cjs",
         "tools/quality/python_toolchain.py",
         "tools/quality/toolchain/requirements.txt",
@@ -820,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "719ead093d22e6dfe01292a8d75c730225abcffa335647cc7a1d337cf9210a81",
+    "digest": "7a5b67ea0d476cb3a61b29e5d6bbead974f813424c5ad63e77c30440e8f7af48",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1036,7 +1037,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "51054e3c4a3484dd178a5a72b983ad4a564866cd361e0cd74ec1955bf4816174"
+        "sha256": "3789baa673e1ee46f89f3b45932a2e948c442f8215daf4455ccbe909945606f2"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "e4d9ae31cc481898d2dec831dd39feff9d8b13199727266e2415a0dafc88f9a9",
+    "digest": "aa00bf8539efff7194767712173d01a9b7241afbcf21832f0fe281803b405e3c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -486,12 +486,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "51054e3c4a3484dd178a5a72b983ad4a564866cd361e0cd74ec1955bf4816174"
+        "sha256": "3789baa673e1ee46f89f3b45932a2e948c442f8215daf4455ccbe909945606f2"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "e8b4251e540a4f34e3884777465d43cddbe6f3bd755aee6db260fa20379de749"
+        "sha256": "de7de6e97020dedea539ad5562ca824a17b46762e77476589cc55edca446f51c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -13931,7 +13931,7 @@
       {
         "path": "tests/quality-sources.test.cjs",
         "identity_mode": "content",
-        "sha256": "cce904d783117d5002a97ec5dac3c756ad27cc0ebcfbab1543f43a9e6e4f6271"
+        "sha256": "43d8cc8b8f18ddd7ed8990308bfa3718850acf1680e6adc33a88a89e6e139e1f"
       },
       {
         "path": "tests/quality.test.cjs",
@@ -14986,7 +14986,7 @@
       {
         "path": "tools/quality/scanners.cjs",
         "identity_mode": "content",
-        "sha256": "17830d80d9d4fb9fd6d4e0c7789cd2cbfb08277c65be9a9b5d5e6e747bc2d19e"
+        "sha256": "8d1095b9cfa5c47015711a3b48ff4cfc0aa7c2e2e49860495808b5af71f267c6"
       },
       {
         "path": "tools/quality/scroll-browser.cjs",
@@ -14997,6 +14997,11 @@
         "path": "tools/quality/secrets-baseline.json",
         "identity_mode": "content",
         "sha256": "8bff933ce846d5b1a0fa9a357f629c07d49af8626270ea40cfd658b760e293b0"
+      },
+      {
+        "path": "tools/quality/secrets-issue172.json",
+        "identity_mode": "content",
+        "sha256": "438b8dc13eb665f1f598d0d4af3d67580a7222b6dd82828e65dc06d7452a42b3"
       },
       {
         "path": "tools/quality/secrets-issue213.json",
@@ -50732,6 +50737,17 @@
         "AGENTS.md"
       ],
       "title": "secrets-baseline.json"
+    },
+    {
+      "path": "tools/quality/secrets-issue172.json",
+      "kind": "file",
+      "purpose": "Issue172 finite exact public-identifier secret-scan dispositions for the native Cheaper Code article; checksum-only, closed-ledger limits unchanged.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "secrets-issue172.json"
     },
     {
       "path": "tools/quality/secrets-issue213.json",
