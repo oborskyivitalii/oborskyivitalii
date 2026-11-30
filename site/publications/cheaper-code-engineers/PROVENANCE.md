@@ -26,7 +26,7 @@ The author chose Figure 1 (two prices) as the cover and social preview artwork.
 
 ## Open items
 
-- Yu & Moon: on 30 November 2026 the arXiv record (v3, 25 August 2026) showed no journal reference. A web search listed the same title on the AAAI AIES proceedings site, but the page refused automated access, so the venue, volume and peer-review status could not be confirmed. The article keeps the verified description: an arXiv preprint.
+- Yu & Moon: resolved on 30 November 2026. The author supplied the published PDF, whose header reads "Proceedings of the Ninth AAAI/ACM Conference on AI, Ethics, and Society (AIES 2026)". The successor edition `cheaper-code-engineers-en-20261130-aies` describes it as a peer-reviewed AIES 2026 paper, links the AIES proceedings page and keeps the arXiv version as a secondary link. The earlier edition record is retained.
 - Narayanan & Feigh (2026) and the secondary-source executive quotes (Huang, Zuckerberg) are labelled as such in the reference list.
 - The launch post is a draft for the author's decision.
 

@@ -87,7 +87,8 @@
         "guides/SITE-SOURCE-AUDIT.md",
         "site/publications/sdlc-out-of-balance/PROVENANCE.md",
         "site/publications/ai-governance-is-control-theory/PROVENANCE.md",
-        "site/publications/ai-cost-cutting-fallacy/PROVENANCE.md"
+        "site/publications/ai-cost-cutting-fallacy/PROVENANCE.md",
+        "site/publications/cheaper-code-engineers/PROVENANCE.md"
       ],
       "scope": "Original non-brand diagram artwork, including writing-paradigm.svg. Rendering implementation remains original code; identity artwork is excluded."
     },
@@ -551,6 +552,30 @@
     "publications/sdlc-out-of-balance/materials/reading-r13.pdf": {
       "sha256": "a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec",
       "bases": ["original-text", "original-diagram"]
+    },
+    "publications/cheaper-code-engineers/fig02-two-prices.png": {
+      "sha256": "449de12bce6cdb6e489237fe5a47e2609173648ecf7ec6dfb3d8fee9d421b083",
+      "bases": ["original-diagram"]
+    },
+    "publications/cheaper-code-engineers/fig03-task-to-delivery.png": {
+      "sha256": "f0fb9062dc227c0df7cb67af20c145be4d8f7124c3e195381b170e69c5138257",
+      "bases": ["original-diagram"]
+    },
+    "publications/cheaper-code-engineers/fig09-entry-narrowing.png": {
+      "sha256": "d8fba44075a309667accf10c0701b5586babdbcd1c4e845f487c4c49a5f90003",
+      "bases": ["original-diagram"]
+    },
+    "publications/cheaper-code-engineers/fig11-stock-and-flow.png": {
+      "sha256": "0a9394239ce047f0e59cbd227b380e6370befada2a90f2c49ef511943eaf2023",
+      "bases": ["original-diagram"]
+    },
+    "publications/cheaper-code-engineers/fig12-pay-by-level.png": {
+      "sha256": "ec8e6b92fe54c4578b9cb0ea2bcc27be69900f582bbbcfe6ade00eb466ecb365",
+      "bases": ["original-diagram"]
+    },
+    "publications/cheaper-code-engineers/fig14-four-futures.png": {
+      "sha256": "8e99d21dd5439847707af0f87511a3ef83b0dce7164aa21b8a52778ed57301a6",
+      "bases": ["original-diagram"]
     }
   },
   "retained": {

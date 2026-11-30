@@ -18,7 +18,7 @@
   },
   "status": "accepted",
   "source": "manuscript.en.md",
-  "edition": "cheaper-code-engineers-en-20261130",
+  "edition": "cheaper-code-engineers-en-20261130-aies",
   "rights": {
     "status": "accepted",
     "notice": "© 2026 Vitalii Oborskyi. Original article text and explanatory diagrams and charts: CC BY 4.0. Charts redraw published figures from the cited sources; no third-party graphics are reproduced. Linked material retains its own terms.",
@@ -186,7 +186,7 @@
     },
     {
       "id": "source-40",
-      "url": "https://arxiv.org/abs/2607.17067"
+      "url": "https://ojs.aaai.org/index.php/AIES/article/view/43353"
     },
     {
       "id": "source-41",
