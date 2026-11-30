@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "8dcd7aa354bcefb257040c6fc4639bfc6390925d1bead95ad696b57d8273b559",
+    "digest": "843c2d10d224239f7a03feb3957bbd617c4d164b2bd3f14faa32b4cd5abdcb25",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5026,7 +5026,7 @@
       {
         "path": "review/issue-172/2026-11-30-article-preview.md",
         "identity_mode": "content",
-        "sha256": "d78d798db6c3d72f40b4d01a66387f1a34a63f60d7d98afd0a23f42ee82b6c7e"
+        "sha256": "e528023c42a4ebd24da8a1ad1cca68ecd2518ea4a9ff1b7cc3112aaa4975a68c"
       },
       {
         "path": "review/issue-172/figures/cover.svg",
@@ -5066,7 +5066,7 @@
       {
         "path": "review/issue-172/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "2c60c0a1ffa349165681c3f5790f71282e83a06836d2343755860f3a8bd2740b"
+        "sha256": "7a962cdb9346e500e2d00ebb3bf434a9f0eabc19f4730cb96544d9e0f7d5795d"
       },
       {
         "path": "review/issue-177/2026-11-08-article-analytics.md",

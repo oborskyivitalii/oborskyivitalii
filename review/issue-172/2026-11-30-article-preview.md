@@ -82,3 +82,18 @@ Independent review of this iteration: a fresh nonauthor subagent (a73ebd7aec17aa
 | F4 | low | No CODE-STYLE rule IDs were recorded for the contract edit. | CS04: one owner per concern; the identity is registered in the existing contract owner. CS05: readable code; a commented family entry mirrors the precedent. CS08: verification is proportional; the three affected suites and the bounded guard pass. CS10: issue and PR evidence are in this record. |
 
 The reviewer verified that runtime file hashes, behaviour, baseEngine, and the plain/staging identities are unchanged, and that `select()` still rejects changed bytes. All affected suites passed: 3/3 and 33/33.
+
+## Iteration: secret scanner after Ready
+
+At 84804b32 the repository security stage failed with "27 untriaged secret candidates". The local reproduction found that every candidate is a public identifier:
+- four Base64-typed snapshot directory names in the path inventories;
+- nine `data-article-rights` digests;
+- one cover-social.jpg output-lock digest;
+- two print title-block identities;
+- seven figure and cover asset hashes in site/rights.json;
+- the new production Color fingerprint;
+- the public Cloudflare beacon token in the regenerated analytics loader.
+
+The general checksum ledger on main is at its 2 MB bound (1,999,780 bytes). So, following the issue213 pattern, the tuples go to a new closed, checksum-only ledger, `tools/quality/secrets-issue172.json`. That ledger is index 5 in `secretReviewInputs`. The four Base64 IDs are also added to `reviewedInventoryPaths`. The existing ledgers are byte-identical to main.
+
+Independent review by aa7d3a7c423064b72 matched all 27 tuples to detect-secrets output and found none is a credential. It found one finding: F1, a wrong reason on the analytics tuple. That has been fixed with issue177/issue39-style wording and an accurate ledger scope. The secret tests in quality-sources pass, 10/10. CODE-STYLE: CS04, the ledger list stays in its single owner; CS08, the focused tests and a local scanner reproduction.
