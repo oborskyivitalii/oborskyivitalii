@@ -1,12 +1,13 @@
 {
   "base_sha": "7ec947b300e88df668ea9bdde5c0a5456ca1c8d5",
-  "scope_sha256": "8dfd7eb385294fb4171d3e7799dbe6491ade91f567ced8f4a383ac63b9412bca",
+  "scope_sha256": "0fbf45fa57566ae37e7ece549d3bbd51b6b1e6b2bada3ed0cfa54d5705fc3142",
   "paths": [
     ".github/repository-layout.json",
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
     "agents/editorial/article-drafter.md",
     "agents/editorial/editorial-reviewer.md",
+    "agents/editorial/reference-checker.md",
     "agents/editorial/search-analyst.md",
     "tests/orchestration.test.cjs"
   ],
@@ -14,6 +15,6 @@
   "sections": [
     "Agents and orchestration"
   ],
-  "rationale": "This PR adds humanizer to the article drafter and a search analyst role that runs after the author accepts the brief and before drafting. The guide's agents paragraph enumerates the editorial workers in order, so it now names the search analyst between the hypothesis critic and the drafter.",
-  "reviewer_execution": "Fresh nonauthor subagent reviewed the PR #230 diff at cd9da5b1 and read the whole guide; it judged the edited paragraph accurate and sufficient, found the order consistent with the editorial workflow skill and orchestration guide, and flagged only a hard-wrapped line, which was rewrapped. See review/issue-217 review record."
+  "rationale": "This PR adds humanizer to the article drafter and a search analyst role that runs after the author accepts the brief and before drafting. The guide's agents paragraph enumerates the editorial workers in order, so it now names the search analyst between the hypothesis critic and the drafter. Later commits add adapted skills to the search analyst, editorial reviewer and reference checker; the paragraph names roles and points to agents/editorial/ for their skills, so it needs no further change.",
+  "reviewer_execution": "Fresh nonauthor subagent reviewed the PR #230 diff at cd9da5b1 and read the whole guide; it judged the edited paragraph accurate and sufficient, found the order consistent with the editorial workflow skill and orchestration guide, and flagged only a hard-wrapped line, which was rewrapped. See review/issue-217 review record. A second fresh nonauthor subagent reviewed the skill additions and role wiring at 3bcdb351 (no blockers; should-fix items applied in the next commit); those commits do not touch the guide paragraph."
 }
