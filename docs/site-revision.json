@@ -19,7 +19,7 @@
     "vitalii-oborskyi-cutout.webp",
     "writing-paradigm.svg"
   ],
-  "content": "f959519ad8b2aa53b79fd02c0ef88468c1a7c6a72ab55d9d07a1deb8667890b0",
+  "content": "a0eb5144f0eba7dfbfca3c96349c29ca71aa229adee993d7a50170263add9bd7",
   "routes": {
     "index": {
       "version": "a21a0fb00a9504e0a51f1225c2113e4d2bd6bca1c9eb3b1bee9321cd12f271b6",
@@ -35,9 +35,9 @@
       ]
     },
     "writing": {
-      "version": "9181593abeb7da6c10f0542d72df23612da1e93c522d6e09b5960ee0d8b9fdce",
-      "url": "snapshots/9181593abeb7da6c10f0542d72df23612da1e93c522d6e09b5960ee0d8b9fdce/writing.html",
-      "sha256": "313e59d1e2432e9ccb643a8a361a188badf6711710b56bcb8be4d892bb95a6ed",
+      "version": "de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc",
+      "url": "snapshots/de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc/writing.html",
+      "sha256": "ad07f5f04ce6f7b59cfb2104e9fe2549905e05bc63a9682b73a71276465d5dcb",
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ]
@@ -211,9 +211,9 @@
       "semanticSha256": "e3359d129e8939d15f90d508ae3acb2b4130b871f9367751b2d2d83b0f6088eb"
     },
     "cheaper-code-engineers:en": {
-      "version": "11252755810ec3f5bf4406cb2e65bc88fcbc17b5aa09617fed9c84a4a5a020ce",
-      "url": "article-snapshots/11252755810ec3f5bf4406cb2e65bc88fcbc17b5aa09617fed9c84a4a5a020ce/cheaper-code-not-cheaper-engineers.html",
-      "sha256": "6b036cd5b5bc8c27505b354e11d453c366c92d4418352a7f2fe39ef0ddc10c34",
+      "version": "165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10",
+      "url": "article-snapshots/165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10/cheaper-code-not-cheaper-engineers.html",
+      "sha256": "cd56ae1bacdf1856ade38cacc3e97c5c4316f3f904b297f081166c1204f8a8aa",
       "alias": "articles/cheaper-code-not-cheaper-engineers.html",
       "scene": "writing",
       "assets": [

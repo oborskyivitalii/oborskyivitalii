@@ -1813,13 +1813,13 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/11252755810ec3f5bf4406cb2e65bc88fcbc17b5aa09617fed9c84a4a5a020ce": {
+    "docs/article-snapshots/165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/11252755810ec3f5bf4406cb2e65bc88fcbc17b5aa09617fed9c84a4a5a020ce/cheaper-code-not-cheaper-engineers.html": {
+    "docs/article-snapshots/165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10/cheaper-code-not-cheaper-engineers.html": {
       "kind": "file",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
@@ -2827,18 +2827,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/9181593abeb7da6c10f0542d72df23612da1e93c522d6e09b5960ee0d8b9fdce": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/9181593abeb7da6c10f0542d72df23612da1e93c522d6e09b5960ee0d8b9fdce/writing.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/snapshots/91f8a641646cb7bddbade09bc53e70b34a715f7f5cc0a1e14678b17ec6872946": {
       "kind": "directory",
       "purpose": "Generated immutable runtime or route snapshot directory.",
@@ -2956,6 +2944,18 @@
     "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html": {
       "kind": "file",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc/writing.html": {
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -7762,6 +7762,12 @@
     "review/issue-172": {
       "kind": "directory",
       "purpose": "Issue 172 article figure masters and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/2026-11-30-article-preview.md": {
+      "kind": "file",
+      "purpose": "Issue 172 article preview package independent review and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },

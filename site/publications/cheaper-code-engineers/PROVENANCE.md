@@ -12,7 +12,7 @@ The native manuscript keeps the v8 prose. The changes are:
 - the six italic figure-caption paragraphs move into the declared asset captions, so the reader shows each caption once;
 - numbered citations become plain `[n]` markers, which the reader links to the reference list;
 - reference URLs become named links;
-- the standard author-site biography is added.
+- the standard author-site biography and a one-line rights footer are added.
 
 No argument, claim, qualifier or source was changed.
 
@@ -20,13 +20,13 @@ No argument, claim, qualifier or source was changed.
 
 All six figures are original diagrams and charts by the author's editorial process, drawn in the site palette. The SVG masters are kept in `review/issue-172/figures/`, and the PNGs are 2.5x renders of those masters.
 
-Three figures are conceptual: two prices, the stock and flow model, and the four futures. Their captions say they are models or scenarios, not data. The other three charts redraw published figures from the cited sources: Peng et al., Cui et al., METR and Chen & Stratton; SignalFire and Indeed Hiring Lab; and Levels.fyi. No third-party graphics are reproduced.
+Three figures are conceptual: two prices, the stock and flow model, and the four futures. Their captions say they are models or scenarios, not data. The other three are new charts and tables of values reported in the cited sources: Peng et al., Cui et al., METR and Chen & Stratton; SignalFire and Indeed Hiring Lab; and Levels.fyi. No third-party graphics are reproduced.
 
 The author chose Figure 1 (two prices) as the cover and social preview artwork.
 
 ## Open items
 
-- Yu & Moon may also appear at AAAI AIES. That could not be verified, because the venue blocked automated access. The reference is described as an arXiv preprint.
+- Yu & Moon: on 30 November 2026 the arXiv record (v3, 25 August 2026) showed no journal reference. A web search listed the same title on the AAAI AIES proceedings site, but the page refused automated access, so the venue, volume and peer-review status could not be confirmed. The article keeps the verified description: an arXiv preprint.
 - Narayanan & Feigh (2026) and the secondary-source executive quotes (Huang, Zuckerberg) are labelled as such in the reference list.
 - The launch post is a draft for the author's decision.
 
