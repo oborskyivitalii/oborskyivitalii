@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "843c2d10d224239f7a03feb3957bbd617c4d164b2bd3f14faa32b4cd5abdcb25",
+    "digest": "2776708d29b95cc2ca3f9b7b8709a0e874842a90873bc1110563571227bd5db7",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5026,7 +5026,7 @@
       {
         "path": "review/issue-172/2026-11-30-article-preview.md",
         "identity_mode": "content",
-        "sha256": "e528023c42a4ebd24da8a1ad1cca68ecd2518ea4a9ff1b7cc3112aaa4975a68c"
+        "sha256": "e60a15a3427cd8bfaed1244378e78e5e2a123e22015bc9bb4f4cb1027e6f5feb"
       },
       {
         "path": "review/issue-172/figures/cover.svg",

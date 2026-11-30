@@ -77,7 +77,7 @@ Independent review of this iteration: a fresh nonauthor subagent (a73ebd7aec17aa
 | ID | Severity | Finding | Disposition |
 | --- | --- | --- | --- |
 | F1 | high | The workflow-guide record was stale for the new covered scope. | Refreshed: scope 010f591e…, six paths, disposition unchanged, reviewer a73ebd7aec17aae90. |
-| F2 | medium | The AC04 NASA-TLX item was superseded without a Requirements review or owner approval. | Open. The owner's confirmation has been requested in the project thread, and the EVIDENCE gate stays pending until then. |
+| F2 | medium | The AC04 NASA-TLX item was superseded without a Requirements review or owner approval. | Resolved. On 30 November 2026 at 15:59 Europe/Warsaw, the owner confirmed the change on a decision card in the project thread ("Так, підтверджую"). |
 | F3 | low | This record said the issue had no numbered ACs. | Corrected above. |
 | F4 | low | No CODE-STYLE rule IDs were recorded for the contract edit. | CS04: one owner per concern; the identity is registered in the existing contract owner. CS05: readable code; a commented family entry mirrors the precedent. CS08: verification is proportional; the three affected suites and the bounded guard pass. CS10: issue and PR evidence are in this record. |
 
