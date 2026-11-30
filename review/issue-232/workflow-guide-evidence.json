@@ -1,1 +1,22 @@
-{}
+{
+  "base_sha": "f4405e49fbfe0698e1101cd604dd35b65c5de2ec",
+  "scope_sha256": "0892823c3b4a0ebf6dfb1dc7caba8056f52088d851b4f719e308f5f5ed90ea10",
+  "paths": [
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    "agents/editorial/article-drafter.md",
+    "agents/editorial/editorial-reviewer.md",
+    "agents/editorial/reference-checker.md",
+    "guides/ARTICLE-WORKFLOW.md",
+    "tests/publishing-profile.test.cjs"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Agents and orchestration",
+    "Keeping this guide current",
+    "Site architecture",
+    "Delivery routes and controls"
+  ],
+  "rationale": "The guide names the editorial roles and says agents/editorial declares their skills and tiers; the change adds reference-style guidance to existing roles without new roles, tiers or orchestration steps, and per-role checks live in roles.md and ARTICLE-WORKFLOW. issue-232.json is an ordinary issue-specific acceptance policy, and the workflow edit only adds it to existing toolchain-install conditions the guide does not enumerate. The new citation check is one more instance of tools/publishing validating sources, which the guide already states. Routes, admission and staging are unchanged.",
+  "reviewer_execution": "PR #233: a fresh nonauthor subagent read the whole guide against the diff from f4405e49 to 3d2b3c6c (the later head only adds catalog entries and an RI/CI digest refresh) and found no inaccurate or materially incomplete statement."
+}
