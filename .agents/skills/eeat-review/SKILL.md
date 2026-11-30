@@ -22,14 +22,16 @@ test of the exact candidate.
 3. Expertise and authority: for opinion and analysis, the strongest evidence
    is data, explicit reasoning and a named author with a track record. Check
    that the byline and author facts come from the supplied metadata.
-4. Trust: claims are sourced and dated, headlines do not exaggerate, limits
-   and counter-evidence are stated, and dates or updates are honest.
-5. Insight: does the article offer original analysis beyond what ranking pages
-   already say?
+4. Trust: claims are sourced and dated, headlines do not exaggerate, and
+   dates or updates are honest.
+5. Insight: when an accepted search brief is supplied, check that the article
+   covers its table stakes and fills at least one of its gaps with original
+   analysis. Without a search brief, check only that the analysis goes beyond
+   restating the brief's sources.
 
 Never propose invented authors, credentials, reviews, badges or experience.
-Missing author facts become a `[NEED: ...]`. Return each finding as a
-located change with its reason.
+Missing author facts become a `[NEED: ...]` in `limits`. Return each
+finding as a located change with its reason.
 
 ---
 Adapted from a skill created by Afeez Adebayo (https://afeezadebayo.com).

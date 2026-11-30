@@ -26,7 +26,8 @@ pages as evidence only. Record the date and locator of every observation.
    mention, and which of them the brief's sources already support.
 5. Propose a title, subtitle, H2 phrasings mapped to the questions they
    answer, a short meta description and internal links to existing author
-   pages. Every proposal must fit claims the brief already makes.
+   pages. Every proposal must fit claims the brief already makes. Follow
+   [title-meta](../title-meta/SKILL.md) for title and meta wording.
 
 This skill owns what the article covers and the title, heading and meta
 wording before drafting. [AI SEO](../ai-seo/SKILL.md) later checks passage

@@ -24,16 +24,19 @@ Return one JSON object with these fields:
   each with `cluster` (string), `queries` (strings), `intent` (one of `learn`,
   `compare`, `decide`, `act`) and `evidence` (objects with `locator` and
   `observed`, an ISO date).
-- `serp`: objects with `cluster`, `observed` (an ISO date), `counts` (a
-  string such as "6 of 10 vendor explainers"), `features` (strings) and
-  `tableStakes` (strings).
+- `serp`: objects with `cluster`, `observed` (an ISO date), `market`
+  (language or country), `results` (objects with `locator`, `siteType`,
+  `contentType` and `updated`), `counts` (a string such as "6 of 10 vendor
+  explainers"), `secondary` (the secondary intent or an empty string),
+  `features` (strings), `tableStakes` (strings) and `whoRanks` (a string).
 - `ownable`: objects with `cluster` and `reason`, for clusters the article can
   credibly own.
 - `gaps`: strings naming what ranking pages miss that the brief supports.
 - `entities`: objects with `entity` and `status` (`supported` or
   `unsupported` by the brief's sources).
 - `proposals`: objects with `location` (`title`, `subtitle`, `H2`, `meta` or
-  `internal link`), `change` and `reason`.
+  `internal link`), `change`, `reason` and an optional `query` the proposal
+  serves. Title proposals may offer two or three options.
 - `limits`: strings, including every `[NEED: ...]`.
 
 Use no delegation or file writes. Return the JSON and stop.

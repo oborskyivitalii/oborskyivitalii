@@ -26,5 +26,7 @@ editorial reviewer and reference checker roles.
 | [eeat-review](eeat-review/SKILL.md), [pinned upstream](https://github.com/afeezadebayo/content-seo-skills/blob/dba53870e2fa2bc26b7117ef7401bed457763a16/eeat-content-quality/SKILL.md), [CC BY 4.0 license](eeat-review/LICENSE), credit Afeez Adebayo, changes made | [Independent editorial reviewer](../../agents/editorial/editorial-reviewer.md) | Exact candidate. Keeps people-first purpose, show-don't-claim and no fake signals; removes site audits and YMYL staffing. |
 | [source-access](source-access/SKILL.md), pinned upstream [content-access](https://github.com/jamditis/claude-skills-journalism/blob/5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b/research-toolkit/skills/content-access/SKILL.md) and [web-archiving](https://github.com/jamditis/claude-skills-journalism/blob/5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b/research-toolkit/skills/web-archiving/SKILL.md), [MIT license](source-access/LICENSE) | [Reference checker](../../agents/editorial/reference-checker.md) | Source unreachable at its cited URL. Keeps the lawful access order, open-access indexes and archive cascade; removes API code, self-hosted archiving and grey-area routes. |
 
+Each CC BY 4.0 license copy applies only to the skill folder that holds it.
+
 The [issue review](../../review/issue-217/2026-11-27-editorial-review.md)
 records the native role execution, exact identities and handoff results.

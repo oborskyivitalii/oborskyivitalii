@@ -17,12 +17,12 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "8e000497e87ca2e531e98b09eaff96f23706d598bd043553d8cea282bce4a2b5",
+    "digest": "488c056e0440b4830a041fff936a27e559570e7dd1950c71626b51d802536b2c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
         "identity_mode": "content",
-        "sha256": "54367442ab942e1b65ec7f694ab1422ca9a63c60391a17b2a73d6e4121065c31"
+        "sha256": "d2cf20ad4ebc58699174e2fa589f034d628bfd3889ef9a6003698ee3f93825f2"
       },
       {
         "path": ".agents/skills/ai-seo/LICENSE",
@@ -107,7 +107,7 @@
       {
         "path": ".agents/skills/eeat-review/SKILL.md",
         "identity_mode": "content",
-        "sha256": "f088064945b6e34fa8b696d3313726bad53e201b54ca8152e2ff396523669e47"
+        "sha256": "3d5d9537a26cf2e711ea5af74d6aa0d28178f2c31fa194fb1a2825b227fc915a"
       },
       {
         "path": ".agents/skills/humanizer/LICENSE",
@@ -142,7 +142,7 @@
       {
         "path": ".agents/skills/search-landscape/SKILL.md",
         "identity_mode": "content",
-        "sha256": "c517b64416a5a87da10b1f0f06f75a177afc0aebdb00c637589c8e901de8b53d"
+        "sha256": "351382e256a57b9e36cc6b99b6c737adbf8a8ade4044152fcf4a17b2ffb3a838"
       },
       {
         "path": ".agents/skills/serp-intent/LICENSE",
@@ -162,7 +162,7 @@
       {
         "path": ".agents/skills/source-access/SKILL.md",
         "identity_mode": "content",
-        "sha256": "058369194aa2f1688bf5d15a89d33c1a350be99da1c5c9fa9c4ee71ae29e30eb"
+        "sha256": "92119b54ae434e11be7413aff10e046b916ab6ee6e64fb95120e78e7b603406b"
       },
       {
         "path": ".agents/skills/source-research/SKILL.md",
@@ -670,7 +670,7 @@
       {
         "path": "agents/editorial/editorial-reviewer.md",
         "identity_mode": "content",
-        "sha256": "00e84ed3bb3ba91b7af0caa7758e0aa91f468953584243d8eb14d59eee7bbe4d"
+        "sha256": "87aa63f2fd2ff6a2a4c00fe6291944dcc6b45f4945a6df2318a16035fd37e1fa"
       },
       {
         "path": "agents/editorial/hypothesis-critic.md",
@@ -690,7 +690,7 @@
       {
         "path": "agents/editorial/search-analyst.md",
         "identity_mode": "content",
-        "sha256": "b71f436e2b7301e8bf4759fdd38f9b1bdc8cac4fb8d42455ac47ed6daacfb14e"
+        "sha256": "44a59628314d2ee4fdf10c38ede752fb6a2a641b97304b89159b91cae56d1671"
       },
       {
         "path": "agents/editorial/source-researcher.md",
