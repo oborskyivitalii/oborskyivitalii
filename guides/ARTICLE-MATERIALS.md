@@ -3,8 +3,9 @@
 Owner: [issue106](https://github.com/oborskyivitalii/oborskyivitalii/issues/106).
 The author approved this reader integration on19October2026. The reusable
 campaign stays in PR107; the existing reader in PR79 owns its minimal integration
-hook. Campaign completion and optional materials never gate article publication; the
-[reading PDF](#reading-pdf) is the one material every website edition ships.
+hook. Campaign completion and other materials never gate article publication. The
+[reading PDF](#reading-pdf) is required: every new article or website edition
+ships it in the same release.
 
 ## One public allowlist
 
@@ -76,8 +77,13 @@ first declared image as a small hero without caption, every other figure with it
 declared caption, blockquotes, lists, tables, a numbered reference list and the
 footer “vitaliioborskyi.ai · title · label” with page numbers. Fonts are the
 Bitstream Vera faces bundled in the ReportLab wheel; a character they cannot draw
-fails the export. The same source gives the same bytes, and output over the
-2 MB material limit fails.
+fails the export. The same source gives the same bytes. The file is written
+under a temporary name and installed only after the 2 MB material limit passes.
+The publishing suite re-exports the selected cheaper-code PDF and compares bytes
+where the interpreter has the pinned ReportLab (the full toolchain venv); the
+pillow-only source-test shards check the selected file's identity and links
+only. No check yet refuses a new edition without a PDF item, so reviewers verify
+that step.
 
 Then declare a `pdf` item with label “Download the illustrated PDF — RN edition”,
 register the bytes in `site/rights.json` and the path catalog, write the review

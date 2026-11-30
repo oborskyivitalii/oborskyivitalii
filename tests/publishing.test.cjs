@@ -1871,33 +1871,28 @@ test('presentation binds PDF bytes, poster identity and edition semantics', asyn
   });
 });
 
-test('reading PDF export reproduces the selected cheaper-code material and refuses bad labels', () => {
+test('reading PDF material is reproducible from source and the producer refuses bad labels', (t) => {
   const tool = path.join(repo, 'tools/publishing/reading-pdf.cjs');
+  const directory = path.join(repo, 'site/publications/cheaper-code-engineers');
+  const declaration = JSON.parse(fs.readFileSync(path.join(directory, 'materials.json'), 'utf8'));
+  const item = declaration.items.find((entry) => entry.id === 'reading-pdf-r4');
+  const selected = fs.readFileSync(
+    path.join(repo, 'site/assets/publications/cheaper-code-engineers', item.target.path)
+  );
+  assert.equal(selected.subarray(0, 5).toString('latin1'), '%PDF-');
+  assert.equal(hash(selected), item.target.sha256);
+  const manuscript = fs.readFileSync(path.join(directory, 'manuscript.en.md'), 'utf8');
+  const urls = new Set(
+    [...manuscript.matchAll(/\]\((https:\/\/[^\s]+?)\)(?=[\s,.;:]|$)/gm)].map((m) => m[1])
+  );
+  for (const url of urls) {
+    const literal = url.replaceAll('\\', '\\\\').replaceAll('(', '\\(').replaceAll(')', '\\)');
+    assert.ok(selected.includes(Buffer.from(`/URI (${literal})`)), url);
+  }
+  const env = { ...process.env, SITE_MEDIA_PYTHON: python };
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'reading-pdf-'));
   try {
     const output = path.join(temp, 'reading.pdf');
-    const env = { ...process.env, SITE_MEDIA_PYTHON: python };
-    const result = JSON.parse(
-      execFileSync(
-        process.execPath,
-        [tool, 'cheaper-code-engineers', output, '--label', 'R4 edition'],
-        { env, encoding: 'utf8' }
-      )
-    );
-    const bytes = fs.readFileSync(output);
-    assert.equal(bytes.subarray(0, 5).toString('latin1'), '%PDF-');
-    assert.equal(result.sha256, hash(bytes));
-    const declaration = JSON.parse(
-      fs.readFileSync(
-        path.join(repo, 'site/publications/cheaper-code-engineers/materials.json'),
-        'utf8'
-      )
-    );
-    const item = declaration.items.find((entry) => entry.id === 'reading-pdf-r4');
-    assert.equal(result.sha256, item.target.sha256);
-    assert.ok(
-      bytes.includes(Buffer.from('/URI (https://doi.org/10.1016/0005-1098\\(83\\)90046-8)'))
-    );
     for (const label of ['', 'two\nlines', 'x'.repeat(41)]) {
       assert.throws(
         () =>
@@ -1912,6 +1907,24 @@ test('reading PDF export reproduces the selected cheaper-code material and refus
         /single-line edition label/
       );
     }
+    try {
+      execFileSync(python, ['-c', 'import reportlab'], { stdio: 'pipe' });
+    } catch {
+      t.diagnostic('Byte reproduction needs the pinned ReportLab of the full toolchain venv');
+      return;
+    }
+    const result = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [tool, 'cheaper-code-engineers', output, '--label', 'R4 edition'],
+        {
+          env,
+          encoding: 'utf8',
+        }
+      )
+    );
+    assert.equal(result.sha256, item.target.sha256);
+    assert.deepEqual(fs.readdirSync(temp), ['reading.pdf']);
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }

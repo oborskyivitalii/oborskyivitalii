@@ -210,6 +210,16 @@ def table(node, frame_width):
     return [result, Spacer(1, 6)]
 
 
+def furniture(node, index):
+    # Title furniture follows the leading H1: an italic-only subtitle, then a byline.
+    children = node['children']
+    if index == 1 and len(children) == 1 and children[0]['type'] == 'emphasis':
+        return 'subtitle'
+    if index in (1, 2) and '·' in text_of(node):
+        return 'byline'
+    return 'body'
+
+
 def story(spec, frame_width):
     assets = {asset['id']: asset for asset in spec['assets']}
     flow = []
@@ -231,7 +241,7 @@ def story(spec, frame_width):
             hero_seen = hero_seen or hero
             flow.append(figure(asset, hero))
         elif kind == 'paragraph':
-            name = 'subtitle' if index == 1 else 'byline' if index == 2 else 'body'
+            name = furniture(node, index)
             flow.append(Paragraph(inline(node), STYLES[name]))
         elif kind == 'blockquote':
             for child in node['children']:

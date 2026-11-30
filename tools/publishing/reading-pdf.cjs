@@ -54,8 +54,20 @@ function main() {
     })),
   };
   fs.mkdirSync(path.dirname(output), { recursive: true });
+  const partial = path.join(
+    path.dirname(output),
+    `.${path.basename(output)}.${process.pid}.partial`
+  );
+  try {
+    install(spec, partial, output);
+  } finally {
+    fs.rmSync(partial, { force: true });
+  }
+}
+
+function install(spec, partial, output) {
   const child = spawnSync(python(), [path.join(__dirname, 'reading-pdf.py')], {
-    input: JSON.stringify(spec),
+    input: JSON.stringify({ ...spec, output: partial }),
     encoding: 'utf8',
     timeout: 120000,
     maxBuffer: 8_000_000,
@@ -63,10 +75,11 @@ function main() {
   if (child.error || child.status !== 0) {
     throw new Error('Reading PDF export failed: ' + (child.stderr || child.error));
   }
-  const bytes = fs.readFileSync(output);
+  const bytes = fs.readFileSync(partial);
   if (bytes.length > 2_000_000) {
     throw new Error(`Reading PDF exceeds the 2 MB material boundary: ${bytes.length} bytes`);
   }
+  fs.renameSync(partial, output);
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   process.stdout.write(JSON.stringify({ output, bytes: bytes.length, sha256 }) + '\n');
 }

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "8a2815d46000c2a8b7deab00dbfa6f85b397b418b647ea47ed5061cf2680867f",
+    "digest": "24d891531a4f43f7809a1c30ba1bbcd9695c6338ad1cfb871dca91f40d4b7b61",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -486,12 +486,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "56119087919684322d3bd3d5f187724f7b46bfad55c36beb8b8baf101904a267"
+        "sha256": "fa29de5534b75018fbd096938c45ab269f1b9ff5fcd4305408128bc616230a30"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "f91cb2037a37bffdfe7fe83b06eb4bdafbab2b958d345c603348c3348f46c6f2"
+        "sha256": "bd952d13b404aa1b9028cef3fccf407eb821b295094e13536d6ebbf1945f767c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1058,14 +1058,14 @@
         "sha256": "e7c9385aa5d57adef141eb60db00f378de73cfb3e61df3da83d5df474dd26844"
       },
       {
-        "path": "docs/article-snapshots/2b5b07e2ce1211c0599b1e9511835578f99148bebb4b018304a75c882ab59584/cheaper-code-not-cheaper-engineers.html",
+        "path": "docs/article-snapshots/10ffca61605f31128f6679ab41ae0282b460cb460edeb404b7cfdbec9476563a/the-sdlc-is-out-of-balance.html",
         "identity_mode": "content",
-        "sha256": "cc1a374589cb35a1f52a18d657e08021fbaa98d468ebeca971d5a59b90fa70fc"
+        "sha256": "484d0979674eaf4eee5a8a9ccfd8833bafd9bfd8dd0d98afd24b95fbe0c1a7ef"
       },
       {
-        "path": "docs/article-snapshots/2ec11a71602175767a46476f9c0c048c0be93d041478425aed9082ef93137814/ai-native-workflows-have-a-moat-problem.html",
+        "path": "docs/article-snapshots/411c8abdd9c7c7040dc8662d408aa7951c7289558da4b2732f04f700becada91/cheaper-code-not-cheaper-engineers.html",
         "identity_mode": "content",
-        "sha256": "84a6bf23a0a73f0b16892ed737ecf0d929a59e5d48a5061d3559a564eb97b4f3"
+        "sha256": "59e663748d4b2eb5726707de36fe50d29d6e846b2863c3baa75c8859526e3b6c"
       },
       {
         "path": "docs/article-snapshots/42d13085317f026e0f95c02fda650633f93c1515fd34de80296c63abb4c113b6/ai-native-workflows-have-a-moat-problem.html",
@@ -1083,24 +1083,14 @@
         "sha256": "c13b59f1ee14e4c48764c36ecba4643820fb9c0ef40bba1fb8cdf040d6a7c7a3"
       },
       {
-        "path": "docs/article-snapshots/662bb4912f09234268a303d966e10dc806994e231c2718abcf995d9cd4f6d78f/beyond-embeddings.html",
-        "identity_mode": "content",
-        "sha256": "ff9d3d77ab922e9613b8c4ccf1a07e14116914bcf104464dba5b56416edcd2fc"
-      },
-      {
-        "path": "docs/article-snapshots/68e0e44782be91b3f07a469dd56f43fa1308a3899558a1c8eae2ec74a3557ce0/the-sdlc-is-out-of-balance.html",
-        "identity_mode": "content",
-        "sha256": "05482e834c2cd9251ed7866457d70404993ebc5f815f3b0332fcd36726ef2644"
-      },
-      {
-        "path": "docs/article-snapshots/7138054377ede4b843e21480a50be2107d5d9c0bb584383d975f1b1238aeda7d/ai-cost-cutting-fallacy.html",
-        "identity_mode": "content",
-        "sha256": "b945a74c0f2494f9e15b8d97f7fa950b5994b9245df8734a0dbd113e88b48450"
-      },
-      {
         "path": "docs/article-snapshots/71b4e2104436e7e4558fa8240567d6a897261f9b38b1ad86208ba5cc1283b4be/thinking-systems.html",
         "identity_mode": "content",
         "sha256": "90d041a9aba6f5fd41621be248e3dbb67d5763f37df6d3cf22e52f09d0d04560"
+      },
+      {
+        "path": "docs/article-snapshots/77cd9f4297d309e9c9b15e0126fbe111b8330b7dcffc42366179f3fba745243e/agentic-loops.html",
+        "identity_mode": "content",
+        "sha256": "c06b67aded0d67d69dbeed700aaf11920700f04bde6a32a25ab68b6677b4ca5b"
       },
       {
         "path": "docs/article-snapshots/7861361b33758acb3095e20d1deceee62b27c7f67b015c4875816a9e36f3b4aa/beyond-embeddings.html",
@@ -1113,6 +1103,16 @@
         "sha256": "15d84ec52e22a1880f31452cd92157477f69fc819ac8aeecb081ac74b7208316"
       },
       {
+        "path": "docs/article-snapshots/990c1f1846b66190ac71c585a7905c8cfb160c35ad57d3f1a4d0f71b5d6fe446/ai-governance-is-control-theory.html",
+        "identity_mode": "content",
+        "sha256": "96f2c7eeb25e0ec44682f4e941d746e2ad38f68079ebd692d543c5315e68e2f9"
+      },
+      {
+        "path": "docs/article-snapshots/9e0afdf27b545f0cfaa7adeb4b787e52a05f1744733655d203d0b0b558b71d40/ai-cost-cutting-fallacy.html",
+        "identity_mode": "content",
+        "sha256": "ff8f525d4c37d7d818962358c1d9447fd6e4d4c2225a41b7fc68c4b199c00cc8"
+      },
+      {
         "path": "docs/article-snapshots/a46f5b6bd8340d8d84f0ba43e8fe6ee6559a77b74c01bc167e4f6f393fb2e32b/agentic-loops.html",
         "identity_mode": "content",
         "sha256": "b723aeeb5fd4ca110ef46d12284f6233a0165fbf19d71bdbe157535217bfe969"
@@ -1123,9 +1123,9 @@
         "sha256": "c190559a8abad1589892257f44b16ee9d2188e3f98e6d2e0561dab71131824e4"
       },
       {
-        "path": "docs/article-snapshots/b9dfb91dd675243c8dc7cb3324fca74a282f95c6342fb84ab576f5090cf1d168/thinking-systems.html",
+        "path": "docs/article-snapshots/b819d807225785ea150bed7cfa620e9a2ce26185487e94c7720337fcbfa7b732/beyond-embeddings.html",
         "identity_mode": "content",
-        "sha256": "496cfef183efb9a6756818e41b6f26d4df88c03503534d47a37fa734d557f29f"
+        "sha256": "e956338f7cd6b094e623bd8912c89ec253f55071f2532895b1b032cf8eb8c9fa"
       },
       {
         "path": "docs/article-snapshots/bcad10190551a8e82e0713817d284c87d64b2995574d01f8a1df22182ea4e003/the-sdlc-is-out-of-balance.html",
@@ -1133,9 +1133,9 @@
         "sha256": "4aa1ae74ff48155957e9f897b7697e1cee35e3b38d8319d0906c15da2d44fd7b"
       },
       {
-        "path": "docs/article-snapshots/c51031731aa7d53eea43e63ebcb02fb6ea6ad369ea3e0ef889b6c5d920ac2eff/ai-verification-crisis.html",
+        "path": "docs/article-snapshots/c3c4bb11ff8aa3043267f4ebca57867acff072ba973f9e1094277b43068576d0/ai-native-workflows-have-a-moat-problem.html",
         "identity_mode": "content",
-        "sha256": "628e4dc13f1e5e160818df75a276bbe47f8ff89fa2334c26334f210f102c1083"
+        "sha256": "af50f0701da9792155c017f46e79acaeb5275287a3ccb50c4d2d4d4b16a4d5b7"
       },
       {
         "path": "docs/article-snapshots/cd9797d2b0e1afaf73e419adb3a06443cb988c6591068b79be4ed75749991904/ai-cost-cutting-fallacy.html",
@@ -1153,14 +1153,14 @@
         "sha256": "a51c4b47e9b8eca591f866c3cc5a75b95dc9bed34c925a5fedb349957d7912f9"
       },
       {
-        "path": "docs/article-snapshots/e001fe47311c002b68b35df6e6d7cdddb1d1630987836243e8aa55fd058b4686/ai-governance-is-control-theory.html",
-        "identity_mode": "content",
-        "sha256": "e1767d90a968c1db9e7f752adddc0cc5737a681c78a24e22a365f271d32600b6"
-      },
-      {
         "path": "docs/article-snapshots/e6c18bd39d79a2be547cb69f15184331569c5a7a1feecb8249d79762d7b28a58/ai-native-workflows-have-a-moat-problem.html",
         "identity_mode": "content",
         "sha256": "e90a2ac94716ec604ef2f0ee4be7428a2bdc35f30cdf7d5bab3241d94f2a5aef"
+      },
+      {
+        "path": "docs/article-snapshots/e6fbddcf28e7960653466d328a3eaf4269296a5dd88cbc7878364a63c42986b9/thinking-systems.html",
+        "identity_mode": "content",
+        "sha256": "f32ae68eb58f6f561f7aea9adf46d5dbc43738d6e2cf27bbad1db3de5b4367af"
       },
       {
         "path": "docs/article-snapshots/ebcc5f1b1565d262dbfd000aca2a4ecf6f871e883890d16e48cdbc00ec754b10/thinking-systems.html",
@@ -1168,9 +1168,9 @@
         "sha256": "2e069e9558cd13fef03c7f5d1befc01ad75a09d90345857c129ee630d3ed5143"
       },
       {
-        "path": "docs/article-snapshots/eed57d6881b86ce2d969c4ece791d4a980da7e9cbc0e211c4a1e082a5426cd91/agentic-loops.html",
+        "path": "docs/article-snapshots/ed2f324e45e6658d2440cedbb5cc2c2222ba9f68a9b5d6ee0c0064d0487fcb72/ai-verification-crisis.html",
         "identity_mode": "content",
-        "sha256": "17ef6bbf9bdad09fe5a83c97e548c4ae52bfcfb80554c3d2867e02ce874e7ec4"
+        "sha256": "79f95fe267c5957af34f812f0c6e13fe297ee6871a2db957d0ffbc17f2149ea4"
       },
       {
         "path": "docs/article-snapshots/f91fdaf40d817f72d6ccc4f6f40537e040512375bcd48b408273eff58128246a/ai-cost-cutting-fallacy.html",
@@ -1185,47 +1185,47 @@
       {
         "path": "docs/articles/agentic-loops.html",
         "identity_mode": "content",
-        "sha256": "5c747acd05263f014954096373a24b6afba5e15b0bff82e3ecc00fe70bb894db"
+        "sha256": "b145ae1510c5b6479f3eda5b76e66966a525c80a6088aa716029efeadaf89d0f"
       },
       {
         "path": "docs/articles/ai-cost-cutting-fallacy.html",
         "identity_mode": "content",
-        "sha256": "3edf9a3b0f01b86809eba177ee8de1bb5f8f6372694cda2b764603a8ef5bde60"
+        "sha256": "1a29465652e4d9ed96fd6bee1c54d1d407aa23a0cde920796d1e0ec789574977"
       },
       {
         "path": "docs/articles/ai-governance-is-control-theory.html",
         "identity_mode": "content",
-        "sha256": "131013bad8206e29401f354b07c3d2be29ce92f42adfe9d94b627614a745a351"
+        "sha256": "c4345103aa95401c681a516a70c32c4aec3c7e7197e28f3b50fb2202690f5cad"
       },
       {
         "path": "docs/articles/ai-native-workflows-have-a-moat-problem.html",
         "identity_mode": "content",
-        "sha256": "cc71714cdc1c3257aa9dfc30937066d7e16277c25fbde0bd5da9ef945a789960"
+        "sha256": "2f7c64132bde26f5fa79b633b4ded331e38f4e146fa07e0ba41402ec023c4cca"
       },
       {
         "path": "docs/articles/ai-verification-crisis.html",
         "identity_mode": "content",
-        "sha256": "d6133ab41a97c4747170668432e01c0b8473f2e86809ef8d784408f6e7f400b6"
+        "sha256": "2b6e9b2c99f217fb7277d766d62c976a05a46d78dcc40ea8fab392b756c193f1"
       },
       {
         "path": "docs/articles/beyond-embeddings.html",
         "identity_mode": "content",
-        "sha256": "4771c21e05b0511c6485bf0ca6316e0110c11a846c992f0cfb8698d4a34b51ab"
+        "sha256": "9d7dc2bb089f06f0106535fd2f1b21f1c41e11991229b6c12ac3c04213c23bdb"
       },
       {
         "path": "docs/articles/cheaper-code-not-cheaper-engineers.html",
         "identity_mode": "content",
-        "sha256": "595480b931137ef64e83f894b22f0804b25ac7825622954392d7cbcef436a104"
+        "sha256": "eaa50762eec258cf01ff51615a3c170984bac98a15fc889d830f3fb80d69b06b"
       },
       {
         "path": "docs/articles/the-sdlc-is-out-of-balance.html",
         "identity_mode": "content",
-        "sha256": "00454a5479e777d498fee48a2ba08b32801b9cecd08fba12a25d24f2d4bc0bd9"
+        "sha256": "811335dd1cb2041055400c1f752c0d0679576da41642b45028d95a33e9df1873"
       },
       {
         "path": "docs/articles/thinking-systems.html",
         "identity_mode": "content",
-        "sha256": "6b6bb64b477fcc174f93516e8934edf3196dac7387094c9052d7a2d3a5612a1a"
+        "sha256": "8639dc4f296d0f98cc6e5e5795b7f7c28f7a26aa7f5df53679c9dd6fa6fe4855"
       },
       {
         "path": "docs/assets/favicon.svg",
@@ -1250,12 +1250,12 @@
       {
         "path": "docs/credits.html",
         "identity_mode": "content",
-        "sha256": "f2d7a0931cf065286b7cfb36830da17eaf1b6c9969954a211211d40fe7fda950"
+        "sha256": "53b6ac771897cb2ec1c5ad3ffb3a77b105e7c1ba34c7dce2fab902bd51d65b13"
       },
       {
         "path": "docs/index.html",
         "identity_mode": "content",
-        "sha256": "ba2e2c22f1a4bbbd35fd2795521016aa82d3738638592a1638d81abc9e90d533"
+        "sha256": "47d18df2f2c9fcbdedf2a9bcf8bab57d46be163d6afa92cf064f39b753ce98c3"
       },
       {
         "path": "docs/media/9cd6654775f7265c8f8b89bff1b440546fe6ae7e1c001837e0c18f60d4040cdc/favicon.svg",
@@ -1290,7 +1290,7 @@
       {
         "path": "docs/research.html",
         "identity_mode": "content",
-        "sha256": "52f1cc1a1518f6f769d2e4b1c83599b81f0de4484a8f64242b919d3ec34cc368"
+        "sha256": "0220aa9e94b0a0c2c97c2beb995653f12a17d26ed553b1a7ddee39827b975903"
       },
       {
         "path": "docs/runtime/0685934d34851bb01c4582e5a4b6c9be5aae1dab4c7a4ac46e5f2927241514ff/analytics.js",
@@ -1490,7 +1490,7 @@
       {
         "path": "docs/site-revision.json",
         "identity_mode": "content",
-        "sha256": "cbc05cadda8650d432d9ae2aaf54ea7d196a639f9337739f45e51969ac991aac"
+        "sha256": "ab062cf5a0620b1738d3f235aa68a0b6005c17a64839124da9e09cbab8431703"
       },
       {
         "path": "docs/snapshots/080da808855bdc7cac66970509a9a371a5033cb5d721a007a92632c826b2d06a/writing.html",
@@ -1503,14 +1503,14 @@
         "sha256": "05054fd2a4ca2aca6cd0d05717fe332cb95390720e1089331271ca62f3c53f4c"
       },
       {
+        "path": "docs/snapshots/1090bf7fb16266c80d18e583587b9a1446943be8fa490e2c86a007b4be24d202/talks.html",
+        "identity_mode": "content",
+        "sha256": "2973d7d6c274a4783ae63ecfc8b9e2bcc2f6a463f6dd913faccccff8050e01de"
+      },
+      {
         "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c/credits.html",
         "identity_mode": "content",
         "sha256": "e08b40359a40a71da1e8f04d429c4ac9a753cdd5b37fa320b6daf7e16374e5f6"
-      },
-      {
-        "path": "docs/snapshots/1bd04decb45e737d94e6128aa9fd13a4b13a37e34b50618654fd8db7ae51d03b/talks.html",
-        "identity_mode": "content",
-        "sha256": "724bd7422715a8529c3c5a91b83ecc4a5730810e3875fa89be101cd362b30820"
       },
       {
         "path": "docs/snapshots/216b4b4f401ba7970ebf758c2070fe85306fe0259d7f691c2394009cb8be8e5e/talks.html",
@@ -1521,11 +1521,6 @@
         "path": "docs/snapshots/240fcb7694cf131efbde1f4fbab8b9e995d885f2cd64b1bbb9caaf00943c1f71/index.html",
         "identity_mode": "content",
         "sha256": "3edee769b8adaa7d479c30cc157647bb01a22013f74fb5afce25343c9724a2d0"
-      },
-      {
-        "path": "docs/snapshots/4ad724ec72868aa84f010d6270d51e6a9c747b80db2f2a052339629179145a0e/writing.html",
-        "identity_mode": "content",
-        "sha256": "ff31027d52ecd9f3384a46f5f3074626348e80c40ed32c08ba868c26bf555df1"
       },
       {
         "path": "docs/snapshots/4f2a4c2c9cf12de88be4c7c62fe5d7af01545068e1f78c479e130703c7d64aa5/talks.html",
@@ -1551,11 +1546,6 @@
         "path": "docs/snapshots/686b383ce47c2b07eb6d45aab9e567353c5c9b7b9811100b8503ce7f2ff555ed/research.html",
         "identity_mode": "content",
         "sha256": "395fd7fcc670e0b7984ed05e7395958dd9432a701f3bfc43151fb956e6d289a1"
-      },
-      {
-        "path": "docs/snapshots/68fb2751ee5d6a79ea0e98bfb6fdcb36ccd86042442a609f396368bc6519d535/index.html",
-        "identity_mode": "content",
-        "sha256": "db9876e1a5434b5ab17910a2cd25ea2fe3a3802b1598da6c8b85c5518deada95"
       },
       {
         "path": "docs/snapshots/7ad903a55d2c4086b7ced07e6c984ac070df4d569332870c5fa7ce08c01ee4e1/talks.html",
@@ -1588,11 +1578,6 @@
         "sha256": "4284e646405e3c2dc1288fd3e222e15b8564e44cbaeca8be0b0b01927a248736"
       },
       {
-        "path": "docs/snapshots/8cda6c0d965b72815e0eb55e52637b387a923a136740a26e3f8e8d03c44118bf/credits.html",
-        "identity_mode": "content",
-        "sha256": "fc3ca3f3db4c47f6dddc759166f214d4810ef2a35f2c27c2a2e9b83e1368695c"
-      },
-      {
         "path": "docs/snapshots/8f5478a0c1d09efdcc4145647c4f8b9163bc873dc5ac37ef9c7557173a306a33/index.html",
         "identity_mode": "content",
         "sha256": "f079bc530d88e5da7f8b1f7da2bd61e21fb891ad97e0a9dac4b2d0bd7492da02"
@@ -1613,6 +1598,11 @@
         "sha256": "dfb1cb40184b9d8cd972cf1907354a05add4d40ee2ab2010b197120935499428"
       },
       {
+        "path": "docs/snapshots/ab245837f26c881b958c5d1f89e3e8f889dde391b520355518deb97eb82a5baf/index.html",
+        "identity_mode": "content",
+        "sha256": "d59eefb51d6d68f6254de363c423cc4df0cc3a2181c632c76fddc3e670098c83"
+      },
+      {
         "path": "docs/snapshots/af4d9f01ceda0959bc230c5c958d2b4eb0726ff326cbf011c9f3a59a91b395d7/index.html",
         "identity_mode": "content",
         "sha256": "1d7a5aeb831c51e49667095bb29f51108ff47e32cf89853b54002ffad693e312"
@@ -1628,6 +1618,11 @@
         "sha256": "48a439f57348fe498c649a3df7f20e58c6c69b2627926e77101d9c85ebb1c958"
       },
       {
+        "path": "docs/snapshots/b8d60cbc35c67510d403c69bb991743d0cce18a57548b648de3060677d178aad/credits.html",
+        "identity_mode": "content",
+        "sha256": "9373b4904f481a3b946d13e708a4685bbfe23bbc4c86b00d56c5a32ac4d57e31"
+      },
+      {
         "path": "docs/snapshots/bd58d1e1ee4250149c2c193cbfcefa1f65ba663279fd9c1a983aea810bfd0920/index.html",
         "identity_mode": "content",
         "sha256": "e4bbf6e735ef6b9d3c89d7412e12a1288f2b73b9d47e3097c71419f518b29fd2"
@@ -1638,14 +1633,19 @@
         "sha256": "2df8c90711ca2e92ad8f3139dafd2a8f4ed8d038d78c115da1f92594386cd124"
       },
       {
+        "path": "docs/snapshots/c5562b7999663f1c1452c60ae30a960b7488e4c7881ffe3f76de897e4b9635bd/writing.html",
+        "identity_mode": "content",
+        "sha256": "8f84e1f7384b974958ab825ca019fd79e6a2d5c9969f186f5898968f5be86375"
+      },
+      {
+        "path": "docs/snapshots/c6deb4593e01162ea0253ec2aad1fa378155c52d94b55222624ff1500c9757b2/research.html",
+        "identity_mode": "content",
+        "sha256": "4c474c22edfc283846edab1a53d4a1c986fdb2c933eb09447d5fe88f13d6d19b"
+      },
+      {
         "path": "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html",
         "identity_mode": "content",
         "sha256": "eef3b91329720bf60b4aaf9e08208bd9ce75790be77b21c2757638c7af7a6fb4"
-      },
-      {
-        "path": "docs/snapshots/db2cb5f2a6cc4bc3675e383221c046eb98f074363bddd22679c8afd9c0b71506/research.html",
-        "identity_mode": "content",
-        "sha256": "3231c6262a5ab100f031ac1675201704545176f6054192d57633353e199749ac"
       },
       {
         "path": "docs/space.js",
@@ -1660,7 +1660,7 @@
       {
         "path": "docs/talks.html",
         "identity_mode": "content",
-        "sha256": "42e59d6a5e2df594612e4c195317c156f563136a969d3c74adc94e491a0773f1"
+        "sha256": "7903e1b73a1ad68fbe4089c6de797488ddf137d43280b399a223f1741072eeba"
       },
       {
         "path": "docs/theme.js",
@@ -1670,7 +1670,7 @@
       {
         "path": "docs/writing.html",
         "identity_mode": "content",
-        "sha256": "3a6e5c8d01f70836452b6ad3349a7310342b3f07237876b966177522bf70e720"
+        "sha256": "6f5d2ef817e990705290b6048ff1669377ca38095bb4a7954dac6c602d7f6cc6"
       },
       {
         "path": "drafts/medium-profile-revision-20261001.html",
@@ -1685,12 +1685,12 @@
       {
         "path": "guides/ARTICLE-MATERIALS.md",
         "identity_mode": "content",
-        "sha256": "d1e73fd1c8d07d90d05fde549e3ea40e6da21d47e841fb00af1cc6cb3828f8ad"
+        "sha256": "99ed4370211b0c60d7452d86f932a0cef12d6b1d020bb051ba0ce07506817328"
       },
       {
         "path": "guides/ARTICLE-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "0520de23912ce4e9b25186afc0e28019ed09bf337eb222cbe6095bf35a4cb951"
+        "sha256": "cd73253a3265aa0b687be9cb9bdb8da1b42e8f81ca3af2af48cb11fa58b84954"
       },
       {
         "path": "guides/BROWSER-ARCHIVES.md",
@@ -9881,22 +9881,22 @@
       {
         "path": "review/site-v1-20261004-v11-credits-day.html",
         "identity_mode": "content",
-        "sha256": "d874f6e049bd606227fa53202b00a8bb138ba695c7fbd03031628045a87f2dfe"
+        "sha256": "ecea4a45b62fce13ef1dd3f9665aef7dc2643af5c2a12f751cf9ca5ce7ed93e2"
       },
       {
         "path": "review/site-v1-20261004-v11-credits-interactive.html",
         "identity_mode": "content",
-        "sha256": "fae92886470ef5ed28778bfc6f837bf02888b16291deed2bf11d46e8eab50e65"
+        "sha256": "f60436dd1d3097e52c5e70a9b28fcb7d0205ec43207d73294890775566c186c8"
       },
       {
         "path": "review/site-v1-20261004-v11-credits-night.html",
         "identity_mode": "content",
-        "sha256": "51603a5b9a0b496219be32a28ae15a48153e88bbde84654feb30b9ba6fdfb5f2"
+        "sha256": "7464831776fc49061fd6c5ed5204d4aba1b5be1eaf5e72a698cbc614d9bc2cff"
       },
       {
         "path": "review/site-v1-20261004-v11-day.html",
         "identity_mode": "content",
-        "sha256": "fe2e176689d731040e8b1e279907f98f8dc8dfc4c3e0b9fee920cd2093d92261"
+        "sha256": "91f8d78ab5358b214d4dd96e5dd2cf01b999172902a6a8aa1e0b5b87fdf92216"
       },
       {
         "path": "review/site-v1-20261004-v11-index.html",
@@ -9906,57 +9906,57 @@
       {
         "path": "review/site-v1-20261004-v11-interactive.html",
         "identity_mode": "content",
-        "sha256": "da19562defb0487bb20ef54d06a1568768e3aab6a04bb59628c33310105159c5"
+        "sha256": "5c4a7741cff9e18661bb5f79e96e4111641195544b7cbf6fd04ec774ee2a39c6"
       },
       {
         "path": "review/site-v1-20261004-v11-night.html",
         "identity_mode": "content",
-        "sha256": "c0e7d132033ebf6154b92b4bd7a2b8eb6d968fdb3810fc332b3d4dbbb4c792eb"
+        "sha256": "4fc41e18d2d6e8f127503d7d78b5d36ab1eaf6bc771cdb12b3e5de70825c4a3a"
       },
       {
         "path": "review/site-v1-20261004-v11-research-day.html",
         "identity_mode": "content",
-        "sha256": "4c8a83a3fb4551974c32ac2c50fafe95400a761c2e106856e4d4d937721f18a8"
+        "sha256": "0c75d74efbc267035528a817dd74c81cf38eeee1094d515467c04922abd45cf6"
       },
       {
         "path": "review/site-v1-20261004-v11-research-interactive.html",
         "identity_mode": "content",
-        "sha256": "dced995d5dfdc9b0aca985452ef8c51a06a3add3399b0796aef2339af1e35fc1"
+        "sha256": "f1c81700da4f3591a081e7a5d92be2dc30fd240bd35f17c38681e92d23342a84"
       },
       {
         "path": "review/site-v1-20261004-v11-research-night.html",
         "identity_mode": "content",
-        "sha256": "484e641862c4b69f40694b1667064125e98b528a529f0abb6d5bfceaee308e49"
+        "sha256": "b9e7e0a4577e4650b7b1e9040e12132fedb24e1199f854a55756bf1988b8fb5d"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-day.html",
         "identity_mode": "content",
-        "sha256": "616eacd95f9ac1e0d8c52d92705777e0e7030667d0e373b3230b9c7f326e7198"
+        "sha256": "86033bb9c804bd44d08dd5a80de8aacc954f16130c9ba7d3927b9bb0b48ec446"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-interactive.html",
         "identity_mode": "content",
-        "sha256": "47ea8102e353ad12fa179670f2dd68084c59760070d39d81e4bc20d613bad86f"
+        "sha256": "ce3517c5f724b9cd3cdc22206d2ac44165c14147c416bbd3b354736edba4ec00"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-night.html",
         "identity_mode": "content",
-        "sha256": "64278cbb1fb25ff772488adbff41465e04ce23ff21c9f642cbf4c5f647d6547f"
+        "sha256": "d55fe96d7586eddbca81f4d135615a7138b0158324b03c06f7cd2b78e9d2782f"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-day.html",
         "identity_mode": "content",
-        "sha256": "0a1d77f94f2b880cb1da1a768cc3daaee8b030915ff87727e3fd13547409a635"
+        "sha256": "89fe400d3d65ca10415fc43b762da5b0673e37cc2f424a05c6cceb7a36605fd8"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-interactive.html",
         "identity_mode": "content",
-        "sha256": "d566f6ce29954d7298ffe2f175698f918c1d0af5c71d260be8827a2bc7513e82"
+        "sha256": "495ccda432930b2bced1141d12260efd94ebecd8c2e664c39d6b10bc3286b89a"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-night.html",
         "identity_mode": "content",
-        "sha256": "baeb3e9511c7085ac29276d6e052ed97959af0d2ada62e1442318e3fc954fe86"
+        "sha256": "1207427ad3e20cb3012e704962a84346093fc09dedad1a454d9a8739954dfca8"
       },
       {
         "path": "review/site-v1-offline-bundle-v10.json",
@@ -9966,7 +9966,7 @@
       {
         "path": "review/site-v1-offline-bundle-v11.json",
         "identity_mode": "content",
-        "sha256": "ccb8d914307487d900e5d375e42b2a73454fc4ce8cd3513f3e47dbfdff2b3e58"
+        "sha256": "6fb4d8d09a5a7eaa3052546e5a5c3808460ec40d518a2538f4f913dd2d1506c3"
       },
       {
         "path": "review/site-v1-offline-bundle-v3.json",
@@ -10021,7 +10021,7 @@
       {
         "path": "review/site-v1-static-previews-v11.json",
         "identity_mode": "content",
-        "sha256": "9f9ffe3803bcdaba0c38e23ef69d72fc3ec5501beda8acc60ea930de4ffd009e"
+        "sha256": "c2d79ca3a24161b9eb6eae14df3e8fb9249952bc8f9492f9301db4ae978e4915"
       },
       {
         "path": "review/site-v1-static-previews-v2.json",
@@ -11321,7 +11321,7 @@
       {
         "path": "site/output-lock.json",
         "identity_mode": "content",
-        "sha256": "c95a0dd289b2675e71a4ad9309e46b7e2ad330cd59d15c9b7f2d0d764295cf95"
+        "sha256": "dc17e4a8831aa5d23c78f171b5ca3713b8e1f6dd69703f4363cb1bb41ca42415"
       },
       {
         "path": "site/publication-evidence/prod-2026-11-16.1/artifact.json.gz",
@@ -13946,7 +13946,7 @@
       {
         "path": "tests/publishing.test.cjs",
         "identity_mode": "content",
-        "sha256": "e2c86e1dd5fbb3e224788cfbe52ae6f37ec869077300fe6931a559f78d512c0b"
+        "sha256": "4e2b9083bd076ba03efd8c064c9cc1931c173b1c27cd92ca29457f18f0dfe579"
       },
       {
         "path": "tests/quality-sources.test.cjs",
@@ -14546,12 +14546,12 @@
       {
         "path": "tools/publishing/reading-pdf.cjs",
         "identity_mode": "content",
-        "sha256": "7e803d5a91e019d2f3827956aec50226d12f6cfe8cbc2a7a569022e362b940be"
+        "sha256": "3ad9d60acb4383821b0e134de9156c9479abcb2bf2f765d954ea58195fff2b04"
       },
       {
         "path": "tools/publishing/reading-pdf.py",
         "identity_mode": "content",
-        "sha256": "0fef22b70410f6978946113127bf93a2aab5cb95f22944c1f595b1ec26f73bae"
+        "sha256": "31f361a819fffe3bc7ca19c1bc13c38729d88b7a702d05a52a936ae230d6447f"
       },
       {
         "path": "tools/publishing/render.cjs",
@@ -18220,7 +18220,18 @@
       "title": "beyond-embeddings.html"
     },
     {
-      "path": "docs/article-snapshots/2b5b07e2ce1211c0599b1e9511835578f99148bebb4b018304a75c882ab59584/cheaper-code-not-cheaper-engineers.html",
+      "path": "docs/article-snapshots/10ffca61605f31128f6679ab41ae0282b460cb460edeb404b7cfdbec9476563a/the-sdlc-is-out-of-balance.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "the-sdlc-is-out-of-balance.html"
+    },
+    {
+      "path": "docs/article-snapshots/411c8abdd9c7c7040dc8662d408aa7951c7289558da4b2732f04f700becada91/cheaper-code-not-cheaper-engineers.html",
       "kind": "file",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
@@ -18229,17 +18240,6 @@
         "AGENTS.md"
       ],
       "title": "cheaper-code-not-cheaper-engineers.html"
-    },
-    {
-      "path": "docs/article-snapshots/2ec11a71602175767a46476f9c0c048c0be93d041478425aed9082ef93137814/ai-native-workflows-have-a-moat-problem.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "ai-native-workflows-have-a-moat-problem.html"
     },
     {
       "path": "docs/article-snapshots/42d13085317f026e0f95c02fda650633f93c1515fd34de80296c63abb4c113b6/ai-native-workflows-have-a-moat-problem.html",
@@ -18275,39 +18275,6 @@
       "title": "agentic-loops.html"
     },
     {
-      "path": "docs/article-snapshots/662bb4912f09234268a303d966e10dc806994e231c2718abcf995d9cd4f6d78f/beyond-embeddings.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "beyond-embeddings.html"
-    },
-    {
-      "path": "docs/article-snapshots/68e0e44782be91b3f07a469dd56f43fa1308a3899558a1c8eae2ec74a3557ce0/the-sdlc-is-out-of-balance.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "the-sdlc-is-out-of-balance.html"
-    },
-    {
-      "path": "docs/article-snapshots/7138054377ede4b843e21480a50be2107d5d9c0bb584383d975f1b1238aeda7d/ai-cost-cutting-fallacy.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "ai-cost-cutting-fallacy.html"
-    },
-    {
       "path": "docs/article-snapshots/71b4e2104436e7e4558fa8240567d6a897261f9b38b1ad86208ba5cc1283b4be/thinking-systems.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -18317,6 +18284,17 @@
         "AGENTS.md"
       ],
       "title": "thinking-systems.html"
+    },
+    {
+      "path": "docs/article-snapshots/77cd9f4297d309e9c9b15e0126fbe111b8330b7dcffc42366179f3fba745243e/agentic-loops.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "agentic-loops.html"
     },
     {
       "path": "docs/article-snapshots/7861361b33758acb3095e20d1deceee62b27c7f67b015c4875816a9e36f3b4aa/beyond-embeddings.html",
@@ -18341,6 +18319,28 @@
       "title": "ai-verification-crisis.html"
     },
     {
+      "path": "docs/article-snapshots/990c1f1846b66190ac71c585a7905c8cfb160c35ad57d3f1a4d0f71b5d6fe446/ai-governance-is-control-theory.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "ai-governance-is-control-theory.html"
+    },
+    {
+      "path": "docs/article-snapshots/9e0afdf27b545f0cfaa7adeb4b787e52a05f1744733655d203d0b0b558b71d40/ai-cost-cutting-fallacy.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "ai-cost-cutting-fallacy.html"
+    },
+    {
       "path": "docs/article-snapshots/a46f5b6bd8340d8d84f0ba43e8fe6ee6559a77b74c01bc167e4f6f393fb2e32b/agentic-loops.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -18363,7 +18363,7 @@
       "title": "the-sdlc-is-out-of-balance.html"
     },
     {
-      "path": "docs/article-snapshots/b9dfb91dd675243c8dc7cb3324fca74a282f95c6342fb84ab576f5090cf1d168/thinking-systems.html",
+      "path": "docs/article-snapshots/b819d807225785ea150bed7cfa620e9a2ce26185487e94c7720337fcbfa7b732/beyond-embeddings.html",
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -18371,7 +18371,7 @@
       "instructions": [
         "AGENTS.md"
       ],
-      "title": "thinking-systems.html"
+      "title": "beyond-embeddings.html"
     },
     {
       "path": "docs/article-snapshots/bcad10190551a8e82e0713817d284c87d64b2995574d01f8a1df22182ea4e003/the-sdlc-is-out-of-balance.html",
@@ -18385,7 +18385,7 @@
       "title": "the-sdlc-is-out-of-balance.html"
     },
     {
-      "path": "docs/article-snapshots/c51031731aa7d53eea43e63ebcb02fb6ea6ad369ea3e0ef889b6c5d920ac2eff/ai-verification-crisis.html",
+      "path": "docs/article-snapshots/c3c4bb11ff8aa3043267f4ebca57867acff072ba973f9e1094277b43068576d0/ai-native-workflows-have-a-moat-problem.html",
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -18393,7 +18393,7 @@
       "instructions": [
         "AGENTS.md"
       ],
-      "title": "ai-verification-crisis.html"
+      "title": "ai-native-workflows-have-a-moat-problem.html"
     },
     {
       "path": "docs/article-snapshots/cd9797d2b0e1afaf73e419adb3a06443cb988c6591068b79be4ed75749991904/ai-cost-cutting-fallacy.html",
@@ -18429,17 +18429,6 @@
       "title": "the-sdlc-is-out-of-balance.html"
     },
     {
-      "path": "docs/article-snapshots/e001fe47311c002b68b35df6e6d7cdddb1d1630987836243e8aa55fd058b4686/ai-governance-is-control-theory.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "ai-governance-is-control-theory.html"
-    },
-    {
       "path": "docs/article-snapshots/e6c18bd39d79a2be547cb69f15184331569c5a7a1feecb8249d79762d7b28a58/ai-native-workflows-have-a-moat-problem.html",
       "kind": "file",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
@@ -18449,6 +18438,17 @@
         "AGENTS.md"
       ],
       "title": "ai-native-workflows-have-a-moat-problem.html"
+    },
+    {
+      "path": "docs/article-snapshots/e6fbddcf28e7960653466d328a3eaf4269296a5dd88cbc7878364a63c42986b9/thinking-systems.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "thinking-systems.html"
     },
     {
       "path": "docs/article-snapshots/ebcc5f1b1565d262dbfd000aca2a4ecf6f871e883890d16e48cdbc00ec754b10/thinking-systems.html",
@@ -18462,7 +18462,7 @@
       "title": "thinking-systems.html"
     },
     {
-      "path": "docs/article-snapshots/eed57d6881b86ce2d969c4ece791d4a980da7e9cbc0e211c4a1e082a5426cd91/agentic-loops.html",
+      "path": "docs/article-snapshots/ed2f324e45e6658d2440cedbb5cc2c2222ba9f68a9b5d6ee0c0064d0487fcb72/ai-verification-crisis.html",
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -18470,7 +18470,7 @@
       "instructions": [
         "AGENTS.md"
       ],
-      "title": "agentic-loops.html"
+      "title": "ai-verification-crisis.html"
     },
     {
       "path": "docs/article-snapshots/f91fdaf40d817f72d6ccc4f6f40537e040512375bcd48b408273eff58128246a/ai-cost-cutting-fallacy.html",
@@ -19199,6 +19199,17 @@
       "title": "talks.html"
     },
     {
+      "path": "docs/snapshots/1090bf7fb16266c80d18e583587b9a1446943be8fa490e2c86a007b4be24d202/talks.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "talks.html"
+    },
+    {
       "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c/credits.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -19208,17 +19219,6 @@
         "AGENTS.md"
       ],
       "title": "credits.html"
-    },
-    {
-      "path": "docs/snapshots/1bd04decb45e737d94e6128aa9fd13a4b13a37e34b50618654fd8db7ae51d03b/talks.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "talks.html"
     },
     {
       "path": "docs/snapshots/216b4b4f401ba7970ebf758c2070fe85306fe0259d7f691c2394009cb8be8e5e/talks.html",
@@ -19241,17 +19241,6 @@
         "AGENTS.md"
       ],
       "title": "index.html"
-    },
-    {
-      "path": "docs/snapshots/4ad724ec72868aa84f010d6270d51e6a9c747b80db2f2a052339629179145a0e/writing.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "writing.html"
     },
     {
       "path": "docs/snapshots/4f2a4c2c9cf12de88be4c7c62fe5d7af01545068e1f78c479e130703c7d64aa5/talks.html",
@@ -19307,17 +19296,6 @@
         "AGENTS.md"
       ],
       "title": "research.html"
-    },
-    {
-      "path": "docs/snapshots/68fb2751ee5d6a79ea0e98bfb6fdcb36ccd86042442a609f396368bc6519d535/index.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "index.html"
     },
     {
       "path": "docs/snapshots/7ad903a55d2c4086b7ced07e6c984ac070df4d569332870c5fa7ce08c01ee4e1/talks.html",
@@ -19386,17 +19364,6 @@
       "title": "credits.html"
     },
     {
-      "path": "docs/snapshots/8cda6c0d965b72815e0eb55e52637b387a923a136740a26e3f8e8d03c44118bf/credits.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "credits.html"
-    },
-    {
       "path": "docs/snapshots/8f5478a0c1d09efdcc4145647c4f8b9163bc873dc5ac37ef9c7557173a306a33/index.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -19441,6 +19408,17 @@
       "title": "credits.html"
     },
     {
+      "path": "docs/snapshots/ab245837f26c881b958c5d1f89e3e8f889dde391b520355518deb97eb82a5baf/index.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "index.html"
+    },
+    {
       "path": "docs/snapshots/af4d9f01ceda0959bc230c5c958d2b4eb0726ff326cbf011c9f3a59a91b395d7/index.html",
       "kind": "file",
       "purpose": "Generated immutable runtime or route snapshot; exact bytes owned by the authored site builder.",
@@ -19474,6 +19452,17 @@
       "title": "writing.html"
     },
     {
+      "path": "docs/snapshots/b8d60cbc35c67510d403c69bb991743d0cce18a57548b648de3060677d178aad/credits.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "credits.html"
+    },
+    {
       "path": "docs/snapshots/bd58d1e1ee4250149c2c193cbfcefa1f65ba663279fd9c1a983aea810bfd0920/index.html",
       "kind": "file",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
@@ -19496,6 +19485,28 @@
       "title": "research.html"
     },
     {
+      "path": "docs/snapshots/c5562b7999663f1c1452c60ae30a960b7488e4c7881ffe3f76de897e4b9635bd/writing.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "writing.html"
+    },
+    {
+      "path": "docs/snapshots/c6deb4593e01162ea0253ec2aad1fa378155c52d94b55222624ff1500c9757b2/research.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "research.html"
+    },
+    {
       "path": "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html",
       "kind": "file",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
@@ -19505,17 +19516,6 @@
         "AGENTS.md"
       ],
       "title": "writing.html"
-    },
-    {
-      "path": "docs/snapshots/db2cb5f2a6cc4bc3675e383221c046eb98f074363bddd22679c8afd9c0b71506/research.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "research.html"
     },
     {
       "path": "docs/space.js",
@@ -52861,7 +52861,7 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/2b5b07e2ce1211c0599b1e9511835578f99148bebb4b018304a75c882ab59584",
+      "path": "docs/article-snapshots/10ffca61605f31128f6679ab41ae0282b460cb460edeb404b7cfdbec9476563a",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -52871,7 +52871,7 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/2ec11a71602175767a46476f9c0c048c0be93d041478425aed9082ef93137814",
+      "path": "docs/article-snapshots/411c8abdd9c7c7040dc8662d408aa7951c7289558da4b2732f04f700becada91",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -52911,39 +52911,19 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/662bb4912f09234268a303d966e10dc806994e231c2718abcf995d9cd4f6d78f",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
-      "path": "docs/article-snapshots/68e0e44782be91b3f07a469dd56f43fa1308a3899558a1c8eae2ec74a3557ce0",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
-      "path": "docs/article-snapshots/7138054377ede4b843e21480a50be2107d5d9c0bb584383d975f1b1238aeda7d",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
       "path": "docs/article-snapshots/71b4e2104436e7e4558fa8240567d6a897261f9b38b1ad86208ba5cc1283b4be",
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "docs/article-snapshots/77cd9f4297d309e9c9b15e0126fbe111b8330b7dcffc42366179f3fba745243e",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -52971,6 +52951,26 @@
       ]
     },
     {
+      "path": "docs/article-snapshots/990c1f1846b66190ac71c585a7905c8cfb160c35ad57d3f1a4d0f71b5d6fe446",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "docs/article-snapshots/9e0afdf27b545f0cfaa7adeb4b787e52a05f1744733655d203d0b0b558b71d40",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
       "path": "docs/article-snapshots/a46f5b6bd8340d8d84f0ba43e8fe6ee6559a77b74c01bc167e4f6f393fb2e32b",
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -52991,7 +52991,7 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/b9dfb91dd675243c8dc7cb3324fca74a282f95c6342fb84ab576f5090cf1d168",
+      "path": "docs/article-snapshots/b819d807225785ea150bed7cfa620e9a2ce26185487e94c7720337fcbfa7b732",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -53011,7 +53011,7 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/c51031731aa7d53eea43e63ebcb02fb6ea6ad369ea3e0ef889b6c5d920ac2eff",
+      "path": "docs/article-snapshots/c3c4bb11ff8aa3043267f4ebca57867acff072ba973f9e1094277b43068576d0",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -53051,9 +53051,9 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/e001fe47311c002b68b35df6e6d7cdddb1d1630987836243e8aa55fd058b4686",
+      "path": "docs/article-snapshots/e6c18bd39d79a2be547cb69f15184331569c5a7a1feecb8249d79762d7b28a58",
       "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53061,9 +53061,9 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/e6c18bd39d79a2be547cb69f15184331569c5a7a1feecb8249d79762d7b28a58",
+      "path": "docs/article-snapshots/e6fbddcf28e7960653466d328a3eaf4269296a5dd88cbc7878364a63c42986b9",
       "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53081,7 +53081,7 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/eed57d6881b86ce2d969c4ece791d4a980da7e9cbc0e211c4a1e082a5426cd91",
+      "path": "docs/article-snapshots/ed2f324e45e6658d2440cedbb5cc2c2222ba9f68a9b5d6ee0c0064d0487fcb72",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -53301,9 +53301,9 @@
       ]
     },
     {
-      "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c",
+      "path": "docs/snapshots/1090bf7fb16266c80d18e583587b9a1446943be8fa490e2c86a007b4be24d202",
       "kind": "directory",
-      "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53311,9 +53311,9 @@
       ]
     },
     {
-      "path": "docs/snapshots/1bd04decb45e737d94e6128aa9fd13a4b13a37e34b50618654fd8db7ae51d03b",
+      "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c",
       "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
+      "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53334,16 +53334,6 @@
       "path": "docs/snapshots/240fcb7694cf131efbde1f4fbab8b9e995d885f2cd64b1bbb9caaf00943c1f71",
       "kind": "directory",
       "purpose": "Generated current article social rendition, document or dependent snapshot; regenerate from canonical site owners.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
-      "path": "docs/snapshots/4ad724ec72868aa84f010d6270d51e6a9c747b80db2f2a052339629179145a0e",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53394,16 +53384,6 @@
       "path": "docs/snapshots/686b383ce47c2b07eb6d45aab9e567353c5c9b7b9811100b8503ce7f2ff555ed",
       "kind": "directory",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
-      "path": "docs/snapshots/68fb2751ee5d6a79ea0e98bfb6fdcb36ccd86042442a609f396368bc6519d535",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53471,16 +53451,6 @@
       ]
     },
     {
-      "path": "docs/snapshots/8cda6c0d965b72815e0eb55e52637b387a923a136740a26e3f8e8d03c44118bf",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
       "path": "docs/snapshots/8f5478a0c1d09efdcc4145647c4f8b9163bc873dc5ac37ef9c7557173a306a33",
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -53521,6 +53491,16 @@
       ]
     },
     {
+      "path": "docs/snapshots/ab245837f26c881b958c5d1f89e3e8f889dde391b520355518deb97eb82a5baf",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
       "path": "docs/snapshots/af4d9f01ceda0959bc230c5c958d2b4eb0726ff326cbf011c9f3a59a91b395d7",
       "kind": "directory",
       "purpose": "Generated immutable runtime or route snapshot directory.",
@@ -53551,6 +53531,16 @@
       ]
     },
     {
+      "path": "docs/snapshots/b8d60cbc35c67510d403c69bb991743d0cce18a57548b648de3060677d178aad",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
       "path": "docs/snapshots/bd58d1e1ee4250149c2c193cbfcefa1f65ba663279fd9c1a983aea810bfd0920",
       "kind": "directory",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
@@ -53571,9 +53561,9 @@
       ]
     },
     {
-      "path": "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647",
+      "path": "docs/snapshots/c5562b7999663f1c1452c60ae30a960b7488e4c7881ffe3f76de897e4b9635bd",
       "kind": "directory",
-      "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
@@ -53581,9 +53571,19 @@
       ]
     },
     {
-      "path": "docs/snapshots/db2cb5f2a6cc4bc3675e383221c046eb98f074363bddd22679c8afd9c0b71506",
+      "path": "docs/snapshots/c6deb4593e01162ea0253ec2aad1fa378155c52d94b55222624ff1500c9757b2",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647",
+      "kind": "directory",
+      "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [

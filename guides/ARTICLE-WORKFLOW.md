@@ -4,12 +4,12 @@ Issue #5 owns the reusable publisher; each publication keeps its editorial and
 rights owner (PMDay: issue #2). This workflow prepares review candidates. It does
 not publish the site or post to LinkedIn or Medium.
 
-Prepare an optional source-bound [public-materials allowlist](ARTICLE-MATERIALS.md)
+Prepare the source-bound [public-materials allowlist](ARTICLE-MATERIALS.md)
 for the common reader. Only explicitly public review-bound files and observed
 publication links render under “Materials and other formats”. Working campaign
 briefs, posts and review notes stay repository-only. The separate campaign in
 issue106 never gates publication of the article itself. The
-[reading PDF](ARTICLE-MATERIALS.md#reading-pdf) is the exception: every new
+[reading PDF](ARTICLE-MATERIALS.md#reading-pdf) is required: every new
 article or new website edition ships it in the same website release.
 
 On 13 October the author deferred the real PMDay article until its author-approved
