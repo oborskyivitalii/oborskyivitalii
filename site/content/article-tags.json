@@ -77,6 +77,12 @@
     "ai-governance-is-control-theory": ["uncertainty", "governance", "control-theory"],
     "ai-verification-crisis": ["ai-delivery", "verification", "human-ai"],
     "thinking-systems": ["uncertainty", "architecture", "control-theory"],
-    "sdlc-out-of-balance": ["ai-delivery", "software-economics", "verification", "operating-models"]
+    "sdlc-out-of-balance": [
+      "ai-delivery",
+      "software-economics",
+      "verification",
+      "operating-models"
+    ],
+    "cheaper-code-engineers": ["ai-delivery", "software-economics", "career", "human-ai"]
   }
 }

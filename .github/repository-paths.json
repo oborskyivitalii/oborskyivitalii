@@ -7645,6 +7645,54 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-172": {
+      "kind": "directory",
+      "purpose": "Issue 172 article figure masters and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures": {
+      "kind": "directory",
+      "purpose": "Issue 172 article figure masters and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures/fig02-two-prices.svg": {
+      "kind": "file",
+      "purpose": "Issue 172 article SVG figure master or source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures/fig03-task-to-delivery.svg": {
+      "kind": "file",
+      "purpose": "Issue 172 article SVG figure master or source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures/fig09-entry-narrowing.svg": {
+      "kind": "file",
+      "purpose": "Issue 172 article SVG figure master or source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures/fig11-stock-and-flow.svg": {
+      "kind": "file",
+      "purpose": "Issue 172 article SVG figure master or source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures/fig12-pay-by-level.svg": {
+      "kind": "file",
+      "purpose": "Issue 172 article SVG figure master or source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-172/figures/fig14-four-futures.svg": {
+      "kind": "file",
+      "purpose": "Issue 172 article SVG figure master or source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-177": {
       "kind": "directory",
       "purpose": "Issue177 dated article analytics diagnosis, source-bound checks and independent review evidence.",
@@ -15445,6 +15493,48 @@
       "role": "source",
       "owner": "site/publications/beyond-embeddings/PROVENANCE.md"
     },
+    "site/assets/publications/cheaper-code-engineers": {
+      "kind": "directory",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/assets/publications/cheaper-code-engineers/fig02-two-prices.png": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/assets/publications/cheaper-code-engineers/fig03-task-to-delivery.png": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/assets/publications/cheaper-code-engineers/fig09-entry-narrowing.png": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/assets/publications/cheaper-code-engineers/fig11-stock-and-flow.png": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/assets/publications/cheaper-code-engineers/fig12-pay-by-level.png": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/assets/publications/cheaper-code-engineers/fig14-four-futures.png": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
     "site/assets/publications/pmday-ai-both-sides": {
       "kind": "directory",
       "purpose": "PMDay article source, presentation viewer or original publication media: pmday-ai-both-sides.",
@@ -17662,6 +17752,42 @@
     "site/publications/beyond-embeddings/publication.json": {
       "kind": "file",
       "purpose": "Authored Beyond Embeddings manuscript, provenance or publication edition.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/cheaper-code-engineers": {
+      "kind": "directory",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/cheaper-code-engineers/PROVENANCE.md": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/cheaper-code-engineers/launch-post.en.md": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/cheaper-code-engineers/manuscript.en.md": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/cheaper-code-engineers/profile.json": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/cheaper-code-engineers/publication.json": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
