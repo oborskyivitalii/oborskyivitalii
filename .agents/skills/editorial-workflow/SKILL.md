@@ -17,7 +17,9 @@ to select the next action and dispatch the appropriate
   Use the [article research entry](../../../guides/EDITORIAL-ORCHESTRATION.md#article-research-entry)
   for exact researcher, problem analyst and hypothesis critic launch packets.
   Put the accepted material through the
-  [existing article workflow](../../../guides/ARTICLE-WORKFLOW.md#authoring-and-publication-sequence).
+  [existing article workflow](../../../guides/ARTICLE-WORKFLOW.md#authoring-and-publication-sequence),
+  which ships the [reading PDF](../../../guides/ARTICLE-MATERIALS.md#reading-pdf)
+  with every website edition.
 - **Existing article or PDF** — start from the pinned edition and the actual
   change. For changed claims, use the article research entry again and
   present the revised thesis for author approval. For substantive
