@@ -14,7 +14,7 @@ Shared-source/provider isolation limits; final inspected-source hash check: same
 
 ## Intent and acceptance
 
-Issue #172 has no numbered ACs. On 30 November 2026 the author asked to set today's date and prepare the preview PR "by the process". The author accepted the search brief and chose six key figures and Figure 1 as cover/social image earlier the same day.
+Issue #172 section 8 defines AC01–AC05 (mapped in `.github/acceptance/issue-172.json` since the Ready iteration; the earlier statement that it had no numbered ACs was wrong). On 30 November 2026 the author asked to set today's date and prepare the preview PR "by the process". The author accepted the search brief and chose six key figures and Figure 1 as cover/social image earlier the same day.
 
 ## Findings and dispositions
 
@@ -71,3 +71,14 @@ Test disposition:
 - Updated: three production-identity expectations and one catalog count. Each reflects an intended content change.
 - Retained: all earlier identity assertions, including `issue159-reading-paths-production` and plain/staging `issue183-long-article`.
 - No tests were removed.
+
+Independent review of this iteration: a fresh nonauthor subagent (a73ebd7aec17aae90) reviewed 0b849b5c..f03b578c. Its first result was "changes needed".
+
+| ID | Severity | Finding | Disposition |
+| --- | --- | --- | --- |
+| F1 | high | The workflow-guide record was stale for the new covered scope. | Refreshed: scope 010f591e…, six paths, disposition unchanged, reviewer a73ebd7aec17aae90. |
+| F2 | medium | The AC04 NASA-TLX item was superseded without a Requirements review or owner approval. | Open. The owner's confirmation has been requested in the project thread, and the EVIDENCE gate stays pending until then. |
+| F3 | low | This record said the issue had no numbered ACs. | Corrected above. |
+| F4 | low | No CODE-STYLE rule IDs were recorded for the contract edit. | CS04: one owner per concern; the identity is registered in the existing contract owner. CS05: readable code; a commented family entry mirrors the precedent. CS08: verification is proportional; the three affected suites and the bounded guard pass. CS10: issue and PR evidence are in this record. |
+
+The reviewer verified that runtime file hashes, behaviour, baseEngine, and the plain/staging identities are unchanged, and that `select()` still rejects changed bytes. All affected suites passed: 3/3 and 33/33.
