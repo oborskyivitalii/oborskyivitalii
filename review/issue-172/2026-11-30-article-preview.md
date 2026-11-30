@@ -28,3 +28,31 @@ Issue #172 has no numbered ACs. On 30 November 2026 the author asked to set toda
 | F6 | info | §10 | Brief's optional closing internal link absent, as in v8. | Author decision; no change. |
 
 Fidelity result: body byte-identical to draft-v8 after the declared transformations; references 1–44 keep text and URLs; figure alt/caption/hash checks pass.
+
+## Iteration: external link re-check (editions r3 and r4)
+
+Reviewer/model role: independent changed-artifact and reference reviewer. It was a fresh general-purpose subagent with no conversation history, and it read the reviewer contract and the reference-check skill. Execution af2a2784227fab1fc, separate from the implementing session. Same model family as the implementer. The launch did not use the `fork_turns` parameter; isolation is "fresh agent, no inherited conversation".
+Inspected identity: d218c9e2...de0016d1 (edition r3). After the review, the fix below produced edition r4 at 4175301e/f4d6a784. That fix was not re-reviewed by a fresh agent.
+Checks the reviewer actually ran: git diff and identity checks, the release-rights and content tests (41/41), and online source checks for refs 5, 13, 15, 31, 33, 38, 43 and 44. Unreachable: tandfonline (ref 24), the DOI page for ref 28, and LinkedIn.
+First independent result: "changes needed" (two minor findings and one evidence question).
+
+| ID | Severity | Evidence/path | Finding | Disposition |
+| --- | --- | --- | --- | --- |
+| R1 | minor | manuscript ref 15 | "first published in *Generative AI*" conflicts with the author's page: LinkedIn is dated 27 Aug 2026, and *Generative AI* is the source edition. | Fixed in r4: "source edition in *Generative AI*". |
+| R2 | medium (evidence) | manuscript §5 and ref 24 | The reviewer could not open the abstract. | Retained. The orchestrator read the abstract via Semantic Scholar: "Dependencies also led to heightened workload, which was not mitigated by the level of information abstraction." Recorded in PROVENANCE. |
+| R3 | low | fig03 SVG master | The re-rendered master lacks the earlier embedded content-credential manifest. | Accepted: that manifest bound the previous bytes. Recorded in PROVENANCE. |
+
+## Test-impact review before Ready
+
+Base main 069bd90e; candidate head is the commit that carries this record.
+Affected behaviour: one native article package (manuscript, publication.json references and fig03 asset, editions, rights hash), the catalog entry and archive order, and generated docs/previews.
+Test disposition:
+- `tests/content.test.cjs`: the archive-order expectation was updated earlier in this PR (workflow-guide receipt `reviewed-unchanged`).
+- `tests/release-rights.test.cjs`: retained unchanged; its oracle covers the new rights hash.
+- No test changed in this iteration.
+Source checks: the full local check (`node tools/dev/cli.cjs check`) passes, and so do the release-rights and content tests (41/41).
+Hosted checks: the PR preview and the exact candidate build pass, and a local candidate rendition was reproduced. The selector's full or content staging route, owning-issue admission and production admission remain native gates after Ready.
+
+## Owner visual approval
+
+On 30 November 2026 at 14:54 Europe/Warsaw, after reviewing the r3 preview and the link report, the author wrote in the project thread: "Ок, веди тепер в стейбл стейджинг" ("OK, now take it to stable staging"). This is recorded as visual approval of the preview and as the request to mark the PR Ready for automatic staging. Merge and production remain the owner's decision.

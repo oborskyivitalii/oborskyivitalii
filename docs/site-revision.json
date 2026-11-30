@@ -19,7 +19,7 @@
     "vitalii-oborskyi-cutout.webp",
     "writing-paradigm.svg"
   ],
-  "content": "dd536ea2d59cf86b46d710e13f9666aa261e65a7593ae25d5fe953ef5b3da5fd",
+  "content": "6ceea29d615787c294213eb26ddafa47489e45fee06c19744c113803065ff581",
   "routes": {
     "index": {
       "version": "a21a0fb00a9504e0a51f1225c2113e4d2bd6bca1c9eb3b1bee9321cd12f271b6",
@@ -35,9 +35,9 @@
       ]
     },
     "writing": {
-      "version": "3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22",
-      "url": "snapshots/3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22/writing.html",
-      "sha256": "8559ec61e21c932239988b03c0f3ecc18e31cd065c39e8a5360f5b9ad76e1162",
+      "version": "e9bca615b9b1dd5be871735efd4339bbf7bf7f9326ea96004cef568d15415f6b",
+      "url": "snapshots/e9bca615b9b1dd5be871735efd4339bbf7bf7f9326ea96004cef568d15415f6b/writing.html",
+      "sha256": "a8181a2095ba83adb83bb189602edc10f4b444919b18769eba1743a4da922983",
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ]
@@ -211,9 +211,9 @@
       "semanticSha256": "e3359d129e8939d15f90d508ae3acb2b4130b871f9367751b2d2d83b0f6088eb"
     },
     "cheaper-code-engineers:en": {
-      "version": "0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82",
-      "url": "article-snapshots/0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82/cheaper-code-not-cheaper-engineers.html",
-      "sha256": "889ac4d717d8d54bed5bf2811cf4a7b441a0ae03dda03deccad4884703e14573",
+      "version": "4856901b8b5983e64fd4e4f5f424ddf10449f2ba3e23541dcee1fe884c898db2",
+      "url": "article-snapshots/4856901b8b5983e64fd4e4f5f424ddf10449f2ba3e23541dcee1fe884c898db2/cheaper-code-not-cheaper-engineers.html",
+      "sha256": "80c89ee9ce6aa18c9372f76ff8fea08cdf8f1663d0231a49342a91e7e75a0636",
       "alias": "articles/cheaper-code-not-cheaper-engineers.html",
       "scene": "writing",
       "assets": [
@@ -236,9 +236,9 @@
       },
       "candidate": false,
       "articleId": "cheaper-code-engineers",
-      "contentEdition": "cheaper-code-engineers-en-20261130-r3",
-      "sourceSha256": "dea76d3f18ab90eef62dd3266e88797d5588e48b1f8b916f93c6b5c8fbced2ab",
-      "semanticSha256": "a1d47463bb4ff3fbe6c918ac7b8e25c1474c13aa32794d8e6277a2f7423a837d"
+      "contentEdition": "cheaper-code-engineers-en-20261130-r4",
+      "sourceSha256": "245034e93d39d078f1b11e8f212088b20b8f3965dd7ee73f9e5be1f826197df8",
+      "semanticSha256": "93175025cfe8d468c2b6b3d2202a1f84f666a95d4aedc104c2eb09aba8c6452a"
     },
     "sdlc-out-of-balance:en": {
       "version": "e787dc72fab52ae67aa0358bc330c8a071c880969c0d2a5c0c16fe42b1531bc1",
