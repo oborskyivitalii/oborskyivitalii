@@ -36,6 +36,12 @@
       "appendices": ["references", "about-the-author"]
     }
   },
+  "print": {
+    "titleBlock": {
+      "subtitle": "f4dcbf8c76fed9417b2c2d24eccfc23e1870051d70ef5cae16e809a2ad13f0c1",
+      "byline": "7750dee0be8bfe2aafdea0e9df9f029140746e6875db202bfacbd326d4d7735b"
+    }
+  },
   "distribution": {
     "originalLabel": "Original article and updates",
     "materialsLabel": "PDF and other formats"

@@ -83,19 +83,24 @@ function assertWritingCollection(catalog, html, collection) {
   return { rows, items };
 }
 
-test('the accepted SDLC article leads the 2026 delivery archive without an invented publication date', () => {
+test('the accepted Cheaper Code and SDLC articles lead the 2026 delivery archive without invented publication dates', () => {
   const catalog = require('../tools/site/content.cjs').catalog(path.resolve(root, '..'));
   const html = pages.writing;
   const { rows, items } = assertWritingCollection(catalog, html, schema(html).mainEntity);
-  const destination = 'articles/the-sdlc-is-out-of-balance.html';
-  assert.equal(items[0].item.url, destination);
-  assert.match(rows[0][0], /data-topic="delivery" data-year="2026"/);
-  assert.ok(rows[0][2].includes('href="' + destination + '"'));
+  const destinations = [
+    'articles/cheaper-code-not-cheaper-engineers.html',
+    'articles/the-sdlc-is-out-of-balance.html',
+  ];
   const groupStart = html.indexOf('id="topic-delivery-2026"');
   assert.ok(groupStart > html.indexOf('id="results-year-2026"'));
-  assert.ok(
-    html.indexOf('href="' + destination + '"', groupStart) < html.indexOf('</ol>', groupStart)
-  );
+  destinations.forEach((destination, index) => {
+    assert.equal(items[index].item.url, destination);
+    assert.match(rows[index][0], /data-topic="delivery" data-year="2026"/);
+    assert.ok(rows[index][2].includes('href="' + destination + '"'));
+    assert.ok(
+      html.indexOf('href="' + destination + '"', groupStart) < html.indexOf('</ol>', groupStart)
+    );
+  });
 });
 
 test('neutral platform links stay in the original Writing row without inventing edition metadata', () => {
