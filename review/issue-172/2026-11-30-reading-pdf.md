@@ -27,4 +27,4 @@ Owner request, 30 November 2026: make the article PDF in the repository's readin
 
 Resolution: the test always checks the selected PDF identity and all 62 manuscript URLs as link annotations; the byte re-export runs where the pinned ReportLab is present. Workflows are unchanged to avoid a control change; adding ReportLab to the shard venv is an owner follow-up. Low findings L1 (no URL-count floor), L2 (version not checked), L3 (empty-stderr message), L4 (partial file on SIGKILL) are deferred.
 
-Codex P2 (fenced code unsupported) led to pass 3: code blocks, DejaVu fonts from the pinned publisher toolchain (Cyrillic, Greek, arrows) and tall-figure fitting. Owner visual acceptance of the PDF and the page link remains pending on staging.
+CI on fdac9d57 also reported Bandit B406 (xml.sax.saxutils escape import) in reading-pdf.py; 66fa3710's successor replaces it with html.escape, producing identical PDF bytes (sha e0f2d059…). Codex P2 (fenced code unsupported) led to pass 3: code blocks, DejaVu fonts from the pinned publisher toolchain (Cyrillic, Greek, arrows) and tall-figure fitting. Owner visual acceptance of the PDF and the page link remains pending on staging.

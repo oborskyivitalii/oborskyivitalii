@@ -9,8 +9,8 @@ stdin, written by reading-pdf.cjs; nothing is fetched from the network.
 import io
 import json
 import sys
+from html import escape as html_escape
 from pathlib import Path
-from xml.sax.saxutils import escape, quoteattr
 
 from PIL import Image as PilImage
 from reportlab import rl_config
@@ -31,6 +31,17 @@ from reportlab.platypus import (
 )
 
 rl_config.invariant = 1
+
+
+def escape(text):
+    # ReportLab paragraph markup needs &, < and > escaped; quotes stay literal.
+    return html_escape(text, quote=False)
+
+
+def quoteattr(text):
+    return '"' + html_escape(text, quote=True) + '"'
+
+
 INK = colors.HexColor('#172d3c')
 HEAD = colors.HexColor('#102f45')
 MUTED = colors.HexColor('#526574')
