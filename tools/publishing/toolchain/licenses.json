@@ -80,7 +80,7 @@
       "version": "2.37.3",
       "location": "node_modules/dejavu-fonts-ttf",
       "integrity": "sha512-f1hd7jJbeQa1VWcw+K2KrTXS50zTMaHpVC4XIKJpNcDeYR5ajMtj/iLlQDYNvLOKamUB3ARVVCf79lNwNVztSQ==",
-      "license": "Bitstream-Vera",
+      "license": "SEE LICENSE IN README.md AND LICENSE",
       "repository": "git+https://github.com/senotrusov/dejavu-fonts-ttf.git"
     },
     {
