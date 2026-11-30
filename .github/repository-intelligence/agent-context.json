@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f61ab6196b087bc02d1a93ce4b8bf9f0eaa453a56abd75eb2e2ece4da34dabc7",
+    "digest": "8e000497e87ca2e531e98b09eaff96f23706d598bd043553d8cea282bce4a2b5",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -107,7 +107,7 @@
       {
         "path": ".agents/skills/eeat-review/SKILL.md",
         "identity_mode": "content",
-        "sha256": "c608c9e1285e93f28f711f10bd8b7f145509252e1bb85e0f28d1ebeefb84b284"
+        "sha256": "f088064945b6e34fa8b696d3313726bad53e201b54ca8152e2ff396523669e47"
       },
       {
         "path": ".agents/skills/humanizer/LICENSE",
@@ -152,7 +152,7 @@
       {
         "path": ".agents/skills/serp-intent/SKILL.md",
         "identity_mode": "content",
-        "sha256": "79ecbce4742ddfa35e97caa3167d99e2c116562ab5d60c2f1e9165fac258dd56"
+        "sha256": "9d7b5befe58c80665349ec04cc469af29744974de07da7644045764cab10999e"
       },
       {
         "path": ".agents/skills/source-access/LICENSE",
@@ -187,7 +187,7 @@
       {
         "path": ".agents/skills/title-meta/SKILL.md",
         "identity_mode": "content",
-        "sha256": "3a635bd768ca202535a851709f4887d5f10304a7231487b8c6ea8b7198d52a3b"
+        "sha256": "1d3007a72ee5e0575e74ac2731a55e52d6e19f8c39f883d538f26e9564d145cf"
       },
       {
         "path": ".devcontainer/Containerfile",

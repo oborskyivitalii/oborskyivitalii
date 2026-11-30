@@ -30,3 +30,9 @@ test of the exact candidate.
 Never propose invented authors, credentials, reviews, badges or experience.
 Missing author facts become a `[NEED: ...]`. Return each finding as a
 located change with its reason.
+
+---
+Adapted from a skill created by Afeez Adebayo (https://afeezadebayo.com).
+Source: https://afeezadebayo.com/skills-md/marketing/content-seo/eeat-content-quality/
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes
+were made; the licensor does not endorse this adaptation.

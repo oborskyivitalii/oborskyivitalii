@@ -26,3 +26,9 @@ descriptions skill (CC BY 4.0; changes made). See the
   concrete detail and a reason to read.
 - Offer two or three title options with the query each serves. The author
   chooses; never promise click-through gains.
+
+---
+Adapted from a skill created by Afeez Adebayo (https://afeezadebayo.com).
+Source: https://afeezadebayo.com/skills-md/marketing/content-seo/title-tags-meta-descriptions/
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes
+were made; the licensor does not endorse this adaptation.
