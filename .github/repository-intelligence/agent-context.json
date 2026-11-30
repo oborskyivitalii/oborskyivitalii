@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "b1934d1c131bbd17d1f1472ede9d79f761104b1a4dab74adbb5bc149fd90588d",
+    "digest": "e3ed7713d5aa847a036f1c8f40b679d0be6e6fea6f45b7390e26f540875e0518",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -446,7 +446,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "2e7b1bc4b23f7c62d632e503f7313edab24e8f9e452b1993542f26c9cd8f4f96"
+        "sha256": "e462a7ab7b23fa83ddd5718b6e686663b574cbfc222419582d2675078316ccea"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5838,7 +5838,7 @@
       {
         "path": "review/issue-217/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "b12a10fb8b7b7a866235d4f6613b579fcab1179d7811016d9b0b1b4dc302b428"
+        "sha256": "a35f56450803c06003956df889669a07708614896538b62c5185d1455d8bcbe6"
       },
       {
         "path": "review/issue-219/2026-11-28-codex-review.md",
