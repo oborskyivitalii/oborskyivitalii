@@ -554,7 +554,7 @@
       "bases": ["original-text", "original-diagram"]
     },
     "publications/cheaper-code-engineers/materials/reading-r4.pdf": {
-      "sha256": "147d157387dc40510e243341b74a450a658186d76c9f540e10793dc31b460c8f",
+      "sha256": "e0f2d0596bfa66ecc2335150b55dfa6cfc1b640f75057acc44b5e8ad58791a2d",
       "bases": ["original-text", "original-diagram"]
     },
     "publications/cheaper-code-engineers/fig02-two-prices.png": {

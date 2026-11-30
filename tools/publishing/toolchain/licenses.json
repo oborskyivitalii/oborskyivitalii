@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "dependencyLockSha256": "8b4895a11735ff8f614accd5882470af24ecb1e1c2bcb691bc31c4fb708c811d",
-  "role": "build-only AST and explicit print dependencies; no browser package is installed by HTML render",
+  "dependencyLockSha256": "a05f6d6a1e0dd7db17cb120b2167bbacc0ee0ca764e77c862410a301feae1ec3",
+  "role": "build-only AST and explicit print dependencies; no browser package is installed by HTML render; reading-PDF fonts",
   "packages": [
     {
       "name": "@types/debug",
@@ -74,6 +74,14 @@
       "integrity": "sha512-GtpQYB283KrPp6nRw50q3U9/VfOutZOe103qlN7BPP6Ad27xYnOIWv4lPzo8HCAL+mMZofJ9KEy30fq6MfaK6Q==",
       "license": "MIT",
       "repository": "wooorm/decode-named-character-reference"
+    },
+    {
+      "name": "dejavu-fonts-ttf",
+      "version": "2.37.3",
+      "location": "node_modules/dejavu-fonts-ttf",
+      "integrity": "sha512-f1hd7jJbeQa1VWcw+K2KrTXS50zTMaHpVC4XIKJpNcDeYR5ajMtj/iLlQDYNvLOKamUB3ARVVCf79lNwNVztSQ==",
+      "license": "Bitstream-Vera",
+      "repository": "git+https://github.com/senotrusov/dejavu-fonts-ttf.git"
     },
     {
       "name": "dequal",

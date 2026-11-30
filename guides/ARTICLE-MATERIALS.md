@@ -75,9 +75,11 @@ with the pinned ReportLab in the quality toolchain venv (`SITE_MEDIA_PYTHON`
 overrides it). The layout is A4 and compact: title, subtitle and byline, the
 first declared image as a small hero without caption, every other figure with its
 declared caption, blockquotes, lists, tables, a numbered reference list and the
-footer “vitaliioborskyi.ai · title · label” with page numbers. Fonts are the
-Bitstream Vera faces bundled in the ReportLab wheel; a character they cannot draw
-fails the export. The same source gives the same bytes. The file is written
+footer “vitaliioborskyi.ai · title · label” with page numbers. Fenced code uses
+DejaVu Sans Mono; tall figures shrink to fit one page with their caption. Fonts are
+DejaVu Sans from the exact-pinned `dejavu-fonts-ttf` package in the publisher
+toolchain (`npm ci --ignore-scripts` there); a character they cannot draw fails
+the export. The same source gives the same bytes. The file is written
 under a temporary name and installed only after the 2 MB material limit passes.
 The publishing suite re-exports the selected cheaper-code PDF and compares bytes
 where the interpreter has the pinned ReportLab (the full toolchain venv); the

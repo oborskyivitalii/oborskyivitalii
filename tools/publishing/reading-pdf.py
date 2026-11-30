@@ -27,6 +27,7 @@ from reportlab.platypus import (
     Spacer,
     Table,
     TableStyle,
+    XPreformatted,
 )
 
 rl_config.invariant = 1
@@ -34,26 +35,26 @@ INK = colors.HexColor('#172d3c')
 HEAD = colors.HexColor('#102f45')
 MUTED = colors.HexColor('#526574')
 LINK = '#096887'
-# Bitstream Vera, the design DejaVu extends, ships inside the pinned ReportLab
-# wheel, so the bytes do not depend on fonts installed on the host.
-FONTS = Path(rl_config.__file__).resolve().parent / 'fonts'
+# DejaVu faces come from the exact-pinned publisher toolchain package, so the
+# bytes do not depend on fonts installed on the host.
 FACES = [
-    ('Body', 'Vera.ttf'),
-    ('Bold', 'VeraBd.ttf'),
-    ('Italic', 'VeraIt.ttf'),
-    ('BoldItalic', 'VeraBI.ttf'),
+    ('Body', 'DejaVuSans.ttf'),
+    ('Bold', 'DejaVuSans-Bold.ttf'),
+    ('Italic', 'DejaVuSans-Oblique.ttf'),
+    ('BoldItalic', 'DejaVuSans-BoldOblique.ttf'),
 ]
+MONO = ('Mono', 'DejaVuSansMono.ttf')
 HERO_WIDTH = 260
 FIGURE_WIDTH = 460
+FIGURE_MAX_HEIGHT = 640
 HERO_PIXELS = 1040
 
 
-def register_fonts(text):
-    for name, file in FACES:
-        font = TTFont(name, str(FONTS / file))
-        missing = sorted(
-            {char for char in text if ord(char) > 31 and ord(char) not in font.face.charToGlyph}
-        )
+def register_fonts(directory, text, code):
+    for (name, file), sample in [*((face, text) for face in FACES), (MONO, code)]:
+        font = TTFont(name, str(directory / file))
+        glyphs = font.face.charToGlyph
+        missing = sorted({char for char in sample if ord(char) > 31 and ord(char) not in glyphs})
         if missing:
             raise ValueError(
                 file + ' lacks glyphs: ' + ' '.join(f'U+{ord(c):04X}' for c in missing)
@@ -127,6 +128,17 @@ STYLES = {
     ),
     'item': style('item', leftIndent=14, bulletIndent=3, spaceAfter=1.5),
     'reference': style('reference', fontSize=9.1, leading=11.4, spaceAfter=2),
+    'code': style(
+        'code',
+        fontName='Mono',
+        fontSize=8.4,
+        leading=10.4,
+        leftIndent=8,
+        spaceBefore=3,
+        spaceAfter=5,
+        backColor=colors.HexColor('#f1f5f8'),
+        borderPadding=4,
+    ),
 }
 
 
@@ -177,6 +189,8 @@ def hero_image(asset):
 
 def figure(asset, hero):
     width = HERO_WIDTH if hero else FIGURE_WIDTH
+    # Tall artwork shrinks to leave room for its caption on one A4 frame.
+    width = min(width, FIGURE_MAX_HEIGHT * asset['width'] / asset['height'])
     height = width * asset['height'] / asset['width']
     source = hero_image(asset) if hero else asset['file']
     group = [Spacer(1, 3), Image(source, width=width, height=height)]
@@ -257,6 +271,8 @@ def story(spec, frame_width):
                     flow.append(Paragraph(item_text(item), STYLES[name], bulletText=marker))
         elif kind == 'table':
             flow.extend(table(node, frame_width))
+        elif kind == 'code':
+            flow.append(XPreformatted(escape(node['value']), STYLES['code']))
         elif kind == 'thematicBreak':
             flow.append(Spacer(1, 8))
         else:
@@ -265,9 +281,10 @@ def story(spec, frame_width):
 
 
 def render(spec):
-    register_fonts(
-        text_of(spec['tree']) + spec['footer'] + ''.join(a['caption'] for a in spec['assets'])
-    )
+    captions = ''.join(asset['caption'] for asset in spec['assets'])
+    code = ''.join(node['value'] for node in spec['tree']['children'] if node['type'] == 'code')
+    text = text_of(spec['tree']) + spec['footer'] + captions
+    register_fonts(Path(spec['fontDirectory']), text, code)
     margins = {'rightMargin': 34, 'leftMargin': 34, 'topMargin': 30, 'bottomMargin': 36}
     footer_text = spec['footer']
 

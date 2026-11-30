@@ -62,7 +62,7 @@ A fresh independent reviewer checked r3 against the sources. It found that "firs
 
 ## Reading PDF (30 November 2026)
 
-The R4 reading PDF in `materials/reading-r4.pdf` (SHA256 147d1573…c8f, eleven A4
+The R4 reading PDF in `materials/reading-r4.pdf` (SHA256 e0f2d059…a2d, eleven A4
 pages) is exported from the unchanged R4 edition by
 `tools/publishing/reading-pdf.cjs` and selected in `materials.json`. It adds no
 claim, figure or source; the edition and semantic digest are unchanged. Review

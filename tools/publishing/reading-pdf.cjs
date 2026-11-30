@@ -14,6 +14,21 @@ const { loadArticle } = require('./article.cjs');
 const root = path.resolve(__dirname, '../..');
 const referenceSections = ['references', 'references-and-related-work', 'sources'];
 
+function fontDirectory() {
+  const toolchain = path.join(__dirname, 'toolchain');
+  const declared = JSON.parse(fs.readFileSync(path.join(toolchain, 'package.json'), 'utf8'))
+    .dependencies['dejavu-fonts-ttf'];
+  const installed = path.join(toolchain, 'node_modules/dejavu-fonts-ttf');
+  const manifest = path.join(installed, 'package.json');
+  if (!fs.existsSync(manifest)) {
+    throw new Error('Reading PDF fonts are missing; run npm ci --ignore-scripts in its toolchain');
+  }
+  if (JSON.parse(fs.readFileSync(manifest, 'utf8')).version !== declared) {
+    throw new Error('Reading PDF fonts differ from their exact lock');
+  }
+  return path.join(installed, 'ttf');
+}
+
 function python() {
   const venv = path.resolve(__dirname, '../quality/toolchain/venv/bin/python');
   return process.env.SITE_MEDIA_PYTHON || (fs.existsSync(venv) ? venv : 'python3');
@@ -38,6 +53,7 @@ function main() {
   const { metadata } = article;
   const spec = {
     output,
+    fontDirectory: fontDirectory(),
     title: metadata.title,
     author: metadata.authors.map((author) => author.name).join(', '),
     subject: `${label}; content edition ${article.edition.id}`,

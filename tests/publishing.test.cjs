@@ -1885,6 +1885,7 @@ test('reading PDF material is reproducible from source and the producer refuses 
   const urls = new Set(
     [...manuscript.matchAll(/\]\((https:\/\/[^\s]+?)\)(?=[\s,.;:]|$)/gm)].map((m) => m[1])
   );
+  assert.equal(urls.size, 62);
   for (const url of urls) {
     const literal = url.replaceAll('\\', '\\\\').replaceAll('(', '\\(').replaceAll(')', '\\)');
     assert.ok(selected.includes(Buffer.from(`/URI (${literal})`)), url);
@@ -1925,6 +1926,12 @@ test('reading PDF material is reproducible from source and the producer refuses 
     );
     assert.equal(result.sha256, item.target.sha256);
     assert.deepEqual(fs.readdirSync(temp), ['reading.pdf']);
+    // Fenced code, arrows, tall figures and Cyrillic/Polish text export with the pinned fonts.
+    for (const articleId of ['thinking-systems', 'beyond-embeddings', 'pmday-ai-both-sides']) {
+      const other = path.join(temp, `${articleId}.pdf`);
+      execFileSync(process.execPath, [tool, articleId, other, '--label', 'Check'], { env });
+      assert.equal(fs.readFileSync(other).subarray(0, 5).toString('latin1'), '%PDF-');
+    }
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }
