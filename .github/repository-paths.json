@@ -1813,13 +1813,13 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/19edf697c4c192481131d450f446a8358183348994d5f3b4a7f775378acd484a": {
+    "docs/article-snapshots/11252755810ec3f5bf4406cb2e65bc88fcbc17b5aa09617fed9c84a4a5a020ce": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/19edf697c4c192481131d450f446a8358183348994d5f3b4a7f775378acd484a/cheaper-code-not-cheaper-engineers.html": {
+    "docs/article-snapshots/11252755810ec3f5bf4406cb2e65bc88fcbc17b5aa09617fed9c84a4a5a020ce/cheaper-code-not-cheaper-engineers.html": {
       "kind": "file",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
@@ -2755,18 +2755,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/7bd3551f6d8a0b828608fc886be43fee18e1ed2e63feb3dd391cf110bde4063e": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/7bd3551f6d8a0b828608fc886be43fee18e1ed2e63feb3dd391cf110bde4063e/writing.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/snapshots/7cd6dba3776ce08c5cf92f69a105e2cad0df1b05c1568f3c0bed23bf951022aa": {
       "kind": "directory",
       "purpose": "Generated immutable runtime or route snapshot directory.",
@@ -2836,6 +2824,18 @@
     "docs/snapshots/8f5478a0c1d09efdcc4145647c4f8b9163bc873dc5ac37ef9c7557173a306a33/index.html": {
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/9181593abeb7da6c10f0542d72df23612da1e93c522d6e09b5960ee0d8b9fdce": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/9181593abeb7da6c10f0542d72df23612da1e93c522d6e09b5960ee0d8b9fdce/writing.html": {
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
