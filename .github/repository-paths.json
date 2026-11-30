@@ -17941,6 +17941,12 @@
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
+    "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130-r4.json": {
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
     "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130.json": {
       "kind": "file",
       "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
