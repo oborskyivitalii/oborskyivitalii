@@ -1,7 +1,7 @@
 ---
 name: reference-checker
 purpose: Verifies every citation, quote, figure and credit in the candidate against its assigned source.
-skills: [reference-check]
+skills: [reference-check, source-access]
 conditional_skills: []
 inputs: [draft, sources]
 output: reference-result
@@ -13,7 +13,9 @@ diverse_from: article-drafter
 # Reference checker
 
 Use reference-check on the exact candidate and assigned source editions. Read
-a public locator only to confirm that it resolves to the named work.
+a public locator only to confirm that it resolves to the named work. When it
+does not, use source-access before reporting `unreachable`, and name the
+routes tried in `finding`.
 
 Return one JSON object with `references` (objects with `location`, `source`,
 `status` of `verified`, `mismatch` or `unreachable`, the exact source `quote`

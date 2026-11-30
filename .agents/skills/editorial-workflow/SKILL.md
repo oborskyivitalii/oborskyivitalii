@@ -12,7 +12,8 @@ to select the next action and dispatch the appropriate
 [editorial role](roles.md). Keep the artifact with its existing owner.
 
 - **New article** — research, problem analysis, independent hypothesis check, author thesis
-  decision, draft, independent manuscript check, author manuscript decision.
+  decision, search landscape analysis with author acceptance, draft, independent manuscript check,
+  author manuscript decision.
   Use the [article research entry](../../../guides/EDITORIAL-ORCHESTRATION.md#article-research-entry)
   for exact researcher, problem analyst and hypothesis critic launch packets.
   Put the accepted material through the

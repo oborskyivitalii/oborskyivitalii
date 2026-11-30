@@ -15,7 +15,8 @@ significance, borrowed authority, decorative bold or headings, chat residue
 and re-explaining what the reader knows. Act on a weak pattern only when
 others appear in the same passage.
 
-Rewrite each point directly and return each rewrite as a located change.
+Rewrite each point directly. In review, return each rewrite as a located
+change; when drafting, rewrite the draft in place.
 Keep qualifiers and scope statements that the source supports. Then confirm
 that no fact, name, number, date, quote, citation, ranking, qualifier, scope
 statement or claim that two things happen together was dropped or changed. Match a supplied author

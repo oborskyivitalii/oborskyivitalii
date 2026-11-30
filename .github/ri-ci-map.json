@@ -553,11 +553,17 @@
         ".agents/skills/copy-editing/SKILL.md",
         ".agents/skills/humanizer/SKILL.md",
         ".agents/skills/ai-seo/SKILL.md",
+        ".agents/skills/search-landscape/SKILL.md",
+        ".agents/skills/serp-intent/SKILL.md",
+        ".agents/skills/title-meta/SKILL.md",
+        ".agents/skills/eeat-review/SKILL.md",
+        ".agents/skills/source-access/SKILL.md",
         ".agents/skills/schema-markup/SKILL.md",
         ".agents/skills/reference-check/SKILL.md",
         "agents/editorial/source-researcher.md",
         "agents/editorial/problem-analyst.md",
         "agents/editorial/hypothesis-critic.md",
+        "agents/editorial/search-analyst.md",
         "agents/editorial/article-drafter.md",
         "agents/editorial/editorial-reviewer.md",
         "agents/editorial/reference-checker.md",
@@ -813,7 +819,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "a9aacf80575d8126d09e7177965b06425fa6af1cf929bad995a6f8fc35f42ceb",
+    "digest": "1f495bc6c178a97cfe4fe838bd3855f26e2ebdc9183f6a8586fcffc74c52e6a4",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1021,11 +1027,11 @@
       },
       {
         "path": ".github/repository-layout.json",
-        "sha256": "0fe276f9d85a9fc7d1012906dd6f87cff1e3af8f26955d3d4f72afcfd2ee4a9c"
+        "sha256": "5cd3543472e35ab237d8bfe99c87dd131d1d5bdbeb246605469e72afeecacdde"
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "3ec823b6b4347f37a81590e65d6a5331695616b31cdca0318a96acf1cfa0729f"
+        "sha256": "56a7e9c962b25b354c839e7ee3d353bf3b24c655680de3a6e10c79364dafc84c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

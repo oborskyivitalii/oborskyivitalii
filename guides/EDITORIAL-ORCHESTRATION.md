@@ -123,9 +123,12 @@ its own file rather than in code.
 | `diverse_from` | A role in the same route whose model this role must differ from, or `none`. Roles named `*-critic`, `*-editor` or `*-reviewer` must declare one. |
 
 The research entry runs the source researcher, problem analyst and hypothesis
-critic. The article drafter, editorial reviewer and reference checker are
-declared for the drafting and review steps that the parent runs after the
-handoff. The parent requests their models with the same tier map and
+critic. The search analyst, article drafter, editorial reviewer and reference
+checker are declared for the steps that the parent runs after the handoff.
+The search analyst maps the topic's search problem space from the accepted
+brief before drafting. After the author accepts it, the result reaches the
+drafter as the optional `searchBrief`; without it the drafter works from the
+brief alone. The parent requests their models with the same tier map and
 diversity rule. The drafter's conditional skills are independent flags, so
 both may apply in one run; code routing for these roles is a later increment.
 
