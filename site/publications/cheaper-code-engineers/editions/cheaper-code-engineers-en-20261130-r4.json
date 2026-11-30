@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "cheaper-code-engineers-en-20261130-r4",
+  "articleId": "cheaper-code-engineers",
+  "language": "en",
+  "kind": "full-article",
+  "source": {
+    "path": "manuscript.en.md",
+    "sha256": "245034e93d39d078f1b11e8f212088b20b8f3965dd7ee73f9e5be1f826197df8",
+    "commit": "4175301ec7d7b6061444ee6d0502848da1e3ec94",
+    "blob": "045b2c8617b7256b2271c840f58b37ea8ff97e95"
+  },
+  "owner": "site",
+  "derivation": null,
+  "rights": "accepted",
+  "semanticSha256": "93175025cfe8d468c2b6b3d2202a1f84f666a95d4aedc104c2eb09aba8c6452a"
+}

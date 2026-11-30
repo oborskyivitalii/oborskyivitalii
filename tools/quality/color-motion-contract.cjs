@@ -1059,6 +1059,16 @@ families.issue183LongArticle = {
   staging: '107306d5accbbda050e94145e8132c872115ad3473bdb8de3166a8710066fde3',
   production: 'a0427dcd04b4e32dd8a734dfea869c590fe9b188ef773291cb0217716e40257a',
 };
+// Issue172 adds a native article sitemap entry. The production edition identity
+// changes; every runtime byte and behavior remains in the reviewed Issue183 family.
+// Plain/staging identities retain their original unique lookups.
+families.issue172CheaperCode = {
+  ...families.issue183LongArticle,
+  id: 'issue172-cheaper-code',
+  plain: null,
+  staging: null,
+  production: '228e4556992c3e5baa3688f4391a1703b5589dc613fe98c9456ee44f244e5781',
+};
 // Expand only explicitly reviewed editions; an absent edition is never admitted.
 const runtimes = Object.entries(families).flatMap(([family, value]) =>
   ['plain', 'staging', 'production']

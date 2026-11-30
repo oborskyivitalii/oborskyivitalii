@@ -765,6 +765,7 @@ function secretReviewFixture() {
     'tools/quality/secrets-reviewed-checksums.json',
     'tools/quality/secrets-publication.json',
     'tools/quality/secrets-issue213.json',
+    'tools/quality/secrets-issue172.json',
   ];
   const metadata = {
     owner: 'Review owner',

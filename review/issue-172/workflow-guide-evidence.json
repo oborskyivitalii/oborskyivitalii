@@ -1,0 +1,24 @@
+{
+  "base_sha": "069bd90e598f1ff5974426969a4e02ad8e17e7ab",
+  "scope_sha256": "15a08b5086b29f34431178b4c07edfef5f533c9048711f4d2753e38761d7ea36",
+  "paths": [
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    "tests/color-motion-contract.test.cjs",
+    "tests/content.test.cjs",
+    "tests/local-catalog-relationships.test.cjs",
+    "tests/quality-sources.test.cjs",
+    "tests/release-controller.test.cjs",
+    "tools/quality/color-motion-contract.cjs",
+    "tools/quality/scanners.cjs",
+    "tools/quality/secrets-issue172.json"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current",
+    "Delivery routes and controls",
+    "Site architecture"
+  ],
+  "rationale": "The covered paths add issue-172.json to an existing RI/CI map list. They register one more reviewed production identity in the existing Color runtime contract, following the issue169Sdlc pattern: the sitemap entry changes only the production edition identity, while runtime bytes, behaviour and plain/staging identities are unchanged. They update test expectations for one new catalog record and sitemap entry, and reorder one archive test. No workflow, action, routing, admission or reviewer protocol changes. The guide already covers compatible article updates, test-oracle changes keeping staging, and issue-specific acceptance policies using existing checks. The later scope also adds a sixth closed, checksum-only secret-review ledger (secrets-issue172.json), four exact inventory tuples in the scanner, a fixture line, and RI path and CI-map registration. The guide describes security scanning only generically and does not list ledgers; tools/quality/README.md's generic closed-ledger text still holds.",
+  "reviewer_execution": "Fresh nonauthor subagent aa7d3a7c423064b72 read the whole guide, ran guide-scope at 537343a6+1 (scope b5674663\u2026), and judged the guide unchanged. Its one correction, the analytics-token reason text in secrets-issue172.json, was applied afterwards, giving scope 15a08b50\u2026. Earlier scopes were reviewed by a73ebd7aec17aae90 and a751efc0f5c7b29b3. See review/issue-172/2026-11-30-article-preview.md."
+}

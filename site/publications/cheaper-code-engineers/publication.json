@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "id": "cheaper-code-engineers",
+  "slug": "cheaper-code-not-cheaper-engineers",
+  "title": "Cheaper Code Does Not Automatically Mean Cheaper Engineers",
+  "summary": "AI makes routine coding cheaper, but accountable engineering may get scarcer and costlier: a conditional forecast on junior pipelines, skill erosion and harder systems.",
+  "authors": [
+    {
+      "name": "Vitalii Oborskyi",
+      "url": "https://vitaliioborskyi.ai/"
+    }
+  ],
+  "language": "en",
+  "topic": "AI software delivery",
+  "owner": {
+    "repository": "oborskyivitalii/oborskyivitalii",
+    "path": "site/publications/cheaper-code-engineers"
+  },
+  "status": "accepted",
+  "source": "manuscript.en.md",
+  "edition": "cheaper-code-engineers-en-20261130-r4",
+  "rights": {
+    "status": "accepted",
+    "notice": "© 2026 Vitalii Oborskyi. Original article text and explanatory diagrams and charts: CC BY 4.0. Charts redraw published figures from the cited sources; no third-party graphics are reproduced. Linked material retains its own terms.",
+    "references": [
+      "https://github.com/oborskyivitalii/oborskyivitalii/issues/172",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "references": [
+    {
+      "id": "source-1",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
+    },
+    {
+      "id": "source-2",
+      "url": "https://www.oecd.org/en/publications/2025/12/oecd-economic-outlook-volume-2025-issue-2_413f7d0a/full-report/general-assessment-of-the-macroeconomic-situation_981ac2bf.html"
+    },
+    {
+      "id": "source-3",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/jensen-huang-advises-against-learning-to-code-leave-it-up-to-ai"
+    },
+    {
+      "id": "source-4",
+      "url": "https://www.windowscentral.com/software-apps/mark-zuckerberg-ai-engineers-might-claim-coding-jobs"
+    },
+    {
+      "id": "source-5",
+      "url": "https://www.theregister.com/2025/02/27/salesforce_misses_revenue_guidance/"
+    },
+    {
+      "id": "source-6",
+      "url": "https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic"
+    },
+    {
+      "id": "source-7",
+      "url": "https://hiringlab.indeed.com/2025/07/30/the-us-tech-hiring-freeze-continues/"
+    },
+    {
+      "id": "source-8",
+      "url": "https://news.crunchbase.com/layoffs/tech-layoffs/"
+    },
+    {
+      "id": "source-9",
+      "url": "https://arxiv.org/abs/2302.06590"
+    },
+    {
+      "id": "source-10",
+      "url": "https://doi.org/10.1287/mnsc.2025.00535"
+    },
+    {
+      "id": "source-11",
+      "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    },
+    {
+      "id": "source-12",
+      "url": "https://www.nber.org/papers/w35275"
+    },
+    {
+      "id": "source-13",
+      "url": "https://fion.ac/jellyfish.pdf"
+    },
+    {
+      "id": "source-14",
+      "url": "https://vitaliioborskyi.ai/articles/the-sdlc-is-out-of-balance.html"
+    },
+    {
+      "id": "source-15",
+      "url": "https://vitaliioborskyi.ai/articles/thinking-systems.html"
+    },
+    {
+      "id": "source-16",
+      "url": "https://doi.org/10.1016/0005-1098(83)90046-8"
+    },
+    {
+      "id": "source-17",
+      "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
+    },
+    {
+      "id": "source-18",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027?id=106"
+    },
+    {
+      "id": "source-19",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai"
+    },
+    {
+      "id": "source-20",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-9"
+    },
+    {
+      "id": "source-21",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+    },
+    {
+      "id": "source-22",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary"
+    },
+    {
+      "id": "source-23",
+      "url": "https://doi.org/10.1145/3772318.3791176"
+    },
+    {
+      "id": "source-24",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2618568"
+    },
+    {
+      "id": "source-25",
+      "url": "https://www.ncarb.org/blog/how-to-become-architect-the-united-states"
+    },
+    {
+      "id": "source-26",
+      "url": "https://faculty.washington.edu/ajko/papers/Li2015GreatEngineers.pdf"
+    },
+    {
+      "id": "source-27",
+      "url": "https://arxiv.org/pdf/1807.06087"
+    },
+    {
+      "id": "source-28",
+      "url": "https://doi.org/10.1146/annurev-orgpsych-020323-012717"
+    },
+    {
+      "id": "source-29",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21900138/"
+    },
+    {
+      "id": "source-30",
+      "url": "https://www.easa.europa.eu/en/node/18379"
+    },
+    {
+      "id": "source-31",
+      "url": "https://doi.org/10.1177/0018720814535628"
+    },
+    {
+      "id": "source-32",
+      "url": "https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf"
+    },
+    {
+      "id": "source-33",
+      "url": "https://doi.org/10.1080/10447318.2024.2405782"
+    },
+    {
+      "id": "source-34",
+      "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine/"
+    },
+    {
+      "id": "source-35",
+      "url": "https://www.iza.org/en/publications/dp/18723"
+    },
+    {
+      "id": "source-36",
+      "url": "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026"
+    },
+    {
+      "id": "source-37",
+      "url": "https://www.anthropic.com/research/AI-assistance-coding-skills"
+    },
+    {
+      "id": "source-38",
+      "url": "https://www.iza.org/en/publications/dp/18999/task-expansion-with-generative-ai-experimental-evidence-on-middle-skilled-early-career-workers"
+    },
+    {
+      "id": "source-39",
+      "url": "https://leaddev.com/wp-content/uploads/2025/08/THE-AI-IMPACT-REPORT-2025-download__LDMO__.pdf"
+    },
+    {
+      "id": "source-40",
+      "url": "https://ojs.aaai.org/index.php/AIES/article/view/43353"
+    },
+    {
+      "id": "source-41",
+      "url": "https://levels.fyi/2025/report.md"
+    },
+    {
+      "id": "source-42",
+      "url": "https://dice.com/recruiting/ebooks/dice-tech-salary-report"
+    },
+    {
+      "id": "source-43",
+      "url": "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"
+    },
+    {
+      "id": "source-44",
+      "url": "https://cepr.org/publications/dp20290"
+    }
+  ],
+  "assets": [
+    {
+      "id": "cover",
+      "path": "site/assets/publications/cheaper-code-engineers/cover.png",
+      "sha256": "459f5fe014556504a56961eb8dde2811e51efcfbeba611e85185da054088dc50",
+      "width": 2000,
+      "height": 1125,
+      "alt": "Conceptual illustration: over time, the cost of generating code falls while the price of accountable judgment may rise; the later part of the rising line is dashed because it is a hypothesis.",
+      "caption": "Two prices, diverging. Author’s conceptual illustration, not data.",
+      "credit": "Original explanatory illustration by Vitalii Oborskyi. CC BY 4.0. Conceptual, not data."
+    },
+    {
+      "id": "fig02-two-prices",
+      "path": "site/assets/publications/cheaper-code-engineers/fig02-two-prices.png",
+      "sha256": "449de12bce6cdb6e489237fe5a47e2609173648ecf7ec6dfb3d8fee9d421b083",
+      "width": 2000,
+      "height": 1290,
+      "alt": "Diagram: two prices across three segments of engineering work. The cost of generating code falls in all three. The price of accountable judgment may rise in all three. Judgment is a small share of routine implementation, a moderate share of product engineering and a large share of accountable systems engineering, so the total cost of the work likely falls, is mixed, or may rise across the three segments.",
+      "caption": "Figure 1. Two prices, not one. Author’s model, not data.",
+      "credit": "Original explanatory diagram by Vitalii Oborskyi. CC BY 4.0. Conceptual model, not data."
+    },
+    {
+      "id": "fig03-task-to-delivery",
+      "path": "site/assets/publications/cheaper-code-engineers/fig03-task-to-delivery.png",
+      "sha256": "8dbbff682674e1e6365a6245fb6d4fa377effbc458ffb44e2aaa4bc16b7156b4",
+      "width": 2000,
+      "height": 1195,
+      "alt": "Table of reported effects: Peng et al. 55.8% faster on one small task; Cui et al. 26.08% more completed tasks; METR 19% slower in mature repositories; Chen and Stratton across 655 firms: 35.7% more opened pull requests, 13.7% more resolved issues (borderline significant), and review-to-merge time 56.1% longer.",
+      "caption": "Figure 2. More code, not proportionally more delivery. Each row uses its own unit. Data: Peng et al. (2023); Cui et al. (2025); METR (2025, 2026); Chen & Stratton (2026).",
+      "credit": "Original chart by Vitalii Oborskyi from the cited published figures. CC BY 4.0. No third-party graphics reproduced."
+    },
+    {
+      "id": "fig09-entry-narrowing",
+      "path": "site/assets/publications/cheaper-code-engineers/fig09-entry-narrowing.png",
+      "sha256": "d8fba44075a309667accf10c0701b5586babdbcd1c4e845f487c4c49a5f90003",
+      "width": 2000,
+      "height": 805,
+      "alt": "Two panels. Left: new-graduate hiring is 35% of its 2019 level at large tech companies (down 65%) and 24% at early-stage startups (down 76%). Right: the share of US tech postings asking for five or more years of experience rose from 37% in Q2 2022 to 42% in Q2 2025.",
+      "caption": "Figure 3. Fewer new graduates, more experience demanded. Data: SignalFire State of Talent 2026; Indeed Hiring Lab (2025).",
+      "credit": "Original chart by Vitalii Oborskyi from the cited published figures. CC BY 4.0. No third-party graphics reproduced."
+    },
+    {
+      "id": "fig11-stock-and-flow",
+      "path": "site/assets/publications/cheaper-code-engineers/fig11-stock-and-flow.png",
+      "sha256": "0a9394239ce047f0e59cbd227b380e6370befada2a90f2c49ef511943eaf2023",
+      "width": 2000,
+      "height": 1255,
+      "alt": "Diagram: junior hiring feeds mid-level engineers, who are promoted into a stock of accountable senior engineers that drains through retirement, attrition and management. Filling the stock takes 5 to 10 years. Loop R1, the self-confirming narrative, keeps junior hiring low; loop R2, mentoring, thins the pipeline from junior to mid-level.",
+      "caption": "Figure 4. Stock and flow of accountable engineers. Author’s conceptual model, not data.",
+      "credit": "Original explanatory diagram by Vitalii Oborskyi. CC BY 4.0. Conceptual model, not data."
+    },
+    {
+      "id": "fig14-four-futures",
+      "path": "site/assets/publications/cheaper-code-engineers/fig14-four-futures.png",
+      "sha256": "8e99d21dd5439847707af0f87511a3ef83b0dce7164aa21b8a52778ed57301a6",
+      "width": 2000,
+      "height": 1130,
+      "alt": "Two-by-two matrix of how hard verification is to automate against the health of the talent pipeline. Top right, hard verification and thinning pipeline: high cost, scarce well-paid accountable experts. Top left: reinvented training eases scarcity. Bottom left: democratisation as better tools weaken the premium. Bottom right: polarisation, routine execution commoditised and safety-critical control at a premium.",
+      "caption": "Figure 5. Four futures. Author’s scenarios, not data.",
+      "credit": "Original explanatory diagram by Vitalii Oborskyi. CC BY 4.0. Scenarios, not data."
+    },
+    {
+      "id": "fig12-pay-by-level",
+      "path": "site/assets/publications/cheaper-code-engineers/fig12-pay-by-level.png",
+      "sha256": "ec8e6b92fe54c4578b9cb0ea2bcc27be69900f582bbbcfe6ade00eb466ecb365",
+      "width": 2000,
+      "height": 840,
+      "alt": "Bar chart of 2025 US median total compensation change by level: Entry +1.64%, Senior +4.2%, Staff +7.52%, Principal −6.58%.",
+      "caption": "Figure 6. Pay change by level, 2025. Data: Levels.fyi End of Year Pay Report 2025.",
+      "credit": "Original chart by Vitalii Oborskyi from the cited published figures. CC BY 4.0. No third-party graphics reproduced."
+    }
+  ],
+  "platforms": {
+    "linkedin": {
+      "mode": "equivalent-rendition"
+    },
+    "medium": {
+      "mode": "equivalent-rendition"
+    }
+  },
+  "canonical": null,
+  "profile": "profile.json"
+}

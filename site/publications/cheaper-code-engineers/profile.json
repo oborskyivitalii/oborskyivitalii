@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "cheaper-code-engineers",
+  "platforms": {
+    "linkedin": {
+      "formats": ["html", "md", "txt", "copy-ready"],
+      "relationship": "equivalent-rendition"
+    },
+    "medium": {
+      "formats": ["html", "md", "txt", "copy-ready"],
+      "relationship": "equivalent-rendition"
+    }
+  },
+  "launch": {
+    "source": "launch-post.en.md",
+    "sha256": "9527071c7dadfef273f40cf8979aafc90d8ff9c48cfd4431834b0138de5a8188"
+  },
+  "seo": {
+    "title": "Will AI Make Accountable Engineering More Expensive?",
+    "summary": "AI makes routine coding cheaper, but accountable engineering may get scarcer and costlier: a conditional forecast on junior pipelines, skill erosion and harder systems."
+  },
+  "assets": {
+    "cover": {
+      "id": "cover"
+    },
+    "hero": {
+      "id": "cover"
+    }
+  },
+  "limits": {},
+  "reader": {
+    "references": "inline",
+    "images": "webp-lossless",
+    "sections": {
+      "references": "references",
+      "appendices": ["references", "about-the-author"]
+    }
+  },
+  "print": {
+    "titleBlock": {
+      "subtitle": "f4dcbf8c76fed9417b2c2d24eccfc23e1870051d70ef5cae16e809a2ad13f0c1",
+      "byline": "7750dee0be8bfe2aafdea0e9df9f029140746e6875db202bfacbd326d4d7735b"
+    }
+  },
+  "distribution": {
+    "originalLabel": "Original article and updates",
+    "materialsLabel": "PDF and other formats"
+  }
+}
