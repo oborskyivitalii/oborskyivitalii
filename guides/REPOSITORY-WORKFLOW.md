@@ -103,7 +103,8 @@ authoring to the [editorial workflow skill](../.agents/skills/editorial-workflow
 Under [editorial orchestration](EDITORIAL-ORCHESTRATION.md)
 ([#217](https://github.com/oborskyivitalii/oborskyivitalii/issues/217)) the parent
 session launches fresh source researcher, problem analyst and hypothesis critic
-workers, then drafter, editorial reviewer and reference checker workers, each
+workers, then search analyst, drafter, editorial reviewer and reference
+checker workers, each
 without forked context. Role
 skills and model tiers are declared in `agents/editorial/` and checked by
 `tools/orchestration/editorial-roles.cjs`; runners map tiers to models in

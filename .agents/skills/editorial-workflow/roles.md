@@ -2,11 +2,12 @@
 
 The [article problem analyst](../../../agents/editorial/problem-analyst.md)
 has a dedicated prompt and the structured model used by the article research entry.
-The [article drafter](../../../agents/editorial/article-drafter.md),
+The [search analyst](../../../agents/editorial/search-analyst.md),
+[article drafter](../../../agents/editorial/article-drafter.md),
 [editorial reviewer](../../../agents/editorial/editorial-reviewer.md) and
 [reference checker](../../../agents/editorial/reference-checker.md) declare
-their skills, inputs and model tiers for the Drafter, Editorial reviewer
-and Reference checker sections below.
+their skills, inputs and model tiers for the Search analyst, Drafter,
+Editorial reviewer and Reference checker sections below.
 
 Every response identifies its assigned role and input identities, the deliverable
 or findings, unresolved questions, and any context or files received outside
@@ -28,6 +29,15 @@ Independently find the decisive passage or data. State whether the evidence
 supports, narrows, contradicts or leaves the claim open. Give a concrete
 replacement claim when narrowing is warranted. Explain any population, period
 or measurement mismatch. Record inaccessible evidence and missing computations.
+
+## Search analyst
+
+After the author accepts the brief and before drafting, map how the audience
+searches for the topic: query clusters and their intent, what ranking and
+cited pages answer or miss, expected entities and named studies, and proposed
+title, headings, meta description and internal links that fit existing
+claims. Observed, dated evidence only; no invented volumes or new claims. The
+parent passes the accepted search brief to the drafter.
 
 ## Drafter
 

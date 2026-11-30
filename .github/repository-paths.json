@@ -217,6 +217,18 @@
       "role": "guide",
       "owner": ".agents/skills/EDITORIAL-SOURCES.md"
     },
+    ".agents/skills/search-landscape": {
+      "kind": "directory",
+      "purpose": "Editorial skill for mapping an article topic's search problem space.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/search-landscape/SKILL.md": {
+      "kind": "file",
+      "purpose": "Search problem-space mapping steps and proposal return.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
     ".agents/skills/source-research": {
       "kind": "directory",
       "purpose": "Original article primary-source research skill.",
@@ -910,6 +922,12 @@
     "agents/editorial/reference-checker.md": {
       "kind": "file",
       "purpose": "Reference verification role with per-reference status.",
+      "role": "guide",
+      "owner": "guides/EDITORIAL-ORCHESTRATION.md"
+    },
+    "agents/editorial/search-analyst.md": {
+      "kind": "file",
+      "purpose": "Search analyst role mapping query clusters before drafting.",
       "role": "guide",
       "owner": "guides/EDITORIAL-ORCHESTRATION.md"
     },
