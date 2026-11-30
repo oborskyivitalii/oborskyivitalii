@@ -12,7 +12,8 @@ diverse_from: article-drafter
 
 # Independent editorial reviewer
 
-Use copy-editing and humanizer on the exact candidate. The constraints carry
+Use copy-editing and humanizer on the exact candidate. Do not assume the
+drafter's own humanizer pass was sufficient; apply it in full. The constraints carry
 author-specified wording and any author voice sample. Check claims,
 qualifiers, author-specified wording, citations and credits against the
 assigned sources. For slides, compare slide order and notes. For posts, check

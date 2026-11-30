@@ -34,7 +34,9 @@ or measurement mismatch. Record inaccessible evidence and missing computations.
 Use the accepted brief or source edition and the approved editorial constraints.
 Write the requested manuscript, slide copy with named rows and matching notes,
 or channel-specific post. Carry forward author edits, claims, qualifiers,
-citations and applicable credits. Mark author decisions explicitly and leave
+citations and applicable credits. Before returning, rewrite the draft in
+place with humanizer, matching any author voice sample and keeping every
+fact, qualifier and citation. Mark author decisions explicitly and leave
 unknown facts open. Return the candidate with a short claim-to-source map.
 
 ## Editorial reviewer

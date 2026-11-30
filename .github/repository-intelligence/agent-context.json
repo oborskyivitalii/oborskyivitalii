@@ -17,12 +17,12 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "225d9b724820f029d9fca30753ec4a037025acb966bd303e65ac960eb0a1a64b",
+    "digest": "ac89009838356314b8cee9d9960c74186e7e5bfaad8ffb90e9ce62a0e3dd3c8e",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
         "identity_mode": "content",
-        "sha256": "358a066dbb9ac095440cb0cf1b43c7eabdfcb6a30180c525bb307c0252f4d517"
+        "sha256": "1537377a8f9c4c303743d41fb34072222bde57beeb85eabebcfa480f44514c6e"
       },
       {
         "path": ".agents/skills/ai-seo/LICENSE",
@@ -97,7 +97,7 @@
       {
         "path": ".agents/skills/editorial-workflow/roles.md",
         "identity_mode": "content",
-        "sha256": "fc924d35d78488e73170ed84b8a049d03e30e8cf489dbca4872cdc0abf864082"
+        "sha256": "767648912f227981bd8872c19f5034153f8ae75448289eef308d6e9f877a9893"
       },
       {
         "path": ".agents/skills/humanizer/LICENSE",
@@ -107,7 +107,7 @@
       {
         "path": ".agents/skills/humanizer/SKILL.md",
         "identity_mode": "content",
-        "sha256": "20330e14b39873572921854962006965c89f5cd7003485c96b286dae47247c8b"
+        "sha256": "27f35c984c7e64faf6c89bc1ff9d31ef2be104bee66cf20635b5edaa8c70d588"
       },
       {
         "path": ".agents/skills/problem-space-model/SKILL.md",
@@ -441,7 +441,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "b7f3663270c7edb670a2162eaea76d99d457626ee1cef110009e07aa82c3417e"
+        "sha256": "50cae44a3bcc36b26fcf0525e1eb10b61cf773a310a053db3b9ca2f63e2d6669"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -620,12 +620,12 @@
       {
         "path": "agents/editorial/article-drafter.md",
         "identity_mode": "content",
-        "sha256": "e2c4648862fcef11e51f3e1d5d3a83516bec457c7f2cee9ed2c678a82fc172cc"
+        "sha256": "ce17edaf629df357aa0711ae881e4d7eccafe0b61ce27feb09ae39561b6f7bc5"
       },
       {
         "path": "agents/editorial/editorial-reviewer.md",
         "identity_mode": "content",
-        "sha256": "4ea63af4b38e3b217b10612baa738c775e7f05720a92905858acaf78e89289e3"
+        "sha256": "edea9318a626b618c003c1513ebbe4c18c5dc63e5e16c5668afbadb6e8409f81"
       },
       {
         "path": "agents/editorial/hypothesis-critic.md",
@@ -5823,7 +5823,7 @@
       {
         "path": "review/issue-217/2026-11-28-model-tiers-review.md",
         "identity_mode": "content",
-        "sha256": "76f00f2049b84cab0f1994dec6b09264d704140c7e3f2b8e132e4bf21b925f68"
+        "sha256": "e1d7bf544424d4f3192d2edc08fb9021da6cdcc14929140e23d62cdd013f5ae9"
       },
       {
         "path": "review/issue-217/workflow-guide-evidence.json",
@@ -13616,7 +13616,7 @@
       {
         "path": "tests/orchestration.test.cjs",
         "identity_mode": "content",
-        "sha256": "88157330dda190fd4660e02a39d502c21221d233c8e21ea7230395805fe4fb31"
+        "sha256": "c0ef274372c4677b1c7ee814e325f0a9857105670fa685c27584633621251763"
       },
       {
         "path": "tests/pages-delivery.test.cjs",
