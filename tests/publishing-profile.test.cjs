@@ -436,6 +436,56 @@ test('reader section roles bind real trailing chapters and a bounded numbered re
   }
 });
 
+test('numbered citations require cited, linked and annotated reference notes', async (t) => {
+  const f = await fixture(t, { illustrated: false, adaptation: false });
+  const note = (label) =>
+    `[${label}](https://example.com/${label}) explains what this source shows.`;
+  const bind = (source, sections = { references: 'references', appendices: ['references'] }) => {
+    const { model } = compile(source, []);
+    Object.assign(f.article, { model, sections: model.sections });
+    f.profile.reader = { sections };
+    saveProfile(f.root, f.article.metadata.id, f.profile);
+  };
+  bind(
+    `## Argument\n\nA claim [1] and another [2][1].\n\n## References\n\n1. ${note('a')}\n2. ${note('b')}`
+  );
+  assert.equal(loadProfile(f.root, f.article).profile.reader.sections.references, 'references');
+  bind('## Argument\n\nCode `[7]` and [a link [9]](https://example.com) stay literal.');
+  f.profile.reader = undefined;
+  saveProfile(f.root, f.article.metadata.id, f.profile);
+  assert.ok(loadProfile(f.root, f.article), 'code and link labels are not citations');
+  for (const [source, sections, pattern] of [
+    [
+      '## Argument\n\nA claim [1].\n\n## Sources\n\nNone.',
+      { appendices: ['sources'] },
+      /reader\.sections\.references/,
+    ],
+    [
+      `## Argument\n\nA claim [2].\n\n## References\n\n1. ${note('a')}`,
+      undefined,
+      /without a reference note: 2/,
+    ],
+    [
+      `## Argument\n\nA claim [1].\n\n## References\n\n1. ${note('a')}\n2. ${note('b')}`,
+      undefined,
+      /never cited in the text: 2/,
+    ],
+    [
+      '## Argument\n\nA claim [1].\n\n## References\n\n1. [Bare](https://example.com).',
+      undefined,
+      /source annotation/,
+    ],
+    [
+      '## Argument\n\nA claim [1].\n\n## References\n\n1. A source without any link at all.',
+      undefined,
+      /HTTPS link/,
+    ],
+  ]) {
+    bind(source, sections);
+    assert.throws(() => loadProfile(f.root, f.article), pattern);
+  }
+});
+
 test('editorial roles reject stale blocks, wrong types, duplicate bindings and detached attribution', async (t) => {
   const { blockDigest } = require('../tools/publishing/semantic.cjs');
   const f = await fixture(t, { illustrated: false, adaptation: false });
