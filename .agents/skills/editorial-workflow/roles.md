@@ -34,7 +34,8 @@ or measurement mismatch. Record inaccessible evidence and missing computations.
 
 After the author accepts the brief and before drafting, map how the audience
 searches for the topic: query clusters and their intent, what ranking and
-cited pages answer or miss, expected entities and named studies, and proposed
+cited pages answer or miss (read from the live results, with the dominant
+intent counted), expected entities and named studies, and proposed
 title, headings, meta description and internal links that fit existing
 claims. Observed, dated evidence only; no invented volumes or new claims. The
 author accepts or edits the search brief, and the parent passes the accepted
@@ -59,11 +60,14 @@ author-specified wording, citations and credits against assigned sources.
 For slides, compare slide order and notes. For posts, check channel intent and
 preserve the source argument. Return `ready to sign`, `local edits` or
 `rewrite required` with changes tied to locations. Prioritize issues that
-change meaning or prevent use. A material evidence gap holds the affected claim.
+change meaning or prevent use. A material evidence gap holds the affected claim. Check that
+experience, expertise and trust show as evidence on the page, never as
+invented credentials.
 
 ## Reference checker
 
 Read the exact candidate and the assigned source editions. For each citation,
 quotation, figure and credit, report whether it is verified, mismatched or
-unreachable, with its location, the source passage and what differs. Do not
-repair the candidate.
+unreachable, with its location, the source passage and what differs. Before
+marking a source unreachable, try lawful open-access copies and web archives
+and list the routes tried. Do not repair the candidate.

@@ -954,11 +954,20 @@ test('editorial roles declare skills, inputs, output, tools and model tiers', ()
   assert.equal(roles['hypothesis-critic'].diverseFrom, 'problem-analyst');
   assert.equal(roles['hypothesis-critic'].output, 'critique-result');
   assert.equal(roles['editorial-reviewer'].diverseFrom, 'article-drafter');
-  assert.deepEqual(roles['editorial-reviewer'].skills, ['copy-editing', 'humanizer']);
+  assert.deepEqual(roles['editorial-reviewer'].skills, [
+    'copy-editing',
+    'humanizer',
+    'eeat-review',
+  ]);
   assert.deepEqual(roles['article-drafter'].skills, ['copywriting', 'humanizer']);
   assert.equal(roles['reference-checker'].tools, 'web-read');
   assert.equal(roles['search-analyst'].tools, 'web-read');
-  assert.deepEqual(roles['search-analyst'].skills, ['search-landscape']);
+  assert.deepEqual(roles['search-analyst'].skills, [
+    'search-landscape',
+    'serp-intent',
+    'title-meta',
+  ]);
+  assert.deepEqual(roles['reference-checker'].skills, ['reference-check', 'source-access']);
   assert.deepEqual(
     roles['article-drafter'].conditional.map(({ skill }) => skill),
     ['ai-seo', 'schema-markup']

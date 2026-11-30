@@ -157,6 +157,24 @@
       "role": "guide",
       "owner": ".agents/skills/editorial-workflow/SKILL.md"
     },
+    ".agents/skills/eeat-review": {
+      "kind": "directory",
+      "purpose": "Editorial skill for experience, expertise and trust review of the candidate with CC BY 4.0 notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/eeat-review/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified CC BY 4.0 license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/eeat-review/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for experience, expertise and trust review of the candidate.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
     ".agents/skills/humanizer": {
       "kind": "directory",
       "purpose": "Editorial skill for AI writing pattern review with MIT notice.",
@@ -229,6 +247,42 @@
       "role": "guide",
       "owner": ".agents/skills/EDITORIAL-SOURCES.md"
     },
+    ".agents/skills/serp-intent": {
+      "kind": "directory",
+      "purpose": "Editorial skill for live search results intent and gap reading with CC BY 4.0 notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/serp-intent/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified CC BY 4.0 license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/serp-intent/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for live search results intent and gap reading.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/source-access": {
+      "kind": "directory",
+      "purpose": "Editorial skill for lawful open-access and archive routes to cited sources with MIT notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/source-access/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified MIT license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/source-access/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for lawful open-access and archive routes to cited sources.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
     ".agents/skills/source-research": {
       "kind": "directory",
       "purpose": "Original article primary-source research skill.",
@@ -256,6 +310,24 @@
     ".agents/skills/systems-thinking/SKILL.md": {
       "kind": "file",
       "purpose": "Feedback and accumulation lens for recurring editorial problems.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/title-meta": {
+      "kind": "directory",
+      "purpose": "Editorial skill for article title and meta description proposals with CC BY 4.0 notice.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/title-meta/LICENSE": {
+      "kind": "file",
+      "purpose": "Unmodified CC BY 4.0 license from the upstream skill repository.",
+      "role": "guide",
+      "owner": ".agents/skills/EDITORIAL-SOURCES.md"
+    },
+    ".agents/skills/title-meta/SKILL.md": {
+      "kind": "file",
+      "purpose": "Editorial adaptation of a pinned upstream skill for article title and meta description proposals.",
       "role": "guide",
       "owner": ".agents/skills/EDITORIAL-SOURCES.md"
     },

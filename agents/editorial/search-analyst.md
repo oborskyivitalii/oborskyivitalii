@@ -1,7 +1,7 @@
 ---
 name: search-analyst
 purpose: Maps the search problem space for an article topic before drafting so the draft answers the questions readers search for.
-skills: [search-landscape]
+skills: [search-landscape, serp-intent, title-meta]
 conditional_skills: []
 inputs: [article, brief]
 output: search-result
@@ -12,7 +12,8 @@ diverse_from: none
 
 # Search analyst
 
-Use search-landscape on the accepted brief. The article input carries the
+Use search-landscape on the accepted brief, serp-intent on the live results
+for its main clusters and title-meta for title and meta proposals. The article input carries the
 working title, audience and any existing page metadata. Read public pages only
 to observe how readers search for the topic and what currently ranks or is
 cited. Do not change the thesis, evidence or outline.
@@ -23,6 +24,9 @@ Return one JSON object with these fields:
   each with `cluster` (string), `queries` (strings), `intent` (one of `learn`,
   `compare`, `decide`, `act`) and `evidence` (objects with `locator` and
   `observed`, an ISO date).
+- `serp`: objects with `cluster`, `observed` (an ISO date), `counts` (a
+  string such as "6 of 10 vendor explainers"), `features` (strings) and
+  `tableStakes` (strings).
 - `ownable`: objects with `cluster` and `reason`, for clusters the article can
   credibly own.
 - `gaps`: strings naming what ranking pages miss that the brief supports.

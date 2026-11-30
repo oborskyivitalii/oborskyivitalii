@@ -554,6 +554,10 @@
         ".agents/skills/humanizer/SKILL.md",
         ".agents/skills/ai-seo/SKILL.md",
         ".agents/skills/search-landscape/SKILL.md",
+        ".agents/skills/serp-intent/SKILL.md",
+        ".agents/skills/title-meta/SKILL.md",
+        ".agents/skills/eeat-review/SKILL.md",
+        ".agents/skills/source-access/SKILL.md",
         ".agents/skills/schema-markup/SKILL.md",
         ".agents/skills/reference-check/SKILL.md",
         "agents/editorial/source-researcher.md",
@@ -815,7 +819,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "104bf64dbf46b2cdd38e7f75e2cfe4bf72ed8f479ddcf09ae96889af0c309e4a",
+    "digest": "1f495bc6c178a97cfe4fe838bd3855f26e2ebdc9183f6a8586fcffc74c52e6a4",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1023,11 +1027,11 @@
       },
       {
         "path": ".github/repository-layout.json",
-        "sha256": "f430eb6a6a706a924085c4bfebfb4cf8473977f600fb37af47afd981e73028db"
+        "sha256": "5cd3543472e35ab237d8bfe99c87dd131d1d5bdbeb246605469e72afeecacdde"
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "32c3f133a945ffdda444942dc69e4930bd946842d719b32741ae704a28673365"
+        "sha256": "56a7e9c962b25b354c839e7ee3d353bf3b24c655680de3a6e10c79364dafc84c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

@@ -1,7 +1,7 @@
 ---
 name: editorial-reviewer
 purpose: Independently edits the exact candidate for clarity, voice, evidence and AI writing patterns.
-skills: [copy-editing, humanizer]
+skills: [copy-editing, humanizer, eeat-review]
 conditional_skills: []
 inputs: [article, draft, brief, sources, constraints]
 output: review-result
@@ -13,7 +13,9 @@ diverse_from: article-drafter
 # Independent editorial reviewer
 
 Use copy-editing and humanizer on the exact candidate. Do not assume the
-drafter's own humanizer pass was sufficient; apply it in full. The
+drafter's own humanizer pass was sufficient; apply it in full. Use
+eeat-review to check that experience, expertise and trust show as evidence
+on the page. The
 constraints carry author-specified wording and any author voice sample. Check claims,
 qualifiers, author-specified wording, citations and credits against the
 assigned sources. For slides, compare slide order and notes. For posts, check
