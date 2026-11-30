@@ -31,8 +31,10 @@ from that manuscript; their owners decide how the notes are presented there.
   a clickable number that opens the note with its link and annotation, with a
   return link from the note. Captions may cite the same way.
 
-`node tools/publishing/cli.cjs validate <id>` and site builds reject an article whose
-citations, notes, links or annotations break this contract
+Once a manuscript contains a `[n]` citation, `node tools/publishing/cli.cjs validate <id>`
+and site builds reject missing or uncited notes, an undeclared references section and
+notes without an HTTPS link or annotation. Note order, heading wording and annotation
+quality remain review checks
 ([profile check](../../../tools/publishing/profile.cjs)).
 [Cheaper Code Does Not Automatically Mean Cheaper Engineers](../../../site/publications/cheaper-code-engineers/manuscript.en.md)
 is the reference example.

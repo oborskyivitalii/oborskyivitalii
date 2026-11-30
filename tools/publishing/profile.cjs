@@ -242,7 +242,8 @@ function readerCitations(reader, article) {
     for (const child of node.children || []) walk(child);
   };
   for (const node of children) walk(node);
-  for (const asset of article.assets || []) collect(asset.caption);
+  const placed = new Set(article.model?.figures || []);
+  for (const asset of article.assets || []) if (placed.has(asset.id)) collect(asset.caption);
   if (!cited.size) return;
   if (!referencesId) throw Error('Numbered citations require profile reader.sections.references');
   const list = [...section].find((node) => node.type === 'list' && node.ordered);
