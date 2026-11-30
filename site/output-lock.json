@@ -71,7 +71,7 @@
       "snapshotSHA": "b1b71b2d978fff79c74bc84b43c119b52344933e61e7ec4dc0726b056bfb12e3"
     },
     "writing": {
-      "version": "24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31",
+      "version": "3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22",
       "url": "writing.html",
       "inputs": [
         "site/content/pages/writing/main.json",
@@ -116,7 +116,7 @@
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ],
-      "snapshotSHA": "d3f9f3d2b486a379fdc579e5c1f92e907c6b5afdf2f15ed1d54346d135ce221d"
+      "snapshotSHA": "8559ec61e21c932239988b03c0f3ecc18e31cd065c39e8a5360f5b9ad76e1162"
     },
     "talks": {
       "version": "8744d4a2b161e788e33b3a78e00d7b1a979d53c12af8cc562a683d74cf0d1d8a",
@@ -1295,10 +1295,10 @@
       "semanticSha256": "e3359d129e8939d15f90d508ae3acb2b4130b871f9367751b2d2d83b0f6088eb"
     },
     "cheaper-code-engineers:en": {
-      "version": "96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1",
+      "version": "0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82",
       "url": "articles/cheaper-code-not-cheaper-engineers.html",
-      "snapshot": "article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1/cheaper-code-not-cheaper-engineers.html",
-      "sha256": "1030040add7c354152317cdabb59a1a84672ff6512d61eac6525ecc291ff3f64",
+      "snapshot": "article-snapshots/0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82/cheaper-code-not-cheaper-engineers.html",
+      "sha256": "889ac4d717d8d54bed5bf2811cf4a7b441a0ae03dda03deccad4884703e14573",
       "inputs": [
         "site/assets/publications/cheaper-code-engineers/cover.png",
         "site/assets/publications/cheaper-code-engineers/fig02-two-prices.png",
@@ -1307,7 +1307,7 @@
         "site/assets/publications/cheaper-code-engineers/fig11-stock-and-flow.png",
         "site/assets/publications/cheaper-code-engineers/fig12-pay-by-level.png",
         "site/assets/publications/cheaper-code-engineers/fig14-four-futures.png",
-        "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130-r2.json",
+        "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130-r3.json",
         "site/publications/cheaper-code-engineers/launch-post.en.md",
         "site/publications/cheaper-code-engineers/manuscript.en.md",
         "site/publications/cheaper-code-engineers/profile.json",
@@ -1320,7 +1320,7 @@
       "assets": [
         "article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada/cover.webp",
         "article-media/641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d/fig02-two-prices.webp",
-        "article-media/521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9/fig03-task-to-delivery.webp",
+        "article-media/8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf/fig03-task-to-delivery.webp",
         "article-media/f136d6aed70b83020fd3f43bcb31f1b73b341b562909003913c3df4ee873298b/fig09-entry-narrowing.webp",
         "article-media/b895863ccb67a7f595b969d23323a5076d7b4df5f379700712e46314c3a897e9/fig11-stock-and-flow.webp",
         "article-media/9fa0f2ba26836e964a5a77694c8d7c3001e3e0c071f2de636aa5b5c4e6cbe1ff/fig14-four-futures.webp",
@@ -1337,9 +1337,9 @@
       },
       "candidate": false,
       "articleId": "cheaper-code-engineers",
-      "contentEdition": "cheaper-code-engineers-en-20261130-r2",
-      "sourceSha256": "65e8053262fe86ed8edf12f6dd8c4a9d0b62c8ae85b07a066cf4d31e9229bb11",
-      "semanticSha256": "418530cb9c94d540b6808806b5efd1824831e313d8ef24e60be746233aa4f66c"
+      "contentEdition": "cheaper-code-engineers-en-20261130-r3",
+      "sourceSha256": "dea76d3f18ab90eef62dd3266e88797d5588e48b1f8b916f93c6b5c8fbced2ab",
+      "semanticSha256": "a1d47463bb4ff3fbe6c918ac7b8e25c1474c13aa32794d8e6277a2f7423a837d"
     },
     "sdlc-out-of-balance:en": {
       "version": "e787dc72fab52ae67aa0358bc330c8a071c880969c0d2a5c0c16fe42b1531bc1",
@@ -1605,8 +1605,8 @@
     "research.html": "3a7893041faa860bba05907b0e2b762c8efb1f3106b62499d2a9ef205f19c217",
     "snapshots/4618f202c8579997e7c7aedd6fac0aa09c4d7f65d6b7b53bd9f472ab890c0a0f/research.html": "b1b71b2d978fff79c74bc84b43c119b52344933e61e7ec4dc0726b056bfb12e3",
     "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg": "2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16",
-    "writing.html": "112c76d691b763c85efc72ce132f9701ce6a9c8b04ef5192f544531510b32ab7",
-    "snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31/writing.html": "d3f9f3d2b486a379fdc579e5c1f92e907c6b5afdf2f15ed1d54346d135ce221d",
+    "writing.html": "931f4deba9f046d991dbab7f6201f3d1de4ed7af951d0ff9fea9eab1c2d5c6e6",
+    "snapshots/3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22/writing.html": "8559ec61e21c932239988b03c0f3ecc18e31cd065c39e8a5360f5b9ad76e1162",
     "talks.html": "f2b54f2e109b600f0025273aea00138d4cb66597e1564e5c7dc6ae5fd9226a0a",
     "snapshots/8744d4a2b161e788e33b3a78e00d7b1a979d53c12af8cc562a683d74cf0d1d8a/talks.html": "8275c84810eee5a435853f476adbaf46d6da70cca91a82c0fe53297079848c1e",
     "credits.html": "2e042e3dc3d5d6cf0635174a607e48ce6b882d5a508755916c1fb473d4c14922",
@@ -1647,11 +1647,11 @@
     "article-media/c3b69024bc558f1b246c0135e7fceb55cbf77e4a8984e286285b57c13aaeaa37/drift-response-tiers.webp": "c3b69024bc558f1b246c0135e7fceb55cbf77e4a8984e286285b57c13aaeaa37",
     "article-media/e09b0fc781b0930aa9671ef0ca728d286828e0e9c8d47e6696d1976b0b1381ee/end-to-end-control.webp": "e09b0fc781b0930aa9671ef0ca728d286828e0e9c8d47e6696d1976b0b1381ee",
     "article-media/943cc2b0ba6d097701efdd5c358e26e007a66b5d1077d71f672dcc040baf4936/cover-social.jpg": "943cc2b0ba6d097701efdd5c358e26e007a66b5d1077d71f672dcc040baf4936",
-    "articles/cheaper-code-not-cheaper-engineers.html": "41d3d788acc20193fb3a49844030b3050ea1346ebe20df39ee9b3d9418118dfa",
-    "article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1/cheaper-code-not-cheaper-engineers.html": "1030040add7c354152317cdabb59a1a84672ff6512d61eac6525ecc291ff3f64",
+    "articles/cheaper-code-not-cheaper-engineers.html": "8f37c3e21d25c4880acc9c1bc6cd15fd268c1baae01e7fa01e1de749d91de099",
+    "article-snapshots/0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82/cheaper-code-not-cheaper-engineers.html": "889ac4d717d8d54bed5bf2811cf4a7b441a0ae03dda03deccad4884703e14573",
     "article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada/cover.webp": "30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada",
     "article-media/641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d/fig02-two-prices.webp": "641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d",
-    "article-media/521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9/fig03-task-to-delivery.webp": "521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9",
+    "article-media/8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf/fig03-task-to-delivery.webp": "8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf",
     "article-media/f136d6aed70b83020fd3f43bcb31f1b73b341b562909003913c3df4ee873298b/fig09-entry-narrowing.webp": "f136d6aed70b83020fd3f43bcb31f1b73b341b562909003913c3df4ee873298b",
     "article-media/b895863ccb67a7f595b969d23323a5076d7b4df5f379700712e46314c3a897e9/fig11-stock-and-flow.webp": "b895863ccb67a7f595b969d23323a5076d7b4df5f379700712e46314c3a897e9",
     "article-media/9fa0f2ba26836e964a5a77694c8d7c3001e3e0c071f2de636aa5b5c4e6cbe1ff/fig14-four-futures.webp": "9fa0f2ba26836e964a5a77694c8d7c3001e3e0c071f2de636aa5b5c4e6cbe1ff",
@@ -1786,6 +1786,6 @@
     "snapshots/bd58d1e1ee4250149c2c193cbfcefa1f65ba663279fd9c1a983aea810bfd0920/index.html": "e4bbf6e735ef6b9d3c89d7412e12a1288f2b73b9d47e3097c71419f518b29fd2",
     "snapshots/bed37cc707c2ab1626565d25a47ffc285ee0999e1b7cf9a781085902e44bfd46/research.html": "2df8c90711ca2e92ad8f3139dafd2a8f4ed8d038d78c115da1f92594386cd124",
     "snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html": "eef3b91329720bf60b4aaf9e08208bd9ce75790be77b21c2757638c7af7a6fb4",
-    "site-revision.json": "9b9c5bccb69463b7c6c9ef6105ea5c8d4218dc258834b58ac53794de1cc14389"
+    "site-revision.json": "38939f3a8d65c5236fd218cfc3b70bd3e65aebde859b3891cabc5ef890580a67"
   }
 }

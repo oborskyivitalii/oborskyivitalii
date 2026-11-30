@@ -1261,18 +1261,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-media/521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9": {
-      "kind": "directory",
-      "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-media/521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9/fig03-task-to-delivery.webp": {
-      "kind": "file",
-      "purpose": "Generated reader figure or social image for the Cheaper Code article.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/article-media/542383922d50b39015ac2e3553481e7237a91efae41d19be80a3ee564d039d43": {
       "kind": "directory",
       "purpose": "Generated author-site output for the Thinking Systems migration.",
@@ -1444,6 +1432,18 @@
     "docs/article-media/8082d70ee11d652202f57db57cb427c704de971ba734b26905febc1ee000526f/asymmetry.webp": {
       "kind": "file",
       "purpose": "Generated accepted SDLC R3 reader, immutable media/materials or dependent route snapshot.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-media/8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf": {
+      "kind": "directory",
+      "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-media/8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf/fig03-task-to-delivery.webp": {
+      "kind": "file",
+      "purpose": "Generated reader figure or social image for the Cheaper Code article.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -1789,6 +1789,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82/cheaper-code-not-cheaper-engineers.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/02a5f0e4d2d1f33915b052aab04d0373ab615372340b2d08b4817e47799a6684": {
       "kind": "directory",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
@@ -1894,18 +1906,6 @@
     "docs/article-snapshots/8dd248b9e11dee2b70c3fdb8378c62d28c9bac4181cab7f598bf7f6d4b79632e/ai-verification-crisis.html": {
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1/cheaper-code-not-cheaper-engineers.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -2671,13 +2671,13 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31": {
+    "docs/snapshots/3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31/writing.html": {
+    "docs/snapshots/3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22/writing.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",

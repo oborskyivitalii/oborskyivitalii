@@ -19,7 +19,7 @@
     "vitalii-oborskyi-cutout.webp",
     "writing-paradigm.svg"
   ],
-  "content": "160a73253a665b92f63d86af5ce4b3ee1389ed8d24da39dab1cfd0c45096938d",
+  "content": "dd536ea2d59cf86b46d710e13f9666aa261e65a7593ae25d5fe953ef5b3da5fd",
   "routes": {
     "index": {
       "version": "a21a0fb00a9504e0a51f1225c2113e4d2bd6bca1c9eb3b1bee9321cd12f271b6",
@@ -35,9 +35,9 @@
       ]
     },
     "writing": {
-      "version": "24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31",
-      "url": "snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31/writing.html",
-      "sha256": "d3f9f3d2b486a379fdc579e5c1f92e907c6b5afdf2f15ed1d54346d135ce221d",
+      "version": "3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22",
+      "url": "snapshots/3d4f5e66a1aecc233aa58ec3f49cb6be52b4d1ca63d0847eb97e7fbd09d83a22/writing.html",
+      "sha256": "8559ec61e21c932239988b03c0f3ecc18e31cd065c39e8a5360f5b9ad76e1162",
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ]
@@ -211,15 +211,15 @@
       "semanticSha256": "e3359d129e8939d15f90d508ae3acb2b4130b871f9367751b2d2d83b0f6088eb"
     },
     "cheaper-code-engineers:en": {
-      "version": "96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1",
-      "url": "article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1/cheaper-code-not-cheaper-engineers.html",
-      "sha256": "1030040add7c354152317cdabb59a1a84672ff6512d61eac6525ecc291ff3f64",
+      "version": "0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82",
+      "url": "article-snapshots/0103d7bdebbe748994eeb466690e8ed644990a6bc4b900dda3bc230c83390d82/cheaper-code-not-cheaper-engineers.html",
+      "sha256": "889ac4d717d8d54bed5bf2811cf4a7b441a0ae03dda03deccad4884703e14573",
       "alias": "articles/cheaper-code-not-cheaper-engineers.html",
       "scene": "writing",
       "assets": [
         "article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada/cover.webp",
         "article-media/641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d/fig02-two-prices.webp",
-        "article-media/521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9/fig03-task-to-delivery.webp",
+        "article-media/8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf/fig03-task-to-delivery.webp",
         "article-media/f136d6aed70b83020fd3f43bcb31f1b73b341b562909003913c3df4ee873298b/fig09-entry-narrowing.webp",
         "article-media/b895863ccb67a7f595b969d23323a5076d7b4df5f379700712e46314c3a897e9/fig11-stock-and-flow.webp",
         "article-media/9fa0f2ba26836e964a5a77694c8d7c3001e3e0c071f2de636aa5b5c4e6cbe1ff/fig14-four-futures.webp",
@@ -236,9 +236,9 @@
       },
       "candidate": false,
       "articleId": "cheaper-code-engineers",
-      "contentEdition": "cheaper-code-engineers-en-20261130-r2",
-      "sourceSha256": "65e8053262fe86ed8edf12f6dd8c4a9d0b62c8ae85b07a066cf4d31e9229bb11",
-      "semanticSha256": "418530cb9c94d540b6808806b5efd1824831e313d8ef24e60be746233aa4f66c"
+      "contentEdition": "cheaper-code-engineers-en-20261130-r3",
+      "sourceSha256": "dea76d3f18ab90eef62dd3266e88797d5588e48b1f8b916f93c6b5c8fbced2ab",
+      "semanticSha256": "a1d47463bb4ff3fbe6c918ac7b8e25c1474c13aa32794d8e6277a2f7423a837d"
     },
     "sdlc-out-of-balance:en": {
       "version": "e787dc72fab52ae67aa0358bc330c8a071c880969c0d2a5c0c16fe42b1531bc1",
