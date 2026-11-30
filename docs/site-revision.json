@@ -19,7 +19,7 @@
     "vitalii-oborskyi-cutout.webp",
     "writing-paradigm.svg"
   ],
-  "content": "5c316f45a82bab51583de42d307a54a26cfa06475fa39d6b74db11a5e78e2afc",
+  "content": "160a73253a665b92f63d86af5ce4b3ee1389ed8d24da39dab1cfd0c45096938d",
   "routes": {
     "index": {
       "version": "a21a0fb00a9504e0a51f1225c2113e4d2bd6bca1c9eb3b1bee9321cd12f271b6",
@@ -35,9 +35,9 @@
       ]
     },
     "writing": {
-      "version": "ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08",
-      "url": "snapshots/ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08/writing.html",
-      "sha256": "1ca04040b75aa04e7025d5cd2af3fd9818e8f0ed8bc85e95e4f1378c1ca6df21",
+      "version": "24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31",
+      "url": "snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31/writing.html",
+      "sha256": "d3f9f3d2b486a379fdc579e5c1f92e907c6b5afdf2f15ed1d54346d135ce221d",
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ]
@@ -211,33 +211,34 @@
       "semanticSha256": "e3359d129e8939d15f90d508ae3acb2b4130b871f9367751b2d2d83b0f6088eb"
     },
     "cheaper-code-engineers:en": {
-      "version": "b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd",
-      "url": "article-snapshots/b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd/cheaper-code-not-cheaper-engineers.html",
-      "sha256": "a48d6022e72cdd4f2fd1303812293e3ec4a3091b71273a4324147499a3a58cf2",
+      "version": "96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1",
+      "url": "article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1/cheaper-code-not-cheaper-engineers.html",
+      "sha256": "1030040add7c354152317cdabb59a1a84672ff6512d61eac6525ecc291ff3f64",
       "alias": "articles/cheaper-code-not-cheaper-engineers.html",
       "scene": "writing",
       "assets": [
+        "article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada/cover.webp",
         "article-media/641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d/fig02-two-prices.webp",
         "article-media/521c3a0c767952f6858615b1993e683d93530c260f7703cf6aa23f7ddfa215d9/fig03-task-to-delivery.webp",
         "article-media/f136d6aed70b83020fd3f43bcb31f1b73b341b562909003913c3df4ee873298b/fig09-entry-narrowing.webp",
         "article-media/b895863ccb67a7f595b969d23323a5076d7b4df5f379700712e46314c3a897e9/fig11-stock-and-flow.webp",
         "article-media/9fa0f2ba26836e964a5a77694c8d7c3001e3e0c071f2de636aa5b5c4e6cbe1ff/fig14-four-futures.webp",
         "article-media/eaecc6bb167b45f7065220aab30849b3fa60191a35c69a332f15fb934651d185/fig12-pay-by-level.webp",
-        "article-media/c1c8558bae9c523c8b80f42b6f0d3bc8e99c1ef00ddadc08db0fa49d54394ed3/fig02-two-prices-social.jpg",
+        "article-media/765df582e50bddefa0fe06438f505077cc8fff01e71b13edcac1538be701d182/cover-social.jpg",
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ],
       "socialImage": {
-        "file": "article-media/c1c8558bae9c523c8b80f42b6f0d3bc8e99c1ef00ddadc08db0fa49d54394ed3/fig02-two-prices-social.jpg",
+        "file": "article-media/765df582e50bddefa0fe06438f505077cc8fff01e71b13edcac1538be701d182/cover-social.jpg",
         "type": "image/jpeg",
         "width": 1200,
         "height": 630,
-        "alt": "Diagram: two prices across three segments of engineering work. The cost of generating code falls in all three. The price of accountable judgment may rise in all three. Judgment is a small share of routine implementation, a moderate share of product engineering and a large share of accountable systems engineering, so the total cost of the work likely falls, is mixed, or may rise across the three segments."
+        "alt": "Conceptual illustration: over time, the cost of generating code falls while the price of accountable judgment may rise; the later part of the rising line is dashed because it is a hypothesis."
       },
       "candidate": false,
       "articleId": "cheaper-code-engineers",
-      "contentEdition": "cheaper-code-engineers-en-20261130-aies",
-      "sourceSha256": "2c55894c369cc31ec5281fb74a62de90b85c42cf065f2d7d15bc3b65319c4138",
-      "semanticSha256": "665b31b716258e32b7bd21991a13ecbf1e422ac3152e28c2891256c6aaec6963"
+      "contentEdition": "cheaper-code-engineers-en-20261130-r2",
+      "sourceSha256": "65e8053262fe86ed8edf12f6dd8c4a9d0b62c8ae85b07a066cf4d31e9229bb11",
+      "semanticSha256": "418530cb9c94d540b6808806b5efd1824831e313d8ef24e60be746233aa4f66c"
     },
     "sdlc-out-of-balance:en": {
       "version": "e787dc72fab52ae67aa0358bc330c8a071c880969c0d2a5c0c16fe42b1531bc1",

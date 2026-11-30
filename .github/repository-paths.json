@@ -1177,6 +1177,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada": {
+      "kind": "directory",
+      "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada/cover.webp": {
+      "kind": "file",
+      "purpose": "Generated reader figure or social image for the Cheaper Code article.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-media/3415712316948afcc30c00607f7f2fb475b2ca0939c108481bfdcd4fe3676a93": {
       "kind": "directory",
       "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
@@ -1378,6 +1390,18 @@
     "docs/article-media/7144d8165842a07ac8194e88a7301b777f11dac41ca1dcf8d88f6ba4cbecb27f/hero-web-social.jpg": {
       "kind": "file",
       "purpose": "Generated current article social rendition, document or dependent snapshot; regenerate from canonical site owners.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-media/765df582e50bddefa0fe06438f505077cc8fff01e71b13edcac1538be701d182": {
+      "kind": "directory",
+      "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-media/765df582e50bddefa0fe06438f505077cc8fff01e71b13edcac1538be701d182/cover-social.jpg": {
+      "kind": "file",
+      "purpose": "Generated reader figure or social image for the Cheaper Code article.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -1588,18 +1612,6 @@
     "docs/article-media/bb70b4d0907ed3672055b0aacd58ca6bb35ef9154aecfb151705de58127eb2ae/diagram-1.webp": {
       "kind": "file",
       "purpose": "Generated author-site output for the Thinking Systems migration.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-media/c1c8558bae9c523c8b80f42b6f0d3bc8e99c1ef00ddadc08db0fa49d54394ed3": {
-      "kind": "directory",
-      "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-media/c1c8558bae9c523c8b80f42b6f0d3bc8e99c1ef00ddadc08db0fa49d54394ed3/fig02-two-prices-social.jpg": {
-      "kind": "file",
-      "purpose": "Generated reader figure or social image for the Cheaper Code article.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -1885,6 +1897,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/96ed2cab5638329ed655198acf3e6271395622f3862123b2075d2d0af1d05ad1/cheaper-code-not-cheaper-engineers.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/a46f5b6bd8340d8d84f0ba43e8fe6ee6559a77b74c01bc167e4f6f393fb2e32b": {
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -1930,18 +1954,6 @@
     "docs/article-snapshots/b06a40c043fc850e76040bc3e9003609af69e864501defedd03f125f32780517/agentic-loops.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd/cheaper-code-not-cheaper-engineers.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -2659,6 +2671,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/24f0b969aa465c91cdbacceeb93762bacba88609bd59e708bfda6be9a04a2f31/writing.html": {
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/snapshots/4618f202c8579997e7c7aedd6fac0aa09c4d7f65d6b7b53bd9f472ab890c0a0f": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
@@ -2944,18 +2968,6 @@
     "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html": {
       "kind": "file",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08/writing.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
