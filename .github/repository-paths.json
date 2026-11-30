@@ -7813,6 +7813,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-172/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue172 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-177": {
       "kind": "directory",
       "purpose": "Issue177 dated article analytics diagnosis, source-bound checks and independent review evidence.",

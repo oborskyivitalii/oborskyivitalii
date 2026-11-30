@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "88efe9d06fc5454f06c09adb55685b9d9ac01f0b3c5145c0991a4a2eec3f4fc1",
+    "digest": "59426d112f5d90d17067056c62d43b2ae41977df3c04e16fc49568c83963c343",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -481,12 +481,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "903fbe8ebea6324efcef83409cecedd38e8d009835ff3a357d61bf663953855c"
+        "sha256": "fb22409d95756d8e6926ca59928baca818a0dda078d5e34d1a28a06a3e0e6284"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "65393bcbf96dc6bc054e93c743c8d6326bf03039955be0689ce0599e07907b55"
+        "sha256": "fbf79b456930288ec432d1e0a7caba9b22403bc44aa4901fde6f97cfb103dc3f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5047,6 +5047,11 @@
         "path": "review/issue-172/figures/fig14-four-futures.svg",
         "identity_mode": "content",
         "sha256": "a0869d5b5ddcd008ba6fe306858620190d6c494c3d7f8f4b197fb1f63ab89d7e"
+      },
+      {
+        "path": "review/issue-172/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "2d09bf9c0704cd4a116abae7fab8fea2a6c135b873d43b2c18166571f2bf196a"
       },
       {
         "path": "review/issue-177/2026-11-08-article-analytics.md",
@@ -27873,6 +27878,17 @@
         "AGENTS.md"
       ],
       "title": "fig14-four-futures.svg"
+    },
+    {
+      "path": "review/issue-172/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue172 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-177/2026-11-08-article-analytics.md",

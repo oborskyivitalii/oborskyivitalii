@@ -1,0 +1,13 @@
+{
+  "base_sha": "069bd90e598f1ff5974426969a4e02ad8e17e7ab",
+  "scope_sha256": "d5978fb02a77e3865d2317aa7472b46f9a1681ee52fa7a78ebdf459796c93a1e",
+  "paths": [
+    "tests/content.test.cjs"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Delivery routes and controls"
+  ],
+  "rationale": "The only controlled change updates one Writing archive test so the new Cheaper Code article leads the 2026 delivery group ahead of the SDLC article, with the same per-row checks. The guide already routes compatible article updates through the content/media route and says test-oracle input changes keep staging, so no guide text becomes inaccurate.",
+  "reviewer_execution": "Fresh nonauthor subagent a751efc0f5c7b29b3 read the whole guide and the main...HEAD diff at f0151a74 and judged the guide unchanged, checking Delivery routes and controls, Site architecture and Keeping this guide current. See review/issue-172/2026-11-30-article-preview.md."
+}
