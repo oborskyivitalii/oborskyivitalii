@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "59426d112f5d90d17067056c62d43b2ae41977df3c04e16fc49568c83963c343",
+    "digest": "0a2efaff3e66f86b0ac4a8e7f28764939c6a7e49ba5851ad5a9f820f98a2fc22",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -481,12 +481,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "fb22409d95756d8e6926ca59928baca818a0dda078d5e34d1a28a06a3e0e6284"
+        "sha256": "634aaf12cecf1d6d23d7865a42217a2a1bf26d3e3ea61fd4378a87fa7e5bdce0"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "fbf79b456930288ec432d1e0a7caba9b22403bc44aa4901fde6f97cfb103dc3f"
+        "sha256": "f0748db3aecb4c21f74c635d8f8162ecbcd11f71704a4d80b09db9fa58edccdd"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1043,11 +1043,6 @@
         "sha256": "e7c9385aa5d57adef141eb60db00f378de73cfb3e61df3da83d5df474dd26844"
       },
       {
-        "path": "docs/article-snapshots/165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10/cheaper-code-not-cheaper-engineers.html",
-        "identity_mode": "content",
-        "sha256": "cd56ae1bacdf1856ade38cacc3e97c5c4316f3f904b297f081166c1204f8a8aa"
-      },
-      {
         "path": "docs/article-snapshots/42d13085317f026e0f95c02fda650633f93c1515fd34de80296c63abb4c113b6/ai-native-workflows-have-a-moat-problem.html",
         "identity_mode": "content",
         "sha256": "0fcbe6ae203dc9561ab38dbc063bf92c9f8be3cddc1bffcb5c733997b70860b1"
@@ -1096,6 +1091,11 @@
         "path": "docs/article-snapshots/b06a40c043fc850e76040bc3e9003609af69e864501defedd03f125f32780517/agentic-loops.html",
         "identity_mode": "content",
         "sha256": "d3a3acb345aba8a30a299d731c6d6dc8213aed42506ff9ebde683614596f3a98"
+      },
+      {
+        "path": "docs/article-snapshots/b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd/cheaper-code-not-cheaper-engineers.html",
+        "identity_mode": "content",
+        "sha256": "a48d6022e72cdd4f2fd1303812293e3ec4a3091b71273a4324147499a3a58cf2"
       },
       {
         "path": "docs/article-snapshots/bcad10190551a8e82e0713817d284c87d64b2995574d01f8a1df22182ea4e003/the-sdlc-is-out-of-balance.html",
@@ -1200,7 +1200,7 @@
       {
         "path": "docs/articles/cheaper-code-not-cheaper-engineers.html",
         "identity_mode": "content",
-        "sha256": "3566c1c58075803f81c3da045bae0f099bcdb26b4cdb565101db914dd9dd6a44"
+        "sha256": "0cfcae0b90e3560d17a071e33456cd4ac919abc37b5493de45432dac0c8d6ceb"
       },
       {
         "path": "docs/articles/the-sdlc-is-out-of-balance.html",
@@ -1475,7 +1475,7 @@
       {
         "path": "docs/site-revision.json",
         "identity_mode": "content",
-        "sha256": "babca8c00726dae07ecf1f221de78d3cc9489ed62d274138da96e5b4285255ae"
+        "sha256": "affe66254288b30e1c457ba0356ed3817717dfec57adb8921626e29a8e48895f"
       },
       {
         "path": "docs/snapshots/080da808855bdc7cac66970509a9a371a5033cb5d721a007a92632c826b2d06a/writing.html",
@@ -1628,9 +1628,9 @@
         "sha256": "eef3b91329720bf60b4aaf9e08208bd9ce75790be77b21c2757638c7af7a6fb4"
       },
       {
-        "path": "docs/snapshots/de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc/writing.html",
+        "path": "docs/snapshots/ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08/writing.html",
         "identity_mode": "content",
-        "sha256": "ad07f5f04ce6f7b59cfb2104e9fe2549905e05bc63a9682b73a71276465d5dcb"
+        "sha256": "1ca04040b75aa04e7025d5cd2af3fd9818e8f0ed8bc85e95e4f1378c1ca6df21"
       },
       {
         "path": "docs/space.js",
@@ -1655,7 +1655,7 @@
       {
         "path": "docs/writing.html",
         "identity_mode": "content",
-        "sha256": "59baa0029d136f11dd5ffa80c32acbac671c7d976791143f4d72bda12091d0a3"
+        "sha256": "eb5794b7692ceb42525012a450c9cd2ae67e47bbe9711b04e52782ff6c294ede"
       },
       {
         "path": "drafts/medium-profile-revision-20261001.html",
@@ -9866,7 +9866,7 @@
       {
         "path": "review/site-v1-20261004-v11-credits-interactive.html",
         "identity_mode": "content",
-        "sha256": "b0a6e7ebdcdd7b624596aa9638c57a248d82ca715dc9b9ea5fc8d6bf959539ba"
+        "sha256": "38fd1d044383403bb7aaae5b4961536b097036ec41b96a24f9f71fd0dd98932b"
       },
       {
         "path": "review/site-v1-20261004-v11-credits-night.html",
@@ -9886,7 +9886,7 @@
       {
         "path": "review/site-v1-20261004-v11-interactive.html",
         "identity_mode": "content",
-        "sha256": "813ec4476051ed8e86c138bdfcef576334e0437d93aa56fa5c464427eb1c77da"
+        "sha256": "9a21f5e0512ac3ff1f9ef5baefd6c864c781e337fb157439e4e77a5981905da3"
       },
       {
         "path": "review/site-v1-20261004-v11-night.html",
@@ -9901,7 +9901,7 @@
       {
         "path": "review/site-v1-20261004-v11-research-interactive.html",
         "identity_mode": "content",
-        "sha256": "85f32db4b7ff361d0c4a3dd69763f6bb7c7c04f74a40325ad881da22c66df4c3"
+        "sha256": "b475ac0ec8a2be5fc703e0d5d9878450513673df5acb43610df912e9ae185b53"
       },
       {
         "path": "review/site-v1-20261004-v11-research-night.html",
@@ -9916,7 +9916,7 @@
       {
         "path": "review/site-v1-20261004-v11-talks-interactive.html",
         "identity_mode": "content",
-        "sha256": "215dd12bf897e06e63ee0493e676972d83cf61f8bd5112ec3d475eda70cfee58"
+        "sha256": "357787252f5d2dd87b4d1b28a073d25066b6959ba4071aa1bf57cc61f2140f5b"
       },
       {
         "path": "review/site-v1-20261004-v11-talks-night.html",
@@ -9926,17 +9926,17 @@
       {
         "path": "review/site-v1-20261004-v11-writing-day.html",
         "identity_mode": "content",
-        "sha256": "b1e2f151267d5062a875c52947526b9b9603f7feeee3143ea85e61440f518c15"
+        "sha256": "06167a7643d59c2fd1d35be8b7cc488e62c7e1e704db08aab704108c95d48bd4"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-interactive.html",
         "identity_mode": "content",
-        "sha256": "e4ab24f61487b4b88350a15da2e6421176f1bc02e9067851220ec033dc4858bf"
+        "sha256": "eb19798affe2be33bb96707836eb09fb1ee63ebea94be590b930a86c820d9f9f"
       },
       {
         "path": "review/site-v1-20261004-v11-writing-night.html",
         "identity_mode": "content",
-        "sha256": "e62776b544c9e95ef334e806071bf902ad3a504a9a96602b9dab9351d19a224d"
+        "sha256": "6b045323f03683034a3d6cc3daa988b5f2eff7da157294cfadcf5434805144b0"
       },
       {
         "path": "review/site-v1-offline-bundle-v10.json",
@@ -9946,7 +9946,7 @@
       {
         "path": "review/site-v1-offline-bundle-v11.json",
         "identity_mode": "content",
-        "sha256": "119af370051120d068c48e4c6e24d59aaaa9ba8e85a43f2de4b0f0eb334e38f3"
+        "sha256": "a28806a9a7cf6397e017d4a148a207c60ba9a9916bfd64dd18e1cc0b19c2e6c8"
       },
       {
         "path": "review/site-v1-offline-bundle-v3.json",
@@ -10001,7 +10001,7 @@
       {
         "path": "review/site-v1-static-previews-v11.json",
         "identity_mode": "content",
-        "sha256": "f5a360a2087669ccdf02c7f1359b65c66032b4ab72b24a91c69ca244183d3615"
+        "sha256": "fe61a2d074e946e35a83f052436c416845170346675d0107f2279dfb9c594d8d"
       },
       {
         "path": "review/site-v1-static-previews-v2.json",
@@ -11291,7 +11291,7 @@
       {
         "path": "site/output-lock.json",
         "identity_mode": "content",
-        "sha256": "782b25e72f983a133b75faea6984ab0c8d9b3ac7334c1457c4e7a08424a0b464"
+        "sha256": "4026bf2cf78adc8ee24c7516622e2a587816c42629935ae364fa0b1d78261b58"
       },
       {
         "path": "site/publication-evidence/prod-2026-11-16.1/artifact.json.gz",
@@ -12316,7 +12316,12 @@
       {
         "path": "site/publications/cheaper-code-engineers/PROVENANCE.md",
         "identity_mode": "content",
-        "sha256": "2d9107d58026d51a101128d9cba92aa10af33fceb980e411d0d8d1ea47ab8ded"
+        "sha256": "9718be821614337e3589885f47adda59a3837871b3f90db12bb580008919fc25"
+      },
+      {
+        "path": "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130-aies.json",
+        "identity_mode": "content",
+        "sha256": "5125cebb0634107c2ea00966f104b9375cda3fdc8ae78bf034a4c64ba0169a22"
       },
       {
         "path": "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130.json",
@@ -12331,7 +12336,7 @@
       {
         "path": "site/publications/cheaper-code-engineers/manuscript.en.md",
         "identity_mode": "content",
-        "sha256": "e3b8c8842b9f5638dc63f858205e5e49ccd5fb95f243ba6bc6d866202b79dd18"
+        "sha256": "2c55894c369cc31ec5281fb74a62de90b85c42cf065f2d7d15bc3b65319c4138"
       },
       {
         "path": "site/publications/cheaper-code-engineers/profile.json",
@@ -12341,7 +12346,7 @@
       {
         "path": "site/publications/cheaper-code-engineers/publication.json",
         "identity_mode": "content",
-        "sha256": "b76f6b5a84560372f7f6dbea8a90712eeb7b6a2bcdabfe3a7547a0e298331426"
+        "sha256": "838d55c4594401863a264b272db81aef1adafdb625f1cc20952a78f207334fba"
       },
       {
         "path": "site/publications/pmday-ai-both-sides/blueprint.md",
@@ -13211,7 +13216,7 @@
       {
         "path": "site/rights.json",
         "identity_mode": "content",
-        "sha256": "e05e601cfd7d1ba655d249921baf9352dc5086743c03a2e4b69946c757e16c28"
+        "sha256": "2dbd7b24afa99e5ef5638559955b087bd8c83f855a5da9aa8c4255aa5726e904"
       },
       {
         "path": "site/routes.json",
@@ -18112,17 +18117,6 @@
       "title": "beyond-embeddings.html"
     },
     {
-      "path": "docs/article-snapshots/165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10/cheaper-code-not-cheaper-engineers.html",
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "cheaper-code-not-cheaper-engineers.html"
-    },
-    {
       "path": "docs/article-snapshots/42d13085317f026e0f95c02fda650633f93c1515fd34de80296c63abb4c113b6/ai-native-workflows-have-a-moat-problem.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -18231,6 +18225,17 @@
         "AGENTS.md"
       ],
       "title": "agentic-loops.html"
+    },
+    {
+      "path": "docs/article-snapshots/b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd/cheaper-code-not-cheaper-engineers.html",
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "cheaper-code-not-cheaper-engineers.html"
     },
     {
       "path": "docs/article-snapshots/bcad10190551a8e82e0713817d284c87d64b2995574d01f8a1df22182ea4e003/the-sdlc-is-out-of-balance.html",
@@ -19399,7 +19404,7 @@
       "title": "writing.html"
     },
     {
-      "path": "docs/snapshots/de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc/writing.html",
+      "path": "docs/snapshots/ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08/writing.html",
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -44798,6 +44803,17 @@
       "title": "Cheaper Code publication provenance"
     },
     {
+      "path": "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130-aies.json",
+      "kind": "file",
+      "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "cheaper-code-engineers-en-20261130-aies.json"
+    },
+    {
       "path": "site/publications/cheaper-code-engineers/editions/cheaper-code-engineers-en-20261130.json",
       "kind": "file",
       "purpose": "Native Cheaper Code article (issue 172): manuscript, semantic/profile/rights inputs, edition and six original figures through the existing publisher.",
@@ -52601,16 +52617,6 @@
       ]
     },
     {
-      "path": "docs/article-snapshots/165c251b1094ce37d8385110433385eaa617a5c7aa4212b7c44269b815476f10",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
       "path": "docs/article-snapshots/42d13085317f026e0f95c02fda650633f93c1515fd34de80296c63abb4c113b6",
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -52702,6 +52708,16 @@
     },
     {
       "path": "docs/article-snapshots/b06a40c043fc850e76040bc3e9003609af69e864501defedd03f125f32780517",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "docs/article-snapshots/b68140f57fa4062ed06b9828e72f0f0a0db13fc19d1cacc5b67732205ef765fd",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -53321,7 +53337,7 @@
       ]
     },
     {
-      "path": "docs/snapshots/de20dca17c8bdcaf845bf74296099cb006438c17aee14adb9d5fbc4816c4a5cc",
+      "path": "docs/snapshots/ebb986a4bd228f248e16ecfbe0a235941827010c7ccecd0e5d1077f0e24f2c08",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
