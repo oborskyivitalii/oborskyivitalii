@@ -1,6 +1,6 @@
 {
   "base_sha": "7ec947b300e88df668ea9bdde5c0a5456ca1c8d5",
-  "scope_sha256": "2458c8597547f0368328d65e050990dcb1698fd41e648c4223f68b44e54cf6a3",
+  "scope_sha256": "8dfd7eb385294fb4171d3e7799dbe6491ade91f567ced8f4a383ac63b9412bca",
   "paths": [
     ".github/repository-layout.json",
     ".github/repository-paths.json",
