@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "5327d72c3e5e1197402734bb9c6fc39594a5beb61686fdedbdf75a4d8bfc3893",
+    "digest": "84140dd10545f887656186f06d6937bed396fb96f12a5051a902b5731cb58cac",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -360,6 +360,11 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-232.json",
+        "identity_mode": "content",
+        "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -486,12 +491,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "8af0309a69d07ed95ef4fa3c7605c72d2bce8b918f166a9fb8c2df88608434a3"
+        "sha256": "a2b6c316f06d7d959c4e5259953914a5190b8b20e96de98a3351e06809de792e"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "e7dd27998ef65e00b4074423fce182f9503b8003e30996f4feaf551477664f5f"
+        "sha256": "0dda7362897f570a8b871c3ee2b5673d0a1b4d9843b0a57f2b33508936029155"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -521,7 +526,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "cf5c1caa3f580dd42c8c24b48a9c619f39175578b0514b2933fc77541e77246f"
+        "sha256": "d41cb2ebd8439677139f3dfa3ceba32512b005a19d048eefa514c831d8e14648"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -16648,6 +16653,17 @@
         "AGENTS.md"
       ],
       "title": "issue-224.json"
+    },
+    {
+      "path": ".github/acceptance/issue-232.json",
+      "kind": "file",
+      "purpose": "Issue232 acceptance policy mapping the numbered reference-style contract and editorial rule criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-232.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
