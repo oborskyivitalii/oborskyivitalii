@@ -597,7 +597,7 @@ test('local authors match the complete declared source byline and preserve multi
 test('historical platform editions preserve their dates without asserting publication events', () => {
   const current = require('../site/content/catalog.json');
   const record = current.records['publication-05'];
-  assert.equal(Object.keys(current.records).length, 30);
+  assert.equal(Object.keys(current.records).length, 31);
   assert.equal(record.edition.url, 'articles/thinking-systems.html');
   assert.deepEqual(
     record.editions.map((edition) => [edition.platform, edition.datePublished]),

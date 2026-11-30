@@ -56,3 +56,18 @@ Hosted checks: the PR preview and the exact candidate build pass, and a local ca
 ## Owner visual approval
 
 On 30 November 2026 at 14:54 Europe/Warsaw, after reviewing the r3 preview and the link report, the author wrote in the project thread: "Ок, веди тепер в стейбл стейджинг" ("OK, now take it to stable staging"). This is recorded as visual approval of the preview and as the request to mark the PR Ready for automatic staging. Merge and production remain the owner's decision.
+
+## Iteration: full source profile after Ready
+
+After the PR was marked Ready at 0b849b5c, the full source profile failed in three places. The local Basic profile does not run these suites.
+
+| Check | Cause | Disposition |
+| --- | --- | --- |
+| `tests/color-motion-contract.test.cjs` (reading batch, platform runtime tuples) and `tests/release-controller.test.cjs` (explicit production Color) | The production edition identity includes the sitemap. The new native article adds a sitemap entry, so the production Color fingerprint changes to `228e4556…`. Runtime bytes and behaviour are unchanged. | Registered `families.issue172CheaperCode` in `tools/quality/color-motion-contract.cjs`. It follows the `issue169Sdlc` precedent: it inherits the reviewed issue183 family, sets plain and staging to null, and changes only the production identity. The three production expectations were updated. The previous production identities remain asserted. |
+| `tests/local-catalog-relationships.test.cjs` (historical platform editions) | The catalog record count is 31 with the new article. | Updated the expected count from 30 to 31. The historical edition assertions are unchanged. |
+| Owning issue deterministic acceptance mapping | `.github/acceptance/issue-172.json` was missing. | Added a policy mapping the existing issue ACs AC01–AC05 to the RI, RI-CI and style unittests, plus explicit human gates. The issue body gained a dated scope decision for the AC04 NASA-TLX item. |
+
+Test disposition:
+- Updated: three production-identity expectations and one catalog count. Each reflects an intended content change.
+- Retained: all earlier identity assertions, including `issue159-reading-paths-production` and plain/staging `issue183-long-article`.
+- No tests were removed.

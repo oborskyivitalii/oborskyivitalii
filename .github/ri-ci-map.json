@@ -170,6 +170,7 @@
         ".github/acceptance/issue-167.json",
         "review/issue-167/2026-10-31-offline-prototype.md",
         ".github/acceptance/issue-169.json",
+        ".github/acceptance/issue-172.json",
         ".github/acceptance/issue-177.json",
         "tests/test_issue177_acceptance.py",
         ".github/acceptance/issue-179.json",
@@ -819,7 +820,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9758b8e706a9461ff1dec7e27d97b8288f55a21c6e2642c5520956f53d73e89a",
+    "digest": "719ead093d22e6dfe01292a8d75c730225abcffa335647cc7a1d337cf9210a81",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -876,6 +877,10 @@
       {
         "path": ".github/acceptance/issue-169.json",
         "sha256": "c486705f7bed1230888491958d6651c87edde53d6a9d228d0502c6d4146856ce"
+      },
+      {
+        "path": ".github/acceptance/issue-172.json",
+        "sha256": "9ad16990c08b6fc839fc1209704c5483e1424e356627afe9ffdb4f90a06edeb4"
       },
       {
         "path": ".github/acceptance/issue-177.json",
@@ -1031,7 +1036,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "01998b6332c16bb690d099080c4eaca99796374cf7552ac3cf76fe1bd72354ce"
+        "sha256": "51054e3c4a3484dd178a5a72b983ad4a564866cd361e0cd74ec1955bf4816174"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

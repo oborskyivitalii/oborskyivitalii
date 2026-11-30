@@ -580,7 +580,7 @@ test('explicit production Color preserves approved runtime and rejects a differe
   assert.equal(edition.verify(source.directory, source.record), true);
   assert.equal(
     require('../tools/quality/color-motion-contract.cjs').select(source.record).id,
-    'issue183-long-article-production'
+    'issue172-cheaper-code-production'
   );
   assert.equal(
     require('../tools/quality/color-motion-contract.cjs').reviewedRuntime(

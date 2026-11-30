@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 172,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/172",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Preserve the author's original argument",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI"],
+      "gates": ["EDITORIAL"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Address expertise formation and cognitive workload",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI"],
+      "gates": ["EDITORIAL", "EVIDENCE"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Economic validity and counterarguments",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI"],
+      "gates": ["EDITORIAL", "EVIDENCE"]
+    },
+    {
+      "id": "AC04",
+      "intent": "Evidence quality",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI"],
+      "gates": ["EVIDENCE"]
+    },
+    {
+      "id": "AC05",
+      "intent": "Publication readiness",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI", "RI-CI", "STYLE"],
+      "gates": ["EDITORIAL", "INDEPENDENT", "VISUAL", "DELIVERY"]
+    }
+  ],
+  "checks": {
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    },
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "EDITORIAL": {
+      "kind": "human",
+      "description": "The author reviewed the displayed preview of edition cheaper-code-engineers-en-20261130-r3 on 30 November 2026 and instructed: \"Ок, веди тепер в стейбл стейджинг\" (take it to stable staging). Edition r4 corrects one reference annotation after independent review. Record Ready, current checks and full stable staging, then stop and show. No merge, production or platform authority is supplied."
+    },
+    "EVIDENCE": {
+      "kind": "human",
+      "description": "Every external link was rechecked against the claim it supports on 30 November 2026; corrections are recorded in the package PROVENANCE. The AC04 item on non-significant NASA-TLX results is superseded by the Narayanan & Feigh abstract (dependencies led to heightened workload), per the dated scope decision in the issue. Author synthesis and forecasts remain distinguished from measured findings."
+    },
+    "VISUAL": {
+      "kind": "human",
+      "description": "Inspect the actual desktop and mobile reader on the PR preview and stable staging: cover, six figures, captions, references and the social preview remain readable and match the text."
+    },
+    "INDEPENDENT": {
+      "kind": "human",
+      "description": "Fresh nonauthor reviewer results and dispositions for each iteration are recorded in review/issue-172/2026-11-30-article-preview.md."
+    },
+    "DELIVERY": {
+      "kind": "human",
+      "description": "Exact-source native checks, authenticated full stable staging, the owner's own merge of the admitted head, production rights and archive, and verification of the served article. Agents never merge."
+    }
+  }
+}

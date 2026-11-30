@@ -304,7 +304,11 @@ test('reading batch records bind actual generated edition bytes and reject tampe
       const root = path.join(directory, name),
         publicDir = path.join(root, 'public'),
         actual = JSON.parse(fs.readFileSync(path.join(root, 'artifact.json'))),
-        reviewed = motion.reviewedRuntime('issue183-long-article-' + name);
+        reviewed = motion.reviewedRuntime(
+          name === 'production'
+            ? 'issue172-cheaper-code-production'
+            : 'issue183-long-article-' + name
+        );
       assert.equal(artifact.verify(publicDir, actual), true);
       assert.deepEqual(actual.variant, reviewed.variant);
       for (const [file, expected] of Object.entries(reviewed.files)) {
@@ -1287,7 +1291,7 @@ test('current platform runtime tuples reproduce the complete plain, staging and 
     const productionDirectory = path.join(directory, 'production');
     fs.cpSync(plainDirectory, productionDirectory, { recursive: true });
     const production = require('../tools/release/edition.cjs').build(productionDirectory, 'color');
-    assert.equal(motion.select(production).id, 'issue183-long-article-production');
+    assert.equal(motion.select(production).id, 'issue172-cheaper-code-production');
     assert.equal(
       new Set([plain, staged, production].map((record) => record.variant.fingerprint)).size,
       3

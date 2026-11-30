@@ -457,6 +457,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-172.json": {
+      "kind": "file",
+      "purpose": "Issue172 AC01–AC05 mapping to existing checks and explicit editorial, evidence, visual, independent-review and delivery gates for the Cheaper Code article.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-177.json": {
       "kind": "file",
       "purpose": "Issue177 AC01-AC09 mapping with bounded analytics source checks and explicit pending live, SEO, owner and release gates.",

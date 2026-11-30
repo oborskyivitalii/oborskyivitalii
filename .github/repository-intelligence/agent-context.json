@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "bd15cefa98b01d754f2f351bc7d34fe539fb6b5ebcb357cd74872f5a002c3200",
+    "digest": "cc06a6aa8ef6cce4ee44713950ffea02a5a79a7f017f33f4480313e6e1677e14",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -275,6 +275,11 @@
         "sha256": "c486705f7bed1230888491958d6651c87edde53d6a9d228d0502c6d4146856ce"
       },
       {
+        "path": ".github/acceptance/issue-172.json",
+        "identity_mode": "content",
+        "sha256": "9ad16990c08b6fc839fc1209704c5483e1424e356627afe9ffdb4f90a06edeb4"
+      },
+      {
         "path": ".github/acceptance/issue-177.json",
         "identity_mode": "content",
         "sha256": "023dce21eadb8a151a7b67365994b9c04d0da5142439a0485e6465e3e2c958c0"
@@ -481,12 +486,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "01998b6332c16bb690d099080c4eaca99796374cf7552ac3cf76fe1bd72354ce"
+        "sha256": "51054e3c4a3484dd178a5a72b983ad4a564866cd361e0cd74ec1955bf4816174"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "7a778e01029d7e86f3c2c602e2185ca1d3ef43009861ccbca7e369b14e9f7eb1"
+        "sha256": "e8b4251e540a4f34e3884777465d43cddbe6f3bd755aee6db260fa20379de749"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5021,7 +5026,7 @@
       {
         "path": "review/issue-172/2026-11-30-article-preview.md",
         "identity_mode": "content",
-        "sha256": "cbe8b928cf8f034869de9b52c1d0a190664481cacd0643f4944c569dda77088d"
+        "sha256": "ef62fba584bfd23a198915029e05e06dbd5283ce8a6e5075a073742d5c73eb07"
       },
       {
         "path": "review/issue-172/figures/cover.svg",
@@ -13641,7 +13646,7 @@
       {
         "path": "tests/color-motion-contract.test.cjs",
         "identity_mode": "content",
-        "sha256": "a3e5597a185d466032861e39bae83f60f666c8c15b5a49485c4316b10b4b3272"
+        "sha256": "e52e5e540cd070f06e8623c3d8e3c65e5558b8d7a0dd1396637fbe898c4066b1"
       },
       {
         "path": "tests/content-baseline.test.cjs",
@@ -13826,7 +13831,7 @@
       {
         "path": "tests/local-catalog-relationships.test.cjs",
         "identity_mode": "content",
-        "sha256": "8d851229ae2b25b4468597e2f82776753943813cffac9f888d1781f3a37706ec"
+        "sha256": "4a997fcbd6985805736ec2c7c5dfb4cce38f1d96eee71afd28b0f2ba59ed9c30"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -13956,7 +13961,7 @@
       {
         "path": "tests/release-controller.test.cjs",
         "identity_mode": "content",
-        "sha256": "36eff3a172deb4501e1971512edb482e1a582d626693732b678dfc35935aa1a6"
+        "sha256": "0969a4662f5295f637c29bf1ffd5c6d0e9deb0731e629942ec2dece5c82eb0d8"
       },
       {
         "path": "tests/release-rights.test.cjs",
@@ -14696,7 +14701,7 @@
       {
         "path": "tools/quality/color-motion-contract.cjs",
         "identity_mode": "content",
-        "sha256": "50d147f4399de204f29e4ac07d4ed07dc2de18fdb4dfa6d057859d4792dd303b"
+        "sha256": "6999bd73bf3539939f295d4110f7492e67196a31a4ddc8426937f47163ba5753"
       },
       {
         "path": "tools/quality/common.cjs",
@@ -16451,6 +16456,17 @@
         "AGENTS.md"
       ],
       "title": "issue-169.json"
+    },
+    {
+      "path": ".github/acceptance/issue-172.json",
+      "kind": "file",
+      "purpose": "Issue172 AC01–AC05 mapping to existing checks and explicit editorial, evidence, visual, independent-review and delivery gates for the Cheaper Code article.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-172.json"
     },
     {
       "path": ".github/acceptance/issue-177.json",
