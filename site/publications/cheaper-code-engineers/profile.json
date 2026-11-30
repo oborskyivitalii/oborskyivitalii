@@ -3,11 +3,21 @@
   "id": "cheaper-code-engineers",
   "platforms": {
     "linkedin": {
-      "formats": ["html", "md", "txt", "copy-ready"],
+      "formats": [
+        "html",
+        "md",
+        "txt",
+        "copy-ready"
+      ],
       "relationship": "equivalent-rendition"
     },
     "medium": {
-      "formats": ["html", "md", "txt", "copy-ready"],
+      "formats": [
+        "html",
+        "md",
+        "txt",
+        "copy-ready"
+      ],
       "relationship": "equivalent-rendition"
     }
   },
@@ -21,10 +31,10 @@
   },
   "assets": {
     "cover": {
-      "id": "fig02-two-prices"
+      "id": "cover"
     },
     "hero": {
-      "id": "fig02-two-prices"
+      "id": "cover"
     }
   },
   "limits": {},
@@ -33,7 +43,10 @@
     "images": "webp-lossless",
     "sections": {
       "references": "references",
-      "appendices": ["references", "about-the-author"]
+      "appendices": [
+        "references",
+        "about-the-author"
+      ]
     }
   },
   "print": {

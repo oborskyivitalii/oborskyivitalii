@@ -33,3 +33,14 @@ The author chose Figure 1 (two prices) as the cover and social preview artwork.
 ## Not yet established
 
 The canonical URL, the observed publication date and the publication events stay pending until the production site has been verified. LinkedIn and Medium posting stays manual and author-owned.
+
+## Author revision after preview: 30 November 2026
+
+After reviewing the staging preview, the author asked for two changes: an image at the start of the article, and less source detail in the body, with the detail moved into the references. The successor edition `cheaper-code-engineers-en-20261130-r2` makes both changes.
+
+- **Opening image.** A new original conceptual illustration, "Two prices, diverging", follows the byline. It is the cover, hero and social preview image. Its SVG master is `review/issue-172/figures/cover.svg`.
+- **Annotated references.** The article-drafter role rewrote the body. Venues, dates, author lists, sample sizes and statistics moved from the body into annotations on the same 44 references, so the body is about 20% shorter. Each annotation says what the source is, how it was produced, why it is cited and what it does not show.
+- **What stayed in the body.** Qualifiers that change a claim's meaning stay in the body, for example "descriptive", "perceptions", "a model, not a measurement" and "no direct study".
+- **Unchanged.** All citation numbers, reference links, figures, headings, byline, About section and rights line are unchanged.
+
+A fresh editorial reviewer checked the draft against the accepted edition. It found misattributed quotes, causal verbs replacing statistical findings, some lost hedges and a few cuts beyond source detail. All findings were corrected. A second fresh re-check confirmed the corrections and three remaining local edits, which were also applied. No new facts or sources were added.
