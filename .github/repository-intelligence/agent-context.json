@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "24d891531a4f43f7809a1c30ba1bbcd9695c6338ad1cfb871dca91f40d4b7b61",
+    "digest": "36bb74d94815e32aa1e0d682333988a9a4b8f05f48a2f8855820c4c4e3399cae",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -486,12 +486,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "fa29de5534b75018fbd096938c45ab269f1b9ff5fcd4305408128bc616230a30"
+        "sha256": "cf3491ef4499b4d1961ac637db29851dc209ea9e0c82111c23bf9faacbfb8ff4"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "bd952d13b404aa1b9028cef3fccf407eb821b295094e13536d6ebbf1945f767c"
+        "sha256": "0a9a0872b3e87457336895544d0ff3be03e210769cce7efe6e0b771b3184271c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5034,6 +5034,11 @@
         "sha256": "e60a15a3427cd8bfaed1244378e78e5e2a123e22015bc9bb4f4cb1027e6f5feb"
       },
       {
+        "path": "review/issue-172/2026-11-30-reading-pdf.md",
+        "identity_mode": "content",
+        "sha256": "1a3b912fe144768dc056cadae32c62167f8f669008093b058fe205693297aea5"
+      },
+      {
         "path": "review/issue-172/figures/cover.svg",
         "identity_mode": "content",
         "sha256": "b2cc2789791732d06afdd3b85782fdabf6bcdeab059802d9be7c266302a3521d"
@@ -5071,7 +5076,7 @@
       {
         "path": "review/issue-172/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "7a962cdb9346e500e2d00ebb3bf434a9f0eabc19f4730cb96544d9e0f7d5795d"
+        "sha256": "f7df44d01c507cb3ce6a89b9766905c0da3f5b9c1c5d775bfa675182d81b668a"
       },
       {
         "path": "review/issue-177/2026-11-08-article-analytics.md",
@@ -27920,6 +27925,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 172 — 2026-11-30 article preview package review"
+    },
+    {
+      "path": "review/issue-172/2026-11-30-reading-pdf.md",
+      "kind": "file",
+      "purpose": "Issue 172 article preview package independent review and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 172 — 2026-11-30 reading PDF review"
     },
     {
       "path": "review/issue-172/figures/cover.svg",

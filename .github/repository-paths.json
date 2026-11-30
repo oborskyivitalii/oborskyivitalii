@@ -7801,6 +7801,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-172/2026-11-30-reading-pdf.md": {
+      "kind": "file",
+      "purpose": "Issue 172 article preview package independent review and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-172/figures": {
       "kind": "directory",
       "purpose": "Issue 172 article figure masters and source-bound review evidence.",
