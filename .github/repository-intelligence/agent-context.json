@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "31586e9610d4aeddb9a1c590da894a45cf088323130ced0d331478aae4ca66de",
+    "digest": "8bb070ecb883f3f669a57994a8eacd9348e3a3bc74c84ec48d0169d08180db0e",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -6033,7 +6033,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "d2bdb3f6a121776cb15dc51d89a3350afa938c4892389cd88bfc6aa60900117f"
+        "sha256": "0119ac88435a8bd1a73bbbf5b3c0657f3d9d9d49177d47c6ad60d4ef78b34044"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
