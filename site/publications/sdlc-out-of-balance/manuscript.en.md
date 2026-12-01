@@ -2,17 +2,17 @@
 
 *Why automating the next bottleneck is an incomplete strategy for business return.*
 
-Vitalii Oborskyi · 10 November 2026 · R13 author-review revision, 21 November 2026 · [vitaliioborskyi.ai](https://vitaliioborskyi.ai/)
+Vitalii Oborskyi · 10 November 2026 · R14 numbered-reference revision, 1 December 2026 · [vitaliioborskyi.ai](https://vitaliioborskyi.ai/)
 
 ![An accelerated coding stage tilts the delivery chain while people support the downstream work.](asset:hero)
 
 ## Why the AI code crisis extends beyond code review
 
-The AI code crisis concerns more than code defects: AI-generated changes can outpace verification, integration and understanding. My [Subprime Code Crisis research](https://github.com/UncertaintyArchitectureGroup/The-Subprime-Code-Crisis) studies this imbalance.
+The AI code crisis concerns more than code defects: AI-generated changes can outpace verification, integration and understanding. My Subprime Code Crisis research studies this imbalance [12].
 
 ### The code-review sales story starts with a partial diagnosis
 
-“Code review is the next bottleneck” has become a sales argument. [Anthropic’s announcement](https://claude.com/resources/articles/code-review) offers agents to address review pressure. Coding accelerated; automate review next. That may address a real constraint, but a transformation strategy needs a wider diagnosis.
+“Code review is the next bottleneck” has become a sales argument. Anthropic’s announcement offers agents to address review pressure [6]. Coding accelerated; automate review next. That may address a real constraint, but a transformation strategy needs a wider diagnosis.
 
 **My diagnosis: AI adoption has pushed the SDLC out of balance at industry level.** Faster individual activities have changed the demands on everything around them.
 
@@ -46,7 +46,7 @@ Code review illustrates both constraints: it checks changes and helps the team l
 
 ## Code review reveals the system behind the workstream
 
-[Bacchelli and Bird’s research](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/) identifies knowledge transfer, team awareness and alternative solutions alongside defect detection.
+Bacchelli and Bird’s research identifies knowledge transfer, team awareness and alternative solutions alongside defect detection [5].
 
 During a review, the author explains a decision, reviewers question assumptions, and colleagues connect the change to the rest of the system. The code is one output. People can also leave with more usable context about behaviour and dependencies.
 
@@ -56,13 +56,13 @@ Shared understanding supports competent ownership: judging changes, maintaining 
 
 The comprehension gap appears when accepted changes outpace the team’s understanding. Delegating code does not delegate responsibility or provide the knowledge needed to carry it.
 
-Addy Osmani calls a related gap [comprehension debt](https://addyosmani.com/blog/comprehension-debt/). Passing tests do not establish the team’s ability to explain, change or recover the system.
+Addy Osmani calls a related gap comprehension debt [14]. Passing tests do not establish the team’s ability to explain, change or recover the system.
 
 ![A conceptual time graph compares generation capacity with team understanding capacity, both expressed as comparable changes per month. The potential gap illustrates a workflow whose learning mechanisms have not kept pace.](asset:comprehension-gap-r7)
 
 Automating the checking path can remove a queue and part of the learning path at the same time. A replacement workflow needs evidence for both: that changes are checked adequately, and that the team can explain, maintain and recover the resulting system.
 
-The solution need not be everyone reading every line. The [Claude Code team’s October account](https://claude.dev/blog/solving-code-review-at-anthropic/) reports higher throughput and a lower reverted share after changing its review process. It distinguishes defect detection from shared understanding, using targeted AI explainers and open working channels while acknowledging no formal process for the latter.
+The solution need not be everyone reading every line. The Claude Code team’s October account reports higher throughput and a lower reverted share after changing its review process [10]. It distinguishes defect detection from shared understanding, using targeted AI explainers and open working channels while acknowledging no formal process for the latter.
 
 This learning constraint extends to design, testing and operations: output can grow while the people responsible for connecting it lose usable context.
 
@@ -72,13 +72,13 @@ This learning constraint extends to design, testing and operations: output can g
 
 ## What the evidence establishes
 
-The reports measure different things. [Writing Code vs. Shipping Code](https://www.nber.org/papers/w35275) finds coding-activity gains exceeding downstream output gains, even as releases increase. That is a reason to investigate what happened between activity and delivery, rather than assume the additional activity established business value.
+The reports measure different things. *Writing Code vs. Shipping Code* finds coding-activity gains exceeding downstream output gains, even as releases increase [1]. That is a reason to investigate what happened between activity and delivery, rather than assume the additional activity established business value.
 
-The [1 November revision of Chen and Stratton’s study](https://fion.ac/jellyfish.pdf), covering 655 firms, estimates that agent adoption increased opened PRs by 35.7% and resolved Jira issues by 13.7%, with the latter borderline significant. Submission-to-approval time increased by 56.1%. This is elapsed time, not reviewer labour hours. The observational estimates distinguish intermediate activity from completed work; neither directly measures customer value.
+The 1 November revision of Chen and Stratton’s study, covering 655 firms, estimates that agent adoption increased opened PRs by 35.7% and resolved Jira issues by 13.7%, with the latter borderline significant. Submission-to-approval time increased by 56.1% [3]. This is elapsed time, not reviewer labour hours. The observational estimates distinguish intermediate activity from completed work; neither directly measures customer value.
 
-Related engineering accounts describe pressure beyond code production. [Microsoft’s Stephen Toub](https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/) describes generating PRs faster than expert colleagues could review them. [OpenAI](https://developers.openai.com/blog/custom-code-review-rules-for-codex) and [GitHub](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/) discuss scarce context and human review capacity.
+Related engineering accounts describe pressure beyond code production. Microsoft’s Stephen Toub describes generating PRs faster than expert colleagues could review them [7]. OpenAI and GitHub discuss scarce context and human review capacity [9][8].
 
-These sources do not all stop at one queue. [DORA 2025](https://dora.dev/research/2025/dora-report/) emphasises organisational context; its [analysis of Google engineers’ experiences](https://dora.dev/insights/balancing-ai-tensions/) recommends measuring the whole lifecycle. [Anthropic’s source-control account](https://www.anthropic.com/research/redesigning-source-control) identifies builds and CI as constraints too.
+These sources do not all stop at one queue. DORA 2025 emphasises organisational context [2]; its analysis of Google engineers’ experiences recommends measuring the whole lifecycle [4]. Anthropic’s source-control account identifies builds and CI as constraints too [11].
 
 The disagreement concerns a review-only diagnosis. The studies and engineering accounts support parts of the mechanism; they do not measure the prevalence of SDLC imbalance across the industry. The broader diagnosis is my systems synthesis, and the business advantage of any intervention still needs demonstration.
 
@@ -130,23 +130,24 @@ Success may mean the same useful outcomes at lower total cost, more value from t
 
 **Who in your organisation is accountable for the business outcome of AI adoption—and has the authority to rebalance the delivery system across the functions it depends on?**
 
-This article develops the delivery-system argument from my DevCon Romania talk, *AI Changes the Delivery System and the Product Itself*, presented on 4 November 2026. Its separate product-side argument concerns control around model judgment at runtime.
+This article develops the delivery-system argument from my DevCon Romania talk, *AI Changes the Delivery System and the Product Itself*, presented on 4 November 2026. Its separate product-side argument concerns control around model judgment at runtime [13].
 
 ## References and related work
 
-1. Demirer, Musolff & Yang (2026). [Writing Code vs. Shipping Code](https://www.nber.org/papers/w35275). NBER Working Paper 35275, revised September. Observational working paper; activity and release gains differ.
-2. DORA (2025). [State of AI-assisted Software Development](https://dora.dev/research/2025/dora-report/). Organisational context and returns from AI.
-3. Chen & Stratton (1 November 2026 revision). [Artificial Intelligence in the Firm: Bottlenecks in Software Production](https://fion.ac/jellyfish.pdf). Working paper; 655 firms. Agent-adoption estimates: opened PRs +35.7%; resolved Jira issues +13.7%, borderline significant; submission-to-approval elapsed time +56.1%. Observational identification assumptions apply.
-4. Baolin & Harvey (10 March 2026). [Balancing AI tensions](https://dora.dev/insights/balancing-ai-tensions/). Qualitative analysis of Google engineers’ experiences; not an industry-wide causal estimate.
-5. Bacchelli & Bird (2013). [Expectations, Outcomes, and Challenges of Modern Code Review](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/). ICSE; Microsoft teams, not an AI-adoption experiment.
-6. Anthropic (9 March 2026). [Bringing Code Review to Claude Code](https://claude.com/resources/articles/code-review). Product announcement; internal and customer observations.
-7. Toub, Microsoft (23 March 2026). [Ten Months with Copilot Coding Agent in dotnet/runtime](https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/). Firsthand engineering account.
-8. Griffiths, GitHub (7 May 2026). [Agent pull requests are everywhere. Here’s how to review them](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/). Vendor guidance.
-9. Srikanth, OpenAI (20 July 2026). [Custom Code Review rules for Codex](https://developers.openai.com/blog/custom-code-review-rules-for-codex). Product and engineering account.
-10. Osmani, Lunt & Wang (15 October 2026). [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/). First-party engineering account; distinguishes defect detection and shared understanding.
-11. Anthropic (13 October 2026; updated 15 October). [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control). Infrastructure case study under an unusually intensive workload.
-12. Oborskyi. [The Subprime Code Crisis](https://github.com/UncertaintyArchitectureGroup/The-Subprime-Code-Crisis) and [The Verification Crisis](https://medium.com/agileinsider/ai-the-externalization-of-reasoning-and-the-verification-crisis-4f5046f9f0d0). Research synthesis and related delivery analysis.
-13. Oborskyi. [Thinking Systems](https://www.linkedin.com/pulse/thinking-systems-when-controlled-object-changes-vitalii-oborskyi-6k4we/) and [Uncertainty Architecture](https://github.com/UncertaintyArchitectureGroup/uncertainty-architecture). Related research on control around model judgment.
+1. Demirer, Musolff & Yang (2026). [Writing Code vs. Shipping Code](https://www.nber.org/papers/w35275). NBER Working Paper 35275, revised September 2026. Observational working paper finding that gains in coding activity exceed gains in downstream output, even as releases increase. Cited in “What the evidence establishes” as a reason to examine what happens between activity and delivery; it does not measure business value.
+2. DORA (2025). [State of AI-assisted Software Development](https://dora.dev/research/2025/dora-report/). DORA / Google Cloud, 2025. Survey-based industry report on AI adoption in software delivery that emphasises organisational context in the returns from AI. Cited for that emphasis; survey evidence, not a causal estimate.
+3. Chen & Stratton (2026). [Artificial Intelligence in the Firm: Bottlenecks in Software Production](https://fion.ac/jellyfish.pdf). Working paper, 1 November 2026 revision; 655 firms. Agent-adoption estimates: opened PRs +35.7%; resolved Jira issues +13.7%, borderline significant; submission-to-approval elapsed time +56.1%. Cited for the gap between intermediate activity and completed work; elapsed time, not reviewer hours, and observational identification assumptions apply.
+4. Baolin & Harvey (2026). [Balancing AI tensions](https://dora.dev/insights/balancing-ai-tensions/). DORA Insights, 10 March 2026. Qualitative analysis of 1,110 open-ended responses from Google engineers that recommends holistic measurement and value stream management to find system bottlenecks. Cited for the article’s point about measuring the whole lifecycle; not an industry-wide causal estimate.
+5. Bacchelli & Bird (2013). [Expectations, Outcomes, and Challenges of Modern Code Review](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/). ICSE 2013. Study of code review at Microsoft that identifies knowledge transfer, team awareness and alternative solutions alongside defect detection. Cited for review’s learning functions; predates AI adoption and is not an AI-adoption experiment.
+6. Anthropic (2026). [Bringing Code Review to Claude Code](https://claude.com/resources/articles/code-review). Anthropic, 9 March 2026. Product announcement offering agents for code review, with internal and customer observations. Cited as an example of the “code review is the next bottleneck” argument; vendor material, not independent evidence.
+7. Toub, S. (2026). [Ten Months with Copilot Coding Agent in dotnet/runtime](https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/). Microsoft .NET Blog, 23 March 2026. Firsthand engineering account of one person generating pull requests faster than a team can review them. Cited as an example of downstream pressure; one team’s experience.
+8. Griffiths (2026). [Agent pull requests are everywhere. Here’s how to review them](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/). GitHub Blog, 7 May 2026. Vendor guidance on reviewing agent-authored pull requests that discusses scarce context and human review capacity. Cited for that discussion; vendor guidance.
+9. Srikanth (2026). [Custom Code Review rules for Codex](https://developers.openai.com/blog/custom-code-review-rules-for-codex). OpenAI Developers, 20 July 2026. Product and engineering account of review rules for Codex that discusses context and human review capacity. Cited for that discussion; vendor material.
+10. Osmani, Lunt & Wang (2026). [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/). Claude blog, 15 October 2026. First-party engineering account reporting higher throughput and a lower reverted share after a review-process change, and distinguishing defect detection from shared understanding. Cited as an example of a changed review practice; self-reported, without a formal process for shared understanding.
+11. Anthropic (2026). [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control). Anthropic, 13 October 2026, updated 15 October. Infrastructure case study naming developer infrastructure built for human scale, such as source control, builds and CI, as the bottleneck. Cited for constraints beyond review; an unusually intensive workload.
+12. Oborskyi, V. [The Subprime Code Crisis](https://github.com/UncertaintyArchitectureGroup/The-Subprime-Code-Crisis) and [The Verification Crisis](https://medium.com/agileinsider/ai-the-externalization-of-reasoning-and-the-verification-crisis-4f5046f9f0d0). The author’s research synthesis on AI-generated changes outpacing verification and understanding, and a related delivery analysis. Cited as the research behind this article’s diagnosis; author’s own work.
+13. Oborskyi, V. [Thinking Systems](https://www.linkedin.com/pulse/thinking-systems-when-controlled-object-changes-vitalii-oborskyi-6k4we/) and [Uncertainty Architecture](https://github.com/UncertaintyArchitectureGroup/uncertainty-architecture). The author’s related research on control around model judgment at runtime. Cited for the separate product-side argument of the talk; author’s own work.
+14. Osmani, A. (2026). [Comprehension debt](https://addyosmani.com/blog/comprehension-debt/). Addy Osmani’s blog, 14 March 2026. Essay naming the gap between code a team accepts and code it understands. Cited for the term; an essay, not a measurement.
 
 **Evidence note.** The industry-level diagnosis and conditional overload mechanism are the author’s systems synthesis, not measured prevalence or an inevitable forecast. Studies, qualitative analyses, product announcements and engineering accounts have different evidential roles. Figures explain mechanisms; they are not statistical charts.
 
@@ -156,5 +157,5 @@ This article develops the delivery-system argument from my DevCon Romania talk, 
 
 [Website and research](https://vitaliioborskyi.ai/) · [LinkedIn](https://www.linkedin.com/in/vitaliioborskyi/)
 
-© 2026 Vitalii Oborskyi. R13 author-review revision. Original text and diagrams: CC BY 4.0. AI-assisted hero illustration; third-party sources retain their rights.
+© 2026 Vitalii Oborskyi. R14 numbered-reference revision. Original text and diagrams: CC BY 4.0. AI-assisted hero illustration; third-party sources retain their rights.
 

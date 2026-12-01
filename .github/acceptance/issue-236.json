@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 236,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/236",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Each converted article cites its sources with [n] markers, ends with a references list whose notes each have an HTTPS link and an annotation, declares reader.sections.references, and passes publisher validation.",
+      "automated_scope": "PUBLISHER runs the publisher node contracts, including the numbered-citation profile rules, over the real publications; BASIC builds the site from them.",
+      "checks": ["PUBLISHER", "BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Each converted article is published as a new content edition, earlier editions are kept, and the served page shows working reference popups with return links.",
+      "automated_scope": "BASIC builds and checks the site, including edition retention; CURRENT-RI and RI-CI verify the catalog and generated views are fresh. The served popups are checked on the PR preview and after release.",
+      "checks": ["BASIC", "CURRENT-RI", "RI-CI"],
+      "gates": ["REVIEW", "MERGE"]
+    },
+    {
+      "id": "AC03",
+      "intent": "For every remaining article, the issue records whether to convert or skip, with a reason.",
+      "automated_scope": "Not automatable; the per-article decision is recorded on the issue and reviewed by the author.",
+      "checks": [],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC04",
+      "intent": "The author approves each converted manuscript before release; a fresh reference check confirms the claims and qualifiers are unchanged and each note matches its source.",
+      "automated_scope": "Not automatable; the independent reference check is summarised in the PR and the author's approval is the merge decision.",
+      "checks": [],
+      "gates": ["REVIEW", "MERGE"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "PUBLISHER": {
+      "kind": "unittest",
+      "test": "test_issue5_acceptance.Issue5AcceptanceTests.test_publisher_contracts"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Author review of the converted manuscripts, the R14 reading PDF and the per-article convert/skip decisions in the issue-236 PR."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue-236 PR after green CI on its head."
+    }
+  }
+}

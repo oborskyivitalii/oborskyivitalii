@@ -447,19 +447,19 @@
     },
     ".github/acceptance/issue-167.json": {
       "kind": "file",
-      "purpose": "Whole WEB-AC01–12 numeric aliases, bounded existing checks and explicit prototype/native/human/delivery gates.",
+      "purpose": "Whole WEB-AC01\u201312 numeric aliases, bounded existing checks and explicit prototype/native/human/delivery gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-169.json": {
       "kind": "file",
-      "purpose": "Issue169 AC01–AC11 mapping to existing checks and explicit actual editorial/review/copy/publication gates.",
+      "purpose": "Issue169 AC01\u2013AC11 mapping to existing checks and explicit actual editorial/review/copy/publication gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-172.json": {
       "kind": "file",
-      "purpose": "Issue172 AC01–AC05 mapping to existing checks and explicit editorial, evidence, visual, independent-review and delivery gates for the Cheaper Code article.",
+      "purpose": "Issue172 AC01\u2013AC05 mapping to existing checks and explicit editorial, evidence, visual, independent-review and delivery gates for the Cheaper Code article.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -501,7 +501,7 @@
     },
     ".github/acceptance/issue-189.json": {
       "kind": "file",
-      "purpose": "Owning issue189 stableAC01–05 named check mapping and explicit semantic/review/owner/trusted-delivery gates; no claimed approvals.",
+      "purpose": "Owning issue189 stableAC01\u201305 named check mapping and explicit semantic/review/owner/trusted-delivery gates; no claimed approvals.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -531,7 +531,7 @@
     },
     ".github/acceptance/issue-213.json": {
       "kind": "file",
-      "purpose": "Issue213 stable AC01–AC06 mapping with bounded source checks and explicit editorial, live, release and measurement gates.",
+      "purpose": "Issue213 stable AC01\u2013AC06 mapping with bounded source checks and explicit editorial, live, release and measurement gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -565,6 +565,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-236.json": {
+      "kind": "file",
+      "purpose": "Issue236 acceptance policy mapping the numbered-reference conversion of published articles to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-237.json": {
       "kind": "file",
       "purpose": "Issue237 acceptance policy mapping the patched cross-spawn lock, advisory gate and fresh RI criteria to checks and gates.",
@@ -573,25 +579,25 @@
     },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
-      "purpose": "Cleanup AC01–AC11 mapped to source-bound deterministic tests and separate readiness gates.",
+      "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-33.json": {
       "kind": "file",
-      "purpose": "Bootstrap/root optimization AC01–AC06 mapped to source-bound assertions and separate review, merge and linkage gates.",
+      "purpose": "Bootstrap/root optimization AC01\u2013AC06 mapped to source-bound assertions and separate review, merge and linkage gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-35.json": {
       "kind": "file",
-      "purpose": "Test optimization AC01–AC07 mapped to shared exact-source checks and distinct independent/CI/merge/live reconciliation gates.",
+      "purpose": "Test optimization AC01\u2013AC07 mapped to shared exact-source checks and distinct independent/CI/merge/live reconciliation gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-36.json": {
       "kind": "file",
-      "purpose": "Writing formula AC01–AC05 mapped to canonical asset, native cache/integration, source-bound browser and paired performance evidence, with remaining human/release gates explicit.",
+      "purpose": "Writing formula AC01\u2013AC05 mapped to canonical asset, native cache/integration, source-bound browser and paired performance evidence, with remaining human/release gates explicit.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -633,13 +639,13 @@
     },
     ".github/acceptance/issue-56.json": {
       "kind": "file",
-      "purpose": "Issue56 AC01–AC06 source-bound R1 extraction/tool coverage policy with independent/live delivery gates.",
+      "purpose": "Issue56 AC01\u2013AC06 source-bound R1 extraction/tool coverage policy with independent/live delivery gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-58.json": {
       "kind": "file",
-      "purpose": "Shared issue58 AC01–AC10 mapping: frozen R2 checkpoint and current content/CSS/cohesion/resource contracts with final review/live/merge gates.",
+      "purpose": "Shared issue58 AC01\u2013AC10 mapping: frozen R2 checkpoint and current content/CSS/cohesion/resource contracts with final review/live/merge gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -651,7 +657,7 @@
     },
     ".github/acceptance/issue-61.json": {
       "kind": "file",
-      "purpose": "PMDay recording AC01–AC03 mapped to existing current-source content/semantic/RI checks and explicit review/CI/linkage gates.",
+      "purpose": "PMDay recording AC01\u2013AC03 mapped to existing current-source content/semantic/RI checks and explicit review/CI/linkage gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -663,13 +669,13 @@
     },
     ".github/acceptance/issue-69.json": {
       "kind": "file",
-      "purpose": "Issue69 AC01–AC10 mapped entry, stationary camera, sequential navigation, shared delivery and exact-source checks with explicit external acceptance gates.",
+      "purpose": "Issue69 AC01\u2013AC10 mapped entry, stationary camera, sequential navigation, shared delivery and exact-source checks with explicit external acceptance gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
     ".github/acceptance/issue-72.json": {
       "kind": "file",
-      "purpose": "Issue72 AC01–AC10 deterministic mapping and separate live/release/merge gates.",
+      "purpose": "Issue72 AC01\u2013AC10 deterministic mapping and separate live/release/merge gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -1315,6 +1321,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-media/60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-media/60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e/reading-r14.pdf": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-media/641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d": {
       "kind": "directory",
       "purpose": "Generated reader, figure, runtime asset or snapshot for the article library.",
@@ -1843,6 +1861,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/39707692d1379ecc4f149ed65a4da2ff6389ce55471d976adecf8f51eba2926d": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/39707692d1379ecc4f149ed65a4da2ff6389ce55471d976adecf8f51eba2926d/ai-native-workflows-have-a-moat-problem.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/41caea0c2fd07ae527a39307e12eb2e7adb09c35c4b45677164c2ccb95ccf632": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
@@ -1915,6 +1945,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/83c03bcb70960be258d77b5d15c67032b2d011426e23bc00725dc5dc550b4c51": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/83c03bcb70960be258d77b5d15c67032b2d011426e23bc00725dc5dc550b4c51/the-sdlc-is-out-of-balance.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/8dd248b9e11dee2b70c3fdb8378c62d28c9bac4181cab7f598bf7f6d4b79632e": {
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -1934,18 +1976,6 @@
       "owner": "site/README.md"
     },
     "docs/article-snapshots/8e5298b4789a6a423e172ba7d8849070dc6d39b703f273ce82c559f428e5d932/thinking-systems.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/9ecbf74d17722e43f0e10c441795028b71558d8432e56bfd2be0238e368263c0": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/9ecbf74d17722e43f0e10c441795028b71558d8432e56bfd2be0238e368263c0/ai-native-workflows-have-a-moat-problem.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -1982,18 +2012,6 @@
       "owner": "site/README.md"
     },
     "docs/article-snapshots/a7f89c8cec67f090115275b5a1c62149de89ea56c97cad2198ee24c8706a2527/ai-cost-cutting-fallacy.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/b53173407e68951205f5d4065d80febcfd0117c7fc3c4d778379b6f43e998c5f": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/b53173407e68951205f5d4065d80febcfd0117c7fc3c4d778379b6f43e998c5f/the-sdlc-is-out-of-balance.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -2653,30 +2671,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/286953daa604657087efd04e9960506e8df8e6c171c1014cc99f49c9b1740ef4": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/286953daa604657087efd04e9960506e8df8e6c171c1014cc99f49c9b1740ef4/research.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/2e09144c0b17f13b5e6206904ef26585e22d15a8655529794aa17b10a7872dd6": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/2e09144c0b17f13b5e6206904ef26585e22d15a8655529794aa17b10a7872dd6/index.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/snapshots/3f120389a05bb1eab14fd500c5b70214258b56fa6a88ab4f16796cfeaf3008fd": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
@@ -2749,6 +2743,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/snapshots/6339b2e5ec999a7c5022c3e6374954cb6d2f493026d184e8540d797a09f3b354": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/6339b2e5ec999a7c5022c3e6374954cb6d2f493026d184e8540d797a09f3b354/index.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/snapshots/686b383ce47c2b07eb6d45aab9e567353c5c9b7b9811100b8503ce7f2ff555ed": {
       "kind": "directory",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
@@ -2794,18 +2800,6 @@
     "docs/snapshots/7cd6dba3776ce08c5cf92f69a105e2cad0df1b05c1568f3c0bed23bf951022aa/talks.html": {
       "kind": "file",
       "purpose": "Generated immutable runtime or route snapshot; exact bytes owned by the authored site builder.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/7de5bb78094bbc9aed372c7937202326166bd9e0191a9f798c378d68b7af318d": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/7de5bb78094bbc9aed372c7937202326166bd9e0191a9f798c378d68b7af318d/writing.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -2953,6 +2947,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/snapshots/c7e98296b4bc03292892b857e25e3406aea39a4a57f99bb2e5681e5e967853e0": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/c7e98296b4bc03292892b857e25e3406aea39a4a57f99bb2e5681e5e967853e0/research.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647": {
       "kind": "directory",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
@@ -2962,6 +2968,18 @@
     "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html": {
       "kind": "file",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/dd183b08fce8e4d0e7bd8e20cb553e41f6f36954223d88f4e8de323f625060ac": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/dd183b08fce8e4d0e7bd8e20cb553e41f6f36954223d88f4e8de323f625060ac/writing.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -3909,37 +3927,37 @@
     },
     "review/issue-169": {
       "kind": "directory",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/2026-10-31-article-plan.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/2026-10-31-evidence-map.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/2026-10-31-execution-plan-r2.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/2026-10-31-execution-plan-r3.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/2026-10-31-illustration-briefs.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
@@ -3957,7 +3975,7 @@
     },
     "review/issue-169/2026-10-31-r3-illustrated-review.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
@@ -4611,7 +4629,7 @@
     },
     "review/issue-169/2026-11-07-technical-route.md": {
       "kind": "file",
-      "purpose": "Technical repository route scope, stable TR01–TR08 checks, independent review and source-bound delivery evidence.",
+      "purpose": "Technical repository route scope, stable TR01\u2013TR08 checks, independent review and source-bound delivery evidence.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
@@ -5895,67 +5913,67 @@
     },
     "review/issue-169/r1": {
       "kind": "directory",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/README.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/checks.json": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/launch-post.en.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/manuscript.en.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/masters": {
       "kind": "directory",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/masters/cover-typographic.svg": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/masters/imbalance-loop.svg": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/masters/review-functions.svg": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/masters/workstream-system.svg": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r1/native-admission.proposed.json": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
@@ -6189,97 +6207,97 @@
     },
     "review/issue-169/r2": {
       "kind": "directory",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r2/README.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r2/checks.json": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r2/launch-post.en.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r2/manuscript.en.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3": {
       "kind": "directory",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/COPY-INSTRUCTIONS.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/README.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/candidate-manifest-corrected.json": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/checks.json": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/figures.json": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/manuscript.en.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/reviews": {
       "kind": "directory",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/reviews/artifact-r3.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/reviews/exploratory-r3.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/reviews/requirements-r3-final.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
@@ -6291,13 +6309,13 @@
     },
     "review/issue-169/r3/reviews/requirements-r3-preflight.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
     "review/issue-169/r3/reviews/whitebox-r3.md": {
       "kind": "file",
-      "purpose": "Issue169 article planning, R1–R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
+      "purpose": "Issue169 article planning, R1\u2013R3 source and exact illustrated draft/review evidence; native publication remains separately gated.",
       "role": "history",
       "owner": "AGENTS.md"
     },
@@ -9211,6 +9229,24 @@
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
+    "review/issue-236": {
+      "kind": "directory",
+      "purpose": "Issue236 numbered-reference conversion evidence: catalog date disposition and workflow-guide review.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-236/catalog-date-disposition.json": {
+      "kind": "file",
+      "purpose": "Issue236 numbered-reference conversion evidence: R14 PDF renderer, catalog date disposition and reviews.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-236/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue236 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-237": {
       "kind": "directory",
       "purpose": "Issue237 cross-spawn advisory fix independent reviews and dispositions.",
@@ -10443,7 +10479,7 @@
     },
     "review/issue-58": {
       "kind": "directory",
-      "purpose": "Single R2–R6 refactoring handoff, immutable phase observations and integrated evidence under continuing DraftPR60.",
+      "purpose": "Single R2\u2013R6 refactoring handoff, immutable phase observations and integrated evidence under continuing DraftPR60.",
       "role": "history",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -16081,6 +16117,12 @@
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
+    "site/assets/publications/sdlc-out-of-balance/materials/reading-r14.pdf": {
+      "kind": "file",
+      "purpose": "Source-owned numbered-reference R14 reading material and its review evidence (issue 236).",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
     "site/assets/publications/sdlc-out-of-balance/materials/reading-r9.pdf": {
       "kind": "file",
       "purpose": "Accepted R9 source, edition, five-visual asset or exact PDF review evidence through existing publisher/materials.",
@@ -17767,6 +17809,12 @@
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
+    "site/publications/ai-native-workflows-have-a-moat-problem/editions/ai-native-workflows-have-a-moat-problem-en-20261201-references.json": {
+      "kind": "file",
+      "purpose": "Frozen numbered-reference content edition (issue 236) pinning the committed manuscript and semantic identity.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
     "site/publications/ai-native-workflows-have-a-moat-problem/launch-post.en.md": {
       "kind": "file",
       "purpose": "Authored Moat Problem manuscript, provenance or publication edition.",
@@ -18409,6 +18457,12 @@
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
+    "site/publications/sdlc-out-of-balance/editions/sdlc-out-of-balance-en-r14-20261201.json": {
+      "kind": "file",
+      "purpose": "Frozen numbered-reference content edition (issue 236) pinning the committed manuscript and semantic identity.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
     "site/publications/sdlc-out-of-balance/editions/sdlc-out-of-balance-en-r3-20261031.json": {
       "kind": "file",
       "purpose": "Author-accepted R3 article, exact semantic/profile/rights inputs and six figures plus compact PDF through existing native publisher/materials.",
@@ -18478,6 +18532,12 @@
     "site/publications/sdlc-out-of-balance/materials/reviews/reading-pdf-r13.md": {
       "kind": "file",
       "purpose": "Source-owned successor article edition or exact R13 reading material and its review evidence.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/sdlc-out-of-balance/materials/reviews/reading-pdf-r14.md": {
+      "kind": "file",
+      "purpose": "Source-owned numbered-reference R14 reading material and its review evidence (issue 236).",
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
@@ -18695,6 +18755,18 @@
       "kind": "file",
       "purpose": "Exact transitive resource closure of the preserved R11 public documents.",
       "role": "history",
+      "owner": "site/README.md"
+    },
+    "site/retained/article-media/a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec": {
+      "kind": "directory",
+      "purpose": "Generated immutable publication resource or snapshot retained by the native site producer.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "site/retained/article-media/a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec/reading-r13.pdf": {
+      "kind": "file",
+      "purpose": "Generated immutable publication resource or snapshot retained by the native site producer.",
+      "role": "generated",
       "owner": "site/README.md"
     },
     "site/retained/article-media/c3686dce007b399d3fb175d5b235a51b1000500a3e4bc6f024be9767bfb33996": {
@@ -21886,6 +21958,12 @@
     "tools/quality/secrets-issue232.json": {
       "kind": "file",
       "purpose": "Issue232 checksum-only secret-scan ledger for public SHA-256 identities that moved with regenerated native article snapshots.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/quality/secrets-issue236.json": {
+      "kind": "file",
+      "purpose": "Issue236 checksum-only secret-scan ledger for public SHA-256 identities in the numbered-reference editions, R14 PDF and regenerated article pages.",
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },

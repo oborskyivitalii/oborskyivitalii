@@ -2,29 +2,29 @@
   "schema": 1,
   "articleId": "sdlc-out-of-balance",
   "source": {
-    "editionId": "sdlc-out-of-balance-en-r13-20261121",
-    "semanticSha256": "3615e0d99071eaaec6238fce5753ad74e1c6b190bc80c2e8e4f6e2deb0a80e74"
+    "editionId": "sdlc-out-of-balance-en-r14-20261201",
+    "semanticSha256": "a83bdb8aebf911bdcda7a17489283170bdb16f5706f50e34ff9669d366c9b21d"
   },
   "items": [
     {
-      "id": "reading-pdf-r13",
+      "id": "reading-pdf-r14",
       "kind": "pdf",
-      "label": "Download the illustrated PDF — R13 review edition",
-      "description": "Five-page R13 author-review revision with five illustrations, diagnostic table and source links.",
+      "label": "Download the illustrated PDF — R14 edition",
+      "description": "Six-page R14 revision with five illustrations, diagnostic table and numbered, annotated source notes.",
       "credit": "Vitalii Oborskyi. Original text and non-brand illustrations: CC BY 4.0. Embedded fonts and third-party sources retain their own terms.",
       "visibility": "public",
       "target": {
         "kind": "file",
-        "path": "materials/reading-r13.pdf",
-        "sha256": "a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec",
+        "path": "materials/reading-r14.pdf",
+        "sha256": "60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e",
         "mime": "application/pdf"
       },
       "approval": {
-        "bindingSha256": "7b762aaa3391b35ecb46b7f16a5210ff16e1736b5afbbbc115448358114aaa85",
-        "reviewedAt": "2026-11-21T16:01:14Z",
+        "bindingSha256": "cd3407b9e8a2f2d1451417990133143de54b92f0e81c4ae6cc69e65d0667e5bd",
+        "reviewedAt": "2026-12-01T09:17:09Z",
         "evidence": {
-          "path": "materials/reviews/reading-pdf-r13.md",
-          "sha256": "e42c4f192be95e60ce95f190d78c56ef18049cee6cb209f1b7c2cc2f663ddbcb"
+          "path": "materials/reviews/reading-pdf-r14.md",
+          "sha256": "0749218de39966dcfd99c9e0e8a45d1ee622994db42bbe470228bc5a4b35e088"
         }
       }
     }

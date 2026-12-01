@@ -52,6 +52,7 @@ jobs:
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-221.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-189.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-232.json' ||
+          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-236.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-237.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-5.json'
         run: npm ci --prefix tools/quality/toolchain --ignore-scripts
@@ -69,6 +70,7 @@ jobs:
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-221.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-189.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-232.json' ||
+          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-236.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-237.json'
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -92,6 +94,7 @@ jobs:
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-221.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-189.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-232.json' ||
+          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-236.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-237.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-5.json'
         run: |
@@ -112,6 +115,7 @@ jobs:
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-221.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-189.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-232.json' ||
+          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-236.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-237.json'
         run: |
           npm ci --prefix tools/publishing/toolchain --ignore-scripts
