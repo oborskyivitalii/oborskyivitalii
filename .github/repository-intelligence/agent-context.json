@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "aa4ab95e9b27ac49045d9075e57b74a91cacf331ed429d5aa00a574fe4336714",
+    "digest": "636889997dacb15969b4bd3d34677aa7ca739dc3a849a8c0795405b07b8aa2de",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -496,12 +496,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "df03334219f35326f34a6dc02a4e78c8c21a5da009537efc1d4f911c9d7defa0"
+        "sha256": "3b6ee066d7f8d14342aa50066c714af9804c587fd735d208a24ef3990877a7b2"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "3b3f254c22bc25306acaa1c814af4036138ceae9873c0d6c1ea8a66e61e75a91"
+        "sha256": "421753ccc0aa0877a8f07e707df0277592bf8b063955055bbcc6cce33c50e906"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5994,6 +5994,11 @@
         "path": "review/issue-221/2026-11-29-ac02-review-rounds.md",
         "identity_mode": "content",
         "sha256": "f09ab07bffdf06a8ddd0743d2ec909e17491c27092ccc0579f398bd37a1abdda"
+      },
+      {
+        "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
+        "identity_mode": "content",
+        "sha256": "8ed7e025aeb6ea4430940d915cebe88fe33c425008ea601080b67b2c96694314"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -30101,6 +30106,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 — 2026-11-29 AC02 review rounds on PR 229"
+    },
+    {
+      "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
+      "kind": "file",
+      "purpose": "Issue221 AC04 part 1 review rounds on PR 239, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 AC04 part 1: review rounds (PR 239)"
     },
     {
       "path": "review/issue-221/retired-workflows.md",
