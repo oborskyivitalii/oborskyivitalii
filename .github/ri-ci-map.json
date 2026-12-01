@@ -821,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "b5b389e156a832f1c9cb61b330e3c2b415db024c232d42f8c30d6eae4cf14530",
+    "digest": "580f8eeeb599f7ad0c56979e1d5acf2b325bbe31f9ab1c35c00a3ae16a25b854",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -941,7 +941,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "5583b7f19b862ef6d727dde02368e9eea33cad023f89f46e8012d43b970414dd"
+        "sha256": "ebbdc2a44e0de5c3ae95fa22722832e7bcf1cb3a20d6e5fb6316c6ee81d04519"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1097,7 +1097,7 @@
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
-        "sha256": "20cd5d305dc7c5bd76b97a42287fdc12f7e8306d93459a7d927d3ddb371aa48e"
+        "sha256": "e0d6218d891f1a194b338e2b67ab176435d26675e1118f9f4c1455ac763cc1ab"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",

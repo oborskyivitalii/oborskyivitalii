@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "56b88c1cc003a5b5c6b9bf0a675bc06651deaadfbc241584caefa5d23087c9aa",
+    "digest": "8a5ed57b83247c35a1a66c9c80f8d9492657d02113c8029f24d1aa18896f4976",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "5583b7f19b862ef6d727dde02368e9eea33cad023f89f46e8012d43b970414dd"
+        "sha256": "ebbdc2a44e0de5c3ae95fa22722832e7bcf1cb3a20d6e5fb6316c6ee81d04519"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -506,7 +506,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "224922ed61a5615eed58690387302d74254a723e5693ad240e3cb77461caccaf"
+        "sha256": "e0b8bf00710504df9af01a21dd319c1afe80b8372c0fba5e2fdf933d6005c53a"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -566,7 +566,7 @@
       {
         "path": ".github/workflows/site-main-restage.yml",
         "identity_mode": "content",
-        "sha256": "20cd5d305dc7c5bd76b97a42287fdc12f7e8306d93459a7d927d3ddb371aa48e"
+        "sha256": "e0d6218d891f1a194b338e2b67ab176435d26675e1118f9f4c1455ac763cc1ab"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "d73e61006375610fd146a2aab8ec8bafa3011c02ea10b06d767df293493b3e92"
+        "sha256": "c14e236aca6a949c1c8af0d94c8d7c6989e5b749731437068c20c375de50871c"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
         "identity_mode": "content",
-        "sha256": "5243d465f3d699d18100e086c1afc2ebe24c19f24dbfdd8bbe563ba86c8a0dc5"
+        "sha256": "d510ffe83e577eefefb1ca1462d1ef2652b6a5057126bf3a1727c0aa099e5cc6"
       },
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "2ec1b39c3e6b27b0f6234cedca65a4fd91fedbfe0bf996fb7e1ce6a48e0d25db"
+        "sha256": "8abdf4098b64bc2ee16390d91fcd1ed6f34e1afcfeb6eb014f3a98efc0373322"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -15556,7 +15556,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "4778807f3d8657cf2bf34ba05611cd3c12213f4b8f57dcb3f137aa2bba0f6ec7"
+        "sha256": "4d2e17f5c6056e0fc5cef442214a4d1c68043e631ea6a5c6259da61ad96f5493"
       },
       {
         "path": "tools/staging/package.cjs",
