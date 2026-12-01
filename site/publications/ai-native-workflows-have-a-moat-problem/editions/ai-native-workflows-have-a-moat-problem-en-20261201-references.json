@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "ai-native-workflows-have-a-moat-problem-en-20261201-references",
+  "articleId": "ai-native-workflows-have-a-moat-problem",
+  "language": "en",
+  "kind": "full-article",
+  "source": {
+    "path": "manuscript.en.md",
+    "sha256": "3c9a5d23fffdf69e317b96c12602aef745b5811a598edd97931c6182bc35f64a",
+    "commit": "3bb039d661f71070184e0a843f0bf38a3cc80f62",
+    "blob": "10c9dfd7a55fa721356e36454b807b652d0e19f0"
+  },
+  "owner": "site",
+  "derivation": null,
+  "rights": "accepted",
+  "semanticSha256": "d284f10ae2167e2be1446ec0f0fc38f868e006ddbd95240df64c4149381a2af6"
+}

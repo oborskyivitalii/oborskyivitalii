@@ -17761,6 +17761,12 @@
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
+    "site/publications/ai-native-workflows-have-a-moat-problem/editions/ai-native-workflows-have-a-moat-problem-en-20261201-references.json": {
+      "kind": "file",
+      "purpose": "Frozen numbered-reference content edition (issue 236) pinning the committed manuscript and semantic identity.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
     "site/publications/ai-native-workflows-have-a-moat-problem/launch-post.en.md": {
       "kind": "file",
       "purpose": "Authored Moat Problem manuscript, provenance or publication edition.",
@@ -18376,6 +18382,12 @@
     "site/publications/sdlc-out-of-balance/editions/sdlc-out-of-balance-en-r13-20261121.json": {
       "kind": "file",
       "purpose": "Source-owned successor article edition or exact R13 reading material and its review evidence.",
+      "role": "source",
+      "owner": "guides/ARTICLE-WORKFLOW.md"
+    },
+    "site/publications/sdlc-out-of-balance/editions/sdlc-out-of-balance-en-r14-20261201.json": {
+      "kind": "file",
+      "purpose": "Frozen numbered-reference content edition (issue 236) pinning the committed manuscript and semantic identity.",
       "role": "source",
       "owner": "guides/ARTICLE-WORKFLOW.md"
     },
