@@ -1916,15 +1916,25 @@ test('plain build limit: --timeout-seconds bounds the build in seconds (WB4-3)',
     const head = cp
       .execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' })
       .trim();
+    // A stand-in npm that never finishes: the limit, not the speed of the npm
+    // cache or of the build, decides the outcome.
+    const bin = path.join(temporary, 'bin');
+    fs.mkdirSync(bin);
+    fs.writeFileSync(path.join(bin, 'npm'), '#!/bin/sh\nexec sleep 30\n', { mode: 0o755 });
     const result = cp.spawnSync(
       process.execPath,
       [cli, 'build', '--repo', root, '--rev', head, '--timeout-seconds', '1', '--out', out],
-      { encoding: 'utf8', timeout: 120000 }
+      {
+        encoding: 'utf8',
+        timeout: 120000,
+        env: { ...process.env, PATH: bin + path.delimiter + process.env.PATH },
+      }
     );
     assert.equal(result.status, 0, result.stderr);
     const side = JSON.parse(fs.readFileSync(out, 'utf8')).side;
     assert.equal(side.status, 'failed');
-    assert.match(side.reason, /timed out after 1000 ms/);
+    assert.equal(side.reason, 'npm timed out after 1000 ms');
+    assert.ok(side.durationMs < 30000, 'the limit stopped npm');
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }
