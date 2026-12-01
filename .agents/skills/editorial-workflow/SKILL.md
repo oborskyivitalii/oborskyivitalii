@@ -47,5 +47,9 @@ to select the next action and dispatch the appropriate
   Follow observed website and manual channel handoff in the
   [parent session workflow](../../../guides/EDITORIAL-ORCHESTRATION.md#existing-producers).
 
+Articles and their renditions cite sources in the
+[reference style](roles.md#reference-style): numbered `[n]` markers in the prose and
+one closing list of linked, annotated notes that the site reader opens on click.
+
 A request may use more than one route. Reuse the exact accepted input where
 the requested outputs share it. Keep review decisions scoped to each output.

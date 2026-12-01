@@ -189,7 +189,8 @@
         "tests/test_issue219_acceptance.py",
         ".github/acceptance/issue-221.json",
         "tests/test_issue221_acceptance.py",
-        ".github/acceptance/issue-224.json"
+        ".github/acceptance/issue-224.json",
+        ".github/acceptance/issue-232.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -274,6 +275,7 @@
         "tools/release/staging-policy.cjs",
         "tools/quality/secrets-issue213.json",
         "tools/quality/secrets-issue172.json",
+        "tools/quality/secrets-issue232.json",
         "tools/quality/generated-checksums.cjs",
         "tools/quality/python_toolchain.py",
         "tools/quality/toolchain/requirements.txt",
@@ -821,7 +823,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "803ad0523c0b2b4b5e56b3560800e20836faee047b20bfe546cc0df5d3dd1efb",
+    "digest": "f28cdf755e7dd7c30a6ebc71fd96b05654031d88355f80f7165a4b0457d23a1d",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -948,6 +950,10 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-232.json",
+        "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
       },
@@ -1037,7 +1043,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "839f68a0746af07039235497b62dcb671f848b41fabea285ff81d2f1ee49a39a"
+        "sha256": "36cdceaa8ea5c4dd5c6ae592856639d02c3da9aeb6b9201041cb723a0b8e5d19"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1061,7 +1067,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "cf5c1caa3f580dd42c8c24b48a9c619f39175578b0514b2933fc77541e77246f"
+        "sha256": "d41cb2ebd8439677139f3dfa3ceba32512b005a19d048eefa514c831d8e14648"
       },
       {
         "path": ".github/workflows/navigation.yml",

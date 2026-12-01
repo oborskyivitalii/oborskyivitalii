@@ -222,6 +222,50 @@ function readerSections(selection, article) {
   }
 }
 
+// Numbered-citation contract shared by the reader template and the editorial roles:
+// every `[n]` in prose or a caption opens a declared note, every note is cited, and
+// every note carries its link plus an annotation that explains the source.
+function readerCitations(reader, article) {
+  const children = article.model?.tree?.children || [];
+  const referencesId = reader?.sections?.references;
+  const start = referencesId ? children.findIndex((node) => node.id === referencesId) : -1;
+  const following = start < 0 ? [] : children.slice(start + 1);
+  const end = following.findIndex((node) => node.type === 'heading' && node.depth === 2);
+  const section = new Set(end < 0 ? following : following.slice(0, end));
+  const cited = new Set();
+  const collect = (value) => {
+    for (const match of String(value || '').matchAll(/\[(\d{1,3})\]/g)) cited.add(Number(match[1]));
+  };
+  const walk = (node) => {
+    if (['code', 'inlineCode', 'link', 'html'].includes(node.type) || section.has(node)) return;
+    if (node.type === 'text') collect(node.value);
+    for (const child of node.children || []) walk(child);
+  };
+  for (const node of children) walk(node);
+  const placed = new Set(article.model?.figures || []);
+  for (const asset of article.assets || []) if (placed.has(asset.id)) collect(asset.caption);
+  if (!cited.size) return;
+  if (!referencesId) throw Error('Numbered citations require profile reader.sections.references');
+  const list = [...section].find((node) => node.type === 'list' && node.ordered);
+  const first = list.start || 1;
+  const numbers = list.children.map((_, index) => first + index);
+  const missing = [...cited].filter((number) => !numbers.includes(number));
+  if (missing.length)
+    throw Error('Numbered citations without a reference note: ' + missing.sort((a, b) => a - b));
+  const uncited = numbers.filter((number) => !cited.has(number));
+  if (uncited.length) throw Error('Reference notes never cited in the text: ' + uncited);
+  const outside = (node) =>
+    node.type === 'link' ? ' ' : node.value || (node.children || []).map(outside).join('');
+  const links = (node) => (node.type === 'link' ? [node] : (node.children || []).flatMap(links));
+  for (const [index, item] of list.children.entries()) {
+    const words = outside(item).match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
+    if (!links(item).some((link) => /^https:\/\//.test(link.url)) || words.length < 3)
+      throw Error(
+        'Reference note ' + numbers[index] + ' requires an HTTPS link and a source annotation'
+      );
+  }
+}
+
 function readerProcess(entry, matches) {
   text(entry.label, 120, 'reader process label');
   text(entry.separator, 12, 'reader process separator');
@@ -547,6 +591,7 @@ function loadProfile(root, article) {
   }
   characterLimits(profile, article, distribution);
   readerSelection(profile, article);
+  readerCitations(profile.reader, article);
   printSelection(profile, article);
   object(profile.assets, assetRoles, 'assets');
   const furniture = { seo: { ...profile.seo } };

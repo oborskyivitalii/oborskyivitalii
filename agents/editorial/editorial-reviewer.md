@@ -19,7 +19,10 @@ on the page, using the accepted search brief when the parent supplies it. The
 constraints carry author-specified wording and any author voice sample.
 Check claims,
 qualifiers, author-specified wording, citations and credits against the
-assigned sources. For slides, compare slide order and notes. For posts, check
+assigned sources. Check citations against the
+[reference style](../../.agents/skills/editorial-workflow/roles.md#reference-style):
+numbered markers, one annotated note per source, no source explained in the
+prose. For slides, compare slide order and notes. For posts, check
 channel intent and keep the source argument.
 
 Return one JSON object with `verdict` (`ready to sign`, `local edits` or

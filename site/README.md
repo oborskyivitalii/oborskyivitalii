@@ -367,6 +367,11 @@ ordinary text only when that note explicitly contains the same URL; the numbered
 citation and full source remain. Other links and resource rows keep their native
 destinations. Reading time counts essay prose, excluding declared appendices and
 sources; a publication date is shown only when it exists in canonical metadata.
+Numbered references are the default article style: once prose or a caption
+contains a `[n]` citation, the profile must declare `references`, every citation
+needs a note, every note must be cited, and each note needs an HTTPS link plus a
+source annotation. The authoring rule lives in the editorial
+[reference style](../.agents/skills/editorial-workflow/roles.md#reference-style).
 Every generated citation has a return link; source prose and critical figure
 limitations remain intact. No publication ID, chapter wording or specific source
 number is encoded in the reader's layout.

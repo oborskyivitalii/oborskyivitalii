@@ -163,6 +163,8 @@ in step 2.
    coherent sections, reread the whole article, reconcile transitions and claims,
    and update the blueprint. Research corrections return to their canonical owner.
 3. Declare per-item author/rights/credits and pinned public source references.
+   Cite them as numbered `[n]` markers with one closing list of linked, annotated
+   notes, per the [reference style](../.agents/skills/editorial-workflow/roles.md#reference-style).
    Use `asset:<id>` Markdown image links to declared images, with matching alt text.
 4. Freeze substantive source into a content edition. A review can retain null
    commit/blob; accepted content requires exact committed source provenance.
