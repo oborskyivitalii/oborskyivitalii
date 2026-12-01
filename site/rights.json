@@ -554,7 +554,11 @@
       "bases": ["original-text", "original-diagram"]
     },
     "publications/sdlc-out-of-balance/materials/reading-r14.pdf": {
-      "sha256": "2a3c78ad3baf9d6bd93aba8c604645eb4725aa00a38e078c6200eca2374f647a",
+      "sha256": "60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e",
+      "bases": ["original-text", "original-diagram"]
+    },
+    "publications/cheaper-code-engineers/materials/reading-r4.pdf": {
+      "sha256": "e0f2d0596bfa66ecc2335150b55dfa6cfc1b640f75057acc44b5e8ad58791a2d",
       "bases": ["original-text", "original-diagram"]
     },
     "publications/cheaper-code-engineers/fig02-two-prices.png": {

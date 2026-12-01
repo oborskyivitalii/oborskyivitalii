@@ -9,22 +9,22 @@
     {
       "id": "reading-pdf-r14",
       "kind": "pdf",
-      "label": "Download the illustrated PDF — R14 numbered-reference edition",
+      "label": "Download the illustrated PDF — R14 edition",
       "description": "Six-page R14 revision with five illustrations, diagnostic table and numbered, annotated source notes.",
       "credit": "Vitalii Oborskyi. Original text and non-brand illustrations: CC BY 4.0. Embedded fonts and third-party sources retain their own terms.",
       "visibility": "public",
       "target": {
         "kind": "file",
         "path": "materials/reading-r14.pdf",
-        "sha256": "2a3c78ad3baf9d6bd93aba8c604645eb4725aa00a38e078c6200eca2374f647a",
+        "sha256": "60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e",
         "mime": "application/pdf"
       },
       "approval": {
-        "bindingSha256": "fb37bdb23ddf9b0ae92472896b21cc18fd838a82f0d52db1406c1ea9a1e77fc1",
-        "reviewedAt": "2026-12-01T08:13:33Z",
+        "bindingSha256": "cd3407b9e8a2f2d1451417990133143de54b92f0e81c4ae6cc69e65d0667e5bd",
+        "reviewedAt": "2026-12-01T09:17:09Z",
         "evidence": {
           "path": "materials/reviews/reading-pdf-r14.md",
-          "sha256": "4b2cb9f4e9ab2a89c97466ff6da387f88b249f90d2866148c52fee23db5e4645"
+          "sha256": "0749218de39966dcfd99c9e0e8a45d1ee622994db42bbe470228bc5a4b35e088"
         }
       }
     }

@@ -1,24 +1,21 @@
 {
-  "base_sha": "069bd90e598f1ff5974426969a4e02ad8e17e7ab",
-  "scope_sha256": "15a08b5086b29f34431178b4c07edfef5f533c9048711f4d2753e38761d7ea36",
+  "base_sha": "b9554b0ae928606c40b761280577b1651f787a12",
+  "scope_sha256": "8799f0dbf6ef7678b83bf3cad77ffbeb847828251f38a4610a46a4161355c7e7",
   "paths": [
-    ".github/repository-paths.json",
-    ".github/ri-ci-map.json",
-    "tests/color-motion-contract.test.cjs",
-    "tests/content.test.cjs",
-    "tests/local-catalog-relationships.test.cjs",
-    "tests/quality-sources.test.cjs",
-    "tests/release-controller.test.cjs",
-    "tools/quality/color-motion-contract.cjs",
+    "guides/ARTICLE-WORKFLOW.md",
+    "tests/publishing.test.cjs",
+    "tools/publishing/toolchain/package-lock.json",
     "tools/quality/scanners.cjs",
-    "tools/quality/secrets-issue172.json"
+    "tools/quality/secrets-issue172.json",
+    "tools/quality/secrets-publication.json"
   ],
   "disposition": "unchanged",
   "sections": [
-    "Keeping this guide current",
+    "Agents and orchestration",
+    "Site architecture",
     "Delivery routes and controls",
-    "Site architecture"
+    "Keeping this guide current"
   ],
-  "rationale": "The covered paths add issue-172.json to an existing RI/CI map list. They register one more reviewed production identity in the existing Color runtime contract, following the issue169Sdlc pattern: the sitemap entry changes only the production edition identity, while runtime bytes, behaviour and plain/staging identities are unchanged. They update test expectations for one new catalog record and sitemap entry, and reorder one archive test. No workflow, action, routing, admission or reviewer protocol changes. The guide already covers compatible article updates, test-oracle changes keeping staging, and issue-specific acceptance policies using existing checks. The later scope also adds a sixth closed, checksum-only secret-review ledger (secrets-issue172.json), four exact inventory tuples in the scanner, a fixture line, and RI path and CI-map registration. The guide describes security scanning only generically and does not list ledgers; tools/quality/README.md's generic closed-ledger text still holds.",
-  "reviewer_execution": "Fresh nonauthor subagent aa7d3a7c423064b72 read the whole guide, ran guide-scope at 537343a6+1 (scope b5674663\u2026), and judged the guide unchanged. Its one correction, the analytics-token reason text in secrets-issue172.json, was applied afterwards, giving scope 15a08b50\u2026. Earlier scopes were reviewed by a73ebd7aec17aae90 and a751efc0f5c7b29b3. See review/issue-172/2026-11-30-article-preview.md."
+  "rationale": "ARTICLE-WORKFLOW.md gains one required step inside the article publication sequence: export the reading PDF and select it in the materials allowlist; the guide links that sequence. tools/publishing is already described as producing separate PDF candidates at build time, and the exact-pinned DejaVu font package in the publisher lock is one more build-only input; no workflow, install step or route changed. The publishing test adds export cases to an existing permanent suite. The two secret ledgers only append exact path/rule/hash rows, and scanners.cjs only appends two exact article-snapshot directory tuples to the existing reviewedInventoryPaths set; rules, closed inputs, limits and bounds are unchanged. Changed public output and rights keep staging as the guide already states.",
+  "reviewer_execution": "Fresh nonauthor subagents read the whole guide and judged it unchanged: ac935cfb0e0df4513 at a954753a and aec4eb1383b1383e8 at 686f18a3; the latter prescribed the 13 snapshot rows and two inventory tuples applied in 37ec5c95. Earlier passes: acaece864bf5fb571 (a8774175), a44d321e6756b7ed8 (68045543). See review/issue-172/2026-11-30-reading-pdf.md. After the Bandit B406 fix renamed the article snapshot folders again, 11 more rows of the same reviewed kinds (data-article-rights and data-materials-binding at the new snapshot paths) were appended; the covered paths and dispositions are otherwise unchanged. On 2026-12-01 main advanced to 938184e4 (PR #233); guides/REPOSITORY-WORKFLOW.md is unchanged between f4405e49 and 938184e4, the covered path set is the same, and this PR's own change to each covered path is unchanged apart from 13 further rows of the reviewed snapshot kinds and one inventory tuple, so the reviewed unchanged disposition carries over to the new base."
 }
