@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "d13b9a5d2bbf11c0f6124d0e18401461308688315be1d33d7438935aa05401a0",
+    "digest": "17bc126adf523f0792ff0b1542da6b4eb30c9999e18c3bc14a14c3d35e101eb0",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -14726,7 +14726,7 @@
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "a272c8a22bc6518b0d27e30bd8e782a31c154ba8f4e1e52bd9907d83c000b14f"
+        "sha256": "b0dd4e991e41b34de9eed09da725880cf2301fadd36d8d0ab5b0f2dca79d9e08"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
