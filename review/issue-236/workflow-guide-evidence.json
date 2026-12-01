@@ -1,6 +1,6 @@
 {
-  "base_sha": "39172c8fe3980f73c5f0ea543669f66cc4642f5f",
-  "scope_sha256": "5ef3551a7cb695f3dd297511b2443f50fffba60c06204f409108cfef4759cbcc",
+  "base_sha": "6dbe29db084d729a61a049a8d5bd0e65e0514383",
+  "scope_sha256": "ee6cc6ad6c3a2d9af1b44ff01d770fe4787a6005c8c415991e949e7b3b199801",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -16,5 +16,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "issue-236.json is an ordinary issue-specific acceptance policy, which lines 137-138 already describe; the workflow edit only adds it to existing toolchain-install conditions and adds no step or route (line 283 stays accurate). The secret-scan ledger, its scanners.cjs input entry and fixture row add finite reviewed tuples only; the guide does not describe scanner inputs or ledgers beyond line 235, which stays true. Path catalog and RI/CI map edits are entries and a refreshed digest that lines 26 and 234 describe only generically. The article conversion itself is content-only.",
-  "reviewer_execution": "Issue 236 PR: a fresh nonauthor subagent read the whole guide against the diff from b9554b0a to 434af257 for the scoped paths and found no inaccurate or materially incomplete statement. After merging main (39172c8f), the same six paths remain in scope; the later changes are catalog entries, the refreshed RI/CI digest and additional public SHA-256 tuples in the issue 236 ledger, none of which the guide describes."
+  "reviewer_execution": "Issue 236 PR: a fresh nonauthor subagent read the whole guide against the diff from b9554b0a to 434af257 for the scoped paths and found no inaccurate or materially incomplete statement. After merging main (39172c8f, then 6dbe29db), the same six paths remain in scope; the later changes are catalog entries, the refreshed RI/CI digest and additional public SHA-256 tuples in the issue 236 ledger, none of which the guide describes."
 }
