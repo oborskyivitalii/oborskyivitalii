@@ -1,31 +1,26 @@
 {
-  "base_sha": "349cc1503b64a92ff3e60706d50b3ec34443ea18",
-  "scope_sha256": "111fae9759d67e53135606fbf21cdc82374c72539cc5fce733418a5f40162039",
+  "base_sha": "938184e438b1ac00daf209d8d4ccde743a051957",
+  "scope_sha256": "afa9e1f65ef5e5d20574429f1117693a371107d24a9a2c6a2e5beec7191d7960",
   "paths": [
     ".github/repository-paths.json",
-    ".github/workflows/change-admission.yml",
-    ".github/workflows/site-color-review.yml",
-    "guides/SITE-CHECK-PROFILES.md",
+    ".github/ri-ci-map.json",
+    ".github/workflows/site-browser-gate-probe.yml",
+    ".github/workflows/site-cause-fix-probe.yml",
+    ".github/workflows/site-checks.yml",
+    ".github/workflows/site-gtk-native-probe.yml",
+    ".github/workflows/site-gtk-target-probe.yml",
+    ".github/workflows/site-navigation-probe.yml",
+    ".github/workflows/site-staging.yml",
     "guides/SITE-STAGING.md",
     "tests/auto-stage.test.cjs",
-    "tests/delivery-admission.test.cjs",
-    "tests/prototype-admission.test.cjs",
-    "tests/release-controller.test.cjs",
+    "tests/staging.test.cjs",
     "tests/test_issue221_acceptance.py",
-    "tools/pages/controller.cjs",
-    "tools/pages/migration.cjs",
-    "tools/quality/delivery-admission.cjs",
-    "tools/quality/delivery-routing.cjs",
-    "tools/quality/test-profiles.json",
-    "tools/staging/admission.cjs",
-    "tools/staging/auto-stage.cjs",
-    "tools/staging/lock.cjs",
-    "tools/staging/review-flow.cjs"
+    "tools/quality/test-profiles.json"
   ],
   "disposition": "updated",
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC02: staging now starts automatically from protected main through a workflow_run trigger once Site basic checks, Local navigation checks and Issue acceptance evidence are green on the current head of an owner Ready same-repository PR targeting main, the head has no earlier staging attempt, and the secretless AC01 output comparison leaves staging required (a failed, cancelled or missing comparison stages). Each head gets one automatic attempt; an owner /stage or dispatch is the retry. Automatic runs queue per PR and an older head's run ends without deploying (owner decision D-A); deploys serialize on the compare-and-swap tag staging-alias-lock taken by deploy-lock, confirmed by promote before deploy and rollback and released by deploy-unlock, with unreadable holders aged by creation time (owner decision D-B). The PR-event job is only an observation; Staging admission comes from the staging run and Change admission, and an automatic staging completion gets its own Change admission group so a declined run cannot cancel a real admission. The \"Delivery routes and controls\" rows for this guide's enforcement and for preview and staging, and its admission paragraph, describe this; SITE-STAGING and SITE-CHECK-PROFILES own the details. The later deltas e0eedb73 (lease message, tests, test inputs, this record's catalog purpose) and the empty-tree literal removal in lock.cjs change no guide text.",
-  "reviewer_execution": "review/issue-221/2026-11-29-ac02-review-rounds.md: round 3 Code Reviewer (agent a7fbf4f1ef8d66dc4), a fresh general-purpose launch without this conversation, judged the guide accurate at 7f09fc42 against base 349cc150; its report is pinned at 42b87801."
+  "rationale": "Issue 221 AC04 part 1 (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer and the staging job in Site basic checks that called it are deleted, and the five dispatch-only probes (site-cause-fix-probe, site-gtk-native-probe, site-gtk-target-probe, site-browser-gate-probe, site-navigation-probe) are retired with their last version and last run recorded in review/issue-221/retired-workflows.md. The \"Preview and staging\" row of \"Delivery routes and controls\" no longer links the separate trusted staging entry and says site-color-review is the only staging alias writer, linking the retired-workflows record. SITE-STAGING gains the current required contexts (Staging admission removed by the owner on 29 November 2026). Path catalog, RI/CI map, test-profile inputs and tests follow the deletions and change no other guide text; no test-profile row is dropped.",
+  "reviewer_execution": "pending: the AC04 part 1 review round in review/issue-221/2026-12-01-ac04-review-rounds.md"
 }
