@@ -742,7 +742,7 @@ commit M by API and decides:
 | staged-head | Two-parent owner merge whose tested head H was staged by the owner (PR staging job table passed), whose public output equals M's and whose PR staging evidence outlives seven more days | Record, no deploy |
 | carried | M's output equals the record of its nearest recorded first-parent ancestor, whose chain is readable and whose root staging evidence outlives seven more days | Record, no deploy |
 | restage | Output differs, no usable record or record chain, a direct push in the range, an owner-merge violation in M or inherited from the range or source, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
-| superseded | A newer main commit already has a record, or main moved before the restage finished | Nothing (neutral status) |
+| superseded | A newer main commit already has a record, main moved before the restage finished, or the decision was cancelled (a newer queued run for the commit, or a timeout) | Nothing (neutral status; a cancelled decision on a commit that is still main comments, so the owner can dispatch) |
 
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
 Sigstore attestation, signed by the `record` job of this workflow on main. The
@@ -755,8 +755,9 @@ and D-7 text, accepted by the owner on 2026-12-01, issue 221), and its own resta
 owner record clears the taint: the violation's changes then reach production
 through that owner-staged main. Any owner-trust restage (also for drift, a direct
 push or a dispatch) clears such a violation the same way, and its comment says so
-(found by walking main's first parents back to the newest restaged owner record,
-within 50 commits). A staged owner PR that
+on a best-effort basis: it walks main's first parents back to the newest owner-trust
+record (restaged, staged-head or carried), within 50 commits, and a lookup error
+means no note. A staged owner PR that
 branched after the violation does not include it in its range, so it records
 staged-head without a restage. Until the first record exists, an equal-output merge
 whose head was not staged has no record to carry and restages once (bootstrap). An

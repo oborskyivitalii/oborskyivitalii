@@ -838,7 +838,7 @@ jobs:
             await github.rest.checks.update({...context.repo,check_run_id:Number(e.RESTAGE_CHECK),status:'completed',conclusion,output:{title:text.slice(0,250),summary:text}});
             // Comments only when something needs attention (D-2: equal output is quiet).
             // A supersession is quiet unless the merge itself was a violation (AC03 visible status).
-            const loud=outcome.action==='restaged'||outcome.action==='failed'||violation;
+            const loud=outcome.action==='restaged'||outcome.action==='failed'||outcome.notify===true||violation;
             if(!loud)return;
             const body=text+'\n\nRun: https://github.com/'+context.repo.owner+'/'+context.repo.repo+'/actions/runs/'+context.runId;
             await github.rest.issues.createComment({...context.repo,issue_number:Number(e.RESTAGE_PR),body});

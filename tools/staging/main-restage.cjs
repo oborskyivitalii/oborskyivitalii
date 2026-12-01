@@ -148,7 +148,7 @@ function rangeTrust(sourceTrust, range, cleared = new Set()) {
 // - descendant: an attested record exists for a newer main commit.
 // - hint: why evaluate found nothing to record (shown when no other cause applies).
 const unresolvedReason =
-  'a direct push or unresolved commit in the range; restaged instead of carrying';
+  'a direct push or unresolved commit in the range; restaged instead of recording';
 function decide({ main, ownerTrust, stagedHead, carried, descendant, hint = null }) {
   sha(main);
   let cause = null;
@@ -512,26 +512,9 @@ async function acceptedFromRecord({
   return { record, chain, staging };
 }
 
-// Gather every input of decide() for merge commit M and return the decision.
-// - merge: resolveMerge() result; head: commitInfo(M).
-// - output: {status, manifestSha256, algorithm, version} of M's plain build.
-// - compareEqual: true when compare(H, M) computed in this run is equal.
-// - stagedHead: {run, attempt} of H's accepted PR staging, or null.
-// - mergeBase(a, b) and firstParentRange(from, to) use the controller checkout.
-async function evaluate({
-  github,
-  context,
-  merge,
-  head,
-  output,
-  compareEqual,
-  stagedHead,
-  git,
-  download,
-  runner,
-  force = false,
-}) {
-  const main = sha(merge.main);
+// The shared lookups of one evaluation: the record index and a memo of
+// authenticated records.
+async function evaluationContext({ github, context, merge, head, git, download, runner }) {
   const index = await recordIndex(github, context);
   const verified = new Map();
   const authentic = async (commit) => {
@@ -542,139 +525,183 @@ async function evaluate({
       );
     return verified.get(commit);
   };
-  // A newer main commit with its own record supersedes this decision.
+  return {
+    github,
+    context,
+    head,
+    merge,
+    git,
+    download,
+    runner,
+    index,
+    authentic,
+    main: sha(merge.main),
+    ownerTrust: merge.ownerMerge ? 'owner-merge' : 'violation',
+  };
+}
+
+// A newer main commit with its own record supersedes this decision.
+async function supersededBy(ctx) {
+  const { github, context, main, index, authentic } = ctx;
   const tip = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data.commit
     .sha;
-  if (tip !== main) {
-    for (const entry of await firstParents(github, context, tip)) {
-      if (entry.sha === main) break;
-      if (index.has(entry.sha) && (await authentic(entry.sha)))
-        return { action: 'superseded', reason: 'superseded by ' + entry.sha };
-    }
+  if (tip === main) return null;
+  for (const entry of await firstParents(github, context, tip)) {
+    if (entry.sha === main) return null;
+    if (index.has(entry.sha) && (await authentic(entry.sha))) return entry.sha;
   }
-  const ownerTrust = merge.ownerMerge ? 'owner-merge' : 'violation';
-  // Best-effort disclosure (AC03): does an owner-trust restage of M clear an
-  // earlier violation? Walks M's first parents back to the newest restaged
-  // owner-trust record (within walkLimit). Never decides anything.
-  const clearsViolation = async () => {
-    if (ownerTrust !== 'owner-merge' || !head.parents[0]) return false;
-    try {
-      for (const entry of await firstParents(github, context, head.parents[0])) {
-        if (index.has(entry.sha)) {
-          const value = await authentic(entry.sha);
-          if (value && value.basis === 'restaged' && value.trust === 'owner-merge') return false;
-          if (value && value.trust === 'violation') return true;
-        }
-        if ((await mergeTrust(github, context, entry.sha)) === 'violation') return true;
-      }
-    } catch {
-      return false;
+  return null;
+}
+
+// Best-effort disclosure (AC03): does an owner-trust restage of M clear an
+// earlier violation? Walks M's first parents back to the newest owner-trust
+// record (restaged, staged-head or carried: each already covers older history),
+// within walkLimit. A lookup error means no note; it never decides anything.
+async function clearsViolation(ctx) {
+  const { github, context, head, index, authentic, ownerTrust } = ctx;
+  if (ownerTrust !== 'owner-merge' || !head.parents[0]) return false;
+  try {
+    for (const entry of await firstParents(github, context, head.parents[0])) {
+      const value = index.has(entry.sha) ? await authentic(entry.sha) : null;
+      if (value?.trust === 'owner-merge') return false;
+      if (value?.trust === 'violation') return true;
+      if ((await mergeTrust(github, context, entry.sha)) === 'violation') return true;
     }
+  } catch {
     return false;
-  };
-  // D-7: an owner dispatch is a retry and always restages (it also resets a
-  // carried chain that can no longer be followed). It keeps M's own trust; no
-  // lookup can make it fail, the disclosure is best-effort.
-  if (force)
-    return {
-      action: 'restage',
-      reason: 'owner dispatch retry' + ((await clearsViolation()) ? '; ' + clearsNote : ''),
-      trust: ownerTrust,
-    };
-  const trustEntries = async (commits) => {
-    const entries = [];
-    for (const commit of commits)
-      entries.push({
-        sha: commit,
-        trust: commit === main ? ownerTrust : await mergeTrust(github, context, commit),
-      });
-    return entries;
-  };
-  const cleared = async (commits) => {
-    const set = new Set();
-    for (const commit of commits) {
-      if (!index.has(commit)) continue;
-      const value = await authentic(commit);
-      if (value && value.basis === 'restaged' && value.trust === 'owner-merge') set.add(commit);
-    }
-    return set;
-  };
-  const usable = output?.status === 'built' && /^[a-f0-9]{64}$/.test(output.manifestSha256 || '');
-  let hint = usable ? null : 'the plain build of main failed';
-  let staged = null;
-  const twoParent = head.parents.length === 2 && head.parents[1] === merge.pr.head;
-  if (usable && stagedHead && twoParent && compareEqual === true) {
-    const base = git.mergeBase(merge.pr.head, head.parents[0]);
-    const range = base ? git.firstParentRange(base, main) : null;
-    // The PR staging evidence production reuses must outlive the margin too
-    // (as for a carry root); otherwise M restages instead of recording.
-    const lasts =
-      range &&
-      (await evidenceLasts(github, context, {
-        basis: 'staged-head',
-        from: { run: stagedHead.run, attempt: stagedHead.attempt },
-      }));
-    if (range && !lasts) hint = 'the staged head evidence expires within the margin';
-    if (lasts)
-      staged = {
-        accepted: true,
-        twoParent,
-        equal: true,
-        head: merge.pr.head,
-        run: stagedHead.run,
-        attempt: stagedHead.attempt,
-        range: await trustEntries(range),
-        cleared: await cleared(range),
-      };
   }
-  let carried = null;
-  if (usable && head.parents[0]) {
-    hint ||= 'no record to carry (bootstrap, or none within the walk)';
-    const chain = await firstParents(github, context, head.parents[0]);
-    for (const entry of chain) {
-      if (!index.has(entry.sha)) continue;
-      const value = await authentic(entry.sha);
-      if (!value) continue;
-      // Carry only from a record whose own chain production can still follow
-      // (bound and artifact retention); otherwise restage and start a new chain.
-      if (!(await chainFollows(github, context, value, download, runner, index))) {
-        hint =
+  return false;
+}
+
+// Trust entries and restaged owner-trust clearing points of a first-parent range.
+async function rangeInputs(ctx, commits) {
+  const { github, context, main, index, authentic, ownerTrust } = ctx;
+  const range = [],
+    cleared = new Set();
+  for (const commit of commits) {
+    range.push({
+      sha: commit,
+      trust: commit === main ? ownerTrust : await mergeTrust(github, context, commit),
+    });
+    const value = index.has(commit) ? await authentic(commit) : null;
+    if (value?.basis === 'restaged' && value.trust === 'owner-merge') cleared.add(commit);
+  }
+  return { range, cleared };
+}
+
+// The staged-head input: H's accepted PR staging, an equal comparison, the
+// range from the merge-base, and PR staging evidence that outlives the margin.
+async function stagedHeadInput(ctx, stagedHead, compareEqual) {
+  const { github, context, head, merge, git, main } = ctx;
+  const twoParent = head.parents.length === 2 && head.parents[1] === merge.pr.head;
+  if (!stagedHead || !twoParent || compareEqual !== true) return { staged: null, hint: null };
+  const base = git.mergeBase(merge.pr.head, head.parents[0]);
+  const commits = base ? git.firstParentRange(base, main) : null;
+  if (!commits) return { staged: null, hint: null };
+  const lasts = await evidenceLasts(github, context, {
+    basis: 'staged-head',
+    from: { run: stagedHead.run, attempt: stagedHead.attempt },
+  });
+  if (!lasts) return { staged: null, hint: 'the staged head evidence expires within the margin' };
+  return {
+    staged: {
+      accepted: true,
+      twoParent,
+      equal: true,
+      head: merge.pr.head,
+      run: stagedHead.run,
+      attempt: stagedHead.attempt,
+      ...(await rangeInputs(ctx, commits)),
+    },
+    hint: null,
+  };
+}
+
+// The carried input: the nearest recorded first-parent ancestor L whose chain
+// production can still follow (bound and artifact retention).
+async function carriedInput(ctx, output) {
+  const { github, context, head, git, main, index, authentic, download, runner } = ctx;
+  if (!head.parents[0]) return { carried: null, hint: null };
+  for (const entry of await firstParents(github, context, head.parents[0])) {
+    const value = index.has(entry.sha) ? await authentic(entry.sha) : null;
+    if (!value) continue;
+    if (!(await chainFollows(github, context, value, download, runner, index)))
+      return {
+        carried: null,
+        hint:
           'the record chain of ' +
           entry.sha.slice(0, 12) +
-          ' cannot be followed (bound or staging evidence lifetime)';
-        break;
-      }
-      const range = git.firstParentRange(entry.sha, main);
-      // A range git cannot list is unresolved (trust null), not an output drift.
-      carried = {
+          ' cannot be followed (bound or staging evidence lifetime)',
+      };
+    const commits = git.firstParentRange(entry.sha, main);
+    // A range git cannot list is unresolved (trust null), not an output drift.
+    const inputs = commits
+      ? await rangeInputs(ctx, commits)
+      : { range: [{ sha: main, trust: null }], cleared: new Set() };
+    return {
+      carried: {
         record: value,
         equal:
           value.digest.algorithm === output.algorithm &&
           String(value.digest.version) === String(output.version) &&
           value.digest.manifestSha256 === output.manifestSha256,
-        range: range ? await trustEntries(range) : [{ sha: main, trust: null }],
-        cleared: range ? await cleared(range) : new Set(),
-      };
-      break;
-    }
+        ...inputs,
+      },
+      hint: null,
+    };
   }
+  return { carried: null, hint: 'no record to carry (bootstrap, or none within the walk)' };
+}
+
+// Gather every input of decide() for merge commit M and return the decision.
+// - merge: resolveMerge() result; head: commitInfo(M).
+// - output: {status, manifestSha256, algorithm, version} of M's plain build.
+// - compareEqual: true when compare(H, M) computed in this run is equal.
+// - stagedHead: {run, attempt} of H's accepted PR staging, or null.
+// - mergeBase(a, b) and firstParentRange(from, to) use the controller checkout.
+async function evaluate(args) {
+  const { merge, output, compareEqual, stagedHead, force = false } = args;
+  sha(merge.main);
+  // D-7: an owner dispatch is a retry and always restages (it also resets a
+  // carried chain that can no longer be followed). It keeps M's own trust; no
+  // lookup can make it fail: the clearing note is best-effort.
+  if (force) {
+    let note;
+    try {
+      note = await clearsViolation(await evaluationContext(args));
+    } catch {
+      note = false;
+    }
+    return {
+      action: 'restage',
+      reason: 'owner dispatch retry' + (note ? '; ' + clearsNote : ''),
+      trust: merge.ownerMerge ? 'owner-merge' : 'violation',
+    };
+  }
+  const ctx = await evaluationContext(args);
+  const newer = await supersededBy(ctx);
+  if (newer) return { action: 'superseded', reason: 'superseded by ' + newer };
+  const usable = output?.status === 'built' && /^[a-f0-9]{64}$/.test(output.manifestSha256 || '');
+  const fromHead = usable
+    ? await stagedHeadInput(ctx, stagedHead, compareEqual)
+    : { staged: null, hint: 'the plain build of main failed' };
+  const fromRecord = usable ? await carriedInput(ctx, output) : { carried: null, hint: null };
   const decision = decide({
-    main,
-    ownerTrust,
-    stagedHead: staged,
-    carried,
+    main: ctx.main,
+    ownerTrust: ctx.ownerTrust,
+    stagedHead: fromHead.staged,
+    carried: fromRecord.carried,
     descendant: null,
-    hint,
+    hint: fromHead.hint || fromRecord.hint,
   });
   // Any owner-trust restage stages main's whole output, so it clears an earlier
   // violation whatever its cause; the status says so.
-  if (
+  const clears =
     decision.action === 'restage' &&
     decision.trust === 'owner-merge' &&
     decision.reason !== inheritedReason &&
-    (await clearsViolation())
-  )
-    decision.reason += '; ' + clearsNote;
+    (await clearsViolation(ctx));
+  if (clears) decision.reason += '; ' + clearsNote;
   return decision;
 }
 
@@ -796,13 +823,16 @@ function outcome({ disabled, action, decision = {}, record, promote, mainMoved, 
   if (action === 'superseded') return { outcome: decision, conclusion: 'neutral' };
   // The decide group cancels an older queued decision for the same commit: a newer
   // run decides it. Neutral and quiet; a dispatch remains if no other run follows.
+  // A timeout also ends as cancelled, so while M is still main the PR is told.
   if (!action && gates.decide === 'cancelled')
     return {
       outcome: {
         action: 'superseded',
-        reason:
-          'the decision was cancelled (a newer run for this commit decides it, or it timed' +
-          ' out; dispatch Site main restage if no other run follows)',
+        notify: !mainMoved,
+        reason: mainMoved
+          ? 'the decision was cancelled after main moved; the newer main is decided by its own run'
+          : 'the decision was cancelled (a newer run for this commit decides it, or it timed' +
+            ' out; dispatch Site main restage if no other run follows)',
       },
       conclusion: 'neutral',
     };

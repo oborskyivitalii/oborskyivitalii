@@ -2034,7 +2034,7 @@ test('status wiring: each gate placeholder matches its job, and status-close nee
   const args = line[2].split(', ');
   for (const [, key, position] of pairs)
     assert.equal(args[Number(position)], 'needs.' + key + '.result');
-  const close = workflow.match(/\n  status-close:\n    needs:\s*\[([^\]]*)\]/);
+  const close = workflow.match(/\n {2}status-close:\n {4}needs:\s*\[([^\]]*)\]/);
   const needs = close[1].split(',').map((name) => name.trim());
   for (const [, key] of pairs) assert.ok(needs.includes(key), key);
 });
@@ -2153,12 +2153,16 @@ test('production record path: a staged-head record reads the PR staging as the w
   github.rest.repos = {
     getCommit: async ({ ref }) => ({ data: { commit: { tree: { sha: ref === H ? X : T } } } }),
   };
-  github.rest.actions.listJobsForWorkflowRunAttempt = async ({ run_id }) =>
-    run_id === 30
+  const jobAttempts = [];
+  let runId = 30,
+    runActor = null;
+  github.rest.actions.listJobsForWorkflowRunAttempt = async ({ run_id, attempt_number }) =>
+    run_id === 30 && jobAttempts.push(attempt_number)
       ? Object.entries(policy.prStagingJobs).map(([name, expected]) => ({
           name,
           status: 'completed',
-          conclusion: name === failing ? 'failure' : expected,
+          conclusion:
+            name === failing ? (expected === 'success' ? 'failure' : 'success') : expected,
         }))
       : [{ name: 'record', status: 'completed', conclusion: 'success' }];
   github.rest.actions.listWorkflowRunArtifacts = async (params) =>
@@ -2174,9 +2178,14 @@ test('production record path: a staged-head record reads the PR staging as the w
   const admission = require('../tools/staging/admission.cjs');
   const original = admission.stagingEvidence;
   admission.stagingEvidence = async () => ({
-    runId: 30,
+    runId,
     attempt,
-    run: { id: 30, head_sha: L, triggering_actor: { login: actor } },
+    run: {
+      id: 30,
+      head_sha: L,
+      triggering_actor: { login: actor },
+      ...(runActor ? { actor: { login: runActor } } : {}),
+    },
     check: { id: 5 },
   });
   const options = { download: downloadFor(entries), runner: attestingRunner() };
@@ -2195,14 +2204,169 @@ test('production record path: a staged-head record reads the PR staging as the w
       /record names another staging attempt/
     );
     attempt = 2;
-    failing = 'promote';
-    await assert.rejects(policy.authenticate(github, context, 7, M, options), /promote/);
+    // Every row of the PR staging job table, skipped rows included.
+    for (const name of Object.keys(policy.prStagingJobs)) {
+      failing = name;
+      await assert.rejects(policy.authenticate(github, context, 7, M, options), new RegExp(name));
+    }
     failing = null;
+    // The named attempt's jobs are read.
+    assert.ok(jobAttempts.length && jobAttempts.every((value) => value === 2));
+    // Another staging run id is refused.
+    runId = 31;
+    await assert.rejects(
+      policy.authenticate(github, context, 7, M, options),
+      /record names another staging run/
+    );
+    runId = 30;
+    // The run actor is not the triggering actor.
+    runActor = 'oborskyivitalii';
+    actor = 'someone-else';
+    await assert.rejects(policy.authenticate(github, context, 7, M, options), /someone-else/);
+    actor = 'oborskyivitalii';
     head = X;
     await assert.rejects(
       policy.authenticate(github, context, 7, M, options),
       /staged PR head moved/
     );
+  } finally {
+    admission.stagingEvidence = original;
+  }
+});
+
+// ---- Round 6 corrections ----
+
+test('dispatch: the clearing walk failing on a lookup, or the record index failing, still restages (WB6-1)', async () => {
+  // No records: the walk reaches the failing PR lookup.
+  const args = evaluateArgs([], { force: true });
+  args.github.rest.repos.listPullRequestsAssociatedWithCommit = async () => {
+    throw new Error('API 502');
+  };
+  assert.deepEqual(await restage.evaluate(args), {
+    action: 'restage',
+    reason: 'owner dispatch retry',
+    trust: 'owner-merge',
+  });
+  const noIndex = evaluateArgs([], { force: true });
+  noIndex.github.rest.actions.listWorkflowRuns = async () => {
+    throw new Error('API 502');
+  };
+  noIndex.github.rest.repos.getBranch = async () => {
+    throw new Error('API 502');
+  };
+  assert.equal((await restage.evaluate(noIndex)).reason, 'owner dispatch retry');
+  // A dispatch of a violation merge never claims to clear an earlier violation.
+  const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
+  const own = evaluateArgs([], {
+    force: true,
+    merge: { main: M, pr: { number: 7, head: H }, ownerMerge: false },
+    head: { sha: M, tree: T, parents: [V, H] },
+  });
+  own.github = rangeGitHub([], prs, { extraCommits: { [M]: [V, H], [V]: [L] } });
+  assert.deepEqual(await restage.evaluate(own), {
+    action: 'restage',
+    reason: 'owner dispatch retry',
+    trust: 'violation',
+  });
+});
+
+test('clearing walk: stops at any owner-trust record; a lookup error gives no note (m6-1, WB6-1)', async () => {
+  const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
+  const S = sha('3');
+  // V, then a staged-head owner record S (PR branched after V), then M with drift.
+  const entries = [
+    {
+      run: 52,
+      attempt: 1,
+      value: restage.record(
+        fields({
+          main: S,
+          run: 52,
+          basis: 'staged-head',
+          from: { kind: 'staging', head: H, run: 30, attempt: 1 },
+        })
+      ),
+    },
+  ];
+  const args = evaluateArgs(entries, {
+    head: { sha: M, tree: T, parents: [S, H] },
+    output: { ...built, manifestSha256: '0'.repeat(64) },
+    git: strictGit(S, null, { [S]: [M] }),
+  });
+  args.github = rangeGitHub(entries, prs, { extraCommits: { [M]: [S, H], [S]: [V], [V]: [L] } });
+  assert.doesNotMatch((await restage.evaluate(args)).reason, /clears an earlier/);
+  // A failing lookup inside the walk: the decision stands, without a note.
+  const broken = evaluateArgs([], {
+    output: { status: 'failed' },
+    head: { sha: M, tree: T, parents: [V, H] },
+  });
+  broken.github = rangeGitHub([], prs, { extraCommits: { [M]: [V, H], [V]: [L] } });
+  broken.github.rest.repos.listPullRequestsAssociatedWithCommit = async () => {
+    throw new Error('API 502');
+  };
+  assert.deepEqual(await restage.evaluate(broken), {
+    action: 'restage',
+    reason: 'the plain build of main failed',
+    trust: 'owner-merge',
+  });
+});
+
+test('status texts: the clearing note is not repeated in the cause; restage, cancelled and wiring (WB6-7..10)', () => {
+  const decision = {
+    action: 'restage',
+    reason: 'drift; ' + restage.clearsNote,
+    trust: 'owner-merge',
+  };
+  const text = restage.statusText(
+    restage.outcome({ action: 'restage', record: 'success', decision }).outcome,
+    M
+  );
+  assert.match(text, /Cause: drift\. This restage cleared/);
+  assert.equal(text.split(restage.clearsNote).length, 1);
+  const failed = restage.outcome({ action: 'restage', promote: 'failure' });
+  assert.match(restage.statusText(failed.outcome, M), /restage failed: promotion failed/);
+  const current = restage.outcome({ action: '', gates: { decide: 'cancelled' } });
+  assert.equal(current.outcome.action, 'superseded');
+  assert.equal(current.outcome.notify, true);
+  assert.match(restage.statusText(current.outcome, M), /dispatch Site main restage/);
+  const moved = restage.outcome({ action: '', mainMoved: true, gates: { decide: 'cancelled' } });
+  assert.equal(moved.outcome.notify, false);
+  assert.doesNotMatch(restage.statusText(moved.outcome, M), /dispatch/);
+  assert.doesNotMatch(restage.unresolvedReason, /fails closed/);
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  assert.match(workflow, /RESTAGE_RECORD: \$\{\{ needs\.record\.result \}\}/);
+  assert.match(workflow, /RESTAGE_PROMOTE: \$\{\{ needs\.promote\.result \}\}/);
+  assert.match(workflow, /outcome\.notify===true/);
+});
+
+test('job tables: every row, skipped rows included, must match for the writer (WB6-4)', async () => {
+  const admission = require('../tools/staging/admission.cjs');
+  const original = admission.stagingEvidence;
+  admission.stagingEvidence = async () => ({
+    runId: 30,
+    attempt: 2,
+    run: { triggering_actor: { login: 'oborskyivitalii' } },
+  });
+  let wrong = null;
+  const github = {
+    paginate: async (method, params) => method(params),
+    rest: {
+      actions: {
+        listJobsForWorkflowRunAttempt: async () =>
+          Object.entries(policy.prStagingJobs).map(([name, expected]) => ({
+            name,
+            status: 'completed',
+            conclusion:
+              name === wrong ? (expected === 'success' ? 'skipped' : 'success') : expected,
+          })),
+      },
+    },
+  };
+  try {
+    for (const name of Object.keys(policy.prStagingJobs)) {
+      wrong = name;
+      await assert.rejects(restage.stagedHeadEvidence(github, context, {}), new RegExp(name));
+    }
   } finally {
     admission.stagingEvidence = original;
   }
