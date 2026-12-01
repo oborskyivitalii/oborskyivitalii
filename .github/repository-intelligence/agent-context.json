@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "e430d4b3999a9e02d3f27eb635a6f612f0b7da80ab5623ab170e3059126f4877",
+    "digest": "53351a605dadae396e8f65a05334b65f51f435786bd9c2c644ac0613227df647",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -496,7 +496,7 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "8767948904ba8e3110b451018ca828f99febd8931880facac8bf2c00eb925f9a"
+        "sha256": "2934d23970ea7d9cc22409394cc512a55cb7d83f8f5bb3c3a4df307ace4c71ee"
       },
       {
         "path": ".github/ri-ci-map.json",
@@ -6044,6 +6044,11 @@
         "path": "review/issue-232/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "da69967bde838e84f79bdbb01848075ef20ae4287051831a53f6ad56e5ce2081"
+      },
+      {
+        "path": "review/issue-237/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "14f5986199b88b3401d10176b00964747a4a2624c1f8d501739c676cc59f8053"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -30233,6 +30238,17 @@
       "title": "workflow-guide-evidence.json"
     },
     {
+      "path": "review/issue-237/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue237 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
       "path": "review/issue-31/2026-10-07-analysis.md",
       "kind": "file",
       "purpose": "Issue 31 acceptance/handoff/RI-CI/bootstrap analysis, AC-linked findings and ordered execution tasks.",
@@ -54182,6 +54198,16 @@
       "path": "review/issue-232",
       "kind": "directory",
       "purpose": "Issue232 numbered reference-style independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-237",
+      "kind": "directory",
+      "purpose": "Issue237 cross-spawn advisory fix independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
