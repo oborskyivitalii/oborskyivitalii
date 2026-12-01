@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "25a1c718d79974e0136019d7e4ed4034269debdcbd388ed7355c47ad2eaef732",
+    "digest": "fbd00b3279303a64641474879ded003e0e873c9f83fc56f66a9180cfdab72bfd",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "44936a3302b4250e8a9ef1ca1b7f60b018720a231615188c5b5fdb0d41075441"
+        "sha256": "c53847b63a02b2ee04531be45a90e8d3d03ecf5b4a4fb078237aeac7f7ce1b8a"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "52269800a4facd1945313c320898256c7da718292936519a077ec7afbbd9c3ae"
+        "sha256": "ec23d66c662f6f5a34a519a8d31fcd38a1a59e327f7a8ca0a66efc863a6ded31"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -13986,7 +13986,7 @@
       {
         "path": "tests/prototype-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "6c1224b6e3c72c55d9d079cc91017bb8fa46dd3cdbfb21e37eb34bd8202f16d3"
+        "sha256": "dfc6987c913a2e435b970383eb6f623da55c4264ad14f6834a79b89b6de39e50"
       },
       {
         "path": "tests/publication-records.test.cjs",
@@ -14066,7 +14066,7 @@
       {
         "path": "tests/review-flow.test.cjs",
         "identity_mode": "content",
-        "sha256": "6e7726d24cc8f0e42b7c4f7188f0eaef55791d895264530600739eb4e983895c"
+        "sha256": "b41f27e698fd5bb77b605fc75c4c3e642b32c340617002f5bfcaf566aa24c32e"
       },
       {
         "path": "tests/reviewer-admission.test.cjs",
@@ -15526,7 +15526,7 @@
       {
         "path": "tools/staging/admission.cjs",
         "identity_mode": "content",
-        "sha256": "994f86fd27738bdb61b2883916c27a296ecc887bacfffc18cc4658b976fd586b"
+        "sha256": "ff6abe6a75fba187e95e6951fcb9137c366e6e6be366e486060135e1ce014949"
       },
       {
         "path": "tools/staging/auto-stage.cjs",
@@ -15566,7 +15566,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "0d954d48ac938fc015bdf69a6ddb5fc2f02152d6590efa5750ef1685c511b5bb"
+        "sha256": "92e48b2298ee0e84e6a497bc7fe624eb24bc0ee7418e52d6df5ce2cf3d17aacc"
       },
       {
         "path": "tools/staging/selftest.cjs",
