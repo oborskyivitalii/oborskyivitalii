@@ -221,3 +221,57 @@ Accepted, not changed (for RESIDUAL or a follow-up):
 - Exploratory O-1 (older code): within one writer recovery picks the newest-created run, not the newest promotion; `priorStable` stops the run in that case. Observed at DRIFT-RUN.
 - Requirements R9-n1: the new final-admission test runs under ADMISSION (AC03), not BASE.
 - Requirements R9-n3: the Bandit policy review date is 2026-12-06 for every row; a merge after that date needs a policy review first.
+
+## Round 10 (second Codex review and delta review, head e3f97788)
+
+After round 9 a second Codex review of PR 241 found two P2 problems, fixed in `bbcb7fcf` and `a3155093` with the PR in Draft:
+
+- Codex P2 (review comment 4759585369): content-baseline reuse (`requireTrust: false`) could not read the restaged record of an owner-merge violation, because the owner check threw first. A trust-free reader now falls back to record authentication on the typed owner violation; production still requires owner trust (`bbcb7fcf`, made typed in `3bc8b4bb`).
+- Codex P2 (review comment 4759585357): the plain output manifest is taken before the Color rendition, so a staged head or carried record could be reused for a different Color rendition. Staged-head and carried reuse now also require identical Color rendition inputs (`a3155093`; the list was corrected in rounds 10, 10b and 11).
+
+The four reviewers' agent IDs for this round were not kept in this record.
+
+| Role | Verdict | Report |
+| --- | --- | --- |
+| Requirements & Acceptance Reviewer | pass: 0 blocking, 0 major, 2 minor, 3 nits | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10/requirements.md) |
+| Code Reviewer | changes required: F1 Medium (the rendition input list left out files the rendition reads), 4 Low, 1 nit | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10/code.md) |
+| White-box QA | changes required (tests only): mutants M2, M5, M6, M7 of the typed owner violation survived | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10/whitebox.md) |
+| Exploratory / Interaction QA | acceptable: 3 Low, 1 Info | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10/exploratory.md) |
+
+Applied in `3bc8b4bb` and `4476e688`: the input list followed transitive requires (Code F1); a rendition-only restage names its own cause (R10-m2, EX10-1); `ownerMerge` and the trust-free fallback match the typed code with tests (Code F2, F3; White-box F-1 to F-3); the guide and the RESIDUAL gate list the rendition-input restages (R10-m1, EX10-3).
+
+## Round 10b (delta review, head d13c10fe)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | ad8f918d38708f3f2 | changes required: 0 blocking, 1 major, 2 minor, 3 nits | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10b/requirements.md) |
+| Code Reviewer | a4a7ba140f437d833 | accept: N1 Medium (owner cost), 2 Low, 1 nit | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10b/code.md) |
+| White-box QA | a687e957f49d6b174 | accept with minor test gaps: 35 of 46 mutants killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10b/whitebox.md) |
+| Exploratory / Interaction QA | acad13ea1e3ca7b35 | acceptable: 1 Medium (owner decision), 2 Low, 1 Info | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round10b/exploratory.md) |
+
+All four found the same problem (R10b-M1, Code N1, White-box I-3, EX10b-1): the static closure had 110 files, because it followed lazy requires the rendition never runs (`tools/quality/test-profiles.json`, the restage and admission modules). About three of four equal-output tooling merges would have restaged, against D-7. Applied in `74c7fe76`: the list is now the modules the rendition runs with their load-time dependencies, taken in a fresh node process, plus the effect styles, the retained manifest and `tools/staging/review-flow.cjs` (21 files). A new test traces a real Color rendition. A failure to list the inputs counts as different (Code N3, EX10b-2). Added tests for White-box F-1 (L against M), L-1, L-2 and L-4. The AC04 `automated_scope` stays within the runner's 4000-character bound (`f385d39c`), so R10-n1 is carried by the plan's deviation list instead.
+
+## Round 11 (delta review, head 496a053d)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a10d038bb32a37fcc | no blocking: 0 major, 3 minor, 3 nits; ready to leave Draft once the record lands | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round11/requirements.md) |
+| Code Reviewer | ae32bf55bd88fd331 | accept: 3 Low, 2 nits | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round11/code.md) |
+| White-box QA | ae84c71b9acd9da8f | accept with minor test gaps: 27 of 42 mutants killed; dropping any listed file fails the traced test | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round11/whitebox.md) |
+| Exploratory / Interaction QA | ae3cc1a3338f2e1a5 | acceptable: 2 Low, 2 Info | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/aef96a5da53b99c881f992551a851f47a0d52d61/review/issue-221/ac04b-round11/exploratory.md) |
+
+Applied afterwards in `c8e916d3` (not re-reviewed):
+
+- R11-m1, Code R11-1, White-box L-2: the traced test records reads from process start, so startup data such as `budgets.json` is checked; review-flow's own load-time modules may be read but none of their named functions may run. Following those modules instead would have doubled the extra restages (17 instead of 8 of 132 commits), so they stay out. The guide and plan name what the test cannot see.
+- White-box L-1: a plain drift no longer lists the rendition inputs (tested).
+- EX11-1: a listing or git failure is logged in the decide output; the cause text stays the same.
+- Code R11-2, R11-n3: the `tests/main-restage.test.cjs` profile row runs when a rendition input changes.
+- R11-n1, EX11-2, Code R11-5: guide wording and the RESIDUAL sentence grammar. R11-n2, EX11-3: the plan figures are recomputed at 26afbf03 (32 of 132 commits touch the list, 8 of them no `site/` file).
+- R10b-m1, R10b-m2: the PR body and the Codex thread replies are updated with this record.
+
+Accepted, not changed (for RESIDUAL or a follow-up):
+
+- Code N2 and R11-3, White-box I-4: the list comes from the controller checkout, not from each compared commit (stated in the guide).
+- Code R11-4, White-box I-1 and I-2: the lister's exit-status and non-empty assertions are untested; any failure there still counts as different.
+- EX10b-4: when L's plain output also differs, the cause says drift and not why the staged head was refused.
+- EX11-4: one combined suite run showed one failure that did not reproduce; no log was kept.
