@@ -263,9 +263,3 @@ module.exports = {
   compare,
   mergeBase,
 };
-
-if (require.main === module) {
-  const [mode, base, head] = process.argv.slice(2);
-  if (mode !== 'merge-base') throw Error('Usage: delivery-git.cjs merge-base BASE HEAD');
-  process.stdout.write(mergeBase(process.cwd(), base, head) + '\n');
-}

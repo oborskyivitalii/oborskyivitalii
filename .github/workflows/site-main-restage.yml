@@ -34,6 +34,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      # AC03: the PR timeline shows whether auto-merge was ever enabled.
+      issues: read
     outputs:
       proceed: ${{ steps.resolve.outputs.proceed }}
       disabled: ${{ steps.resolve.outputs.disabled }}
@@ -104,7 +106,8 @@ jobs:
     needs: resolve
     if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.disabled != 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # The build (600 s) and the comparison (780 s) run in sequence.
+    timeout-minutes: 26
     permissions:
       contents: read
     outputs:
@@ -152,6 +155,7 @@ jobs:
       actions: read
       checks: read
       pull-requests: read
+      issues: read
       attestations: read
     concurrency:
       group: site-main-restage-${{ needs.resolve.outputs.main }}
@@ -201,7 +205,7 @@ jobs:
             const download=restage.downloader(github,context,process.env.RUNNER_TEMP);
             const merge={main,pr:{number:Number(e.RESTAGE_PR),head},ownerMerge:e.RESTAGE_OWNER_MERGE==='true'};
             const info=await restage.commitInfo(github,context,main);
-            const decision=await restage.evaluate({github,context,merge,head:info,output,compareEqual,stagedHead,git,download});
+            const decision=await restage.evaluate({github,context,merge,head:info,output,compareEqual,stagedHead,git,download,force:context.eventName==='workflow_dispatch'});
             decision.tree=info.tree;
             core.setOutput('action',decision.action);
             core.setOutput('decision',JSON.stringify(decision));
@@ -761,17 +765,19 @@ jobs:
           const assert=require('node:assert/strict'),fs=require('node:fs');
           const restage=require('./tools/staging/main-restage.cjs'),digest=require('./tools/quality/output-digest.cjs');
           const e=process.env,decision=JSON.parse(e.RESTAGE_DECISION);
-          let basis=decision.basis,from=decision.from,trust=decision.trust;
+          let basis=decision.basis,from=decision.from,trust=decision.trust,manifest=e.RESTAGE_MANIFEST;
           if(e.RESTAGE_ACTION==='restage'){
             const promoted=JSON.parse(fs.readFileSync('promoted/artifact.json','utf8'));
             assert.equal(promoted.sourceCommit,e.RESTAGE_MAIN,'promoted bytes come from another commit');
             assert.equal(promoted.sourceTree,decision.tree,'promoted bytes come from another tree');
             const staged=digest.manifest('promoted/generation/public').digest;
             assert.equal(staged,e.RESTAGE_PLAIN,'promoted generation differs from the plain build');
-            assert.equal(staged,e.RESTAGE_MANIFEST,'promoted generation differs from the secretless build of main');
-            basis='restaged';from=null;
+            // The secretless build may have failed or timed out (that is why it restaged);
+            // when it produced a manifest, the promoted bytes must equal it too.
+            if(e.RESTAGE_MANIFEST)assert.equal(staged,e.RESTAGE_MANIFEST,'promoted generation differs from the secretless build of main');
+            manifest=staged;basis='restaged';from=null;
           }
-          const value=restage.record({main:e.RESTAGE_MAIN,tree:decision.tree,digest:{algorithm:digest.algorithm,version:digest.version,manifestSha256:e.RESTAGE_MANIFEST},basis,from,trust,pr:{number:e.RESTAGE_PR,head:e.RESTAGE_HEAD},run:e.GITHUB_RUN_ID,attempt:e.GITHUB_RUN_ATTEMPT,controller:e.GITHUB_SHA});
+          const value=restage.record({main:e.RESTAGE_MAIN,tree:decision.tree,digest:{algorithm:digest.algorithm,version:digest.version,manifestSha256:manifest},basis,from,trust,pr:{number:e.RESTAGE_PR,head:e.RESTAGE_HEAD},run:e.GITHUB_RUN_ID,attempt:e.GITHUB_RUN_ATTEMPT,controller:e.GITHUB_SHA});
           fs.mkdirSync('record',{recursive:true});
           fs.writeFileSync('record/main-eligibility.json',JSON.stringify(value,null,2)+'\n');
           fs.appendFileSync(e.GITHUB_OUTPUT,'record='+JSON.stringify(value)+'\n');
@@ -819,12 +825,8 @@ jobs:
             const restage=require('./tools/staging/main-restage.cjs');
             const e=process.env,main=e.RESTAGE_MAIN;
             const decision=e.RESTAGE_DECISION?JSON.parse(e.RESTAGE_DECISION):{};
-            let outcome,conclusion;
-            if(e.RESTAGE_DISABLED==='true'){outcome={action:'disabled'};conclusion='neutral';}
-            else if(e.RESTAGE_ACTION==='superseded'){outcome=decision;conclusion='neutral';}
-            else if(e.RESTAGE_ACTION==='record'&&e.RESTAGE_RECORD==='success'){outcome=decision;conclusion='success';}
-            else if(e.RESTAGE_ACTION==='restage'&&e.RESTAGE_RECORD==='success'){outcome={action:'restaged',trust:decision.trust};conclusion='success';}
-            else{outcome={action:'failed',reason:e.RESTAGE_ACTION==='restage'?'restage '+(e.RESTAGE_PROMOTE||'did not finish'):'decision did not finish'};conclusion='failure';}
+            const mainMoved=!(await require('./tools/staging/lock.cjs').mainCurrent(github,context,main));
+            const {outcome,conclusion}=restage.outcome({disabled:e.RESTAGE_DISABLED==='true',action:e.RESTAGE_ACTION,decision,record:e.RESTAGE_RECORD,promote:e.RESTAGE_PROMOTE,mainMoved});
             const text=restage.statusText(outcome,main);
             await github.rest.checks.update({...context.repo,check_run_id:Number(e.RESTAGE_CHECK),status:'completed',conclusion,output:{title:text.slice(0,250),summary:text}});
             // Comments only when something needs attention (D-2: equal output is quiet).

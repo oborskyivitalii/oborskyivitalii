@@ -128,7 +128,7 @@ test('trust: a violation in the range taints, a restaged owner record clears, a 
       ownerTrust: 'owner-merge',
       stagedHead: { ...stagedHead, cleared: new Set([X]) },
     }).trust,
-    'owner-merge'
+    'violation' // a violation is cleared only by a newer restaged owner record
   );
   // A carry inherits the taint of its source record.
   assert.equal(restage.rangeTrust('violation', [{ sha: M, trust: 'owner-merge' }]), 'violation');
@@ -439,7 +439,6 @@ test('evaluate: staged-head when the tested head output equals main and no newer
   });
   assert.equal(decision.action, 'record');
   assert.equal(decision.basis, 'staged-head');
-  assert.equal(decision.base, L);
   // A failed digest or an unequal comparison restages.
   for (const changed of [{ output: { status: 'failed' } }, { compareEqual: false }]) {
     const other = await restage.evaluate({
@@ -607,9 +606,9 @@ test('static: only the record job signs, nothing reusable calls the restage, and
   for (const step of workflow.jobs.record.steps)
     if (step.with?.ref !== undefined) assert.equal(step.with.ref, '${{ github.sha }}');
   // The required checks never wait for the restage.
-  for (const name of ['site-change-admission.yml', 'site-auto-stage.yml'])
-    if (fs.existsSync(path.join(__dirname, '../.github/workflows', name)))
-      assert.doesNotMatch(read(name), /Site main restage/);
+  assert.doesNotMatch(read('change-admission.yml'), /Site main restage/);
+  const review = yaml.parse(read('site-color-review.yml'));
+  assert.doesNotMatch(JSON.stringify(review.on), /Site main restage/);
   // Production reuses a restage run through the same artifact names as PR staging.
   const names = policy.names('${{ github.run_id }}', '${{ github.run_attempt }}');
   for (const name of [names.public, names.reports[0], names.reports[5]])
@@ -621,4 +620,535 @@ test('static: only the record job signs, nothing reusable calls the restage, and
       'main-eligibility-${{ needs.resolve.outputs.main }}-${{ github.run_id }}-${{ github.run_attempt }}'
     )
   );
+});
+
+// ---- Round 1 corrections (review/issue-221/2026-12-01-ac04b-review-rounds.md) ----
+
+function prGitHub({ mergedBy = 'oborskyivitalii', events = [], autoMerge = null } = {}) {
+  const pr = {
+    number: 7,
+    merged_by: { login: mergedBy },
+    auto_merge: autoMerge,
+    merged_at: 'x',
+    merge_commit_sha: M,
+  };
+  return {
+    paginate: async (method, params) => method(params),
+    rest: {
+      issues: { listEventsForTimeline: async () => events },
+      pulls: { get: async () => ({ data: pr }) },
+      repos: { listPullRequestsAssociatedWithCommit: async () => ({ data: [pr] }) },
+    },
+  };
+}
+
+test('owner merge uses the AC03 timeline rule: auto-merge ever enabled is a violation', async () => {
+  const clean = prGitHub();
+  assert.equal(await restage.ownerMerge(clean, context, (await clean.rest.pulls.get()).data), true);
+  assert.equal(await restage.mergeTrust(clean, context, M), 'owner-merge');
+  for (const event of ['auto_merge_enabled', 'auto_squash_enabled', 'auto_rebase_enabled']) {
+    const enabled = prGitHub({ events: [{ event }, { event: 'auto_merge_disabled' }] });
+    assert.equal(
+      await restage.ownerMerge(enabled, context, (await enabled.rest.pulls.get()).data),
+      false,
+      event
+    );
+    assert.equal(await restage.mergeTrust(enabled, context, M), 'violation', event);
+  }
+  const other = prGitHub({ mergedBy: 'someone-else' });
+  assert.equal(await restage.mergeTrust(other, context, M), 'violation');
+  const timelineDown = prGitHub();
+  timelineDown.rest.issues.listEventsForTimeline = async () => {
+    throw Object.assign(new Error('Server Error'), { status: 500 });
+  };
+  await assert.rejects(
+    restage.mergeTrust(timelineDown, context, M),
+    /Server Error/,
+    'API failures are not trust'
+  );
+});
+
+test('trust range: a later restaged owner record clears older violations; newer ones still taint', () => {
+  const R = sha('1'),
+    V = sha('2');
+  const cleared = new Set([R]);
+  // newest first: M, R (restaged, owner trust), V (violation, older)
+  assert.equal(
+    restage.rangeTrust(
+      'owner-merge',
+      [
+        { sha: M, trust: 'owner-merge' },
+        { sha: R, trust: 'owner-merge' },
+        { sha: V, trust: 'violation' },
+      ],
+      cleared
+    ),
+    'owner-merge'
+  );
+  // V newer than R still taints.
+  assert.equal(
+    restage.rangeTrust(
+      'owner-merge',
+      [
+        { sha: V, trust: 'violation' },
+        { sha: R, trust: 'owner-merge' },
+      ],
+      cleared
+    ),
+    'violation'
+  );
+  // R also clears the taint of the carried source.
+  assert.equal(
+    restage.rangeTrust('violation', [{ sha: R, trust: 'owner-merge' }], cleared),
+    'owner-merge'
+  );
+  assert.equal(restage.rangeTrust('violation', [{ sha: M, trust: 'owner-merge' }]), 'violation');
+  // The carried decision keeps its source record's trust.
+  const carried = {
+    record: { main: L, run: 9, attempt: 1, trust: 'violation' },
+    equal: true,
+    range: [{ sha: M, trust: 'owner-merge' }],
+  };
+  assert.equal(restage.decide({ main: M, ownerTrust: 'owner-merge', carried }).trust, 'violation');
+});
+
+// A repository with first-parent history M -> L, and records for L (and others).
+function historyGitHub(entries, { tip = M, extraCommits = {} } = {}) {
+  const github = recordsGitHub(entries);
+  const commits = { [M]: [L, H], [L]: [], ...extraCommits };
+  github.rest.repos = {
+    getBranch: async () => ({ data: { commit: { sha: tip } } }),
+    getCommit: async ({ ref }) => ({
+      data: {
+        sha: ref,
+        commit: { tree: { sha: T } },
+        parents: (commits[ref] || []).map((s) => ({ sha: s })),
+      },
+    }),
+    listPullRequestsAssociatedWithCommit: async () => ({ data: [] }),
+  };
+  return github;
+}
+const built = {
+  status: 'built',
+  manifestSha256: digest.manifestSha256,
+  algorithm: digest.algorithm,
+  version: 1,
+};
+function evaluateArgs(entries, overrides = {}) {
+  return {
+    github: historyGitHub(entries, overrides.history),
+    context,
+    merge: { main: M, pr: { number: 7, head: H }, ownerMerge: true },
+    head: { sha: M, tree: T, parents: [L, H] },
+    output: built,
+    compareEqual: false,
+    stagedHead: null,
+    git: { mergeBase: () => L, firstParentRange: () => [M] },
+    download: downloadFor(entries),
+    runner: attestingRunner(),
+    ...overrides,
+  };
+}
+
+test('evaluate carried: equal output carries L, a different manifest or algorithm restages', async () => {
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const carried = await restage.evaluate(evaluateArgs(entries));
+  assert.deepEqual(carried, {
+    action: 'record',
+    basis: 'carried',
+    trust: 'owner-merge',
+    from: { kind: 'record', main: L, run: 50, attempt: 1 },
+  });
+  for (const output of [
+    { ...built, manifestSha256: '0'.repeat(64) },
+    { ...built, algorithm: 'other' },
+    { ...built, version: 2 },
+  ])
+    assert.equal((await restage.evaluate(evaluateArgs(entries, { output }))).action, 'restage');
+  // A range git cannot list fails closed.
+  assert.equal(
+    (
+      await restage.evaluate(
+        evaluateArgs(entries, { git: { mergeBase: () => L, firstParentRange: () => null } })
+      )
+    ).action,
+    'restage'
+  );
+  // An owner dispatch always restages (D-7).
+  assert.deepEqual(await restage.evaluate(evaluateArgs(entries, { force: true })), {
+    action: 'restage',
+    reason: 'owner dispatch retry',
+    trust: 'owner-merge',
+  });
+});
+
+test('evaluate: a newer main commit with a record supersedes; a violation merge restages', async () => {
+  const N = sha('9');
+  const entries = [{ run: 70, attempt: 1, value: restage.record(fields({ main: N, run: 70 })) }];
+  const decision = await restage.evaluate(
+    evaluateArgs(entries, { history: { tip: N, extraCommits: { [N]: [M] } } })
+  );
+  assert.deepEqual(decision, { action: 'superseded', reason: 'superseded by ' + N });
+  const own = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  assert.equal(
+    (
+      await restage.evaluate(
+        evaluateArgs(own, { merge: { main: M, pr: { number: 7, head: H }, ownerMerge: false } })
+      )
+    ).trust,
+    'violation'
+  );
+});
+
+test('evaluate: a carried chain production could not follow restages instead of carrying again', async () => {
+  // L0 restaged, then L1..L(walkLimit) carried: the next carry would exceed the bound.
+  const commits = Array.from({ length: restage.walkLimit + 1 }, (_, i) =>
+    (i + 10).toString(16).padStart(40, '0')
+  );
+  const entries = commits.map((main, i) => ({
+    run: 100 + i,
+    attempt: 1,
+    value: restage.record(
+      fields({
+        main,
+        run: 100 + i,
+        ...(i
+          ? {
+              basis: 'carried',
+              from: { kind: 'record', main: commits[i - 1], run: 99 + i, attempt: 1 },
+            }
+          : {}),
+      })
+    ),
+  }));
+  const top = commits[commits.length - 1];
+  const args = evaluateArgs(entries, { head: { sha: M, tree: T, parents: [top, H] } });
+  args.github.rest.repos.getCommit = async ({ ref }) => ({
+    data: {
+      sha: ref,
+      commit: { tree: { sha: T } },
+      parents: ref === M ? [{ sha: top }, { sha: H }] : [],
+    },
+  });
+  assert.equal((await restage.evaluate(args)).action, 'restage');
+  // The same chain one link shorter still carries.
+  const short = entries.slice(0, restage.walkLimit - 1);
+  const shortTop = commits[restage.walkLimit - 2];
+  const shortArgs = evaluateArgs(short, { head: { sha: M, tree: T, parents: [shortTop, H] } });
+  shortArgs.github.rest.repos.getCommit = async ({ ref }) => ({
+    data: {
+      sha: ref,
+      commit: { tree: { sha: T } },
+      parents: ref === M ? [{ sha: shortTop }, { sha: H }] : [],
+    },
+  });
+  assert.equal((await restage.evaluate(shortArgs)).basis, 'carried');
+  // An expired (missing) root restages too.
+  const expired = entries.slice(1, 3);
+  const expiredArgs = evaluateArgs(expired, {
+    head: { sha: M, tree: T, parents: [commits[2], H] },
+  });
+  expiredArgs.github.rest.repos.getCommit = async ({ ref }) => ({
+    data: {
+      sha: ref,
+      commit: { tree: { sha: T } },
+      parents: ref === M ? [{ sha: commits[2] }, { sha: H }] : [],
+    },
+  });
+  assert.equal((await restage.evaluate(expiredArgs)).action, 'restage');
+});
+
+test('run outcome: an overtaken restage is superseded and neutral, failures say where they stopped', () => {
+  assert.deepEqual(
+    restage.outcome({ action: 'restage', promote: 'failure', mainMoved: true }).conclusion,
+    'neutral'
+  );
+  assert.equal(
+    restage.outcome({ action: 'restage', promote: 'failure', mainMoved: true }).outcome.action,
+    'superseded'
+  );
+  const failed = restage.outcome({ action: 'restage', promote: 'success', record: 'failure' });
+  assert.equal(failed.conclusion, 'failure');
+  assert.equal(failed.outcome.reason, 'the record job failed after promotion');
+  assert.doesNotMatch(restage.statusText(failed.outcome, M), /restage success/);
+  assert.equal(restage.outcome({ disabled: true }).conclusion, 'neutral');
+  assert.equal(
+    restage.outcome({ action: 'record', record: 'success', decision: { action: 'record' } })
+      .conclusion,
+    'success'
+  );
+  assert.equal(
+    restage.outcome({ action: 'superseded', decision: { action: 'superseded', reason: 'x' } })
+      .conclusion,
+    'neutral'
+  );
+});
+
+test('acceptedFromRecord rejects a chain whose output changes or whose source attempt is missing', async () => {
+  const base = restage.record(
+    fields({ main: L, run: 50, digest: { ...digest, manifestSha256: '1'.repeat(64) } })
+  );
+  const carried = restage.record(
+    fields({ basis: 'carried', from: { kind: 'record', main: L, run: 50, attempt: 1 }, run: 60 })
+  );
+  let entries = [
+    { run: 50, attempt: 1, value: base },
+    { run: 60, attempt: 1, value: carried },
+  ];
+  const args = () => ({
+    github: recordsGitHub(entries),
+    context,
+    main: M,
+    requireTrust: true,
+    download: downloadFor(entries),
+    runner: attestingRunner(),
+  });
+  await assert.rejects(restage.acceptedFromRecord(args()), /carried chain changed output/);
+  entries = [
+    { run: 50, attempt: 2, value: restage.record(fields({ main: L, run: 50, attempt: 2 })) },
+    { run: 60, attempt: 1, value: carried },
+  ];
+  await assert.rejects(restage.acceptedFromRecord(args()), /source is missing or expired/);
+  // A record file that names another main commit than its artifact is refused.
+  entries = [{ run: 64, attempt: 1, value: restage.record(fields({ main: L, run: 64 })) }];
+  const github = recordsGitHub(entries);
+  github.rest.actions.listWorkflowRunArtifacts = async () => [
+    { id: 641, name: restage.artifactName(M, 64, 1), expired: false },
+  ];
+  await assert.rejects(
+    restage.acceptedFromRecord({ ...args(), github }),
+    /no attested main eligibility record/
+  );
+});
+
+test('dispatch retry is owner-only, from main, and only while main is that commit', () => {
+  const flow = require('../tools/staging/review-flow.cjs');
+  const base = {
+    repo,
+    eventName: 'workflow_dispatch',
+    actor: 'oborskyivitalii',
+    ref: 'refs/heads/main',
+  };
+  const main = { protected: true, commit: { sha: M } };
+  assert.equal(flow.mainController(base, main, M), true);
+  assert.throws(() => flow.mainController({ ...base, actor: 'other' }, main, M), /only the owner/);
+  assert.throws(
+    () => flow.mainController({ ...base, ref: 'refs/heads/x' }, main, M),
+    /run from main/
+  );
+  assert.throws(() => flow.mainController(base, { ...main, protected: false }, M), /protect main/);
+  assert.throws(() => flow.mainController(base, main, X), /still this commit/);
+  assert.throws(
+    () => flow.mainController({ ...base, eventName: 'push' }, main, M),
+    /merge or an owner dispatch/
+  );
+  // A merge-triggered run may decide an older main commit (it ends superseded or restages).
+  assert.equal(flow.mainController({ ...base, eventName: 'workflow_run' }, main, X), true);
+});
+
+test('later staging phases accept a controller in protected main history only', async () => {
+  const flow = require('../tools/staging/review-flow.cjs');
+  const ctx = (status) => ({
+    github: { rest: { repos: { compareCommitsWithBasehead: async () => ({ data: { status } }) } } },
+    context: { repo, eventName: 'workflow_dispatch', ref: 'refs/heads/main', sha: L },
+  });
+  const main = { protected: true, commit: { sha: M } };
+  for (const status of ['ahead', 'identical']) {
+    const { github, context: c } = ctx(status);
+    await flow.controllerInHistory(github, c, main);
+  }
+  for (const status of ['diverged', 'behind']) {
+    const { github, context: c } = ctx(status);
+    await assert.rejects(flow.controllerInHistory(github, c, main), /not protected main history/);
+  }
+  // The start of a run still needs the exact tip.
+  assert.throws(() => flow.controller(ctx('ahead').context, main), /main moved/);
+});
+
+test('production record path: typed fallback only, PR binding, restage job table and three manifests', async () => {
+  const restaged = restage.record(fields({ run: 80 }));
+  const entries = [{ run: 80, attempt: 1, value: restaged }];
+  const pr = {
+    number: 7,
+    merged: true,
+    base: { ref: 'main', repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+    head: { sha: H, repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+    merge_commit_sha: M,
+    merged_by: { login: 'oborskyivitalii' },
+  };
+  const names = policy.names(80, 1);
+  const artifactNames = [names.public, names.gate, ...names.reports];
+  const github = recordsGitHub(entries);
+  const run = {
+    id: 80,
+    path: restage.workflow,
+    head_branch: 'main',
+    head_repository: { full_name: 'oborskyivitalii/oborskyivitalii' },
+    head_sha: L,
+  };
+  let jobs = restage.restageJobs.map((name) => ({
+    name,
+    status: 'completed',
+    conclusion: 'success',
+  }));
+  github.rest.pulls = { get: async () => ({ data: pr }) };
+  github.rest.issues = { listEventsForTimeline: async () => [] };
+  github.rest.repos = {
+    getCommit: async ({ ref }) => ({ data: { commit: { tree: { sha: ref === H ? X : T } } } }),
+  };
+  github.rest.actions.getWorkflowRun = async () => ({ data: run });
+  github.rest.actions.listJobsForWorkflowRunAttempt = async () =>
+    [...jobs, { name: 'record', status: 'completed', conclusion: 'success' }].filter(
+      (job, index, all) => all.findIndex((other) => other.name === job.name) === index
+    );
+  const recordArtifacts = github.rest.actions.listWorkflowRunArtifacts;
+  github.rest.actions.listWorkflowRunArtifacts = async (params) => [
+    ...(await recordArtifacts(params)),
+    ...artifactNames.map((name, i) => ({
+      id: 9000 + i,
+      name,
+      expired: false,
+      digest: 'sha256:' + 'a'.repeat(64),
+      workflow_run: { id: 80, head_sha: L },
+    })),
+  ];
+  const options = { download: downloadFor(entries), runner: attestingRunner() };
+  const proof = await policy.authenticate(github, context, 7, M, options);
+  assert.equal(proof.derivation, 'eligible-main-record');
+  assert.equal(proof.requireTrust, true);
+  assert.equal(proof.sourceCommit, M);
+  assert.equal(proof.testedSource, M);
+  assert.equal(proof.checkpointCheck, null);
+  assert.equal(proof.public.name, names.public);
+  // The release PR must be the PR of M itself.
+  await assert.rejects(
+    policy.authenticate(github, context, 7, X, options),
+    /PR whose merge commit is the release SHA/
+  );
+  // A restage attempt that did not pass every job is refused.
+  jobs = jobs.map((job) => (job.name === 'full / gate' ? { ...job, conclusion: 'failure' } : job));
+  await assert.rejects(policy.authenticate(github, context, 7, M, options), /full \/ gate/);
+  jobs = jobs.map((job) => ({ ...job, conclusion: 'success' }));
+  // Any other verifyMerge failure (here: not the owner) never falls back.
+  pr.merged_by = { login: 'someone-else' };
+  await assert.rejects(
+    policy.authenticate(github, context, 7, M, options),
+    /not made by the owner/
+  );
+  pr.merged_by = { login: 'oborskyivitalii' };
+  // An identical tree takes the original path (no record is read).
+  github.rest.repos.getCommit = async () => ({ data: { commit: { tree: { sha: T } } } });
+  await assert.rejects(
+    policy.authenticate(github, context, 7, M, {
+      ...options,
+      download: async () => assert.fail('record read'),
+    }),
+    (error) => !/record read/.test(error.message)
+  );
+  // validateRecordPath: production equals record equals staged generation.
+  const admission = {
+    staging: { authentication: { ...proof, record: restaged } },
+    recordBinding: {
+      algorithm: digest.algorithm,
+      version: 1,
+      production: digest.manifestSha256,
+      staged: digest.manifestSha256,
+    },
+  };
+  const manifest = { sourceCommit: M, sourceTree: T };
+  policy.validateRecordPath(manifest, admission);
+  for (const change of [
+    { recordBinding: { ...admission.recordBinding, production: '0'.repeat(64) } },
+    { recordBinding: { ...admission.recordBinding, staged: '0'.repeat(64) } },
+    { recordBinding: undefined },
+    {
+      staging: {
+        authentication: {
+          ...proof,
+          record: restage.record(fields({ run: 80, trust: 'violation' })),
+        },
+      },
+    },
+    { staging: { authentication: { ...proof, requireTrust: false, record: restaged } } },
+  ])
+    assert.throws(() => policy.validateRecordPath(manifest, { ...admission, ...change }));
+  assert.throws(
+    () => policy.validateRecordPath({ sourceCommit: X, sourceTree: T }, admission),
+    /another main commit/
+  );
+});
+
+test('artifact build on the record path requires the record, HEAD and both manifests to agree', () => {
+  // artifact.cjs reads HEAD of this repository.
+  const repoRoot = path.resolve(__dirname, '..');
+  const head = cp
+    .execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' })
+    .trim();
+  const tree = cp
+    .execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { cwd: repoRoot, encoding: 'utf8' })
+    .trim();
+  const g = { root: fs.mkdtempSync(path.join(os.tmpdir(), 'record-generation-')) };
+  const digestTool = require('../tools/quality/output-digest.cjs');
+  const artifact = require('../tools/quality/artifact.cjs');
+  const staged = path.join(g.root, '..', path.basename(g.root) + '-staged');
+  fs.mkdirSync(path.join(staged, 'generation/public'), { recursive: true });
+  fs.writeFileSync(path.join(staged, 'generation/public/index.html'), '<p>x</p>\n');
+  const manifest = digestTool.manifest(path.join(staged, 'generation/public')).digest;
+  const record = restage.record(
+    fields({
+      main: head,
+      tree,
+      digest: {
+        ...digest,
+        algorithm: digestTool.algorithm,
+        version: digestTool.version,
+        manifestSha256: manifest,
+      },
+    })
+  );
+  const write = (name, value) => {
+    const file = path.join(staged, name);
+    fs.writeFileSync(file, JSON.stringify(value));
+    return file;
+  };
+  const authentication = {
+    derivation: 'eligible-main-record',
+    sourceCommit: head,
+    testedSource: H,
+    stagingTree: X,
+    record,
+  };
+  const plain = {
+    kind: 'output-digest-build',
+    algorithm: digestTool.algorithm,
+    version: digestTool.version,
+    side: { status: 'built', commit: head, digest: manifest },
+  };
+  try {
+    const run = (auth, side, stagedManifest = { sourceCommit: H, sourceTree: X }) =>
+      artifact.recordGeneration(stagedManifest, staged, {
+        authentication: write('auth.json', auth),
+        plain: write('plain.json', { ...plain, side: { ...plain.side, ...side } }),
+      });
+    run(authentication, {});
+    assert.throws(
+      () => run(authentication, { digest: '0'.repeat(64) }),
+      /Plain output of HEAD differs/
+    );
+    assert.throws(() => run(authentication, { commit: X }), /Plain output of HEAD differs/);
+    assert.throws(
+      () => run({ ...authentication, derivation: undefined }, {}),
+      /does not name HEAD/
+    );
+    assert.throws(
+      () => run(authentication, {}, { sourceCommit: X, sourceTree: X }),
+      /does not name HEAD/
+    );
+    fs.writeFileSync(path.join(staged, 'generation/public/index.html'), '<p>changed</p>\n');
+    assert.throws(() => run(authentication, {}), /Staged generation differs/);
+  } finally {
+    fs.rmSync(g.root, { recursive: true, force: true });
+    fs.rmSync(staged, { recursive: true, force: true });
+  }
 });

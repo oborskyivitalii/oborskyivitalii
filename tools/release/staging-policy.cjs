@@ -449,6 +449,7 @@ module.exports = {
   recordDerivation,
   authenticate,
   authenticateRecord,
+  validateRecordPath,
   validate,
   recordBinding,
   bind,

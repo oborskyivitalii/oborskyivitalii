@@ -456,7 +456,8 @@ async function collectRoute(route, github, context, number, root, comparison) {
     );
     git.git(root, ['fetch', '--no-tags', 'origin', pr.head.sha]);
   }
-  const base = git.text(git.git(root, ['merge-base', context.sha, pr.head.sha])).trim();
+  // Issue 221 AC04: one merge-base or fail closed (criss-cross history).
+  const base = git.mergeBase(root, context.sha, pr.head.sha);
   sha(base);
   const candidate = git.resolve(root, pr.head.sha),
     controller = git.resolve(root, context.sha);

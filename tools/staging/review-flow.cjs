@@ -113,8 +113,13 @@ function mainController(context, main, target) {
     ['workflow_run', 'workflow_dispatch'].includes(context.eventName),
     'a main restage starts from a merge or an owner dispatch'
   );
-  if (context.eventName === 'workflow_dispatch')
+  if (context.eventName === 'workflow_dispatch') {
     assert.equal(context.actor, context.repo.owner, 'only the owner can retry a main restage');
+    // A re-run attempt is started by its triggering actor, not the original one.
+    const triggering = process.env.GITHUB_TRIGGERING_ACTOR;
+    if (triggering)
+      assert.equal(triggering, context.repo.owner, 'only the owner can retry a main restage');
+  }
   assert.equal(context.ref, 'refs/heads/main', 'the main restage controller must run from main');
   assert.equal(main?.protected, true, 'protect main before enabling staging');
   sha(target);

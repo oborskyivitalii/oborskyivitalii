@@ -188,12 +188,15 @@ class Issue221AcceptanceTests(unittest.TestCase):
             )
         )
         checks = (ROOT / ".github/workflows/site-checks.yml").read_text()
-        self.assertEqual(checks.count("node tools/quality/delivery-git.cjs merge-base"), 2)
+        self.assertEqual(
+            checks.count('bases="$(git merge-base --all "$PR_BASE_SHA" "$SITE_CANDIDATE_SHA")"'), 2
+        )
         self.assertNotIn("SITE_BASE_SHA: ${{ github.event.pull_request.base.sha }}", checks)
         guide = (ROOT / "tools/check_ri_ci.py").read_text()
         self.assertIn('single_merge_base(root, event["base"]["sha"], head)', guide)
         review = (ROOT / ".github/workflows/site-color-review.yml").read_text()
-        self.assertIn("target.base=require('./tools/quality/delivery-git.cjs').mergeBase(", review)
+        self.assertIn("target.base=singleMergeBase(", review)
+        self.assertIn("execFileSync('git',['merge-base','--all',a,b]", review)
         self.assertEqual(review.count("await flow.controllerInHistory("), 2)
 
     def test_workflows_parse_without_comment_truncation(self):

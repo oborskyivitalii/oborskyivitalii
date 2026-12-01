@@ -17,6 +17,7 @@ const recordVersion = 1;
 const bases = ['staged-head', 'carried', 'restaged'];
 const trusts = ['owner-merge', 'violation'];
 const walkLimit = 50;
+const retentionDays = 90;
 
 function sha(value, label = 'commit') {
   assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
@@ -42,8 +43,16 @@ function sourceRun(context) {
   return { head: sha(run.head_sha, 'head'), run: positive(run.id) };
 }
 
-function ownerMerge(pr, owner) {
-  return Boolean(pr.merged_by && pr.merged_by.login === owner && !pr.auto_merge);
+// AC03: the owner merged by hand and auto-merge was never enabled on the PR
+// timeline. The same rule as admission.verifyOwnerMerge, as a boolean.
+async function ownerMerge(github, context, pr) {
+  try {
+    await require('./admission.cjs').verifyOwnerMerge(github, context, pr);
+    return !pr.auto_merge;
+  } catch (error) {
+    if (/owner|auto-merge/.test(error.message)) return false;
+    throw error;
+  }
 }
 
 // Resolve the merged PR and its merge commit by API from the PR head.
@@ -67,7 +76,7 @@ async function resolveMerge(github, context, head) {
   return {
     pr: { number: pr.number, head },
     main,
-    ownerMerge: ownerMerge(pr, context.repo.owner),
+    ownerMerge: await ownerMerge(github, context, pr),
     body: pr.body || '',
   };
 }
@@ -113,19 +122,21 @@ async function mergeTrust(github, context, commit) {
   const merged = data.filter((pr) => pr.merged_at && pr.merge_commit_sha === commit);
   if (merged.length !== 1) return null;
   const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: merged[0].number })).data;
-  return ownerMerge(pr, context.repo.owner) ? 'owner-merge' : 'violation';
+  return (await ownerMerge(github, context, pr)) ? 'owner-merge' : 'violation';
 }
 
 // Trust of a non-restaged record over the first-parent commits in its range.
-// `range` lists the commits after the source (exclusive) up to M (inclusive);
-// `cleared` holds commits that have their own restaged owner-trust record.
+// `range` lists the commits after the source (exclusive) up to M (inclusive),
+// newest first. `cleared` holds commits with their own restaged owner-trust
+// record: such a restage staged main's whole output, so it clears every older
+// commit of the range (and the source's taint) and the walk stops there.
 function rangeTrust(sourceTrust, range, cleared = new Set()) {
-  if (sourceTrust === 'violation') return 'violation';
   for (const entry of range) {
     if (entry.trust === null) return null;
-    if (entry.trust === 'violation' && !cleared.has(entry.sha)) return 'violation';
+    if (entry.trust === 'violation') return 'violation';
+    if (cleared.has(entry.sha)) return 'owner-merge';
   }
-  return 'owner-merge';
+  return sourceTrust === 'violation' ? 'violation' : 'owner-merge';
 }
 
 // The decision for merge commit M. Pure: every input is gathered by the caller.
@@ -239,12 +250,15 @@ function choose(records) {
 // record job succeeded in the artifact's attempt, keyed by main commit.
 // Authenticity is decided by the attestation (verifyAttestation), never by
 // these listings alone.
-async function recordIndex(github, context) {
+async function recordIndex(github, context, now = Date.now()) {
+  // Records live 90 days (artifact retention): older runs cannot hold one.
+  const since = new Date(now - retentionDays * 24 * 3600 * 1000).toISOString().slice(0, 10);
   const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
     ...context.repo,
     workflow_id: workflow.split('/').pop(),
     branch: 'main',
     status: 'completed',
+    created: '>=' + since,
     per_page: 100,
   });
   const index = new Map();
@@ -498,6 +512,7 @@ async function evaluate({
   git,
   download,
   runner,
+  force = false,
 }) {
   const main = sha(merge.main);
   const index = await recordIndex(github, context);
@@ -521,6 +536,9 @@ async function evaluate({
     }
   }
   const ownerTrust = merge.ownerMerge ? 'owner-merge' : 'violation';
+  // D-7: an owner dispatch is a retry and always restages (it also resets a
+  // carried chain that can no longer be followed).
+  if (force) return { action: 'restage', reason: 'owner dispatch retry', trust: ownerTrust };
   const trustEntries = async (commits) => {
     const entries = [];
     for (const commit of commits)
@@ -564,6 +582,9 @@ async function evaluate({
       if (!index.has(entry.sha)) continue;
       const value = await authentic(entry.sha);
       if (!value) continue;
+      // Carry only from a record whose own chain production can still follow
+      // (bound and artifact retention); otherwise restage and start a new chain.
+      if (!(await chainFollows(github, context, value, download, runner, index))) break;
       const range = git.firstParentRange(entry.sha, main);
       carried = {
         record: value,
@@ -578,10 +599,29 @@ async function evaluate({
       break;
     }
   }
-  const decision = decide({ main, ownerTrust, stagedHead: staged, carried, descendant: null });
-  // A restage builds on L (the last recorded main commit) or, without one, M^1.
-  decision.base = carried?.record?.main || head.parents[0];
-  return decision;
+  return decide({ main, ownerTrust, stagedHead: staged, carried, descendant: null });
+}
+
+// True when the carried links below `value` resolve to a restaged or staged-head
+// record within walkLimit - 1 links, so a carry from it stays readable.
+async function chainFollows(github, context, value, download, runner, index) {
+  let current = value,
+    links = 1;
+  try {
+    while (current.basis === 'carried') {
+      if (++links >= walkLimit) return false;
+      const source = current.from;
+      const candidate = (await recordCandidates(github, context, source.main, index)).find(
+        (entry) => entry.run === source.run && entry.attempt === source.attempt
+      );
+      if (!candidate) return false;
+      current = await authenticateCandidate(context, candidate, source.main, download, runner);
+      if (current.digest.manifestSha256 !== value.digest.manifestSha256) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // Markdown for the Main staging check and the PR/issue comment.
@@ -613,6 +653,35 @@ function statusText(outcome, main) {
     (outcome.reason || 'see the run') +
     '. Retry by dispatching Site main restage with this SHA while it is still main.'
   );
+}
+
+// The final outcome of a run for the Main staging check, from job results.
+// A restage overtaken by a newer main ends neutral (superseded), never red:
+// that newer main is decided by its own run and a dispatch for this SHA is refused.
+function outcome({ disabled, action, decision = {}, record, promote, mainMoved }) {
+  if (disabled) return { outcome: { action: 'disabled' }, conclusion: 'neutral' };
+  if (action === 'superseded') return { outcome: decision, conclusion: 'neutral' };
+  if (action === 'record' && record === 'success')
+    return { outcome: decision, conclusion: 'success' };
+  if (action === 'restage' && record === 'success')
+    return { outcome: { action: 'restaged', trust: decision.trust }, conclusion: 'success' };
+  if (mainMoved)
+    return {
+      outcome: {
+        action: 'superseded',
+        reason:
+          'main moved past this commit before the run finished; the newer main is decided by its own run',
+      },
+      conclusion: 'neutral',
+    };
+  let reason = 'the decision did not finish';
+  if (action === 'record') reason = 'the record job did not finish';
+  if (action === 'restage')
+    reason =
+      promote === 'success'
+        ? 'the record job failed after promotion'
+        : 'the restage did not reach promotion (' + (promote || 'not run') + ')';
+  return { outcome: { action: 'failed', reason }, conclusion: 'failure' };
 }
 
 // The owning issue named by a References/Refs line of the PR body, if any.
@@ -652,5 +721,7 @@ module.exports = {
   downloader,
   acceptedFromRecord,
   statusText,
+  outcome,
+  chainFollows,
   owningIssue,
 };

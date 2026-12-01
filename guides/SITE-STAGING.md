@@ -736,13 +736,14 @@ commit M by API and decides:
 | --- | --- | --- |
 | staged-head | Two-parent owner merge whose tested head H was staged and whose public output equals M's | Record, no deploy |
 | carried | M's output equals the record of its nearest recorded first-parent ancestor | Record, no deploy |
-| restage | Output differs, no usable record, a direct push in the range, or an owner-merge violation | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
-| superseded | A newer main commit already has a record | Nothing |
+| restage | Output differs, no usable record or record chain, a direct push in the range, an owner-merge violation, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
+| superseded | A newer main commit already has a record, or main moved before the restage finished | Nothing (neutral status) |
 
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
 Sigstore attestation, signed by the `record` job of this workflow on main. The
-`record` job re-hashes the promoted generation and requires it to equal both plain
-builds of M. An owner-merge violation always restages and its record is never
+`record` job re-hashes the promoted generation and requires it to equal the plain
+build of M and, when it finished, the secretless build of M. Owner trust uses the AC03 rule: merged by the owner and auto-merge never
+enabled on the PR timeline. An owner-merge violation always restages and its record is never
 production-eligible; a carry keeps that taint. The `Main staging` check on M is
 display only. Equal output is quiet; a restage, failure, supersession or violation
 comments on the PR and its owning issue. To retry, dispatch `Site main restage`
@@ -752,8 +753,8 @@ Production first tries the identical-tree path below. Only when the merged tree
 differs does it read M's attested record: the release PR is the PR whose merge
 commit is the release SHA, the record chain names the staging run whose package is
 reused, and the candidate build of M must produce the same plain manifest as the
-record and the staged generation. Content-baseline reuse reads the same record
-without requiring owner trust. After a drifted owner-merge violation there is no
+record and the staged generation. Content-baseline reuse of a drifted owner merge
+reads the same record. After a drifted owner-merge violation there is no
 production path until a later owner merge is restaged (open residual, issue 221).
 
 The read-only postmerge observer authenticates the actual successful owner/main
