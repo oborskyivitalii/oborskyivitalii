@@ -618,6 +618,11 @@ named in the round record and, where it affects the owner, in the RESIDUAL gate.
   its tested head is not reused; the content PR takes the ordinary platform build
   (fails closed, tested in `tests/content-baseline.test.cjs`). `selectAccepted`
   and `inspect` do read records.
+- **Terminal status (§7; rounds 2 to 6):** a run overtaken by a newer main ends
+  neutral (superseded) unless its decide, candidate, shard, build, full or record
+  job failed; a cancelled job is not a failure (a timeout also ends as cancelled);
+  a supersession is quiet, except a cancelled decision while its commit is still
+  main, which comments so the owner can dispatch.
 - **Restage ordering (round 1 R-M2):** the early exit on an existing record, the
   re-check under the lock and the per-M concurrency group are implemented as in
   the workflow rather than exactly as §5 words them; the readers still verify every

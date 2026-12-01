@@ -562,7 +562,11 @@ async function clearsViolation(ctx) {
   if (ownerTrust !== 'owner-merge' || !head.parents[0]) return false;
   try {
     for (const entry of await firstParents(github, context, head.parents[0])) {
-      const value = index.has(entry.sha) ? await authentic(entry.sha) : null;
+      const listed = index.has(entry.sha);
+      const value = listed ? await authentic(entry.sha) : null;
+      // A listed record that does not authenticate may have cleared older
+      // history: stop without a note rather than claim a clearing.
+      if (listed && !value) return false;
       if (value?.trust === 'owner-merge') return false;
       if (value?.trust === 'violation') return true;
       if ((await mergeTrust(github, context, entry.sha)) === 'violation') return true;
@@ -822,8 +826,8 @@ function outcome({ disabled, action, decision = {}, record, promote, mainMoved, 
   if (disabled) return { outcome: { action: 'disabled' }, conclusion: 'neutral' };
   if (action === 'superseded') return { outcome: decision, conclusion: 'neutral' };
   // The decide group cancels an older queued decision for the same commit: a newer
-  // run decides it. Neutral and quiet; a dispatch remains if no other run follows.
-  // A timeout also ends as cancelled, so while M is still main the PR is told.
+  // run decides it. Neutral; a timeout also ends as cancelled, so while M is still
+  // main the PR is told (notify) and a dispatch remains if no other run follows.
   if (!action && gates.decide === 'cancelled')
     return {
       outcome: {

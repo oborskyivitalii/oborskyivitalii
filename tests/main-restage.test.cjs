@@ -1932,7 +1932,7 @@ test('plain build limit: --timeout-seconds bounds the build in seconds (WB4-3)',
 
 // ---- Round 5 corrections ----
 
-test('dispatch: an owner dispatch always restages, even when every lookup fails (R5-M1)', async () => {
+test('dispatch: an owner dispatch restages even when the range, merge-base and trust lookups fail (R5-M1)', async () => {
   const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
   const args = evaluateArgs(entries, {
     force: true,
@@ -2194,6 +2194,8 @@ test('production record path: a staged-head record reads the PR staging as the w
     assert.equal(proof.derivation, 'eligible-main-record');
     assert.deepEqual(proof.staging, { kind: 'pr', pr: 7, head: H, run: 30, attempt: 2 });
     assert.equal(proof.checkpointCheck, 5);
+    assert.equal(proof.testedSource, H);
+    assert.equal(proof.stagingTree, X);
     assert.equal(proof.public.name, names.public);
     actor = 'someone-else';
     await assert.rejects(policy.authenticate(github, context, 7, M, options), /someone-else/);
@@ -2367,6 +2369,144 @@ test('job tables: every row, skipped rows included, must match for the writer (W
       wrong = name;
       await assert.rejects(restage.stagedHeadEvidence(github, context, {}), new RegExp(name));
     }
+  } finally {
+    admission.stagingEvidence = original;
+  }
+});
+
+// ---- Round 7 corrections ----
+
+test('supersession: only a newer, authenticated record supersedes (WB7-2)', async () => {
+  const N = sha('9');
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  // Main moved to N, but only the older ancestor L has a record: M is decided.
+  const moved = evaluateArgs(entries, { history: { tip: N, extraCommits: { [N]: [M] } } });
+  assert.equal((await restage.evaluate(moved)).basis, 'carried');
+  // N is listed but its record does not authenticate: no supersession.
+  const listed = [
+    ...entries,
+    { run: 70, attempt: 1, value: restage.record(fields({ main: N, run: 70 })) },
+  ];
+  const unsigned = evaluateArgs(listed, { history: { tip: N, extraCommits: { [N]: [M] } } });
+  const good = attestingRunner();
+  unsigned.runner = (command, argv) =>
+    /record-701/.test(argv[2])
+      ? { status: 1, stdout: '', stderr: 'no attestation' }
+      : good(command, argv);
+  assert.equal((await restage.evaluate(unsigned)).basis, 'carried');
+});
+
+test('clearing walk: reaches a violation several commits back; an unauthenticated record stops it (WB7-5, F7-1)', async () => {
+  const [P1, P2, P3] = [sha('1'), sha('2'), sha('3')];
+  const prs = {
+    [P1]: ownerPR(21),
+    [P2]: ownerPR(22),
+    [P3]: ownerPR(23),
+    [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }),
+  };
+  const history = { extraCommits: { [M]: [P3, H], [P3]: [P2], [P2]: [P1], [P1]: [V], [V]: [L] } };
+  const args = evaluateArgs([], { head: { sha: M, tree: T, parents: [P3, H] } });
+  args.github = rangeGitHub([], prs, history);
+  assert.equal(
+    (await restage.evaluate(args)).reason,
+    'no record to carry (bootstrap, or none within the walk); ' + restage.clearsNote
+  );
+  // A restaged owner record on P2 that no longer authenticates: no claim.
+  const listed = [{ run: 52, attempt: 1, value: restage.record(fields({ main: P2, run: 52 })) }];
+  const stale = evaluateArgs(listed, {
+    head: { sha: M, tree: T, parents: [P3, H] },
+    output: { ...built, manifestSha256: '0'.repeat(64) },
+  });
+  stale.github = rangeGitHub(listed, prs, history);
+  stale.runner = () => ({ status: 1, stdout: '', stderr: 'no attestation' });
+  assert.doesNotMatch((await restage.evaluate(stale)).reason, /clears an earlier/);
+});
+
+test('status wiring: the comment condition and the promote need are exact (WB7-3)', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  assert.match(
+    workflow,
+    /const loud=outcome\.action==='restaged'\|\|outcome\.action==='failed'\|\|outcome\.notify===true\|\|violation;/
+  );
+  const close = workflow.match(/\n {2}status-close:\n {4}needs:\s*\[([^\]]*)\]/);
+  const needs = close[1].split(',').map((name) => name.trim());
+  for (const name of ['resolve', 'status-open', 'decide', 'promote', 'record'])
+    assert.ok(needs.includes(name), name);
+});
+
+test('production record path: a carry rooted at another PR staged head reads that PR (WB7-4)', async () => {
+  const H2 = sha('6');
+  const root = restage.record(
+    fields({
+      main: L,
+      basis: 'staged-head',
+      from: { kind: 'staging', head: H2, run: 30, attempt: 1 },
+      pr: { number: 8, head: H2 },
+      run: 80,
+    })
+  );
+  const top = restage.record(
+    fields({ basis: 'carried', from: { kind: 'record', main: L, run: 80, attempt: 1 }, run: 82 })
+  );
+  const entries = [
+    { run: 80, attempt: 1, value: root },
+    { run: 82, attempt: 1, value: top },
+  ];
+  const pull = (number, head) => ({
+    number,
+    merged: true,
+    base: { ref: 'main', repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+    head: { sha: head, repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+    merge_commit_sha: number === 7 ? M : L,
+    merged_by: { login: 'oborskyivitalii' },
+  });
+  const names = policy.names(30, 1);
+  const github = recordsGitHub(entries);
+  const recordArtifacts = github.rest.actions.listWorkflowRunArtifacts;
+  github.rest.pulls = {
+    get: async ({ pull_number }) => ({ data: pull(pull_number, pull_number === 7 ? H : H2) }),
+  };
+  github.rest.issues = { listEventsForTimeline: async () => [] };
+  github.rest.repos = {
+    getCommit: async ({ ref }) => ({ data: { commit: { tree: { sha: ref === H ? X : T } } } }),
+  };
+  github.rest.actions.listJobsForWorkflowRunAttempt = async ({ run_id }) =>
+    run_id === 30
+      ? Object.entries(policy.prStagingJobs).map(([name, conclusion]) => ({
+          name,
+          status: 'completed',
+          conclusion,
+        }))
+      : [{ name: 'record', status: 'completed', conclusion: 'success' }];
+  github.rest.actions.listWorkflowRunArtifacts = async (params) =>
+    params.run_id === 30
+      ? [names.public, names.gate, ...names.reports].map((name, i) => ({
+          id: 7100 + i,
+          name,
+          expired: false,
+          digest: 'sha256:' + 'c'.repeat(64),
+          workflow_run: { id: 30, head_sha: L },
+        }))
+      : recordArtifacts(params);
+  const admission = require('../tools/staging/admission.cjs');
+  const original = admission.stagingEvidence;
+  admission.stagingEvidence = async (gh, ctx, staged) => {
+    assert.equal(staged.number, 8, 'staging evidence read for another PR');
+    assert.equal(staged.head.sha, H2);
+    return {
+      runId: 30,
+      attempt: 1,
+      run: { id: 30, head_sha: L, triggering_actor: { login: 'oborskyivitalii' } },
+      check: { id: 6 },
+    };
+  };
+  try {
+    const proof = await policy.authenticate(github, context, 7, M, {
+      download: downloadFor(entries),
+      runner: attestingRunner(),
+    });
+    assert.deepEqual(proof.staging, { kind: 'pr', pr: 8, head: H2, run: 30, attempt: 1 });
+    assert.equal(proof.testedSource, H2);
   } finally {
     admission.stagingEvidence = original;
   }

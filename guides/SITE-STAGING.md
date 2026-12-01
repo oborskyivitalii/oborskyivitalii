@@ -766,7 +766,7 @@ days or less left, when the record chain would pass its bound of 50 links, or wh
 its range holds a direct push; these restages, like the bootstrap one, go beyond the
 literal D-7 and are open for the owner at closure
 (RESIDUAL). The `Main staging` check on M is display only. A record or supersession
-is quiet; a restage (with its cause, also when the output was equal), a failure or
+is quiet (except a cancelled decision on a commit that is still main); a restage (with its cause, also when the output was equal), a failure or
 an owner-merge violation comments on the PR and its owning issue. A run overtaken by
 a newer main ends neutral unless its decide, candidate, shard, build, full or record
 job failed; that failure stays red and names the job. To retry, dispatch `Site main
