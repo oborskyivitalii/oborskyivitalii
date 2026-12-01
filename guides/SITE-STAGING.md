@@ -750,13 +750,18 @@ commit M by API and decides:
 | superseded | A newer main commit already has a record, main moved before the restage finished, or the decision was cancelled (a newer queued run for the commit, or possibly a timeout) | Nothing (neutral status; a cancelled decision on a commit that is still main comments, so the owner can dispatch) |
 
 The plain output manifest is taken before the Color rendition, so the files that
-rendition reads are compared separately with `git diff`: the effect inputs
-(`tools/site/effects.cjs` `effectInputs`), `site/retained/manifest.json`, and every
-module that `tools/staging/color.cjs` or an effect module loads through a static
-relative require, followed transitively (this includes build and quality tooling).
-A staged head or carried record is reused only when they are identical; when they
-differ the restage names the cause ("the Color rendition inputs differ from ..."),
-and a git failure counts as different.
+rendition runs or reads are compared separately with `git diff`: the effect inputs
+(`tools/site/effects.cjs` `effectInputs`), `site/retained/manifest.json`,
+`tools/staging/review-flow.cjs`, and the modules the rendition runs
+(`tools/staging/color.cjs`, the effect modules, `tools/site/fallback.cjs`,
+`tools/site/social-image.cjs` and `site/engine/article-tags.cjs`) with the modules
+they load when they are loaded. Lazy requires the rendition never runs stay out,
+so a quality or release tooling merge with equal output is still carried. A test
+runs a real Color rendition with coverage and file tracing and fails when it runs
+or reads a file outside this list. A staged head or carried record is reused only
+when the inputs are identical; when they differ the restage names the cause ("the
+Color rendition inputs differ from ..."). A failure to list the inputs, or a git
+failure, counts as different. The list is taken from the controller checkout.
 
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
 Sigstore attestation, signed by the `record` job of this workflow on main. The
@@ -777,7 +782,7 @@ staged-head without a restage. Until the first record exists, an equal-output me
 whose head was not staged has no record to carry and restages once (bootstrap). An
 equal-output merge also restages when the staging evidence it would reuse has seven
 days or less left, when the record chain would pass its bound of 50 links, or when
-its range holds a direct push, or when its Color rendition inputs differ; these
+its range holds a direct push, and when its Color rendition inputs differ; these
 restages, like the bootstrap one, go beyond the
 literal D-7 and are open for the owner at closure
 (RESIDUAL). The `Main staging` check on M is display only. A record or supersession

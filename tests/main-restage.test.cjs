@@ -1767,7 +1767,11 @@ test('evaluate carried: the range starts at the recorded ancestor L, not at the 
     { [P1]: ownerPR(14) },
     { extraCommits: { [M]: [P1, H], [P1]: [L] } }
   );
+  const pairs = [];
+  clean.git.sameRendition = (a, b) => (pairs.push([a, b]), true);
   assert.equal((await restage.evaluate(clean)).basis, 'carried');
+  // Round 10b (WB F-1): the rendition check compares L with M, not P1 with M.
+  assert.deepEqual(pairs, [[L, M]]);
 });
 
 test('evidence attempt: staged-head decisions and roots read the staging attempt they name (WB4-6)', async () => {
@@ -2621,20 +2625,31 @@ test('rendition: staged-head and carried evidence require identical Color rendit
 });
 
 test('rendition: sameRendition diffs exactly the Color inputs and fails closed', () => {
-  // Round 10 F1: every effect input, the retained manifest and the transitive
-  // static requires of color.cjs and the effect modules.
+  // Rounds 10 and 10b: the modules the rendition runs with their load-time
+  // dependencies, the effect styles, the retained manifest and review-flow.cjs.
   const inputs = restage.renditionInputs();
   for (const file of [
     ...require('../tools/site/effects.cjs').effectInputs,
     'site/retained/manifest.json',
-    'tools/staging/color.cjs',
+    'site/engine/article-tags.cjs',
+    'tools/staging/review-flow.cjs',
     'tools/site/edition-retention.cjs',
+    'tools/site/fallback.cjs',
+    'tools/site/social-image.cjs',
     'tools/site/snapshot.cjs',
-    'tools/site/standalone.cjs',
     'tools/quality/artifact.cjs',
-    'tools/build_site_previews.cjs',
   ])
     assert.ok(inputs.includes(file), file);
+  // Lazy requires the rendition never runs stay out, so equal-output tooling
+  // merges are still carried (D-7).
+  for (const file of [
+    'tools/quality/test-profiles.json',
+    'tools/staging/main-restage.cjs',
+    'tools/staging/admission.cjs',
+    'tools/release/staging-policy.cjs',
+    'tools/build_site_previews.cjs',
+  ])
+    assert.ok(!inputs.includes(file), file);
   assert.deepEqual(inputs, [...new Set(inputs)].sort());
   const calls = [];
   const spawn = (status) => (command, argv) => (calls.push([command, argv]), { status });
@@ -2643,12 +2658,95 @@ test('rendition: sameRendition diffs exactly the Color inputs and fails closed',
   assert.equal(restage.sameRendition(L, M, spawn(1)), false);
   assert.equal(restage.sameRendition(L, M, spawn(128)), false);
   assert.equal(restage.sameRendition(L, M, spawn(null)), false);
+  // A failure to list the inputs is "different" too, and runs no git.
+  const before = calls.length;
+  const broken = () => {
+    throw new Error('missing module');
+  };
+  assert.equal(restage.sameRendition(L, M, spawn(0), broken), false);
+  assert.equal(calls.length, before);
   assert.throws(() => restage.sameRendition('main', M, spawn(0)), /exact commit SHA/);
   const workflow = fs.readFileSync(
     path.join(__dirname, '../.github/workflows/site-main-restage.yml'),
     'utf8'
   );
   assert.ok(workflow.includes('sameRendition:(a,b)=>restage.sameRendition(a,b),'));
+  // The decide job needs full history and both commits for the git diff (WB L-4).
+  const decide = workflow.slice(
+    workflow.indexOf('\n  decide:'),
+    workflow.indexOf('\n  candidate:')
+  );
+  assert.match(decide, /fetch-depth: 0/);
+  assert.ok(decide.includes("cp.execFileSync('git',['fetch','--no-tags','origin',main,head]);"));
+});
+
+test('rendition: a real traced Color rendition reads and runs only listed files', () => {
+  // Round 10b: build the plain site, then run review-flow.rendition() in a child
+  // with V8 coverage and file-read tracing. Every repository file it reads, or
+  // whose functions run, must be a rendition input.
+  const root = path.join(__dirname, '..');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'rendition-trace-'));
+  try {
+    const dir = path.join(work, 'plain'),
+      coverage = path.join(work, 'coverage'),
+      reads = path.join(work, 'reads.json');
+    const build = cp.spawnSync(
+      process.execPath,
+      [
+        '-e',
+        "require('./tools/quality/artifact.cjs').build(process.argv[1], { articlePreviewMode: 'false' })",
+        dir,
+      ],
+      { cwd: root, encoding: 'utf8' }
+    );
+    assert.equal(build.status, 0, build.stderr);
+    const script = [
+      "const fs = require('node:fs'), path = require('node:path');",
+      'const [dir, out] = process.argv.slice(1), root = process.cwd(), seen = new Set();',
+      "for (const name of ['readFileSync', 'readdirSync', 'statSync', 'existsSync', 'openSync', 'lstatSync']) {",
+      '  const original = fs[name];',
+      '  fs[name] = function (file, ...rest) {',
+      '    if (typeof file === "string" || file instanceof URL) seen.add(path.resolve(String(file)));',
+      '    return original.call(this, file, ...rest);',
+      '  };',
+      '}',
+      "const flow = require('./tools/staging/review-flow.cjs');",
+      'seen.clear();',
+      "if (flow.rendition(dir, root).id !== 'color') throw new Error('not a Color rendition');",
+      'fs.writeFileSync(out, JSON.stringify([...seen]));',
+    ].join('\n');
+    const run = cp.spawnSync(process.execPath, ['-e', script, dir, reads], {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, NODE_V8_COVERAGE: coverage },
+    });
+    assert.equal(run.status, 0, run.stderr);
+    const used = new Set();
+    const keep = (absolute) => {
+      const file = path.relative(root, absolute).split(path.sep).join('/');
+      if (
+        !file.startsWith('..') &&
+        !file.split('/').includes('node_modules') &&
+        fs.existsSync(absolute)
+      )
+        used.add(file);
+    };
+    JSON.parse(fs.readFileSync(reads, 'utf8')).forEach(keep);
+    for (const name of fs.readdirSync(coverage))
+      for (const script of JSON.parse(fs.readFileSync(path.join(coverage, name), 'utf8')).result)
+        if (
+          script.url.startsWith('file://') &&
+          script.functions.some((fn) => fn.functionName && fn.ranges[0].count > 0)
+        )
+          keep(require('node:url').fileURLToPath(script.url));
+    const inputs = restage.renditionInputs();
+    // The parent's own startup (review-flow's load-time imports) is not the rendition.
+    const missing = [...used].filter((file) => !inputs.includes(file));
+    assert.ok(used.has('tools/staging/color.cjs'), 'the trace saw the Color build');
+    assert.deepEqual(missing, []);
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
 });
 
 test('ownerMerge: a typed violation is false; an untyped error is rethrown whatever its text (round 10 F2)', async () => {
@@ -2670,4 +2768,10 @@ test('ownerMerge: a typed violation is false; an untyped error is rethrown whate
     throw new Error('owner lookup failed');
   };
   await assert.rejects(restage.ownerMerge(github, context, pr), /owner lookup failed/);
+  // Round 10b (WB L-1): an error with another code is not a violation.
+  timeline = async () => null;
+  await assert.rejects(restage.ownerMerge(github, context, pr), { code: 'ERR_ASSERTION' });
+  // Round 10b (WB L-2): auto-merge still set on the PR is not an owner merge.
+  timeline = async () => [];
+  assert.equal(await restage.ownerMerge(github, context, { ...pr, auto_merge: {} }), false);
 });

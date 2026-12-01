@@ -9,7 +9,6 @@
 // check runs and the identity workflow's reports are never trusted.
 const assert = require('node:assert/strict');
 const cp = require('node:child_process');
-const fs = require('node:fs');
 const path = require('node:path');
 
 const workflow = '.github/workflows/site-main-restage.yml';
@@ -27,35 +26,74 @@ function sha(value, label = 'commit') {
   assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
   return value;
 }
-// Issue 221 AC04 (Codex review on PR 241, round 10 F1): the files the post-build
-// Color rendition reads, which the plain output manifest does not cover: the
-// effect inputs, the retained-edition manifest, and every repository module that
-// tools/staging/color.cjs or an effect module loads through a static relative
-// require, followed transitively. Computed from the controller checkout.
-const renditionRoots = ['tools/staging/color.cjs', 'site/retained/manifest.json'];
-function renditionInputs(root = path.resolve(__dirname, '../..')) {
-  const found = new Set(),
-    queue = [...require('../site/effects.cjs').effectInputs, ...renditionRoots];
-  while (queue.length) {
-    const file = queue.shift();
-    if (found.has(file)) continue;
+// Issue 221 AC04 (Codex review on PR 241; review rounds 10 and 10b): the files
+// the post-build Color rendition runs or reads that the plain output manifest
+// does not cover. review-flow.rendition() selects the rendition, runs
+// color.build() and verifies the result. Those modules are loaded, and each one
+// adds itself and its load-time dependencies (module children). The data
+// files are the effect styles, the retained-edition manifest and review-flow.cjs
+// itself. Lazy requires that the rendition never runs (for example the delivery
+// modules behind tools/quality/artifact.cjs) stay out. Then a quality or release
+// tooling merge with equal output is still carried, as D-7 wants. The test
+// "rendition: a real traced Color rendition reads and runs only listed files"
+// runs a real rendition with V8 coverage and file tracing. It fails when the
+// rendition starts to run or read a file that is not listed here.
+const renditionModules = [
+  'tools/staging/color.cjs',
+  'tools/site/fallback.cjs',
+  'tools/site/social-image.cjs',
+  'site/engine/article-tags.cjs',
+];
+const renditionFiles = ['site/retained/manifest.json', 'tools/staging/review-flow.cjs'];
+// Listed in a fresh node process: a module's children also grow with lazy
+// requires that later run, so a long-lived process would list more.
+function renditionInputs(root = path.resolve(__dirname, '../..'), spawn = cp.spawnSync) {
+  const script = `
+const fs = require('node:fs'), path = require('node:path');
+const [root, modules, files] = JSON.parse(process.argv[1]);
+const found = new Set(files);
+const effectInputs = require(path.join(root, 'tools/site/effects.cjs')).effectInputs;
+const walk = (module) => {
+  const file = path.relative(root, module.filename).split(path.sep).join('/');
+  if (file.startsWith('..') || file.split('/').includes('node_modules') || found.has(file)) return;
+  found.add(file);
+  module.children.forEach(walk);
+};
+for (const file of [...modules, ...effectInputs]) {
+  const absolute = path.join(root, file);
+  if (!/\\.c?js$/.test(file)) {
+    if (!fs.existsSync(absolute)) throw new Error('missing rendition input ' + file);
     found.add(file);
-    if (!/\.c?js$/.test(file)) continue;
-    const text = fs.readFileSync(path.join(root, file), 'utf8');
-    for (const [, target] of text.matchAll(/require\('(\.{1,2}\/[^']+)'\)/g)) {
-      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), target));
-      assert.ok(fs.existsSync(path.join(root, resolved)), 'missing rendition input ' + resolved);
-      queue.push(resolved);
-    }
+    continue;
   }
-  return [...found].sort();
+  require(absolute);
+  walk(require.cache[require.resolve(absolute)]);
+}
+process.stdout.write(JSON.stringify([...found].sort()));
+`;
+  const result = spawn(
+    process.execPath,
+    ['-e', script, JSON.stringify([root, renditionModules, renditionFiles])],
+    { cwd: root, encoding: 'utf8', maxBuffer: 1 << 20 }
+  );
+  assert.equal(result.status, 0, 'rendition inputs could not be listed: ' + result.stderr);
+  const list = JSON.parse(result.stdout);
+  assert.ok(Array.isArray(list) && list.length > renditionFiles.length, 'empty rendition inputs');
+  return list;
 }
 // True when the rendition inputs are identical at commits a and b in the
-// checkout; any git failure is "different", so the decision restages.
-function sameRendition(a, b, spawn = cp.spawnSync, inputs = renditionInputs()) {
+// checkout. A failure to list the inputs or any git failure is "different", so
+// the decision restages.
+function sameRendition(a, b, spawn = cp.spawnSync, inputs = renditionInputs) {
   sha(a);
   sha(b);
-  const result = spawn('git', ['diff', '--quiet', a, b, '--', ...inputs]);
+  let files;
+  try {
+    files = typeof inputs === 'function' ? inputs() : inputs;
+  } catch {
+    return false;
+  }
+  const result = spawn('git', ['diff', '--quiet', a, b, '--', ...files]);
   return result.status === 0;
 }
 function positive(value) {
@@ -687,7 +725,7 @@ async function carriedInput(ctx, output) {
       String(value.digest.version) === String(output.version) &&
       value.digest.manifestSha256 === output.manifestSha256;
     // The Color rendition inputs of L and M must match too (see stagedHeadInput).
-    const rendition = git.sameRendition(entry.sha, main) === true;
+    const rendition = plain && git.sameRendition(entry.sha, main) === true;
     return {
       carried: {
         record: value,
