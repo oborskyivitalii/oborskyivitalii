@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "95fa630c27cb7592c44263c76832bbe644f2980f27c02aa790f60c4c33d91da0",
+    "digest": "3768538742b156dd38c4e4a010341d2f1a5b7288ba01dfb63ff40e1a162212e7",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -375,6 +375,11 @@
         "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
       },
       {
+        "path": ".github/acceptance/issue-242.json",
+        "identity_mode": "content",
+        "sha256": "e8dc83e720f9f964b76da30ecd96216ea46f09f1bf9022f26a70b28b698f5a2a"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -501,12 +506,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "6e782ce6ff5868f086c7ce437886d979a0107d325b11fae4958dda96e7e6fe2d"
+        "sha256": "ad12cefc5e9125e96ce738dcc6bdb6448e358bf9a532ae7593947ecdf930e7c9"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "d7e7222aef31bedd463845aa254b97b532ac5d28620060c28ed245aa70c19a1c"
+        "sha256": "afa018d8d824d7b384e1eeabf865375dacf1d06d8ced0447a08e1d8f548b2f80"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -536,7 +541,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "2347a04007e30a1c296d455e294617b3140eb2560b7cf4bde247bf7e5827ced8"
+        "sha256": "cdaafdd8941a180af4379412cbb4bb5bd6f763b0b477476c650c723a33d6a4f3"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -6059,6 +6064,11 @@
         "path": "review/issue-237/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "bd93824c0e831bf147b3833424e43c4ca88ac35743db6dff28e4519c86891372"
+      },
+      {
+        "path": "review/issue-242/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -15171,12 +15181,12 @@
       {
         "path": "tools/quality/toolchain/package-lock.json",
         "identity_mode": "content",
-        "sha256": "b0d9c6525f09fc1f2947224e14952e115cbca86a8311350889913f555e00d3ba"
+        "sha256": "12e880dac234f14492cf34582db0ff6f2876e9422bd1dca9ad43b7780f22200b"
       },
       {
         "path": "tools/quality/toolchain/package.json",
         "identity_mode": "content",
-        "sha256": "a22a10b16c22c226e73169532ed8e66d3965a19e2d8d7a9bea45a17f6f4fab43"
+        "sha256": "1e320d22b7a8be975cf5f8f9768474ea03b01c7812f3e91247164598736f5f74"
       },
       {
         "path": "tools/quality/toolchain/requirements.txt",
@@ -16771,6 +16781,17 @@
         "AGENTS.md"
       ],
       "title": "issue-237.json"
+    },
+    {
+      "path": ".github/acceptance/issue-242.json",
+      "kind": "file",
+      "purpose": "Issue242 acceptance policy mapping the patched minimatch/ws lock, advisory gate, picomatch re-review and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-242.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -30328,6 +30349,17 @@
       "path": "review/issue-237/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue237 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-242/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue242 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -54446,6 +54478,16 @@
       "path": "review/issue-237",
       "kind": "directory",
       "purpose": "Issue237 cross-spawn advisory fix independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-242",
+      "kind": "directory",
+      "purpose": "Issue242 minimatch and ws advisory fix independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
