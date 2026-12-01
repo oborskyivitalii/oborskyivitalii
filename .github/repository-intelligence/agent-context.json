@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "fa295e804f359940a9a604a30d0aae06ec142536a7ae7e5ef5118ec2100e84e3",
+    "digest": "0fd7154e75784ca3a86edfd0b46a3b18ea85f69d8368bbff6915cd170cbf800d",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "af523821a5a53ab49407495f5fc6f88073b7add249a028c8802cf28d1d5a09e6"
+        "sha256": "c2d93a2c21970e22bec3577feac83b499ddcc1dd6ad06f36525bf8008505024d"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -506,7 +506,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "3fc962fa210c0437ebadd99bb41079dd867a7ac0988d980207f9c8b3cfd34c68"
+        "sha256": "476f7b0cc78076b3118565ec89329811f9e91b28cf98cb54390d94b0cfbd466d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "71c436164b5bf565e18dbde4a97e2bded7938245243624e02489c73fa0e92370"
+        "sha256": "b3255c7f3ee653b4d3d21150ce4622c6dec380d860b97e484b9680018091d2eb"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
         "identity_mode": "content",
-        "sha256": "32af4524506adcf321afcb9bf746bbd4d83b072fbee426ce086f058554cc0c62"
+        "sha256": "5243d465f3d699d18100e086c1afc2ebe24c19f24dbfdd8bbe563ba86c8a0dc5"
       },
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
@@ -6043,7 +6043,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "59f4e240280fd9ba5a234bf5f04dda0b3e43d8e016f13d405a4c2ee9e6e2dc28"
+        "sha256": "cd59eff991039f49b366a1492dcbef2341b3d67dfe303daa9f11f9b6a94d8da3"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "12d82e65d3beb9174cd23c74638e10f9e59e937aa324bac07bc036d7a2e0777c"
+        "sha256": "7e13ce84cf0bfe623c28002301f1f7af06ec15ce31bdab828528a295118938f7"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -15556,7 +15556,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "8f706e2de7af250ef911b599bbd6ac04388c3c4d9323b576b358826732dd5b8e"
+        "sha256": "c2f9171f1dd218cb632a47bd75015c9ef731d9d1520f935087872aa81d2b3279"
       },
       {
         "path": "tools/staging/package.cjs",
