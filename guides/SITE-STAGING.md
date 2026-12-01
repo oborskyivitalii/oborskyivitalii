@@ -425,10 +425,11 @@ cancelled or empty comparison job, stages. A failed
 attempt is not retried automatically: only an owner `/stage` retries that head.
 Mark the visually approved prototype ready; skipped, failed, running or missing
 jobs never admit staging. Staging and content-baseline selection bind to the
-merge-base with the controller's main. Main may advance during a staging run: the
-deploy, promotion and final Staging admission re-checks accept a controller that
-is protected main history (an ancestor of current main); a moved PR head still
-stops the run.
+merge-base with the controller's main. Main may advance after the target job of
+a staging run: the begin and final Staging admission, deploy and promotion
+re-checks accept a controller that is protected main history (an ancestor of
+current main); a moved PR head still stops the run. If main moves before the
+target job, the run stops and an owner `/stage` retries the head.
 Automatic runs queue per PR (`site-auto-stage-N`); an older head's run is not
 cancelled, but every deploy step re-checks the head and stops (owner decision
 D-A). Deploys wait their turn on the staging alias lock below (owner decision
