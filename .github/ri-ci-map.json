@@ -332,18 +332,12 @@
       "purpose": "CI entrypoints and production preparation contracts route source/profile and owning-policy checks; authenticated Pages migration, rights inventory and retained editions do not establish live owner, licensing, settings or publication acceptance.",
       "paths": [
         ".github/workflows/issue-acceptance.yml",
-        ".github/workflows/site-browser-gate-probe.yml",
         ".github/workflows/site-candidate-evidence.yml",
-        ".github/workflows/site-cause-fix-probe.yml",
         ".github/workflows/site-cause-probe.yml",
         ".github/workflows/site-checks.yml",
         ".github/workflows/site-color-review.yml",
-        ".github/workflows/site-gtk-native-probe.yml",
-        ".github/workflows/site-gtk-target-probe.yml",
-        ".github/workflows/site-navigation-probe.yml",
         ".github/workflows/site-release-checks.yml",
         ".github/workflows/site-runtime-checks.yml",
-        ".github/workflows/site-staging.yml",
         ".github/workflows/site-writing-probe.yml",
         ".github/workflows/site-production.yml",
         ".github/workflows/site-release-candidate.yml",
@@ -826,7 +820,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "b993927f8f26d03877090f4e72e7c317f48dbf9c533e85996c11b5210454dea9",
+    "digest": "e2569e48894d5a68d55743a5f8551eddc05e364f1cdd0f20557bab283b655e01",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -946,7 +940,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "2af386e489bf4d03fd810c10ebd6288cc1ee52340813e22dfc96e5164b8f2ee5"
+        "sha256": "e7d8fb69865de86f64c02996b50d1df8f54bb018eb5d201b28bf9e1d7c2bd955"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1054,7 +1048,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "39d5958f5f2c2ee108d2ef4adba77d0d1ee5fea8e94bc11715a4fe51ccbecc27"
+        "sha256": "6e782ce6ff5868f086c7ce437886d979a0107d325b11fae4958dda96e7e6fe2d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1085,16 +1079,8 @@
         "sha256": "a69abdadb442869c446c8c1126f780b2f394f4b54c45d5cbfb0ebec309411786"
       },
       {
-        "path": ".github/workflows/site-browser-gate-probe.yml",
-        "sha256": "62db099aaf073d27bfb5e4053f834a263966d00fa0be84f2b033dce0ea6ea7a5"
-      },
-      {
         "path": ".github/workflows/site-candidate-evidence.yml",
         "sha256": "744789b2449b688ccc4a35fa3344068f138580cec08fbffc30d2285584965cc6"
-      },
-      {
-        "path": ".github/workflows/site-cause-fix-probe.yml",
-        "sha256": "839efb2b698d7943dc9621d7803f82255b428ad95699377ea69ad20b722eb7db"
       },
       {
         "path": ".github/workflows/site-cause-probe.yml",
@@ -1102,23 +1088,11 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "fca500009f5cdc2b12a0d34947a0e0b6079fb5cda3d21779d24d390ba29cf738"
+        "sha256": "da8dc5fcdf22260314210340634ba4477450d66b6bfbad760fb529226a695f82"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
         "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
-      },
-      {
-        "path": ".github/workflows/site-gtk-native-probe.yml",
-        "sha256": "0378bb6535be9a928f6c7754b4b0b07618932b99b3b26b165e5dfa924fd3f1df"
-      },
-      {
-        "path": ".github/workflows/site-gtk-target-probe.yml",
-        "sha256": "a48ba172d2f4e786decaf75b333d66b9523163329aec778cb0abfa7b88076321"
-      },
-      {
-        "path": ".github/workflows/site-navigation-probe.yml",
-        "sha256": "1e2aaeef31c626e70e10cacca304e10171cc6e4bde5a71a4cdbd9f115bfaa19d"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1143,10 +1117,6 @@
       {
         "path": ".github/workflows/site-staging-merge.yml",
         "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
-      },
-      {
-        "path": ".github/workflows/site-staging.yml",
-        "sha256": "6e52d1ed8fa57bb5609bafed212da26c393596fc101d2387427526fab3e0a895"
       },
       {
         "path": ".github/workflows/site-writing-probe.yml",
@@ -1258,7 +1228,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "bf90de163682ea2b5fea2cb7b397d19bf8d1eaa935f56bb8725674e7bb7c262f"
+        "sha256": "36755bc6babb8f4874b9aed0b57fd616e4a8a052f64569e212c16ebe6b0e4a73"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1374,7 +1344,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "9d06242b1c20cc0e9e507af911b1a47a3e1bdda88c243574713123bd0c934070"
+        "sha256": "dee218791394cd1091d4eb1f9f10db655987656fc7b1c8db539662ce18208f6e"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

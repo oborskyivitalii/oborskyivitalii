@@ -811,21 +811,9 @@
       "role": "workflow",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
-    ".github/workflows/site-browser-gate-probe.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Browser gate causal diagnostic; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
     ".github/workflows/site-candidate-evidence.yml": {
       "kind": "file",
       "purpose": "Optional manual full production diagnostics retaining native/browser/performance/captures and bounded passive ZAP without a publisher dependency.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
-    ".github/workflows/site-cause-fix-probe.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Confirm cause corrections and cold native attribution; inspect trigger/profile before running.",
       "role": "workflow",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
@@ -844,24 +832,6 @@
     ".github/workflows/site-color-review.yml": {
       "kind": "file",
       "purpose": "GitHub Actions: Site PR preview and staging; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
-    ".github/workflows/site-gtk-native-probe.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Retain exact GTK WebProcess offline abort stack; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
-    ".github/workflows/site-gtk-target-probe.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Attribute GTK disabled-script target crashes; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
-    ".github/workflows/site-navigation-probe.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Site navigation diagnostic; inspect trigger/profile before running.",
       "role": "workflow",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
@@ -900,12 +870,6 @@
       "purpose": "Read-only actual merge/source-tree and authenticated Cloudflare-only staging admission observation.",
       "role": "workflow",
       "owner": "guides/SITE-STAGING.md"
-    },
-    ".github/workflows/site-staging.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Verified site staging; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
     },
     ".github/workflows/site-writing-probe.yml": {
       "kind": "file",
@@ -9214,6 +9178,18 @@
     "review/issue-221/2026-11-29-ac02-review-rounds.md": {
       "kind": "file",
       "purpose": "Issue221 AC02 review rounds on PR 229, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-12-01-ac04-review-rounds.md": {
+      "kind": "file",
+      "purpose": "Issue221 AC04 part 1 review rounds on PR 239, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/retired-workflows.md": {
+      "kind": "file",
+      "purpose": "Issue221 AC04 record of retired staging and probe workflows: purpose, last version and last run.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },

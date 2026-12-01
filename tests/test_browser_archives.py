@@ -32,13 +32,6 @@ CONSUMERS = {
         "captures": "chromium",
         "staging": "chromium,firefox",
     },
-    "site-staging.yml": {"deploy": "chromium", "promote": "chromium"},
-    "site-cause-fix-probe.yml": {
-        "native-port": "webkit",
-        "native-profile": "webkit",
-        "cold-native": "webkit",
-        "research-pair": "chromium",
-    },
     "site-cause-probe.yml": {
         "analytics-live": "chromium",
         "writing-attribution": "chromium",
@@ -53,10 +46,6 @@ CONSUMERS = {
         "localization": "chromium",
     },
     "site-color-review.yml": {"smoke": "chromium"},
-    "site-browser-gate-probe.yml": {"diagnose": "chromium,firefox,webkit"},
-    "site-gtk-native-probe.yml": {"native-target": "webkit"},
-    "site-gtk-target-probe.yml": {"native-target": "webkit"},
-    "site-navigation-probe.yml": {"chromium": "chromium"},
     "site-pages-migration.yml": {"publish": "chromium"},
     "site-production.yml": {"publish": "chromium"},
 }
@@ -109,9 +98,6 @@ def verify_consumers(workflows):
             )
             if condition != expected_condition:
                 raise AssertionError("Browser setup selection was changed")
-            if name == "site-cause-fix-probe.yml" and match[1] == "native-profile":
-                if "          directory: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}\n" not in restore:
-                    raise AssertionError("Native profile's explicit browser location was lost")
     if observed != CONSUMERS:
         raise AssertionError("Existing browser consumer/platform sets differ")
 
@@ -129,11 +115,11 @@ class BrowserConsumerWiringTests(unittest.TestCase):
     def test_wiring_oracle_rejects_missing_wrong_skipped_and_unauthenticated_supply(self):
         workflows = self.workflows()
         for name, before, after in [
-            ("site-navigation-probe.yml", "browsers: chromium", "browsers: firefox"),
-            ("site-navigation-probe.yml", "actions: read", "actions: none"),
-            ("site-navigation-probe.yml", "        with:\n", "        if: false\n        with:\n"),
+            ("site-production.yml", "browsers: chromium", "browsers: firefox"),
+            ("site-production.yml", "actions: read", "actions: none"),
+            ("site-production.yml", "        with:\n", "        if: false\n        with:\n"),
             (
-                "site-navigation-probe.yml",
+                "site-production.yml",
                 "uses: ./.github/actions/browser-archive",
                 "run: echo missing",
             ),
@@ -143,14 +129,15 @@ class BrowserConsumerWiringTests(unittest.TestCase):
                 "working-directory: absent\n",
             ),
             (
-                "site-navigation-probe.yml",
+                "site-production.yml",
                 "browsers: chromium",
                 "browsers: chromium\n        continue-on-error: true",
             ),
             (
-                "site-navigation-probe.yml",
-                "run: node review/issue-169/r9/reader-runtime-probe.cjs",
-                "run: node tools/quality/toolchain/node_modules/playwright/cli.js install chromium",
+                "site-production.yml",
+                "      - name: Restore verified pinned browsers without prior launch\n",
+                "      - run: node tools/quality/toolchain/node_modules/playwright/cli.js install chromium\n"
+                "      - name: Restore verified pinned browsers without prior launch\n",
             ),
         ]:
             with self.subTest(name=name, before=before):

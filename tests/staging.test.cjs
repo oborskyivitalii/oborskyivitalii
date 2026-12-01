@@ -912,51 +912,102 @@ test('provisioning reuses an existing project and never converts permission/rate
   await assert.rejects(() => state.ensureProject(missing, create, true, 'production'));
   assert.equal(writes, 1);
 });
-test('staging workflow depends on successful immutable gates, serializes promotion and never uses privileged PR execution', () => {
-  const caller = fs.readFileSync(
-      path.resolve(__dirname, '../.github/workflows/site-checks.yml'),
-      'utf8'
-    ),
-    workflow = fs.readFileSync(
-      path.resolve(__dirname, '../.github/workflows/site-staging.yml'),
-      'utf8'
+// Issue 221 AC04: a Cloudflare deploy to the staging alias, in any literal
+// spelling (aliases are lowercased). A dynamic --branch value is not matched:
+// site-color-review's preview branch is limited to pr-N or candidate-staging-<sha>
+// by tools/staging/review-flow.cjs and its tests.
+const STAGING_ALIAS = /--branch(?:=|\s+)["']?staging(?![\w-])/i;
+function stagingWriters(files) {
+  return Object.keys(files)
+    .filter((name) => STAGING_ALIAS.test(files[name]))
+    .sort();
+}
+// Each staging alias deploy step must come after its own lock confirmation.
+function stagingDeploys(text) {
+  let held = false,
+    locked = 0,
+    unlocked = 0;
+  for (const step of text.split(/\n {6}- /)) {
+    if (/(?:^|\n)\s*name: Confirm this attempt (?:still )?holds the staging alias lock/.test(step))
+      held = true;
+    if (STAGING_ALIAS.test(step)) {
+      if (held) locked += 1;
+      else unlocked += 1;
+      held = false;
+    }
+    // A chunk ends with any following job header: the next job starts unlocked.
+    if (/\n {2}[\w-]+:\n/.test(step)) held = false;
+  }
+  return { locked, unlocked };
+}
+test('staging alias guards reject other spellings, other writers and unlocked deploys', () => {
+  for (const spelling of [
+    '--branch=staging',
+    '--branch staging',
+    '--branch="staging"',
+    "--branch='staging'",
+    '--branch=Staging',
+  ])
+    assert.deepEqual(stagingWriters({ 'x.yml': 'command: pages deploy p ' + spelling + ' --x' }), [
+      'x.yml',
+    ]);
+  for (const other of ['--branch=staging-preview', '--branch=pr-7', '--branch=production'])
+    assert.deepEqual(stagingWriters({ 'x.yml': 'command: pages deploy p ' + other }), []);
+  const lock =
+      '\n      - name: Confirm this attempt holds the staging alias lock before promotion\n',
+    deploy = '\n      - id: deploy\n        command: pages deploy p --branch=staging\n';
+  assert.deepEqual(stagingDeploys('jobs:' + lock + deploy), { locked: 1, unlocked: 0 });
+  assert.deepEqual(stagingDeploys('jobs:' + deploy), { locked: 0, unlocked: 1 });
+  assert.deepEqual(stagingDeploys('jobs:' + deploy + lock), { locked: 0, unlocked: 1 });
+  // A confirmation in an earlier job does not cover a later job.
+  assert.deepEqual(stagingDeploys('jobs:' + lock + '\n  other:\n    steps:' + deploy), {
+    locked: 0,
+    unlocked: 1,
+  });
+  // One confirmation covers one deploy only.
+  assert.deepEqual(stagingDeploys('jobs:' + lock + deploy + deploy), { locked: 1, unlocked: 1 });
+});
+test('the staging alias has one writer: the locked site-color-review promotion (issue 221 AC04)', () => {
+  const dir = path.resolve(__dirname, '../.github/workflows'),
+    retired = [
+      'site-staging.yml',
+      'site-navigation-probe.yml',
+      'site-browser-gate-probe.yml',
+      'site-cause-fix-probe.yml',
+      'site-gtk-native-probe.yml',
+      'site-gtk-target-probe.yml',
+    ];
+  for (const name of retired)
+    for (const ext of ['.yml', '.yaml'])
+      assert.equal(
+        fs.existsSync(path.join(dir, name.replace(/\.yml$/, ext))),
+        false,
+        name + ' is retired'
+      );
+  const files = {};
+  for (const name of fs.readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
+    files[name] = fs.readFileSync(path.join(dir, name), 'utf8');
+    for (const old of retired)
+      assert.doesNotMatch(files[name], new RegExp(old.replace('.', '\\.')), name + ' names ' + old);
+  }
+  assert.deepEqual(stagingWriters(files), ['site-color-review.yml']);
+  // A PR that changes any workflow selects this guard.
+  const selector = require('../tools/quality/source-tests.cjs');
+  for (const changed of ['.github/workflows/site-production.yml', '.github/workflows/new.yaml'])
+    assert.ok(
+      selector
+        .select(path.resolve(__dirname, '..'), 'pr', { changedPaths: [changed] })
+        .modules.includes('tests/staging.test.cjs'),
+      changed
     );
-  assert.match(caller, /needs: checks/);
-  assert.match(caller, /SITE_STAGING_ENABLED == 'true'/);
-  assert.match(caller, /github\.event_name == 'workflow_dispatch'/);
-  assert.match(caller, /github\.ref == 'refs\/heads\/main'/);
-  assert.match(caller, /github\.sha == inputs\.candidate_sha/);
-  assert.doesNotMatch(caller, /false &&/);
-  assert.doesNotMatch(workflow, /if: false &&/);
-  assert.doesNotMatch(caller, /pull_request\.number == 10|work\/site-v1-20261001/);
-  assert.match(caller, /issues: write/);
-  assert.match(workflow, /issues: write/);
-  assert.match(workflow, /SITE_GATE_UPLOAD_DIGEST/);
-  assert.match(workflow, /SITE_PACKAGE_UPLOAD_DIGEST/);
-  assert.doesNotMatch(caller, /secrets: inherit/, 'do not expose all repository secrets');
-  assert.match(workflow, /artifact-ids: \$\{\{ inputs.public_artifact_id \}\}/);
-  assert.match(workflow, /artifact-ids: \$\{\{ inputs.gate_artifact_id \}\}/);
-  assert.match(workflow, /environment: staging/);
-  assert.match(workflow, /cancel-in-progress: false/);
-  assert.doesNotMatch(workflow, /pull_request_target|--branch=production|gitHubToken:/);
-  assert.ok(workflow.indexOf('Candidate HTTPS') < workflow.indexOf('Promote identical'));
-  assert.ok(workflow.indexOf('state.cjs begin') < workflow.indexOf('Promote identical'));
-  assert.ok(workflow.indexOf('state.cjs candidate') > workflow.indexOf('Candidate HTTPS'));
-  assert.ok(workflow.indexOf('state.cjs candidate') < workflow.indexOf('site-staging-session-'));
-  assert.match(
-    workflow,
-    /steps.candidate_record.outcome != 'success'/,
-    'failed candidate identity recording must finalize the failed attempt'
-  );
-  assert.match(workflow, /steps.stable_smoke.outcome != 'success'/);
-  assert.match(workflow, /state.cjs verify-rollback-deployment/);
-  assert.match(workflow, /Fail the candidate even when recovery succeeds/);
-  const promotion = workflow.slice(workflow.indexOf('\n  promote:'));
   assert.doesNotMatch(
-    promotion,
-    /steps\.prepare\./,
-    'recovery metadata must cross the job boundary'
+    files['site-checks.yml'],
+    /\n {2}staging:\n/,
+    'site-checks keeps no staging job'
   );
-  assert.match(promotion, /needs\.deploy\.outputs\.rollback_artifact_id/);
-  assert.match(promotion, /needs\.deploy\.outputs\.rollback_sha/);
+  assert.deepEqual(
+    stagingDeploys(files['site-color-review.yml']),
+    { locked: 2, unlocked: 0 },
+    'promotion and rollback are the only staging alias deploys, each after a lock confirmation'
+  );
 });
