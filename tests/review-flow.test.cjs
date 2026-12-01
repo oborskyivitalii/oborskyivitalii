@@ -1273,3 +1273,83 @@ test('workflow publishes through the official action, excludes full tests from P
     if (!match[1].startsWith('./'))
       assert.match(match[1], /@[a-f0-9]{40}$/, 'pin third-party actions');
 });
+
+// Issue 221 AC04 (Codex review on PR 241): the newest promotion of either
+// writer is chosen first; only its recovery evidence must be valid.
+test('recovery: an obsolete writer with expired or unreconciled history does not block the newer one', async () => {
+  const workflowRuns = () => {},
+    jobs = () => {},
+    artifacts = () => {};
+  const runs = {
+    [flow.workflow]: { id: 10, path: flow.workflow, event: 'workflow_dispatch' },
+    [flow.mainWorkflow]: { id: 30, path: flow.mainWorkflow, event: 'workflow_run' },
+  };
+  for (const run of Object.values(runs))
+    Object.assign(run, {
+      run_attempt: 1,
+      head_branch: 'main',
+      conclusion: 'success',
+      head_sha: controller,
+    });
+  const finished = { 10: '2026-12-01T10:00:00Z', 30: '2026-12-01T11:00:00Z' };
+  const mirror = { 10: 'skipped', 30: 'skipped' };
+  const expired = { 10: false, 30: false };
+  const api = {
+    rest: {
+      actions: {
+        listWorkflowRuns: workflowRuns,
+        listJobsForWorkflowRun: jobs,
+        listWorkflowRunArtifacts: artifacts,
+      },
+    },
+    paginate: async (method, args) => {
+      if (method === workflowRuns)
+        return Object.values(runs).filter((x) => x.path.endsWith('/' + args.workflow_id));
+      if (method === jobs)
+        return [
+          {
+            name: 'promote',
+            conclusion: 'success',
+            run_attempt: 1,
+            completed_at: finished[args.run_id],
+          },
+          { name: 'mirror-recovery', conclusion: mirror[args.run_id] },
+        ];
+      return [
+        {
+          id: args.run_id + 1,
+          name: 'site-staging-recovery-' + args.run_id + '-1',
+          expired: expired[args.run_id],
+        },
+      ];
+    },
+  };
+  const find = () => flow.findRecovery(api, { ...context, runId: 99 });
+  const main = {
+    runId: '30',
+    attempt: '1',
+    controller,
+    stateId: '31',
+    workflow: flow.mainWorkflow,
+  };
+  assert.deepEqual(await find(), main);
+  expired[10] = true;
+  assert.deepEqual(await find(), main, 'an older expired PR staging record does not block');
+  expired[10] = false;
+  mirror[10] = 'failure';
+  assert.deepEqual(await find(), main, 'an older unreconciled mirror does not block');
+  mirror[10] = 'skipped';
+  expired[30] = true;
+  await assert.rejects(find, /recovery expired/, 'the newest record must be valid');
+  expired[30] = false;
+  mirror[30] = 'failure';
+  await assert.rejects(find, /requires reconciliation/);
+  mirror[30] = 'skipped';
+  finished[10] = '2026-12-01T12:00:00Z';
+  expired[30] = true;
+  assert.deepEqual(
+    await find(),
+    { runId: '10', attempt: '1', controller, stateId: '11', workflow: flow.workflow },
+    'an older expired main restage record does not block a newer PR staging'
+  );
+});

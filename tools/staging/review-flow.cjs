@@ -530,13 +530,11 @@ async function latestRecovery(github, context, path) {
         Number(job.run_attempt) === positive(run.run_attempt)
     );
     if (!promote) continue;
+    const finished = Date.parse(promote.completed_at || '') || 0;
     const mirrorRecovery = jobs.find((job) => job.name === 'mirror-recovery');
     if (mirrorRecovery && mirrorRecovery.conclusion !== 'skipped') {
-      assert.equal(
-        mirrorRecovery.conclusion,
-        'success',
-        'failed mirror recovery requires reconciliation'
-      );
+      if (mirrorRecovery.conclusion !== 'success')
+        return { finished, error: 'failed mirror recovery requires reconciliation' };
       continue;
     }
     const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
@@ -546,7 +544,13 @@ async function latestRecovery(github, context, path) {
     const state = artifacts.find(
       (x) => x.name === 'site-staging-recovery-' + run.id + '-' + run.run_attempt && !x.expired
     );
-    assert.ok(state, 'previous successful staging recovery expired; reconcile before promotion');
+    // Issue 221 AC04: an expired record blocks only if it is the newest promotion
+    // of both writers; findRecovery decides after comparing them.
+    if (!state)
+      return {
+        finished,
+        error: 'previous successful staging recovery expired; reconcile before promotion',
+      };
     return {
       found: {
         runId: String(run.id),
@@ -555,7 +559,7 @@ async function latestRecovery(github, context, path) {
         stateId: String(state.id),
         workflow: path,
       },
-      finished: Date.parse(promote.completed_at || '') || 0,
+      finished,
     };
   }
   return null;
@@ -566,6 +570,9 @@ async function findRecovery(github, context) {
     const candidate = await latestRecovery(github, context, path);
     if (candidate && (!best || candidate.finished > best.finished)) best = candidate;
   }
+  // Only the newest promotion across both writers is the live package; an
+  // obsolete writer's expired or unreconciled history does not block staging.
+  assert.ok(!best?.error, best?.error);
   return best ? best.found : null;
 }
 function recoveryState(state, previous) {

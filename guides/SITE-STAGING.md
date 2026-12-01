@@ -426,8 +426,9 @@ attempt is not retried automatically: only an owner `/stage` retries that head.
 Mark the visually approved prototype ready; skipped, failed, running or missing
 jobs never admit staging. Staging and content-baseline selection bind to the
 merge-base with the controller's main. Main may advance during a staging run: the
-deploy and promotion re-checks accept a controller that is protected main history
-(an ancestor of current main); a moved PR head still stops the run.
+deploy, promotion and final Staging admission re-checks accept a controller that
+is protected main history (an ancestor of current main); a moved PR head still
+stops the run.
 Automatic runs queue per PR (`site-auto-stage-N`); an older head's run is not
 cancelled, but every deploy step re-checks the head and stops (owner decision
 D-A). Deploys wait their turn on the staging alias lock below (owner decision
@@ -626,7 +627,10 @@ staging; it does not assert full production regression or release acceptance.
 Promotion retains the successful package/recovery for 90 days; subsequent runs
 locate the last real successful promotion, verify its attempt/digests and restore
 it through the official action if stable verification fails. Disabled/skipped
-runs never replace recovery. Expired recovery blocks promotion. The first stable
+runs never replace recovery. The newest promotion of either staging writer (PR
+staging or the main restage) is the live package; expired or unreconciled
+recovery of that newest promotion blocks promotion, while an older writer's
+history does not. The first stable
 promotion has no earlier accepted package to restore. Historical recovery records may include an older Pages mirror result; its
 compensation status remains validated when selecting that old Cloudflare package.
 New staging attempts publish and recover only Cloudflare.
