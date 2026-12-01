@@ -116,3 +116,24 @@ Dispositions (fixed in `68523c3b` unless noted; main merged in `4f68d31f`):
 - Requirements R4-m5: the owner answered before merge (above). R4-m6: guide staged-head row, failure text and REPOSITORY-WORKFLOW wording fixed. Code m-4: the concurrency comment says what the decide group does.
 - Exploratory (conflicts): main (`26afbf03`, PR #240) merged in; RI/CI map and RI regenerated; the guide record is rebound to the new merge-base.
 - Accepted, not changed: Code n-3 to n-6 (an unattested same-main warning, `requireTrust:false` with no practical effect for owner merges, recovery ordering from before this PR, inline script style), Requirements R4-m7 (an earlier issue comment, corrected by 7313881110).
+
+## Round 5 (head 09e5688a, merge-base 26afbf03)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a5032902f1176f436 | changes required: 0 blocking, 1 major, 4 minor, 2 nits; round 4 dispositions and the merge of main hold | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/46ae87208fb6512ec2c7d983c6f11cbd716fd09a/review/issue-221/ac04b-round5/requirements.md) |
+| Code Reviewer | aa7cb30a28bdca4d0 | pass with 1 major (visibility, not safety), 1 minor, 4 nits | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/46ae87208fb6512ec2c7d983c6f11cbd716fd09a/review/issue-221/ac04b-round5/code.md) |
+| White-box QA | a0d3275fb59068714 | changes required (test gaps, no logic defect); 84 of 120 mutants killed, round 4 survivors killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/46ae87208fb6512ec2c7d983c6f11cbd716fd09a/review/issue-221/ac04b-round5/whitebox.md) |
+| Exploratory / Interaction QA | a2481fb03a3f680f2 | no blocking; 3 minor | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/46ae87208fb6512ec2c7d983c6f11cbd716fd09a/review/issue-221/ac04b-round5/exploratory.md) |
+
+Dispositions (fixed in `20d29bf6` unless noted):
+
+- Requirements R5-M1, Code m5-1 (an owner dispatch could fail on a lookup before restaging, against D-7): the dispatch returns a restage before any range, merge-base or chain lookup; only a best-effort clearing note runs, inside a catch. Test with failing git and API lookups.
+- Code M5-1, Exploratory E5-1 (restages for drift, a direct push, a failed build or a dispatch cleared a violation silently): after the decision, any owner-trust restage walks main's first parents back to the newest restaged owner record (within 50) and appends "this restage clears an earlier owner-merge violation"; the status keeps the cause and adds the clearance sentence. Tests for drift, a violation behind an unresolved commit, and a stop at a newer restaged record. The unresolved reason no longer says "fails closed".
+- Requirements R5-m1, R5-m2, White-box WB5-6: a carried range git cannot list is unresolved (not drift); the carried direct-push reason is asserted.
+- Requirements R5-m3: the chain-bound restage is listed with the other equal-output restages (guide, plan, RESIDUAL). R5-m4: the guide record rationale says the violation merge commit is never eligible, while its changes can be through a later owner-staged main.
+- Exploratory E5-2 (identical-tree merge whose PR staging production refuses for its triggering actor): the documented limitation and RESIDUAL now cover any refused identical-tree staging, not only expired evidence.
+- Exploratory E5-3, Code n5-1: a decide cancelled by its group ends neutral and quiet; a failed decide reads "decision failed".
+- White-box WB5-1: a production fixture reads a staged-head record through the PR staging (owner trigger, job table, attempt, staged PR head); each check fails the test when removed. WB5-2: the `publicInputs` call of `verifyContentBaseline` is checked as text. WB5-3: each gate placeholder must match its job's position and status-close must need every gate job. WB5-4: a cancelled gate stays neutral (asserted). WB5-5: the staged head check reads the named attempt, the whole PR job table and the triggering actor. WB5-7: the restage job table is pinned.
+- Requirements nit: the `outcome()` comment lists decide.
+- Accepted, not changed: Code n5-2 (in-function requires; load order checked safe), n5-3 (a job timeout reports cancelled and so stays neutral after main moved; watched at DRIFT-RUN), n5-4 (inline script style), White-box WB5-8 (the npm ci step limit is not observed separately), and the PR body's test-profile counts (blob unchanged at 26afbf03; the body says so).
