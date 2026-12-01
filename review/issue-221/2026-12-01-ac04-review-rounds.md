@@ -77,7 +77,7 @@ Dispositions (in `8a88eca9` and later; no test or tool logic changed after round
 - Requirements 3 (policy overclaims "any --branch spelling"): now "any literal --branch spelling".
 - Requirements 4: corrected above; the guide record names round 3.
 - Requirements 5 (follow-up owner): recorded on issue 221; the owner is decided when that cleanup PR is planned.
-- Code L2: comment in site-checks.yml says why the outputs stay.
+- Code L2: comment in site-checks.yml says why the outputs stay. Its first wording named the retired file, which both retirement guards rejected; reworded before push, guards pass.
 - Code L1, White-box F2 (job-header reset misses commented, quoted, CRLF or `uses:` headers): accepted as low; the exact `locked: 2` assertion on the real workflow still fails on any such change.
 - White-box F1 (only `gate_artifact_id` is guarded): accepted; the others have no reader.
 - White-box F3, Code N1, Exploratory F3/F4: accepted; the recipe ends with "the diff is the reverse recipe", and the issue comment states its exact SHAs.

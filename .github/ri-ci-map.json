@@ -818,7 +818,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "1e55041708fe180f181c674b7ba89ff1ef17457ef0effd92cf52e77d1dd2e6c4",
+    "digest": "7d9c808562bf94b2f92e4acfe300d7217c4a090b4eddb3f4ba4e4b05b1c65225",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1082,7 +1082,7 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "e3de99ed0b4cd5abc1d8ac25096d5101560c6f3daf3b1d2b35f1a99a4982aa11"
+        "sha256": "da8dc5fcdf22260314210340634ba4477450d66b6bfbad760fb529226a695f82"
       },
       {
         "path": ".github/workflows/site-color-review.yml",

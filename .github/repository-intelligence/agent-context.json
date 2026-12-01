@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "1330594326937f6b53201f3a39fd758d2257997e8e27e2de6453c0d6216153e0",
+    "digest": "363238dcb894fb88bfae42ca286e7333b5c391e66a8e4913abedc1ffae053eb5",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "bf9e7f1f919b684213ad978494755e207b104d6c51ab4b70d9015002ec4d85aa"
+        "sha256": "dd3ff6694993bd552d60c6a76b7fe40e96545afab0deb3eee03bd7a47289369f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -551,7 +551,7 @@
       {
         "path": ".github/workflows/site-checks.yml",
         "identity_mode": "content",
-        "sha256": "e3de99ed0b4cd5abc1d8ac25096d5101560c6f3daf3b1d2b35f1a99a4982aa11"
+        "sha256": "da8dc5fcdf22260314210340634ba4477450d66b6bfbad760fb529226a695f82"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
@@ -6008,7 +6008,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "61ef1d0915a4a690252feb73f9fd299db88c4c077f74fbe983d790b00e3f1930"
+        "sha256": "e4c513b17d73cb594dafc9f79c9ddf7c195d66b896fc3fe4775df6d265c33424"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
