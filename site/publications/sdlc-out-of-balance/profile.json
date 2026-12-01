@@ -28,7 +28,7 @@
     }
   },
   "limits": {
-    "linkedinCharacters": 22000,
+    "linkedinCharacters": 24000,
     "mediumCharacters": 30000
   },
   "reader": {
