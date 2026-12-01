@@ -3,7 +3,7 @@
 Base main `938184e4` (rebased onto `b9554b0a` after round 1). Owner decisions D-3, D-5, D-6.
 Each role was a fresh general-purpose agent launched without the author's conversation,
 given the repository, the diff range, its role section in CONTRIBUTING.md and the issue.
-The first results are pinned at commit `58a60225`.
+Round 1 results are pinned at commit `58a60225`, round 2 results at `fc3cc923`.
 
 ## Round 1 (head 39d86fc1)
 
@@ -26,13 +26,40 @@ Dispositions (fixed in `58a60225` unless noted):
 - Requirements 1–3, Code 2 (RETIRE overclaims; frozen 137): RETIRE checks last-run links, and D-5 now means every test file keeps exactly one row with a profile (no frozen count); the AC04 scope says exactly that.
 - Requirements 6 (strict not mentioned): the current-state paragraph says strict stays on until the drift restage.
 - Requirements 7 (DRIFT-RUN gate): added to AC04 with its description; the RULESET gate no longer lists the already removed Staging admission.
-- Requirements 4 (PR body): corrected (changed paths, exact after counts, staging route stated as observed, not predicted).
-- Code 5, Exploratory 6 (unused site-checks outputs): removed.
+- Requirements 4 (PR body): not done in round 1 (round 2 Requirements 1); corrected after round 2.
+- Code 5, Exploratory 6 (unused site-checks outputs): removed in round 1, which broke the local `check` (round 2 Exploratory 1); restored in round 2.
 - Code 1 (guide record pending reviewer): filled after round 2.
 - White-box F6 (test title): renamed.
-- Code 6 (state.cjs/hosted.cjs CLI modes now unused): deferred to AC06 cleanup; recorded, not changed here.
+- Code 6 (state.cjs/hosted.cjs CLI modes now unused): not changed here; recorded as a follow-up on issue 221.
 - White-box F3/F4 (lock step found by name; renamed job): accepted; auto-stage.test.cjs covers lock-step content.
 
-## Round 2
+## Round 2 (head 9d2d4dee)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a892ccb462f6adf8f | changes required (records only) | [prA-r2-requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/fc3cc9230d8dbd960c72150afc669a4fab03a63f/review/issue-221/ac04-round2/prA-r2-requirements.md) |
+| Code Reviewer | a60318b0a519dc290 | accept, 2 low | [prA-r2-code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/fc3cc9230d8dbd960c72150afc669a4fab03a63f/review/issue-221/ac04-round2/prA-r2-code.md) |
+| White-box QA | af583db9e96c3e9b0 | pass, 38 mutations, 1 medium | [prA-r2-whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/fc3cc9230d8dbd960c72150afc669a4fab03a63f/review/issue-221/ac04-round2/prA-r2-whitebox.md) |
+| Exploratory / Interaction QA | ad0d0777161216c52 | changes required (check broken) | [prA-r2-exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/fc3cc9230d8dbd960c72150afc669a4fab03a63f/review/issue-221/ac04-round2/prA-r2-exploratory.md) |
+
+Dispositions (fixed in `fc3cc923` unless noted):
+
+- Exploratory 1 (high: removing the site-checks outputs broke `workflow-artifacts.cjs` and the local `check`): outputs restored; `node tools/dev/cli.cjs check` passes locally.
+- Exploratory 2 (pushed on a failing check): accepted; the Development environment run is now checked before review.
+- Requirements 1 (PR body unchanged; no exact after-count record): PR body rewritten; after counts posted on issue 221 at the final head.
+- Requirements 2 (D-5/D-6 wording, `pr-targeted`): corrected in retired-workflows.md.
+- Requirements 3 (Code 6 deferral only inside this PR): recorded on issue 221.
+- Requirements 4, Code 6 (guide record reviewer pending): filled after round 3.
+- White-box F1 (guard not selected for workflow-only PRs): the `tests/staging.test.cjs` row gains `.github/workflows/**` (and its `source-tests.cjs` dependency), and the test asserts a workflow change selects it.
+- White-box F2 (case, indirection): the alias regex is case-insensitive; a dynamic `--branch` value stays out of scope, with a comment naming where the preview branch is constrained.
+- Code 1 (`.yaml` retired names): both suites check `.yaml` copies of the retired names.
+- Code 2, White-box F3 (lock flag carried across jobs): reset at each job header, with a negative case.
+- Code 3: comment added next to the regex.
+- Code 4 (AC02 residual text names site-staging.yml): left as is; it is the owner-accepted AUTO-RESIDUAL text dated before AC04.
+- Code 5, Requirements 5 (secrets baseline): no change; the baseline is frozen.
+- Exploratory 3 (restore recipe incomplete): exact test-profile rows and format-parity entries added.
+- Exploratory 4 (BROWSER-ARCHIVES GTK wording): corrected.
+
+## Round 3
 
 Pending.

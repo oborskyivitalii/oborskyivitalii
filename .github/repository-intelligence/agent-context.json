@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "761df38b59e7c1762d63400706980e0751fa3203d85e956dbc2a8570c4459675",
+    "digest": "9f845154e647c8b12481501870584f4876a4817e8ac98abcab1bb095bdc975ee",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "f4044f066edb143181c1265ee54417cb1b88c70495b2041571d964c7dd21476e"
+        "sha256": "0464f362a03e78ea0c05914029b60ef9dbe812e5da7283ab519bb65ee0aef903"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -5998,7 +5998,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "8ed7e025aeb6ea4430940d915cebe88fe33c425008ea601080b67b2c96694314"
+        "sha256": "21da7040861ea5454e6cab42132bc3709dc384bb6470423e26e977e123680045"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -14046,7 +14046,7 @@
       {
         "path": "tests/staging.test.cjs",
         "identity_mode": "content",
-        "sha256": "93569af12fce9ad0f1c1f90b74d3122621a9ffd8dee4692781b8d0158756fcfe"
+        "sha256": "a2f27cf38c486f660b6177f140444033c4eedc86e6dbb008351e0a8f514d1111"
       },
       {
         "path": "tests/test-profile-selection.test.cjs",
@@ -15081,7 +15081,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "09aa3085132fb7d64a4daece23447e150de0500159d2d7fdec4a9d34638fb9d3"
+        "sha256": "dee218791394cd1091d4eb1f9f10db655987656fc7b1c8db539662ce18208f6e"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
