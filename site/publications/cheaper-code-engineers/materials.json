@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "articleId": "cheaper-code-engineers",
+  "source": {
+    "editionId": "cheaper-code-engineers-en-20261130-r4",
+    "semanticSha256": "93175025cfe8d468c2b6b3d2202a1f84f666a95d4aedc104c2eb09aba8c6452a"
+  },
+  "items": [
+    {
+      "id": "reading-pdf-r4",
+      "kind": "pdf",
+      "label": "Download the illustrated PDF — R4 edition",
+      "description": "Eleven-page reading edition with six illustrations, numbered references and source links.",
+      "credit": "Vitalii Oborskyi. Original text and non-brand illustrations: CC BY 4.0. Embedded fonts and third-party sources retain their own terms.",
+      "visibility": "public",
+      "target": {
+        "kind": "file",
+        "path": "materials/reading-r4.pdf",
+        "sha256": "e0f2d0596bfa66ecc2335150b55dfa6cfc1b640f75057acc44b5e8ad58791a2d",
+        "mime": "application/pdf"
+      },
+      "approval": {
+        "bindingSha256": "02d9022abb34c57f405e97953cf560fa25c96eca40139f92ab3313e4f91efc9f",
+        "reviewedAt": "2026-11-30T17:50:00Z",
+        "evidence": {
+          "path": "materials/reviews/reading-pdf-r4.md",
+          "sha256": "3baba2d82c467b0b4225de3f572a8cfcfa0b154127ad090e357ab47152323a6d"
+        }
+      }
+    }
+  ]
+}

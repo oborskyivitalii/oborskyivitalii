@@ -2,12 +2,13 @@
   "name": "author-site-publishing-toolchain",
   "version": "1.0.0",
   "private": true,
-  "description": "Isolated build-only Markdown AST and Chromium article export dependencies",
+  "description": "Isolated build-only Markdown AST, Chromium article export and reading-PDF font dependencies",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=24.0.0"
   },
   "dependencies": {
+    "dejavu-fonts-ttf": "2.37.3",
     "playwright": "1.63.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",

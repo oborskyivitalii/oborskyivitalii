@@ -59,3 +59,11 @@ At the author's request, the reference-checker role opened every external link a
 No new sources were added, and the citation numbering is unchanged.
 
 A fresh independent reviewer checked r3 against the sources. It found that "first published in *Generative AI*" contradicted the author's page, which lists the LinkedIn copy on 27 August 2026 and names *Generative AI* as the source edition. The successor edition `cheaper-code-engineers-en-20261130-r4` corrects the wording. The reviewer could not open the Narayanan & Feigh abstract. The corrected workload wording follows the abstract text as indexed by Semantic Scholar: "Dependencies also led to heightened workload, which was not mitigated by the level of information abstraction." The re-rendered fig03 SVG master no longer carries the embedded content-credential manifest of the previous master. That manifest was bound to the earlier bytes, so it no longer applies.
+
+## Reading PDF (30 November 2026)
+
+The R4 reading PDF in `materials/reading-r4.pdf` (SHA256 e0f2d059…a2d, eleven A4
+pages) is exported from the unchanged R4 edition by
+`tools/publishing/reading-pdf.cjs` and selected in `materials.json`. It adds no
+claim, figure or source; the edition and semantic digest are unchanged. Review
+record: `materials/reviews/reading-pdf-r4.md`.

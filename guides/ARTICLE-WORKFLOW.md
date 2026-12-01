@@ -4,11 +4,13 @@ Issue #5 owns the reusable publisher; each publication keeps its editorial and
 rights owner (PMDay: issue #2). This workflow prepares review candidates. It does
 not publish the site or post to LinkedIn or Medium.
 
-Prepare an optional source-bound [public-materials allowlist](ARTICLE-MATERIALS.md)
+Prepare the source-bound [public-materials allowlist](ARTICLE-MATERIALS.md)
 for the common reader. Only explicitly public review-bound files and observed
 publication links render under “Materials and other formats”. Working campaign
-briefs, posts and review notes stay repository-only. This optional feature and
-the separate campaign in issue106 never gate publication of the article itself.
+briefs, posts and review notes stay repository-only. The separate campaign in
+issue106 never gates publication of the article itself. The
+[reading PDF](ARTICLE-MATERIALS.md#reading-pdf) is required: every new
+article or new website edition ships it in the same website release.
 
 On 13 October the author deferred the real PMDay article until its author-approved
 chapters are supplied. The existing PMDay manuscript, blueprint and exports are
@@ -169,7 +171,10 @@ in step 2.
 5. Follow [site-first distribution](#site-first-distribution): prepare the stable
    destination and complete platform/launch exports now, preserving pending
    publication state. Authored adaptations retain their own source/edition.
-6. Review HTML, PDF and platform candidates against source/rights. Verify the
+6. Export the [reading PDF](ARTICLE-MATERIALS.md#reading-pdf) from the frozen
+   edition and select it in the article's materials allowlist, so the page links
+   “Download the illustrated PDF”.
+   Review HTML, PDF and platform candidates against source/rights. Verify the
    [LinkedIn Article cover](#linkedin-article-cover) before handing off its kit.
    Record actual
    editorial/visual acceptance separately; checksums identify bytes only.
