@@ -1,6 +1,6 @@
 {
   "base_sha": "6dbe29db084d729a61a049a8d5bd0e65e0514383",
-  "scope_sha256": "293acc48d844e7257fb3535ff56b98701f53485481243565941b712bac09c204",
+  "scope_sha256": "ada6f120a02ce4365f522ef9076d5c0c38c08f6bcee3ddddeee5f046b17d4099",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -36,5 +36,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "Issue 221 AC04 part 2 (owner decisions D-1, D-2, D-4, D-7, 2026-12-01): a merge whose public output differs from the last staged output is restaged on main automatically by the new site-main-restage.yml, which writes an attested main eligibility record. In \"Delivery routes and controls\" the admission paragraph now says so, states that strict stays on until the owner turns it off after this change (RULESET gate), and that a merge by anyone else is restaged and never eligible for automatic production; the \"Preview and staging\" row names Site main restage as the second staging alias writer behind the same lock. SITE-STAGING gains the section \"Main restage after merge (issue 221 AC04)\" and describes merge-base binding of Basic checks, Navigation, staging and content baseline. Workflows, tools, tests, path catalog, RI/CI map and test profiles implement and register this; one test-profile row is added for the new test file and none is dropped.",
-  "reviewer_execution": "review/issue-221/2026-12-01-ac04b-review-rounds.md: round 1 Requirements & Acceptance Reviewer (agent a8dc841b5840386de) and Code Reviewer (agent a8dafb0476b96a713), fresh general-purpose launches without this conversation, reviewed the guide changes at ee93f606 against the code and found two overstatements (content-baseline trust and the DRIFT claims), corrected in 88dd33ce together with the superseded and owner-trust wording; reports pinned at 88dd33ce. Round 2 re-checks the corrected text."
+  "reviewer_execution": "review/issue-221/2026-12-01-ac04b-review-rounds.md: round 1 Requirements & Acceptance Reviewer (agent a8dc841b5840386de) and Code Reviewer (agent a8dafb0476b96a713) reviewed the guide changes at ee93f606; round 2 Requirements & Acceptance Reviewer (agent a39405bd742da8e27) and Code Reviewer (agent a65a6f4f9f4eb3f84), fresh general-purpose launches without this conversation, re-checked the corrected text at e65623f0. Their findings changed the SITE-STAGING main restage section (inherited violation restage, root evidence lifetime, waived-head production, quiet supersession, residual m-8) in b92bd430; reports pinned at 88dd33ce and b92bd430. Round 3 re-checks that text."
 }
