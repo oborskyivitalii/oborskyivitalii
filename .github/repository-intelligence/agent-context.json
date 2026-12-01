@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "1ef8ec9114d5f332d375c0abad1344318d1796cf5e2bd15ccaf4bccce9bda138",
+    "digest": "904c63f1dd797e6333cd1b08be14249242e7f5fb27fa40b754c2e28a8958c6ea",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "f83b39be69d378b735d1fba3a330deb98bf1d2989afc5ef3ce60c9aac7844219"
+        "sha256": "714e29b3c012f7e2b78acd465a2d77e7f9fcbc8ca417e50eebbd3c69023a4283"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "3689ee93f1862097cc5b5b8b22c3fe7ac039895f9a270e5553a9a1ac40d5beba"
+        "sha256": "8c58d17000f56f46167192ce979d5e2dc7c67abf8933319dc77b95f3ea10cef7"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -561,7 +561,7 @@
       {
         "path": ".github/workflows/site-main-restage.yml",
         "identity_mode": "content",
-        "sha256": "af0881a15129fd25868463f4f82f0446ddef6e5466376d02b6987a903d28c1b8"
+        "sha256": "27ad1afc8e90a518b48f128e7da86f868aab38b9fc2c8250a5033375df81b123"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1770,7 +1770,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "63539d54ffbccb09042d826adb714941ea732775322d872c3b223df8ede963ab"
+        "sha256": "39397d83ca982c7860c2b591ad809db7c537059684f9ab244be88811b4cc6162"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "bd18e84a5f7a6cb975db70d57ea4625753ac5b2df692c03be9cb6ab23af7c671"
+        "sha256": "f0529a723c70d6ebc69957ce6834f8341a188e3769f73faa23acc1ed14ef8215"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -13876,7 +13876,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "9e1a8934d0ebddc4570793b90aaccd01f60743367907340d0b560f6efdd8dacf"
+        "sha256": "da93514baea0316cced4586599897c8af0b6dcd95fca5eea1cb83bd06d2e6b6f"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -14161,7 +14161,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "3aa9317aa820d639b0262800d0bde194e624450c9b3e6211b75f8e8208e835fa"
+        "sha256": "710126c3a523fd5281f0dfbe7c86bef7936b6ebf3ef4724073bd87dbb1862ed3"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -15296,7 +15296,7 @@
       {
         "path": "tools/release/staging-policy.cjs",
         "identity_mode": "content",
-        "sha256": "3ec11187f128e60ad67d2acdee9adfb61ece0f27404c21a5062b284b86ff831c"
+        "sha256": "c9280a9d4a4d87f023deacd26d6dad660e450f3bdb47a20f879dc70ba33b0d27"
       },
       {
         "path": "tools/repository_intelligence.py",
@@ -15476,7 +15476,7 @@
       {
         "path": "tools/staging/admission.cjs",
         "identity_mode": "content",
-        "sha256": "7c1ed1fcb3264db59889ee1beafe2041fc67cbbdd57ebb3fbc0cf8b4a3120a70"
+        "sha256": "994f86fd27738bdb61b2883916c27a296ecc887bacfffc18cc4658b976fd586b"
       },
       {
         "path": "tools/staging/auto-stage.cjs",
@@ -15506,7 +15506,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "1bd6f6e199a989fa38385d7de2bab3cf4d34f46758a6e1a10bf844676cfdf66e"
+        "sha256": "cd2501428df2aaf91e5bf6e957a8801e0334d3f5a7bcf2829fbf9a891c87ddb8"
       },
       {
         "path": "tools/staging/package.cjs",

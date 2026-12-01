@@ -3,7 +3,7 @@
 Base main `6dbe29db` (merge of PR 239). Owner decisions D-1, D-2, D-4, D-7, the readers assignment (issue comment 7304245448) and merge-base binding.
 Each role was a fresh general-purpose agent launched without the author's conversation,
 given the repository, the diff range, its role file under agents/reviewers/ and the issue.
-Round 1 results and the plan re-check reports are pinned at commit `88dd33ce`.
+Round 1 results and the plan re-check reports are pinned at commit `88dd33ce`, round 2 results at `b92bd430`.
 
 ## Plan re-checks (before implementation)
 
@@ -42,3 +42,26 @@ Dispositions (fixed in `88dd33ce` unless noted):
 - Requirements minor (plan re-checks not committed): pinned above.
 - Requirements minor (D-5 counts): recorded in the PR body and the issue at the round 2 head.
 - Accepted, not changed: the production job limit is raised to 20 minutes with an 8-minute step limit (measured at the first real run); several records per main commit are possible after a retry and the newest run wins (policy text says so); Exploratory m2 (an identical-tree merge of a waived PR uses the original path, not its record) is the plan's rule.
+
+## Round 2 (head e65623f0)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a39405bd742da8e27 | changes required: 1 blocking, 2 major, 9 minor; 27 of 40 claim mutations caught | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/b92bd430681ac6b6822c8ce5cfa17266a1541034/review/issue-221/ac04b-round2/requirements.md) |
+| Code Reviewer | a65a6f4f9f4eb3f84 | pass, no blocking; 7 non-blocking | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/b92bd430681ac6b6822c8ce5cfa17266a1541034/review/issue-221/ac04b-round2/code.md) |
+| White-box QA | ac319f4e8344495b8 | changes required (test gaps against DRIFT/BASE wording, no code defect); 72 of 135 mutants killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/b92bd430681ac6b6822c8ce5cfa17266a1541034/review/issue-221/ac04b-round2/whitebox.md) |
+| Exploratory / Interaction QA | a3dc0fed36ce7975a | no blocking; round 1 fixes confirmed, bootstrap fix observed live (preview run 46646479906) | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/b92bd430681ac6b6822c8ce5cfa17266a1541034/review/issue-221/ac04b-round2/exploratory.md) |
+
+Dispositions (fixed in `b92bd430` unless noted):
+
+- Requirements R2-B1, White-box F3 (range taint proven only at helper level): evaluate-level tests for a violation after the merge-base (plan M-5), a merge by someone else, a direct push, a clean range, clearing only by a newer restaged owner-trust record (a restaged violation or a carried record does not clear), and taint in (L, M] or a tainted carried source.
+- Exploratory E2-2 (clean equal-output merges after a violation carry violation trust and comment without a cause): an owner merge that would inherit a violation now restages, and its own record clears the taint. Residual m-8 shrinks to: the violation merge itself never reaches production; the next owner merge restages automatically. RESIDUAL gate restated.
+- Code C2-1, Exploratory E2-1 (records outlive the 30-day staging evidence): a carry needs the chain root's evidence (`names()` artifacts) to outlive seven days (`evidenceLasts`); otherwise M restages. Test.
+- Requirements R2-M1, Exploratory E2-5 (D-1 carry unusable for a waived equal-output merge with an identical tree): `verifyMerge` raises the typed `MERGED_HEAD_UNSTAGED` when the head has no staging admission, and production then reads the record. D-1 ("a later merge whose public output is equal carries eligibility forward") already decides this.
+- Code C2-3, Exploratory E2-3 (any failure shown neutral when main moved): a failed candidate, shard, build or full check stays red. Test.
+- Exploratory E2-4 (supersession comments): supersession is quiet. Code C2-2 and Requirements minor (violation not visible when superseded or disabled): status-close always marks a violation in the check and comments.
+- White-box F1 (carried links unverified would pass): test with an unsigned link. F2 (dispatch of a violation): test keeps `trust: violation`. F4 (call sites): tests that the build runs `recordGeneration` before the staged generation is used; `validate()` calling `validateRecordPath` and the typed fallback list are checked as source text.
+- Requirements R2-M2, White-box F7 (BASE beyond tests): staging identity refusing a diverged controller is tested; Navigation's `single_merge_base` runs on a real criss-cross fixture; BASE now says Basic checks and the staging target are checked as text, and Change admission and content baseline call the same helper without separate tests.
+- Code C2-6, C2-7: concurrency and record comments corrected; the unused `attestations: read` on deploy-lock removed.
+- Requirements minor (PR body: test count, content-baseline wording, open items, D-5 counts on the issue): PR body updated; D-5 counts posted on the issue with this round.
+- Accepted, not changed: Code C2-4 (a staged-head record is not checked against H's staged generation; production checks it before use), C2-5 (a partial re-run writes a record production refuses; fails closed), White-box F5/F6/F8 (attempt-number variation, the PR-staging branch of the production record path, recovery and status details) and Requirements minor items on untested planned behaviour (squash merges, index filters, cross-workflow recovery) stay for DRIFT-RUN observation; the round 1 R-M2 leftovers (early exit when a record exists, the under-lock re-check, per-M concurrency beyond decide) are benign: several records per commit are allowed and the newest wins; the CONTROL gate stays with AC03.

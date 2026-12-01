@@ -819,7 +819,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "f02531dd9500acbb7cc6696d99c34ee66e6ecd98cdcd53c950e1efa84ba4fd5e",
+    "digest": "d4b4675ee6cc2e080a003d4320bf0886c842b496b3876a48523ed842cf57afa5",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -939,7 +939,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "f83b39be69d378b735d1fba3a330deb98bf1d2989afc5ef3ce60c9aac7844219"
+        "sha256": "714e29b3c012f7e2b78acd465a2d77e7f9fcbc8ca417e50eebbd3c69023a4283"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1091,7 +1091,7 @@
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
-        "sha256": "af0881a15129fd25868463f4f82f0446ddef6e5466376d02b6987a903d28c1b8"
+        "sha256": "27ad1afc8e90a518b48f128e7da86f868aab38b9fc2c8250a5033375df81b123"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1227,7 +1227,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "3aa9317aa820d639b0262800d0bde194e624450c9b3e6211b75f8e8208e835fa"
+        "sha256": "710126c3a523fd5281f0dfbe7c86bef7936b6ebf3ef4724073bd87dbb1862ed3"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
