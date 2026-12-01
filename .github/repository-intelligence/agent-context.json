@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "9564b9eaf7fb76c962ae76f66cf27da922c819b904b89f2202eea13b023dec29",
+    "digest": "b319fd49eed454c8c5842af3d3a72c869943d64b4d2aa60e2c2038ddb9c186a2",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "c14e236aca6a949c1c8af0d94c8d7c6989e5b749731437068c20c375de50871c"
+        "sha256": "44936a3302b4250e8a9ef1ca1b7f60b018720a231615188c5b5fdb0d41075441"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
         "identity_mode": "content",
-        "sha256": "d510ffe83e577eefefb1ca1462d1ef2652b6a5057126bf3a1727c0aa099e5cc6"
+        "sha256": "fb52b0f5ca1d40160786d6b42018184d3de2da2d2d014122ecb1da88f7006464"
       },
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "8abdf4098b64bc2ee16390d91fcd1ed6f34e1afcfeb6eb014f3a98efc0373322"
+        "sha256": "52269800a4facd1945313c320898256c7da718292936519a077ec7afbbd9c3ae"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -15556,7 +15556,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "4d2e17f5c6056e0fc5cef442214a4d1c68043e631ea6a5c6259da61ad96f5493"
+        "sha256": "b3a979edd401e9a3834180f49bb01a6e82017f5c95b171711324f78fd6923a58"
       },
       {
         "path": "tools/staging/package.cjs",
