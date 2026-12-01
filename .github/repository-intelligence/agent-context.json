@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "c2fb8c7a75ac83d2938b4a7a179dd7b2c59f4dc5ea2ee4dd563ad6d2b8d1cf74",
+    "digest": "250ec691808aa0ecfbf37122dbd75da03bb8fb854b079a95cd3ad4418616583c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -365,6 +365,11 @@
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
       },
       {
+        "path": ".github/acceptance/issue-236.json",
+        "identity_mode": "content",
+        "sha256": "2d552644167b6be7003b063a5fa8b1c70fd80d88513876a1ac9cae3f533ddecd"
+      },
+      {
         "path": ".github/acceptance/issue-237.json",
         "identity_mode": "content",
         "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
@@ -496,12 +501,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "b0df479427bfae87771f377fef03e5407badc373f2b6981529f9d39d1ce3c7da"
+        "sha256": "c2d4b0b744f3a0f24aa361efe22d03614c01ad855c3d27b04dbaf346a84060d9"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "d48c76b682c5a76cbcae274b1c759a6e590ec4353a8ff3c78d3a6cd4526c528a"
+        "sha256": "8034ff03b523d6cb986fb6baf15afd4d58694962f22cffc012c6f2251920a5ff"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -531,7 +536,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "c8a60be01ee66caf0ea69c59188552c98bb5c4cb54c391945cb073c24cbda7db"
+        "sha256": "2347a04007e30a1c296d455e294617b3140eb2560b7cf4bde247bf7e5827ced8"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -16729,6 +16734,17 @@
         "AGENTS.md"
       ],
       "title": "issue-232.json"
+    },
+    {
+      "path": ".github/acceptance/issue-236.json",
+      "kind": "file",
+      "purpose": "Issue236 acceptance policy mapping the numbered-reference conversion of published articles to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-236.json"
     },
     {
       "path": ".github/acceptance/issue-237.json",
