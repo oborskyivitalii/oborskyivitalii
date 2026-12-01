@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "3be8ff1635e6c6c72f6f6fcd0cee69f7beaa394e348d60ded1002a85b818d342",
+    "digest": "31586e9610d4aeddb9a1c590da894a45cf088323130ced0d331478aae4ca66de",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8c58d17000f56f46167192ce979d5e2dc7c67abf8933319dc77b95f3ea10cef7"
+        "sha256": "754b652d3f2fd72e6d41c9a66292aef08d91c5b9f00bf92b40214524c673f21e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
