@@ -231,20 +231,25 @@ async function stagingEvidence(github, context, pr) {
 // Issue 221: the owner's own manual merge is the control trust decision.
 // Auto-merge or a merge by anyone else is a violation, reported as a failed
 // postmerge identity, and the merged tree must be reviewed and restaged.
+const ownerViolation = 'MERGE_OWNER_VIOLATION';
+// Issue 221 AC04: a typed owner-merge violation, so trust-free readers (content
+// baseline reuse) can fall back to the attested record of the restaged merge.
+function violation(message) {
+  return Object.assign(new Error(message), { code: ownerViolation });
+}
 async function verifyOwnerMerge(github, context, pr) {
-  assert.equal(pr.merged_by?.login, context.repo.owner, 'merge was not made by the owner');
+  if (pr.merged_by?.login !== context.repo.owner)
+    throw violation('merge was not made by the owner');
   const events = await github.paginate(github.rest.issues.listEventsForTimeline, {
     ...context.repo,
     issue_number: pr.number,
     per_page: 100,
   });
   assert.ok(Array.isArray(events), 'unavailable PR timeline');
-  assert.ok(
-    // GitHub records the merge method: auto_merge_enabled, auto_squash_enabled
-    // or auto_rebase_enabled. Any auto_*_enabled event is refused.
-    !events.some((event) => /^auto_[a-z]+_enabled$/.test(String(event.event))),
-    'auto-merge was enabled; the owner merge must be manual'
-  );
+  // GitHub records the merge method: auto_merge_enabled, auto_squash_enabled
+  // or auto_rebase_enabled. Any auto_*_enabled event is refused.
+  if (events.some((event) => /^auto_[a-z]+_enabled$/.test(String(event.event))))
+    throw violation('auto-merge was enabled; the owner merge must be manual');
   return { mergedBy: pr.merged_by.login, autoMerge: false };
 }
 
@@ -264,7 +269,7 @@ async function identityReport(github, context, pr) {
   try {
     await verifyOwnerMerge(github, context, pr);
   } catch (error) {
-    if (!/owner|auto-merge/.test(error.message)) throw error;
+    if (error.code !== ownerViolation) throw error;
     ownerMerge = 'violation';
     ownerReason = error.message;
   }
@@ -544,6 +549,7 @@ async function finishChangeAdmission(github, context, number, source, id, passed
 }
 
 module.exports = {
+  ownerViolation,
   treeDiffers,
   mergedUnstaged,
   identityReport,

@@ -104,8 +104,12 @@ async function authenticate(github, context, number, source, options = {}) {
     merge = await staging.verifyMerge(github, context, pr);
   } catch (error) {
     // Issue 221 AC04: only a drifted merge, or an equal-output merge whose head
-    // staging was waived (D-1 carry), falls back to an attested record.
-    if (![staging.treeDiffers, staging.mergedUnstaged].includes(error.code)) throw error;
+    // staging was waived (D-1 carry), falls back to an attested record. A
+    // trust-free reader (content-baseline reuse) also reads the record of an
+    // owner-merge violation; production keeps requiring owner trust.
+    const trustFree = options.requireTrust === false && error.code === staging.ownerViolation;
+    if (![staging.treeDiffers, staging.mergedUnstaged].includes(error.code) && !trustFree)
+      throw error;
     return authenticateRecord(github, context, pr, source, options);
   }
   assert.ok([merge.testedSource, merge.mergedSource].includes(source), 'wrong staged release PR');
