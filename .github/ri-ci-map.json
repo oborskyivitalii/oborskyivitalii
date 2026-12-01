@@ -818,7 +818,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "d0b3657dc4a689cbfeb2fc7511dd3c99505b6cb6a601863b953b8544fdb1ddc0",
+    "digest": "4a116a0aae1d1998f0aebd024b6a04f688d16893cfa4c75a87bf74e7f43d2651",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -938,7 +938,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "51c00d0aa909c4563de1592a9ccc13cdbd8223cb97cec5f48b29f5c74f9f4e82"
+        "sha256": "6b237d181bcfba98c7f2e9287ab4f0d4e84f63918890e10a143bb654d06d81be"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1082,7 +1082,7 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "c42672fc6cf2f1aac133c8126dd6682d6c4efe2984e0477eb59e57911ce765e5"
+        "sha256": "e3de99ed0b4cd5abc1d8ac25096d5101560c6f3daf3b1d2b35f1a99a4982aa11"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
