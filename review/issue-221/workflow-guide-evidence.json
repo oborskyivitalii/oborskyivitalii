@@ -1,26 +1,40 @@
 {
-  "base_sha": "39172c8fe3980f73c5f0ea543669f66cc4642f5f",
-  "scope_sha256": "8b7302f4025e83471f962a592a08967ebc2e32e564590e508bd9aca1a1caa4db",
+  "base_sha": "6dbe29db084d729a61a049a8d5bd0e65e0514383",
+  "scope_sha256": "293acc48d844e7257fb3535ff56b98701f53485481243565941b712bac09c204",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
-    ".github/workflows/site-browser-gate-probe.yml",
-    ".github/workflows/site-cause-fix-probe.yml",
     ".github/workflows/site-checks.yml",
-    ".github/workflows/site-gtk-native-probe.yml",
-    ".github/workflows/site-gtk-target-probe.yml",
-    ".github/workflows/site-navigation-probe.yml",
-    ".github/workflows/site-staging.yml",
+    ".github/workflows/site-color-review.yml",
+    ".github/workflows/site-main-restage.yml",
+    ".github/workflows/site-production.yml",
+    ".github/workflows/site-release-candidate.yml",
+    ".github/workflows/site-staging-merge.yml",
     "guides/SITE-STAGING.md",
-    "tests/auto-stage.test.cjs",
+    "tests/content-baseline.test.cjs",
+    "tests/main-restage.test.cjs",
+    "tests/review-flow.test.cjs",
     "tests/staging.test.cjs",
     "tests/test_issue221_acceptance.py",
-    "tools/quality/test-profiles.json"
+    "tools/check_ri_ci.py",
+    "tools/quality/artifact.cjs",
+    "tools/quality/content-baseline.cjs",
+    "tools/quality/content-gate.cjs",
+    "tools/quality/delivery-admission.cjs",
+    "tools/quality/delivery-git.cjs",
+    "tools/quality/output-digest.cjs",
+    "tools/quality/test-profiles.json",
+    "tools/release/actions.cjs",
+    "tools/release/staging-policy.cjs",
+    "tools/staging/admission.cjs",
+    "tools/staging/lock.cjs",
+    "tools/staging/main-restage.cjs",
+    "tools/staging/review-flow.cjs"
   ],
   "disposition": "updated",
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC04 part 1 (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer and the staging job in Site basic checks that called it are deleted, and the five dispatch-only probes (site-cause-fix-probe, site-gtk-native-probe, site-gtk-target-probe, site-browser-gate-probe, site-navigation-probe) are retired with their last version and last run recorded in review/issue-221/retired-workflows.md. The \"Preview and staging\" row of \"Delivery routes and controls\" no longer links the separate trusted staging entry and says site-color-review is the only staging alias writer, linking the retired-workflows record. SITE-STAGING gains the current required contexts (Staging admission removed by the owner on 29 November 2026). SITE-STAGING also marks the legacy SITE_STAGING_ENABLED variable unused and the old Staging admission requirement text as historical. Path catalog, RI/CI map, test-profile inputs and tests follow the deletions and change no other guide text; no test-profile row is dropped.",
-  "reviewer_execution": "review/issue-221/2026-12-01-ac04-review-rounds.md: round 3 Requirements & Acceptance Reviewer (agent ad26b1c74885ba3c7) and Code Reviewer (agent aba4b91ee2c8b9ab1), fresh general-purpose launches without this conversation, judged the guide changes (REPOSITORY-WORKFLOW preview and staging row, SITE-STAGING current required contexts, BROWSER-ARCHIVES) accurate at c794fb52, with guide-review matching the record; reports pinned at 8a88eca9. After round 3 only main was merged in (regenerated RI/CI map and RI) and a comment and the AC04 scope wording changed, so the guide text they reviewed is unchanged."
+  "rationale": "Issue 221 AC04 part 2 (owner decisions D-1, D-2, D-4, D-7, 2026-12-01): a merge whose public output differs from the last staged output is restaged on main automatically by the new site-main-restage.yml, which writes an attested main eligibility record. In \"Delivery routes and controls\" the admission paragraph now says so, states that strict stays on until the owner turns it off after this change (RULESET gate), and that a merge by anyone else is restaged and never eligible for automatic production; the \"Preview and staging\" row names Site main restage as the second staging alias writer behind the same lock. SITE-STAGING gains the section \"Main restage after merge (issue 221 AC04)\" and describes merge-base binding of Basic checks, Navigation, staging and content baseline. Workflows, tools, tests, path catalog, RI/CI map and test profiles implement and register this; one test-profile row is added for the new test file and none is dropped.",
+  "reviewer_execution": "review/issue-221/2026-12-01-ac04b-review-rounds.md: round 1 Requirements & Acceptance Reviewer (agent a8dc841b5840386de) and Code Reviewer (agent a8dafb0476b96a713), fresh general-purpose launches without this conversation, reviewed the guide changes at ee93f606 against the code and found two overstatements (content-baseline trust and the DRIFT claims), corrected in 88dd33ce together with the superseded and owner-trust wording; reports pinned at 88dd33ce. Round 2 re-checks the corrected text."
 }
