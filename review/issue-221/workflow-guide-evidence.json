@@ -1,6 +1,6 @@
 {
-  "base_sha": "938184e438b1ac00daf209d8d4ccde743a051957",
-  "scope_sha256": "afa9e1f65ef5e5d20574429f1117693a371107d24a9a2c6a2e5beec7191d7960",
+  "base_sha": "b9554b0ae928606c40b761280577b1651f787a12",
+  "scope_sha256": "3693860b76c3d390b0f1e29763d9018015a6a96060465922ef2dcd94db488561",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -21,6 +21,6 @@
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC04 part 1 (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer and the staging job in Site basic checks that called it are deleted, and the five dispatch-only probes (site-cause-fix-probe, site-gtk-native-probe, site-gtk-target-probe, site-browser-gate-probe, site-navigation-probe) are retired with their last version and last run recorded in review/issue-221/retired-workflows.md. The \"Preview and staging\" row of \"Delivery routes and controls\" no longer links the separate trusted staging entry and says site-color-review is the only staging alias writer, linking the retired-workflows record. SITE-STAGING gains the current required contexts (Staging admission removed by the owner on 29 November 2026). Path catalog, RI/CI map, test-profile inputs and tests follow the deletions and change no other guide text; no test-profile row is dropped.",
-  "reviewer_execution": "pending: the AC04 part 1 review round in review/issue-221/2026-12-01-ac04-review-rounds.md"
+  "rationale": "Issue 221 AC04 part 1 (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer and the staging job in Site basic checks that called it are deleted, and the five dispatch-only probes (site-cause-fix-probe, site-gtk-native-probe, site-gtk-target-probe, site-browser-gate-probe, site-navigation-probe) are retired with their last version and last run recorded in review/issue-221/retired-workflows.md. The \"Preview and staging\" row of \"Delivery routes and controls\" no longer links the separate trusted staging entry and says site-color-review is the only staging alias writer, linking the retired-workflows record. SITE-STAGING gains the current required contexts (Staging admission removed by the owner on 29 November 2026). The checks job in Site basic checks drops the five outputs only the deleted staging job read. SITE-STAGING also marks the legacy SITE_STAGING_ENABLED variable unused and the old Staging admission requirement text as historical. Path catalog, RI/CI map, test-profile inputs and tests follow the deletions and change no other guide text; no test-profile row is dropped.",
+  "reviewer_execution": "pending: round 2 in review/issue-221/2026-12-01-ac04-review-rounds.md"
 }
