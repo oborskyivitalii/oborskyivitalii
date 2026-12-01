@@ -1,6 +1,6 @@
 {
   "base_sha": "26afbf031b8a7dc401669429b29adce33c96612a",
-  "scope_sha256": "693f4cb22732c60761d03e68ceec61b6ecdb2af80d8e1097a859fa53ee9a630c",
+  "scope_sha256": "b07a38b6b30caf47c5584aad3c6ff63010b426238fa14376f999d508758cc952",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
