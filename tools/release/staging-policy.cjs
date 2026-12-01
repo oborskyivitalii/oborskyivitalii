@@ -103,8 +103,9 @@ async function authenticate(github, context, number, source, options = {}) {
   try {
     merge = await staging.verifyMerge(github, context, pr);
   } catch (error) {
-    // Issue 221 AC04: only a drifted merge falls back to an attested record.
-    if (error.code !== staging.treeDiffers) throw error;
+    // Issue 221 AC04: only a drifted merge, or an equal-output merge whose head
+    // staging was waived (D-1 carry), falls back to an attested record.
+    if (![staging.treeDiffers, staging.mergedUnstaged].includes(error.code)) throw error;
     return authenticateRecord(github, context, pr, source, options);
   }
   assert.ok([merge.testedSource, merge.mergedSource].includes(source), 'wrong staged release PR');

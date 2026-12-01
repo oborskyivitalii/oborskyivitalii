@@ -153,9 +153,11 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
       reason: 'owner-merge violation always restages',
       trust: 'violation',
     };
+  let inherited = false;
   if (stagedHead?.accepted && stagedHead.twoParent && stagedHead.equal) {
     const trust = rangeTrust('owner-merge', stagedHead.range, stagedHead.cleared);
-    if (trust)
+    if (trust === 'violation') inherited = true;
+    else if (trust)
       return {
         action: 'record',
         basis: 'staged-head',
@@ -170,7 +172,8 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
   }
   if (carried?.record && carried.equal) {
     const trust = rangeTrust(carried.record.trust, carried.range, carried.cleared);
-    if (trust)
+    if (trust === 'violation') inherited = true;
+    else if (trust)
       return {
         action: 'record',
         basis: 'carried',
@@ -183,6 +186,14 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
         },
       };
   }
+  // An owner merge that would inherit a violation from its range or source is
+  // restaged instead: its own restaged owner record then clears the taint.
+  if (inherited)
+    return {
+      action: 'restage',
+      reason: 'inherited owner-merge violation; the restage clears it',
+      trust: 'owner-merge',
+    };
   return { action: 'restage', reason: 'drift', trust: 'owner-merge' };
 }
 
@@ -618,10 +629,31 @@ async function chainFollows(github, context, value, download, runner, index) {
       current = await authenticateCandidate(context, candidate, source.main, download, runner);
       if (current.digest.manifestSha256 !== value.digest.manifestSha256) return false;
     }
-    return true;
+    return await evidenceLasts(github, context, current);
   } catch {
     return false;
   }
+}
+
+// The staging evidence production reuses (staging-policy names(): public, gate,
+// reports, promotion) is kept 30 days, less than the records. A carry needs it
+// to outlive a margin, so production never meets an eligible record whose
+// evidence has expired; otherwise the merge restages and starts a new chain.
+const evidenceMarginDays = 7;
+async function evidenceLasts(github, context, root, now = Date.now()) {
+  const run = root.basis === 'restaged' ? root.run : root.from.run;
+  const attempt = root.basis === 'restaged' ? root.attempt : root.from.attempt;
+  const expected = require('../release/staging-policy.cjs').names(run, attempt);
+  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+    ...context.repo,
+    run_id: run,
+    per_page: 100,
+  });
+  const until = now + evidenceMarginDays * 24 * 3600 * 1000;
+  return [expected.public, expected.gate, ...expected.reports].every((name) => {
+    const found = artifacts.filter((artifact) => artifact.name === name);
+    return found.length === 1 && !found[0].expired && Date.parse(found[0].expires_at || '') > until;
+  });
 }
 
 // Markdown for the Main staging check and the PR/issue comment.
@@ -658,14 +690,23 @@ function statusText(outcome, main) {
 // The final outcome of a run for the Main staging check, from job results.
 // A restage overtaken by a newer main ends neutral (superseded), never red:
 // that newer main is decided by its own run and a dispatch for this SHA is refused.
-function outcome({ disabled, action, decision = {}, record, promote, mainMoved }) {
+function outcome({
+  disabled,
+  action,
+  decision = {},
+  record,
+  promote,
+  mainMoved,
+  gateFailed = false,
+}) {
   if (disabled) return { outcome: { action: 'disabled' }, conclusion: 'neutral' };
   if (action === 'superseded') return { outcome: decision, conclusion: 'neutral' };
   if (action === 'record' && record === 'success')
     return { outcome: decision, conclusion: 'success' };
   if (action === 'restage' && record === 'success')
     return { outcome: { action: 'restaged', trust: decision.trust }, conclusion: 'success' };
-  if (mainMoved)
+  // A build, shard or check that actually failed stays red even if main moved.
+  if (mainMoved && !gateFailed)
     return {
       outcome: {
         action: 'superseded',
@@ -723,5 +764,6 @@ module.exports = {
   statusText,
   outcome,
   chainFollows,
+  evidenceLasts,
   owningIssue,
 };

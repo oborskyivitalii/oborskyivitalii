@@ -18,8 +18,8 @@ on:
 permissions:
   contents: read
   actions: read
-# A unique group per run: no merge decision can replace another one. Work for
-# one main commit is serialized by the job-level group and deploys by the lock.
+# A unique group per run: no merge decision can replace another one. Decisions
+# for one main commit are serialized by the decide job's group; deploys by the lock.
 concurrency:
   group: site-main-restage-run-${{ github.run_id }}
   cancel-in-progress: false
@@ -101,7 +101,8 @@ jobs:
             const {data}=await github.rest.checks.create({...context.repo,name:'Main staging',head_sha:process.env.RESTAGE_MAIN,status:'in_progress',details_url:`https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,output:{title:'Main staging decision in progress',summary:'Site main restage is deciding whether this main commit is already staged.'}});
             core.setOutput('check',String(data.id));
   # Candidate code builds here: no secrets and only a read token. Its manifests
-  # are inputs to the trusted decision, which re-binds them to the promoted bytes.
+  # are inputs to the trusted decision; on a restage the record job re-binds them
+  # to the promoted bytes, and production re-checks every record against its build.
   output:
     needs: resolve
     if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.disabled != 'true'
@@ -504,7 +505,6 @@ jobs:
     permissions:
       contents: write
       actions: read
-      attestations: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -724,7 +724,7 @@ jobs:
             core.info('staging-alias-unlock '+JSON.stringify(lock.release({remote:lock.remote(context),env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),holder:lock.mainHolderOf(context,process.env.RESTAGE_MAIN)})));
   # ---- Record --------------------------------------------------------------------
   # The only job with signing rights. It checks out the controller only and runs
-  # no candidate-built executable; it re-binds the manifests to the staged bytes.
+  # no candidate-built executable; on a restage it re-binds the manifests to the staged bytes.
   record:
     needs: [resolve, decide, candidate, build, promote]
     if: >-
@@ -794,7 +794,8 @@ jobs:
           subject-path: record/main-eligibility.json
   # ---- Status --------------------------------------------------------------------
   status-close:
-    needs: [resolve, status-open, decide, promote, record]
+    needs:
+      [resolve, status-open, decide, candidate, staging-source-shard, build, full, promote, record]
     if: always() && needs.status-open.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -820,17 +821,21 @@ jobs:
           RESTAGE_DECISION: ${{ needs.decide.outputs.decision }}
           RESTAGE_RECORD: ${{ needs.record.result }}
           RESTAGE_PROMOTE: ${{ needs.promote.result }}
+          RESTAGE_OWNER_MERGE: ${{ needs.resolve.outputs.owner_merge }}
+          RESTAGE_GATE_FAILED: ${{ contains(fromJSON(format('["{0}","{1}","{2}","{3}"]', needs.candidate.result, needs.staging-source-shard.result, needs.build.result, needs.full.result)), 'failure') }}
         with:
           script: |
             const restage=require('./tools/staging/main-restage.cjs');
             const e=process.env,main=e.RESTAGE_MAIN;
             const decision=e.RESTAGE_DECISION?JSON.parse(e.RESTAGE_DECISION):{};
             const mainMoved=!(await require('./tools/staging/lock.cjs').mainCurrent(github,context,main));
-            const {outcome,conclusion}=restage.outcome({disabled:e.RESTAGE_DISABLED==='true',action:e.RESTAGE_ACTION,decision,record:e.RESTAGE_RECORD,promote:e.RESTAGE_PROMOTE,mainMoved});
-            const text=restage.statusText(outcome,main);
+            const {outcome,conclusion}=restage.outcome({disabled:e.RESTAGE_DISABLED==='true',action:e.RESTAGE_ACTION,decision,record:e.RESTAGE_RECORD,promote:e.RESTAGE_PROMOTE,mainMoved,gateFailed:e.RESTAGE_GATE_FAILED==='true'});
+            const violation=e.RESTAGE_OWNER_MERGE==='false';
+            const text=restage.statusText(outcome,main)+(violation&&outcome.action!=='restaged'?' Owner-merge violation (AC03): this merge is never eligible for automatic production.':'');
             await github.rest.checks.update({...context.repo,check_run_id:Number(e.RESTAGE_CHECK),status:'completed',conclusion,output:{title:text.slice(0,250),summary:text}});
             // Comments only when something needs attention (D-2: equal output is quiet).
-            const loud=outcome.action==='restaged'||outcome.action==='failed'||outcome.action==='superseded'||decision.trust==='violation';
+            // A supersession is quiet unless the merge itself was a violation (AC03 visible status).
+            const loud=outcome.action==='restaged'||outcome.action==='failed'||violation;
             if(!loud)return;
             const body=text+'\n\nRun: https://github.com/'+context.repo.owner+'/'+context.repo.repo+'/actions/runs/'+context.runId;
             await github.rest.issues.createComment({...context.repo,issue_number:Number(e.RESTAGE_PR),body});

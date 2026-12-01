@@ -735,8 +735,8 @@ commit M by API and decides:
 | Decision | When | Result |
 | --- | --- | --- |
 | staged-head | Two-parent owner merge whose tested head H was staged and whose public output equals M's | Record, no deploy |
-| carried | M's output equals the record of its nearest recorded first-parent ancestor | Record, no deploy |
-| restage | Output differs, no usable record or record chain, a direct push in the range, an owner-merge violation, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
+| carried | M's output equals the record of its nearest recorded first-parent ancestor, whose chain is readable and whose root staging evidence outlives seven more days | Record, no deploy |
+| restage | Output differs, no usable record or record chain, a direct push in the range, an owner-merge violation in M or inherited from the range or source, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
 | superseded | A newer main commit already has a record, or main moved before the restage finished | Nothing (neutral status) |
 
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
@@ -744,18 +744,22 @@ Sigstore attestation, signed by the `record` job of this workflow on main. The
 `record` job re-hashes the promoted generation and requires it to equal the plain
 build of M and, when it finished, the secretless build of M. Owner trust uses the AC03 rule: merged by the owner and auto-merge never
 enabled on the PR timeline. An owner-merge violation always restages and its record is never
-production-eligible; a carry keeps that taint. The `Main staging` check on M is
-display only. Equal output is quiet; a restage, failure, supersession or violation
-comments on the PR and its owning issue. To retry, dispatch `Site main restage`
+production-eligible; the next owner merge that would inherit the taint restages too,
+and its own record clears it. The `Main staging` check on M is
+display only. Equal output and supersession are quiet; a restage, a failure or an
+owner-merge violation comments on the PR and its owning issue. A restage overtaken by
+a newer main ends neutral unless a build or check failed. To retry, dispatch `Site main restage`
 with `main_sha` while that commit is still main.
 
 Production first tries the identical-tree path below. Only when the merged tree
-differs does it read M's attested record: the release PR is the PR whose merge
+differs, or the merged head was never staged because its output was equal (D-1),
+does it read M's attested record: the release PR is the PR whose merge
 commit is the release SHA, the record chain names the staging run whose package is
 reused, and the candidate build of M must produce the same plain manifest as the
 record and the staged generation. Content-baseline reuse of a drifted owner merge
-reads the same record. After a drifted owner-merge violation there is no
-production path until a later owner merge is restaged (open residual, issue 221).
+reads the same record. A violation merge itself never reaches production; the next
+owner merge restages automatically and production resumes there (open residual m-8,
+issue 221).
 
 The read-only postmerge observer authenticates the actual successful owner/main
 attempt, Cloudflare promotion and merge admission, and requires identical complete

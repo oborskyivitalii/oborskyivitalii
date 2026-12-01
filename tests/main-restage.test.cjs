@@ -118,17 +118,18 @@ test('trust: a violation in the range taints, a restaged owner record clears, a 
     attempt: 1,
     range,
   };
+  // An owner merge that would inherit the taint restages instead.
   assert.equal(
-    restage.decide({ main: M, ownerTrust: 'owner-merge', stagedHead }).trust,
-    'violation'
+    restage.decide({ main: M, ownerTrust: 'owner-merge', stagedHead }).reason,
+    'inherited owner-merge violation; the restage clears it'
   );
   assert.equal(
     restage.decide({
       main: M,
       ownerTrust: 'owner-merge',
       stagedHead: { ...stagedHead, cleared: new Set([X]) },
-    }).trust,
-    'violation' // a violation is cleared only by a newer restaged owner record
+    }).reason,
+    'inherited owner-merge violation; the restage clears it' // a violation is cleared only by a newer restaged owner record
   );
   // A carry inherits the taint of its source record.
   assert.equal(restage.rangeTrust('violation', [{ sha: M, trust: 'owner-merge' }]), 'violation');
@@ -273,6 +274,16 @@ test('attestation: only the record job of this workflow on main, in the same run
 });
 
 // A GitHub stub that lists record artifacts of completed restage runs.
+let evidenceExpiry = '2099-01-01T00:00:00Z';
+function evidenceArtifacts(run, attempt, expiresAt) {
+  const names = policy.names(run, attempt);
+  return [names.public, names.gate, ...names.reports].map((name, i) => ({
+    id: run * 1000 + i,
+    name,
+    expired: false,
+    expires_at: expiresAt,
+  }));
+}
 function recordsGitHub(entries) {
   const runs = [...new Set(entries.map((entry) => entry.run))].map((id) => ({
     id,
@@ -285,14 +296,17 @@ function recordsGitHub(entries) {
     rest: {
       actions: {
         listWorkflowRuns: async () => runs,
-        listWorkflowRunArtifacts: async ({ run_id }) =>
-          entries
+        listWorkflowRunArtifacts: async ({ run_id }) => [
+          ...entries
             .filter((entry) => entry.run === run_id)
             .map((entry) => ({
               id: entry.run * 10 + entry.attempt,
               name: restage.artifactName(entry.value.main, entry.run, entry.attempt),
               expired: false,
             })),
+          // The staging evidence a record chain's root needs (kept 30 days).
+          ...evidenceArtifacts(run_id, 1, evidenceExpiry),
+        ],
         listJobsForWorkflowRunAttempt: async () => [{ name: 'record', conclusion: 'success' }],
       },
     },
@@ -703,13 +717,16 @@ test('trust range: a later restaged owner record clears older violations; newer 
     'owner-merge'
   );
   assert.equal(restage.rangeTrust('violation', [{ sha: M, trust: 'owner-merge' }]), 'violation');
-  // The carried decision keeps its source record's trust.
+  // A carry from a tainted source restages instead of laundering or inheriting it.
   const carried = {
     record: { main: L, run: 9, attempt: 1, trust: 'violation' },
     equal: true,
     range: [{ sha: M, trust: 'owner-merge' }],
   };
-  assert.equal(restage.decide({ main: M, ownerTrust: 'owner-merge', carried }).trust, 'violation');
+  assert.equal(
+    restage.decide({ main: M, ownerTrust: 'owner-merge', carried }).reason,
+    'inherited owner-merge violation; the restage clears it'
+  );
 });
 
 // A repository with first-parent history M -> L, and records for L (and others).
@@ -1004,7 +1021,9 @@ test('production record path: typed fallback only, PR binding, restage job table
     );
   const recordArtifacts = github.rest.actions.listWorkflowRunArtifacts;
   github.rest.actions.listWorkflowRunArtifacts = async (params) => [
-    ...(await recordArtifacts(params)),
+    ...(await recordArtifacts(params)).filter((artifact) =>
+      artifact.name.startsWith(restage.recordKind)
+    ),
     ...artifactNames.map((name, i) => ({
       id: 9000 + i,
       name,
@@ -1150,5 +1169,272 @@ test('artifact build on the record path requires the record, HEAD and both manif
   } finally {
     fs.rmSync(g.root, { recursive: true, force: true });
     fs.rmSync(staged, { recursive: true, force: true });
+  }
+});
+
+// ---- Round 2 corrections ----
+
+// Commits with a merged PR: trust by merged_by and the timeline; others are direct pushes.
+function rangeGitHub(entries, prs, history) {
+  const github = historyGitHub(entries, history);
+  github.rest.repos.listPullRequestsAssociatedWithCommit = async ({ commit_sha }) => ({
+    data: prs[commit_sha]
+      ? [{ number: prs[commit_sha].number, merged_at: 'x', merge_commit_sha: commit_sha }]
+      : [],
+  });
+  github.rest.pulls = {
+    get: async ({ pull_number }) => ({
+      data: Object.values(prs).find((pr) => pr.number === pull_number),
+    }),
+  };
+  github.rest.issues = {
+    listEventsForTimeline: async ({ issue_number }) =>
+      Object.values(prs).find((pr) => pr.number === issue_number).events || [],
+  };
+  return github;
+}
+const V = sha('7'),
+  R2 = sha('8');
+function stagedArgs(entries, prs, range) {
+  const args = evaluateArgs(entries, {
+    compareEqual: true,
+    stagedHead: { run: 30, attempt: 1 },
+    git: { mergeBase: () => L, firstParentRange: () => range },
+  });
+  args.github = rangeGitHub(entries, prs);
+  return args;
+}
+const ownerPR = (number, extra = {}) => ({
+  number,
+  merged_by: { login: 'oborskyivitalii' },
+  auto_merge: null,
+  ...extra,
+});
+
+test('evaluate staged-head: a violation merged after the merge-base taints M, which restages (M-5)', async () => {
+  const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
+  assert.deepEqual(await restage.evaluate(stagedArgs([], prs, [M, V])), {
+    action: 'restage',
+    reason: 'inherited owner-merge violation; the restage clears it',
+    trust: 'owner-merge',
+  });
+  // A merge by someone else taints the same way.
+  assert.equal(
+    (
+      await restage.evaluate(
+        stagedArgs([], { [V]: ownerPR(11, { merged_by: { login: 'x' } }) }, [M, V])
+      )
+    ).reason,
+    'inherited owner-merge violation; the restage clears it'
+  );
+  // A direct push in the range (no merged PR) fails closed.
+  assert.deepEqual(await restage.evaluate(stagedArgs([], {}, [M, X])), {
+    action: 'restage',
+    reason: 'drift',
+    trust: 'owner-merge',
+  });
+  // A clean range keeps staged-head.
+  assert.equal(
+    (await restage.evaluate(stagedArgs([], { [X]: ownerPR(12) }, [M, X]))).basis,
+    'staged-head'
+  );
+});
+
+test('evaluate: only a newer restaged owner-trust record clears an older violation', async () => {
+  const prs = {
+    [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }),
+    [R2]: ownerPR(13),
+  };
+  const clean = [{ run: 90, attempt: 1, value: restage.record(fields({ main: R2, run: 90 })) }];
+  assert.equal((await restage.evaluate(stagedArgs(clean, prs, [M, R2, V]))).basis, 'staged-head');
+  for (const value of [
+    restage.record(fields({ main: R2, run: 90, trust: 'violation' })),
+    restage.record(
+      fields({
+        main: R2,
+        run: 90,
+        basis: 'carried',
+        from: { kind: 'record', main: L, run: 1, attempt: 1 },
+      })
+    ),
+  ])
+    assert.equal(
+      (await restage.evaluate(stagedArgs([{ run: 90, attempt: 1, value }], prs, [M, R2, V])))
+        .reason,
+      'inherited owner-merge violation; the restage clears it'
+    );
+});
+
+test('evaluate carried: a violation in (L, M] or a tainted source restages; a dispatch keeps violation trust', async () => {
+  const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const args = evaluateArgs(entries, {
+    git: { mergeBase: () => L, firstParentRange: () => [M, V] },
+  });
+  args.github = rangeGitHub(entries, prs);
+  assert.equal(
+    (await restage.evaluate(args)).reason,
+    'inherited owner-merge violation; the restage clears it'
+  );
+  const tainted = [
+    {
+      run: 50,
+      attempt: 1,
+      value: restage.record(fields({ main: L, run: 50, trust: 'violation' })),
+    },
+  ];
+  assert.equal(
+    (await restage.evaluate(evaluateArgs(tainted))).reason,
+    'inherited owner-merge violation; the restage clears it'
+  );
+  // An owner dispatch of a violation merge restages with violation trust, never owner trust.
+  assert.deepEqual(
+    await restage.evaluate(
+      evaluateArgs(entries, {
+        force: true,
+        merge: { main: M, pr: { number: 7, head: H }, ownerMerge: false },
+      })
+    ),
+    { action: 'restage', reason: 'owner dispatch retry', trust: 'violation' }
+  );
+});
+
+test('evaluate carried: the chain root evidence must outlive a margin, or M restages', async () => {
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  try {
+    evidenceExpiry = new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString();
+    assert.equal((await restage.evaluate(evaluateArgs(entries))).action, 'restage');
+    evidenceExpiry = new Date(Date.now() + 20 * 24 * 3600 * 1000).toISOString();
+    assert.equal((await restage.evaluate(evaluateArgs(entries))).basis, 'carried');
+  } finally {
+    evidenceExpiry = '2099-01-01T00:00:00Z';
+  }
+});
+
+test('acceptedFromRecord verifies the attestation of every carried link', async () => {
+  const base = restage.record(fields({ main: L, run: 50 }));
+  const carried = restage.record(
+    fields({ basis: 'carried', from: { kind: 'record', main: L, run: 50, attempt: 1 }, run: 60 })
+  );
+  const entries = [
+    { run: 50, attempt: 1, value: base },
+    { run: 60, attempt: 1, value: carried },
+  ];
+  const good = attestingRunner();
+  const linkUnsigned = (command, args) =>
+    /record-501/.test(args[2])
+      ? { status: 1, stdout: '', stderr: 'no attestation' }
+      : good(command, args);
+  await assert.rejects(
+    restage.acceptedFromRecord({
+      github: recordsGitHub(entries),
+      context,
+      main: M,
+      requireTrust: true,
+      download: downloadFor(entries),
+      runner: linkUnsigned,
+    }),
+    /did not verify/
+  );
+});
+
+test('run outcome: a failed build or check stays red even when main moved', () => {
+  const red = restage.outcome({
+    action: 'restage',
+    promote: 'skipped',
+    mainMoved: true,
+    gateFailed: true,
+  });
+  assert.equal(red.conclusion, 'failure');
+  assert.match(red.outcome.reason, /did not reach promotion/);
+});
+
+test('production: a waived equal-output merge (identical tree, no staging run) reads its record (D-1)', async () => {
+  const admission = require('../tools/staging/admission.cjs');
+  assert.equal(admission.mergedUnstaged, 'MERGED_HEAD_UNSTAGED');
+  const source = fs.readFileSync(
+    path.join(__dirname, '../tools/release/staging-policy.cjs'),
+    'utf8'
+  );
+  assert.match(
+    source,
+    /\[staging\.treeDiffers, staging\.mergedUnstaged\]\.includes\(error\.code\)/
+  );
+  // validate() runs the record checks for the record derivation.
+  assert.match(source, /if \(fromRecord\) validateRecordPath\(manifest, admission\);/);
+});
+
+test('artifact build: the record path runs its checks before the staged generation is used', () => {
+  const artifact = require('../tools/quality/artifact.cjs');
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'staged-generation-'));
+  const staged = path.join(temporary, 'staged');
+  fs.mkdirSync(path.join(staged, 'generation/public'), { recursive: true });
+  fs.writeFileSync(
+    path.join(staged, 'artifact.json'),
+    JSON.stringify({ sourceCommit: H, sourceTree: X, edition: { id: 'staging' } })
+  );
+  const auth = path.join(temporary, 'auth.json');
+  fs.writeFileSync(auth, JSON.stringify({ derivation: 'other', record: restage.record(fields()) }));
+  const plain = path.join(temporary, 'plain.json');
+  fs.writeFileSync(plain, '{}');
+  try {
+    assert.throws(
+      () =>
+        artifact.stagedGeneration(path.join(temporary, 'out'), staged, [], {
+          authentication: auth,
+          plain,
+        }),
+      /Accepted record does not name HEAD/
+    );
+    // Without a record the identical-tree rule still applies.
+    assert.throws(
+      () => artifact.stagedGeneration(path.join(temporary, 'out'), staged, []),
+      /identical staged source tree/
+    );
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+});
+
+test('BASE: staging identity refuses a controller outside protected main history', async () => {
+  const admission = require('../tools/quality/delivery-admission.cjs');
+  const github = (status) => ({
+    rest: {
+      repos: {
+        getBranch: async () => ({ data: { protected: true, commit: { sha: M } } }),
+        compareCommitsWithBasehead: async () => ({ data: { status } }),
+      },
+      pulls: {
+        get: async () => ({
+          data: {
+            number: 7,
+            state: 'open',
+            draft: false,
+            head: { sha: H, repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+            base: { ref: 'main', repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+          },
+        }),
+      },
+    },
+  });
+  const ctx = {
+    repo,
+    ref: 'refs/heads/main',
+    eventName: 'workflow_run',
+    actor: 'oborskyivitalii',
+    sha: L,
+    runId: 5,
+  };
+  const previous = process.env.GITHUB_RUN_ATTEMPT;
+  process.env.GITHUB_RUN_ATTEMPT = '1';
+  try {
+    assert.equal((await admission.stageIdentity(github('ahead'), ctx, 7, H)).protectedMain, L);
+    await assert.rejects(
+      admission.stageIdentity(github('diverged'), ctx, 7, H),
+      /not protected main history/
+    );
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_RUN_ATTEMPT;
+    else process.env.GITHUB_RUN_ATTEMPT = previous;
   }
 });

@@ -246,6 +246,7 @@ async function verifyOwnerMerge(github, context, pr) {
 }
 
 const treeDiffers = 'MERGED_TREE_DIFFERS';
+const mergedUnstaged = 'MERGED_HEAD_UNSTAGED';
 
 // Issue 221 AC04: the advisory identity report for site-staging-merge.yml. It
 // never throws on drift or an owner-merge violation; the trusted main restage
@@ -327,7 +328,16 @@ async function verifyMerge(github, context, pr, repositoryBase = null) {
       appFailure = error.message;
     }
   }
-  const { runId, attempt } = await stagingEvidence(github, context, pr);
+  let evidence;
+  try {
+    evidence = await stagingEvidence(github, context, pr);
+  } catch (error) {
+    // Issue 221 AC04 (D-1): a head whose staging was waived (equal output) has no
+    // staging run; production then reads the attested record of the merge commit.
+    if (error.message !== 'missing staging admission') throw error;
+    throw Object.assign(new Error('missing staging admission'), { code: mergedUnstaged });
+  }
+  const { runId, attempt } = evidence;
   return {
     schema: 1,
     kind: 'accepted-staging-merge',
@@ -532,6 +542,7 @@ async function finishChangeAdmission(github, context, number, source, id, passed
 
 module.exports = {
   treeDiffers,
+  mergedUnstaged,
   identityReport,
   routes,
   validateRun,

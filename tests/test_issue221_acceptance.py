@@ -194,10 +194,59 @@ class Issue221AcceptanceTests(unittest.TestCase):
         self.assertNotIn("SITE_BASE_SHA: ${{ github.event.pull_request.base.sha }}", checks)
         guide = (ROOT / "tools/check_ri_ci.py").read_text()
         self.assertIn('single_merge_base(root, event["base"]["sha"], head)', guide)
+        self.assert_single_merge_base()
         review = (ROOT / ".github/workflows/site-color-review.yml").read_text()
         self.assertIn("target.base=singleMergeBase(", review)
         self.assertIn("execFileSync('git',['merge-base','--all',a,b]", review)
         self.assertEqual(review.count("await flow.controllerInHistory("), 2)
+
+    def assert_single_merge_base(self):
+        import importlib.util
+        import os
+        import tempfile
+
+        spec = importlib.util.spec_from_file_location("check_ri_ci", ROOT / "tools/check_ri_ci.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as root:
+            env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "t",
+                "GIT_AUTHOR_EMAIL": "t@e",
+                "GIT_COMMITTER_NAME": "t",
+                "GIT_COMMITTER_EMAIL": "t@e",
+            }
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-C", root, *args], text=True, env=env
+                ).strip()
+
+            def commit(name):
+                Path(root, name).write_text(name)
+                git("add", name)
+                git("commit", "-q", "-m", name)
+                return git("rev-parse", "HEAD")
+
+            git("init", "-q", "-b", "main")
+            base = commit("base")
+            git("checkout", "-q", "-b", "pr")
+            head = commit("pr")
+            git("checkout", "-q", "main")
+            ahead = commit("later")
+            self.assertEqual(module.single_merge_base(root, ahead, head), base)
+            git("checkout", "-q", "-b", "a", base)
+            a1 = commit("a1")
+            git("checkout", "-q", "-b", "b", base)
+            b1 = commit("b1")
+            git("checkout", "-q", "a")
+            git("merge", "-q", "--no-edit", b1)
+            a2 = git("rev-parse", "HEAD")
+            git("checkout", "-q", "b")
+            git("merge", "-q", "--no-edit", a1)
+            b2 = git("rev-parse", "HEAD")
+            with self.assertRaisesRegex(ValueError, "2 merge-bases"):
+                module.single_merge_base(root, a2, b2)
 
     def test_workflows_parse_without_comment_truncation(self):
         # Issue 221 iteration 4: an unquoted " #" inside a GitHub expression is a
