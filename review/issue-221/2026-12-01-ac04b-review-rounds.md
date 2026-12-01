@@ -172,3 +172,20 @@ Dispositions (fixed in `b5e4fc2f`):
 - Exploratory F7-1: the clearing walk stops without a note at a listed record that does not authenticate. Test.
 - Exploratory F7-2, Requirements R7-m1, R7-n1, R7-n3: the dispatch claim names only the decision's lookups (resolving M itself can still fail a dispatch); the test title, the outcome and workflow comments and the guide mention the cancelled-decision comment; the plan lists the terminal-status deviation. R7-n2: the round 6 record said the moved-main text "names the newer run"; it says the newer main is decided by its own run.
 - Accepted, not changed: Code n7-1 (when staged-head evidence is short and the chain also cannot be followed, the staged-head cause is named; same decision), n7-2 and Exploratory's note (a dispatch skips the supersession check inside the decision; resolve refuses a dispatch unless its commit is main, and publish, deploy-lock and promote refuse after main moved, so a race costs one build and ends neutral).
+
+## Round 8 (final delta review, head d99ab4c1)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a886e74dcade0d832 | pass: 0 blocking, 0 major, 0 minor, 3 nits; ready to leave Draft | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/81790d3244ed4f098bdee9bd42057895754d95aa/review/issue-221/ac04b-round8/requirements.md) |
+| Code Reviewer | aed835c961f0324a2 | accept: 1 minor, 1 nit; safety properties hold | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/81790d3244ed4f098bdee9bd42057895754d95aa/review/issue-221/ac04b-round8/code.md) |
+| White-box QA | aa22bbc96c41929a5 | accept: 2 nits; all round 7 survivors killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/81790d3244ed4f098bdee9bd42057895754d95aa/review/issue-221/ac04b-round8/whitebox.md) |
+| Exploratory / Interaction QA | abd8289f7f140987f | F7-1 and F7-2 fixed; 1 minor, non-blocking | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/81790d3244ed4f098bdee9bd42057895754d95aa/review/issue-221/ac04b-round8/exploratory.md) |
+
+All four roles accept. Nits applied afterwards in `ff9e8604`, exactly as the reviewers proposed (not re-reviewed; the suite and the named mutants confirm them):
+
+- Code m8-1, Exploratory F8-1, White-box WB8-1: the clearing walk checks the entry's own merge before stopping at an unverifiable record, so a violation merge whose record cannot be verified still gets the note; the round 7 false claim stays refused. Test; the old order and the removed stop both fail the suite.
+- White-box W12: a test pins that status-close always runs once the check is open.
+- Requirements n8-1: a decide timeout "may" end as cancelled (guide, plan, comment); observed at DRIFT-RUN. Code n8-1, Requirements n8-2: the guide names the unverifiable-record stop.
+- Accepted, not changed: White-box WB8-2 (walk bound probed only at small limits; best-effort note), Requirements n8-3 (historical wording in the round 7 comment; SB3 is killed).
+- CI note: the Change admission preparation run 46705151941 on `d99ab4c1` failed in "Dedicated admission issuer preparation" with "App API request failed: HTTP 404". That run executes main's controller (`26afbf03`), not this PR's code; earlier admission runs on the same main succeeded. It is rechecked when the PR leaves Draft.
