@@ -609,16 +609,22 @@ named in the round record and, where it affects the owner, in the RESIDUAL gate.
   when the record chain would pass its 50-link bound, and when its range holds a
   direct push. These go beyond the literal D-7 and are
   listed for the owner in the RESIDUAL gate.
-- **Color rendition inputs (Codex review of PR 241, review rounds 10 and 10b):**
-  the plain manifest of §4 is taken before the Color rendition, so staged-head and
-  carried reuse (§1) also require identical rendition inputs: the effect inputs,
-  the retained manifest, `tools/staging/review-flow.cjs`, and the modules the
-  rendition runs with their load-time dependencies (21 files at this head). A test
-  traces a real rendition and fails when it uses a file outside the list.
-  Otherwise, or when the list or git fails, M restages. This adds equal-output
+- **Color rendition inputs (Codex review of PR 241, review rounds 10, 10b and
+  11):** the plain manifest of §4 is taken before the Color rendition, so
+  staged-head and carried reuse (§1) also require identical rendition inputs: the
+  effect inputs, the retained manifest, `tools/staging/review-flow.cjs`, and the
+  modules the rendition runs with their load-time dependencies (21 files at this
+  head). review-flow's own load-time modules (serve, package, hosted, the content
+  catalog) are left out: following them would double the extra restages below
+  for code that serves staging, not the rendition. A test traces a real rendition
+  and fails when it reads an unlisted file or runs a named function in one; it
+  cannot see a value read from an already loaded module without a function call.
+  Otherwise, or when the list or git fails, M restages. The list comes from the
+  controller checkout, not from each compared commit. This adds equal-output
   restages beyond the literal D-7, listed in the RESIDUAL gate. On main's first
-  parents since 2026-09-01, 33 of 132 commits touch the list, and 8 of those touch
-  no `site/` file (6 of the 8 only through `tools/staging/review-flow.cjs`).
+  parents since 2026-09-01 (up to 26afbf03), about 32 of 132 commits touch the
+  list, and 8 of those touch no `site/` file, mostly through
+  `tools/staging/review-flow.cjs`.
 - **Content-baseline reuse of a violation record (Codex review of PR 241):** a
   trust-free reader (`requireTrust: false`) reads the restaged record of an
   owner-merge violation, as §6 and M-4 intended; production still requires owner

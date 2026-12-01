@@ -955,8 +955,14 @@
         "tools/staging/**",
         "tools/release/staging-policy.cjs",
         "tools/quality/artifact.cjs",
+        "tools/quality/budgets.json",
+        "tools/quality/html-budget.cjs",
         "tools/quality/delivery-git.cjs",
         "tools/quality/output-digest.cjs",
+        "tools/site/**",
+        "site/effects/**",
+        "site/engine/article-tags.cjs",
+        "site/retained/manifest.json",
         ".github/workflows/**"
       ]
     },

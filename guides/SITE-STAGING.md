@@ -750,18 +750,28 @@ commit M by API and decides:
 | superseded | A newer main commit already has a record, main moved before the restage finished, or the decision was cancelled (a newer queued run for the commit, or possibly a timeout) | Nothing (neutral status; a cancelled decision on a commit that is still main comments, so the owner can dispatch) |
 
 The plain output manifest is taken before the Color rendition, so the files that
-rendition runs or reads are compared separately with `git diff`: the effect inputs
-(`tools/site/effects.cjs` `effectInputs`), `site/retained/manifest.json`,
-`tools/staging/review-flow.cjs`, and the modules the rendition runs
-(`tools/staging/color.cjs`, the effect modules, `tools/site/fallback.cjs`,
-`tools/site/social-image.cjs` and `site/engine/article-tags.cjs`) with the modules
-they load when they are loaded. Lazy requires the rendition never runs stay out,
-so a quality or release tooling merge with equal output is still carried. A test
-runs a real Color rendition with coverage and file tracing and fails when it runs
-or reads a file outside this list. A staged head or carried record is reused only
-when the inputs are identical; when they differ the restage names the cause ("the
-Color rendition inputs differ from ..."). A failure to list the inputs, or a git
-failure, counts as different. The list is taken from the controller checkout.
+rendition runs or reads are compared separately with `git diff`. They are the
+effect inputs (`tools/site/effects.cjs` `effectInputs`),
+`site/retained/manifest.json`, `tools/staging/review-flow.cjs`, and the modules
+the rendition runs (`tools/staging/color.cjs`, the effect modules,
+`tools/site/fallback.cjs`, `tools/site/social-image.cjs` and
+`site/engine/article-tags.cjs`) together with the modules they load at load time,
+such as `tools/quality/artifact.cjs` and `tools/quality/budgets.json`. Lazy
+requires the rendition never runs stay out, so a merge that changes only other
+tooling (for example `tools/quality/test-profiles.json` or the restage and
+admission modules) is still carried when its output is equal.
+
+A test runs a real Color rendition with coverage and file tracing. It fails when
+the rendition reads a file outside this list or runs a named function in one.
+It cannot see a value read from an already loaded module without running one of
+its functions.
+
+A staged head or carried record is reused only when the inputs are identical.
+When they differ the restage names the cause ("the Color rendition inputs differ
+from ..."). A failure to list the inputs, or a git failure, also counts as
+different; the decide log says which. The list is taken from the checkout of the
+controller that runs the decision (main at that time), not from each compared
+commit.
 
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
 Sigstore attestation, signed by the `record` job of this workflow on main. The
@@ -781,11 +791,10 @@ branched after the violation does not include it in its range, so it records
 staged-head without a restage. Until the first record exists, an equal-output merge
 whose head was not staged has no record to carry and restages once (bootstrap). An
 equal-output merge also restages when the staging evidence it would reuse has seven
-days or less left, when the record chain would pass its bound of 50 links, or when
-its range holds a direct push, and when its Color rendition inputs differ; these
-restages, like the bootstrap one, go beyond the
-literal D-7 and are open for the owner at closure
-(RESIDUAL). The `Main staging` check on M is display only. A record or supersession
+days or less left, when the record chain would pass its bound of 50 links, when
+its range holds a direct push, or when its Color rendition inputs differ. These
+restages, like the bootstrap one, go beyond the literal D-7 and are open for the
+owner at closure (RESIDUAL). The `Main staging` check on M is display only. A record or supersession
 is quiet (except a cancelled decision on a commit that is still main); a restage (with its cause, also when the output was equal), a failure or
 an owner-merge violation comments on the PR and its owning issue. A run overtaken by
 a newer main ends neutral unless its decide, candidate, shard, build, full or record

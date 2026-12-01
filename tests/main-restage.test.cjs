@@ -2618,10 +2618,14 @@ test('rendition: staged-head and carried evidence require identical Color rendit
   });
   // A plain output drift keeps the drift cause even when the rendition differs too.
   carried.output = { ...carried.output, manifestSha256: 'e'.repeat(64) };
+  let listed = 0;
+  carried.git.sameRendition = () => (listed++, false);
   assert.match(
     (await restage.evaluate(carried)).reason,
     /^drift: output differs from the record of /
   );
+  // Round 11 (WB L-1): a plain drift needs no rendition comparison.
+  assert.equal(listed, 0);
 });
 
 test('rendition: sameRendition diffs exactly the Color inputs and fails closed', () => {
@@ -2633,6 +2637,7 @@ test('rendition: sameRendition diffs exactly the Color inputs and fails closed',
     'site/retained/manifest.json',
     'site/engine/article-tags.cjs',
     'tools/staging/review-flow.cjs',
+    'tools/quality/budgets.json',
     'tools/site/edition-retention.cjs',
     'tools/site/fallback.cjs',
     'tools/site/social-image.cjs',
@@ -2681,9 +2686,11 @@ test('rendition: sameRendition diffs exactly the Color inputs and fails closed',
 });
 
 test('rendition: a real traced Color rendition reads and runs only listed files', () => {
-  // Round 10b: build the plain site, then run review-flow.rendition() in a child
-  // with V8 coverage and file-read tracing. Every repository file it reads, or
-  // whose functions run, must be a rendition input.
+  // Round 10b and 11: build the plain site, then load review-flow and run
+  // rendition() in a child with V8 coverage and file-read tracing from the
+  // start. Every repository file it reads, or whose named functions run, must
+  // be a rendition input. Limit: a value read from an already loaded module
+  // without running one of its named functions is not seen.
   const root = path.join(__dirname, '..');
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'rendition-trace-'));
   try {
@@ -2711,7 +2718,6 @@ test('rendition: a real traced Color rendition reads and runs only listed files'
       '  };',
       '}',
       "const flow = require('./tools/staging/review-flow.cjs');",
-      'seen.clear();',
       "if (flow.rendition(dir, root).id !== 'color') throw new Error('not a Color rendition');",
       'fs.writeFileSync(out, JSON.stringify([...seen]));',
     ].join('\n');
@@ -2721,28 +2727,45 @@ test('rendition: a real traced Color rendition reads and runs only listed files'
       env: { ...process.env, NODE_V8_COVERAGE: coverage },
     });
     assert.equal(run.status, 0, run.stderr);
-    const used = new Set();
-    const keep = (absolute) => {
+    const used = new Set(),
+      ran = new Set();
+    const relative = (absolute) => {
       const file = path.relative(root, absolute).split(path.sep).join('/');
-      if (
-        !file.startsWith('..') &&
+      return !file.startsWith('..') &&
         !file.split('/').includes('node_modules') &&
         fs.existsSync(absolute)
-      )
-        used.add(file);
+        ? file
+        : null;
     };
-    JSON.parse(fs.readFileSync(reads, 'utf8')).forEach(keep);
+    for (const absolute of JSON.parse(fs.readFileSync(reads, 'utf8')))
+      if (relative(absolute)) used.add(relative(absolute));
     for (const name of fs.readdirSync(coverage))
       for (const script of JSON.parse(fs.readFileSync(path.join(coverage, name), 'utf8')).result)
         if (
           script.url.startsWith('file://') &&
           script.functions.some((fn) => fn.functionName && fn.ranges[0].count > 0)
-        )
-          keep(require('node:url').fileURLToPath(script.url));
+        ) {
+          const file = relative(require('node:url').fileURLToPath(script.url));
+          if (file) ran.add(file);
+        }
     const inputs = restage.renditionInputs();
-    // The parent's own startup (review-flow's load-time imports) is not the rendition.
-    const missing = [...used].filter((file) => !inputs.includes(file));
-    assert.ok(used.has('tools/staging/color.cjs'), 'the trace saw the Color build');
+    // Round 11: reads count from the start. review-flow's own load-time modules
+    // are read at startup but serve staging, not the rendition: they may be
+    // read, but none of their named functions may run.
+    const startupOnly = [
+      'site/content/catalog.json',
+      'tools/quality/serve.cjs',
+      'tools/staging/hosted.cjs',
+      'tools/staging/package.cjs',
+    ];
+    assert.deepEqual(
+      startupOnly.filter((file) => ran.has(file)),
+      []
+    );
+    const missing = [...new Set([...used, ...ran])].filter(
+      (file) => !inputs.includes(file) && !startupOnly.includes(file)
+    );
+    assert.ok(ran.has('tools/staging/color.cjs'), 'the trace saw the Color build');
     assert.deepEqual(missing, []);
   } finally {
     fs.rmSync(work, { recursive: true, force: true });

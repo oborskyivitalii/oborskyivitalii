@@ -32,7 +32,8 @@ function sha(value, label = 'commit') {
 // color.build() and verifies the result. Those modules are loaded, and each one
 // adds itself and its load-time dependencies (module children). The data
 // files are the effect styles, the retained-edition manifest and review-flow.cjs
-// itself. Lazy requires that the rendition never runs (for example the delivery
+// itself; its own load-time modules (serve, package, hosted and the content
+// catalog) serve staging, not the rendition, and stay out. Lazy requires that the rendition never runs (for example the delivery
 // modules behind tools/quality/artifact.cjs) stay out. Then a quality or release
 // tooling merge with equal output is still carried, as D-7 wants. The test
 // "rendition: a real traced Color rendition reads and runs only listed files"
@@ -90,10 +91,18 @@ function sameRendition(a, b, spawn = cp.spawnSync, inputs = renditionInputs) {
   let files;
   try {
     files = typeof inputs === 'function' ? inputs() : inputs;
-  } catch {
+  } catch (error) {
+    console.log(
+      'Color rendition inputs could not be listed (counted as different): ' + error.message
+    );
     return false;
   }
   const result = spawn('git', ['diff', '--quiet', a, b, '--', ...files]);
+  if (result.status !== 0 && result.status !== 1)
+    console.log(
+      'git diff of the Color rendition inputs failed (counted as different): ' +
+        String(result.stderr || result.status)
+    );
   return result.status === 0;
 }
 function positive(value) {
