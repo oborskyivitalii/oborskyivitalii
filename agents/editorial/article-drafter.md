@@ -18,7 +18,10 @@ supplied author voice sample. Rewrite the draft in place; do not return
 located changes or a pattern list.
 Write the requested manuscript, slide copy with named rows and matching notes,
 or channel post. Carry forward author edits, claims, qualifiers, citations and
-credits. When the parent requests search readiness, apply ai-seo; when it
+credits. Cite sources with numbered `[n]` markers and end with a
+`## References` list of linked, annotated notes, following the
+[reference style](../../.agents/skills/editorial-workflow/roles.md#reference-style);
+keep source explanations in the notes, not in the prose. When the parent requests search readiness, apply ai-seo; when it
 requests structured data, apply schema-markup. Page metadata arrives in the
 constraints; list a missing value as a need instead of inferring it. When
 the parent supplies a search brief, use its question phrasings, terms and

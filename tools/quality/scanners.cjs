@@ -437,6 +437,7 @@ const secretReviewInputs = Object.freeze([
   'tools/quality/secrets-publication.json',
   'tools/quality/secrets-issue213.json',
   'tools/quality/secrets-issue172.json',
+  'tools/quality/secrets-issue232.json',
 ]);
 function secretReviewMetadata(review, file) {
   const baseline = file === secretReviewInputs[0];

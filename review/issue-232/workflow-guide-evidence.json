@@ -1,0 +1,26 @@
+{
+  "base_sha": "f4405e49fbfe0698e1101cd604dd35b65c5de2ec",
+  "scope_sha256": "dd1725b52bcd40e454025bfaeaa4cab3d42e80b77075b3460c8cb48b0a8d796b",
+  "paths": [
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    "agents/editorial/article-drafter.md",
+    "agents/editorial/editorial-reviewer.md",
+    "agents/editorial/reference-checker.md",
+    "guides/ARTICLE-WORKFLOW.md",
+    "tests/publishing-profile.test.cjs",
+    "tests/quality-sources.test.cjs",
+    "tools/quality/scanners.cjs",
+    "tools/quality/secrets-issue232.json"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Agents and orchestration",
+    "Keeping this guide current",
+    "Site architecture",
+    "Delivery routes and controls"
+  ],
+  "rationale": "The guide names the editorial roles and says agents/editorial declares their skills and tiers; the change adds reference-style guidance to existing roles without new roles, tiers or orchestration steps, and per-role checks live in roles.md and ARTICLE-WORKFLOW. issue-232.json is an ordinary issue-specific acceptance policy, and the workflow edit only adds it to existing toolchain-install conditions the guide does not enumerate. The new citation check is one more instance of tools/publishing validating sources, which the guide already states. Routes, admission and staging are unchanged. The later secret-scan ledger (tools/quality/secrets-issue232.json, its scanners.cjs input entry, fixture list and catalog row) adds finite reviewed tuples only; the guide does not describe secret-scan ledgers, rules or bounds (it mentions scanning only as a secretless job at line 248), so no statement changes.",
+  "reviewer_execution": "PR #233: a fresh nonauthor subagent read the whole guide against the diff from f4405e49 to 3d2b3c6c and found no inaccurate or materially incomplete statement. The later additions (catalog entries, RI/CI digest, the issue 232 secret ledger and its scanner input) were checked against the guide's scanner and ledger mentions, of which there are none beyond line 248."
+}

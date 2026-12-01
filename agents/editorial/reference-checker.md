@@ -15,7 +15,10 @@ diverse_from: article-drafter
 Use reference-check on the exact candidate and assigned source editions. Read
 a public locator only to confirm that it resolves to the named work. When it
 does not, use source-access before reporting `unreachable`, and name the
-routes tried in `finding`.
+routes tried in `finding`. Confirm that each `[n]` lands on the note for the
+source that supports the claim and that the note's annotation matches the
+source's scope, following the
+[reference style](../../.agents/skills/editorial-workflow/roles.md#reference-style).
 
 Return one JSON object with `references` (objects with `location`, `source`,
 `status` of `verified`, `mismatch` or `unreachable`, the exact source `quote`

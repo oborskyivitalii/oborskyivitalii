@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 232,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/232",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The publishing contract rejects [n] citations without a declared references section, citations without notes, uncited notes, and notes without an HTTPS link and source annotation.",
+      "automated_scope": "PUBLISHER runs the publisher node contracts, including the numbered-citation profile test.",
+      "checks": ["PUBLISHER"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "All current publications still pass with no change to rendered article content.",
+      "automated_scope": "BASIC builds and checks the site from current publications; PUBLISHER covers the real publication fixtures. Unchanged article text is reviewed in the diff.",
+      "checks": ["BASIC", "PUBLISHER"],
+      "gates": ["REVIEW", "MERGE"]
+    },
+    {
+      "id": "AC03",
+      "intent": "The editorial workflow defines the reference style once and the drafter, editorial reviewer, reference checker, article workflow and site reader contract route to it.",
+      "automated_scope": "CURRENT-RI and RI-CI verify the catalog, generated views and routing are fresh; the wording itself is a review gate.",
+      "checks": ["CURRENT-RI", "RI-CI"],
+      "gates": ["REVIEW"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "PUBLISHER": {
+      "kind": "unittest",
+      "test": "test_issue5_acceptance.Issue5AcceptanceTests.test_publisher_contracts"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Author review of the reference-style contract and editorial role wording in PR #233."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of PR #233 after green CI on its head."
+    }
+  }
+}
