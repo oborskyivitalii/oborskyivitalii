@@ -227,7 +227,8 @@ function outside(directory, roots) {
 // own changes are measured from the single merge-base with main. Several
 // merge-bases (criss-cross history) fail closed.
 function mergeBase(root, base, head) {
-  for (const commit of [base, head]) assert.match(commit || '', objectId, 'full commit ID required');
+  for (const commit of [base, head])
+    assert.match(commit || '', objectId, 'full commit ID required');
   const bases = text(git(root, ['merge-base', '--all', base, head]))
     .split('\n')
     .filter(Boolean);

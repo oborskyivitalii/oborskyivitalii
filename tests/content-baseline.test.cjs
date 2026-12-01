@@ -784,7 +784,12 @@ test('accepted baseline uses the full platform route before history and keeps cu
         getBranch: async () => ({ data: main }),
         // Issue 221 AC04: base must be protected main history (an ancestor of main).
         compareCommitsWithBasehead: async ({ basehead }) => ({
-          data: { status: basehead === f.main + '...main' && main.commit.sha !== f.accepted ? 'ahead' : 'behind' },
+          data: {
+            status:
+              basehead === f.main + '...main' && main.commit.sha !== f.accepted
+                ? 'ahead'
+                : 'behind',
+          },
         }),
       },
       pulls: { list: historical, get: historical },

@@ -257,12 +257,15 @@ whether staging was waived or required and why, also when admission is blocked. 
 source, navigation and owning checks precede staging (automatic, or an owner `/stage` retry), with
 visual approval where applicable. The dedicated GitHub App issues admission for
 the selected source. A PR behind main stays admissible as long as the staging
-controller lies between the merge-base and current main. Until the merge-drift
-restage of issue 221 AC04 lands, the `strict` up-to-date rule stays on, so GitHub
-still asks for an update before merge, and the postmerge check requires the merged
-tree to equal the admitted head tree. The owner's own manual
+controller lies between the merge-base and current main. Since issue 221 AC04 a
+merge whose output differs from the last staged output is restaged on main
+automatically by [Site main restage](../.github/workflows/site-main-restage.yml),
+which writes an attested eligibility record ([staging guide](SITE-STAGING.md#main-restage-after-merge-issue-221-ac04)).
+The `strict` up-to-date rule stays on until the owner turns it off after that
+change is merged (issue 221 RULESET gate). The owner's own manual
 merge of the admitted head is the control trust decision; agents never merge or
-enable auto-merge, and the postmerge identity check refuses any other merge.
+enable auto-merge, and a merge by anyone else is restaged and never becomes
+eligible for automatic production.
 Agents act with the owner's GitHub token, so an agent merge would look like the
 owner's own to that check; the owner must accept that residual risk, or name
 another control, before the first merge under this rule (issue 221 TRUST gate).
@@ -281,7 +284,7 @@ own these details. These are the main workflow entry points.
 | Stage | Workflow and responsibility |
 | --- | --- |
 | PR feedback and acceptance | [Source checks](../.github/workflows/site-checks.yml), [navigation](../.github/workflows/navigation.yml) and [owning acceptance](../.github/workflows/issue-acceptance.yml) report applicable results on the PR source. [Delivery observation](../.github/workflows/delivery-observation.yml) reports obligations and evidence state. |
-| Preview and staging | [Site PR preview and staging](../.github/workflows/site-color-review.yml) handles Cloudflare previews and staging. Since issue 221 staging starts automatically when an owner Ready PR's checks finish and the output comparison leaves staging required; `/stage` is an owner retry. Deploys wait on a staging alias lock. It calls the [site release checks](../.github/workflows/site-release-checks.yml) and verifies the matching candidate and gate before promotion. It is the only writer of the staging alias; issue 221 retired the old separate staging entry ([retired workflows](../review/issue-221/retired-workflows.md)). |
+| Preview and staging | [Site PR preview and staging](../.github/workflows/site-color-review.yml) handles Cloudflare previews and staging. Since issue 221 staging starts automatically when an owner Ready PR's checks finish and the output comparison leaves staging required; `/stage` is an owner retry. Deploys wait on a staging alias lock. It calls the [site release checks](../.github/workflows/site-release-checks.yml) and verifies the matching candidate and gate before promotion. It and [Site main restage](../.github/workflows/site-main-restage.yml) (issue 221 AC04) are the only writers of the staging alias, both behind the same lock; issue 221 retired the old separate staging entry ([retired workflows](../review/issue-221/retired-workflows.md)). |
 | Repository admission and merge | [Change admission](../.github/workflows/change-admission.yml) runs from protected main for a specific PR and binds the selected obligations to its current source. [Post-merge verification](../.github/workflows/site-staging-merge.yml) records repository or website identity after merge. |
 | Production | [Release candidate](../.github/workflows/site-release-candidate.yml) freezes the authenticated edition. [Authorized production](../.github/workflows/site-production.yml) publishes or rolls back a complete admitted package. |
 

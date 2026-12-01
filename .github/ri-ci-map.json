@@ -340,6 +340,7 @@
         ".github/workflows/site-production.yml",
         ".github/workflows/site-release-candidate.yml",
         ".github/workflows/site-staging-merge.yml",
+        ".github/workflows/site-main-restage.yml",
         ".github/workflows/site-pages-migration.yml",
         "guides/SITE-PRODUCTION.md",
         "guides/SITE-RIGHTS.md",
@@ -818,7 +819,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "7d9c808562bf94b2f92e4acfe300d7217c4a090b4eddb3f4ba4e4b05b1c65225",
+    "digest": "823b439aa75a5e3d8b016f4957541fea738ed023033cf262b3c1e9db4e6dfce3",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -938,7 +939,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "e7d8fb69865de86f64c02996b50d1df8f54bb018eb5d201b28bf9e1d7c2bd955"
+        "sha256": "130b5fa30de9e776ee159e1a3cb80c205036dfd34453ad92dc3dba79f9ad30ba"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1042,7 +1043,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "3eb02d062cb4b36381beb54d244145e3761aebfba345b8613005bb5b4c0e7046"
+        "sha256": "a3c175a3aba0428c8c1b60980f9307e4ffda94b6172a9dfd5c758c6d53c5db61"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1082,11 +1083,15 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "da8dc5fcdf22260314210340634ba4477450d66b6bfbad760fb529226a695f82"
+        "sha256": "94b08cd77b47ec5f676566d10569e7255b123f5e433ee6ff2898805494696630"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
+        "sha256": "27b0af93f4af247c05b728fb048ba35cce9fe2cb1677ca84f74241eff989ca99"
+      },
+      {
+        "path": ".github/workflows/site-main-restage.yml",
+        "sha256": "7fb98e579897abe2a534f232a24a4f61d32e0c507eb0f6e5c103a578f014b9b0"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1094,11 +1099,11 @@
       },
       {
         "path": ".github/workflows/site-production.yml",
-        "sha256": "6428be26a7400e14bb11c74afa8911ecff883d8f35ce0ef29721aaba2b787955"
+        "sha256": "5f607946ad9c978d37db29f5571303a3567f309de6c0e0b13cc1401ee5f13db4"
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
-        "sha256": "cd8e609f949aeb0ee1f55e968251191812803319cc342d2db5d9e76c8f817241"
+        "sha256": "0c0449f9c739f06fd97003b012cc0cad420bdd03e52bcc63158b27a3759e7cf9"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -1110,7 +1115,7 @@
       },
       {
         "path": ".github/workflows/site-staging-merge.yml",
-        "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
+        "sha256": "1ed60499fa16b5ed46d408ef15f70f824168250d9c07ff22323fc00b68d7e266"
       },
       {
         "path": ".github/workflows/site-writing-probe.yml",
@@ -1222,7 +1227,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "36755bc6babb8f4874b9aed0b57fd616e4a8a052f64569e212c16ebe6b0e4a73"
+        "sha256": "e9e4c4af21025be0d0f40d64244d258d07c57dcf17f9a311da2b8af0537d282d"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1314,7 +1319,7 @@
       },
       {
         "path": "tools/check_ri_ci.py",
-        "sha256": "b1e84510b1fa6cb8243049100c055062603cb4c79a27417f68919e14370aa29c"
+        "sha256": "f2229e706dd3719ff2fb68e3454c7bb090a53fcb87a14ee01856dbdfb1a1a104"
       },
       {
         "path": "tools/issue_acceptance.py",
@@ -1338,7 +1343,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "dee218791394cd1091d4eb1f9f10db655987656fc7b1c8db539662ce18208f6e"
+        "sha256": "bf4408982c2ce6c6fe18d4e7555179fe4170da6484723cea1143d90515d2e69f"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

@@ -85,7 +85,11 @@ async function stagingArtifacts(github, context, runId, attempt, run) {
     assert.equal(selected.length, 1, 'missing/ambiguous staging artifact: ' + name);
     return item(selected[0], name, run);
   };
-  return { public: find(expected.public), gate: find(expected.gate), reports: expected.reports.map(find) };
+  return {
+    public: find(expected.public),
+    gate: find(expected.gate),
+    reports: expected.reports.map(find),
+  };
 }
 
 // options.requireTrust (default true) and, for the record path, options.download
@@ -171,7 +175,8 @@ async function authenticateRecord(github, context, pr, source, options) {
     run = evidence.run;
     checkpointCheck = evidence.check.id;
   } else {
-    run = (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: proof.staging.run })).data;
+    run = (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: proof.staging.run }))
+      .data;
     assert.equal(run.id, proof.staging.run);
     assert.equal(run.path, restage.workflow, 'restage run is not Site main restage');
     assert.equal(run.head_branch, 'main');
@@ -205,7 +210,12 @@ async function authenticateRecord(github, context, pr, source, options) {
     controller: run.head_sha,
     checkpointCheck,
     record: proof.record,
-    chain: proof.chain.map((entry) => ({ main: entry.main, run: entry.run, attempt: entry.attempt, basis: entry.basis })),
+    chain: proof.chain.map((entry) => ({
+      main: entry.main,
+      run: entry.run,
+      attempt: entry.attempt,
+      basis: entry.basis,
+    })),
     staging: proof.staging,
     ...(await stagingArtifacts(github, context, proof.staging.run, proof.staging.attempt, run)),
   };
@@ -222,8 +232,15 @@ function validateRecordPath(manifest, admission) {
   const { authentication } = admission.staging;
   assert.equal(authentication.requireTrust, true, 'production requires an owner-trust record');
   const record = restage.validateRecord(authentication.record);
-  assert.ok(restage.productionEligible(record), 'owner-merge violation record: no automatic production');
-  assert.equal(authentication.sourceCommit, authentication.mergedSource, 'production source must be M');
+  assert.ok(
+    restage.productionEligible(record),
+    'owner-merge violation record: no automatic production'
+  );
+  assert.equal(
+    authentication.sourceCommit,
+    authentication.mergedSource,
+    'production source must be M'
+  );
   assert.equal(record.main, manifest.sourceCommit, 'record names another main commit');
   assert.equal(record.tree, manifest.sourceTree, 'record names another tree');
   assert.match(authentication.stagingTree, /^[a-f0-9]{40}$/);
@@ -231,8 +248,16 @@ function validateRecordPath(manifest, admission) {
   assert.ok(binding, 'record path requires its manifest binding');
   assert.equal(binding.algorithm, record.digest.algorithm);
   assert.equal(String(binding.version), String(record.digest.version));
-  assert.equal(binding.production, record.digest.manifestSha256, 'production output differs from the record');
-  assert.equal(binding.staged, record.digest.manifestSha256, 'staged generation differs from the record');
+  assert.equal(
+    binding.production,
+    record.digest.manifestSha256,
+    'production output differs from the record'
+  );
+  assert.equal(
+    binding.staged,
+    record.digest.manifestSha256,
+    'staged generation differs from the record'
+  );
 }
 
 function validate(manifest, admission, expectedArtifact = null) {
@@ -258,7 +283,8 @@ function validate(manifest, admission, expectedArtifact = null) {
   flow.positive(authentication.pr);
   flow.positive(authentication.runId);
   flow.positive(authentication.attempt);
-  if (!fromRecord || authentication.staging.kind === 'pr') flow.positive(authentication.checkpointCheck);
+  if (!fromRecord || authentication.staging.kind === 'pr')
+    flow.positive(authentication.checkpointCheck);
   else assert.equal(authentication.checkpointCheck, null, 'a restage has no checkpoint check');
   for (const key of ['sourceCommit', 'sourceTree', 'testedSource', 'mergedSource', 'controller'])
     assert.match(authentication[key], /^[a-f0-9]{40}$/);

@@ -27,9 +27,9 @@
     },
     {
       "id": "AC04",
-      "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
-      "automated_scope": "RETIRE verifies the first part (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer, its site-checks caller and the five dispatch-only probes are absent; review/issue-221/retired-workflows.md has a row for each with a last-version link, and a last-run link for each probe (site-staging.yml never ran as its own workflow); no workflow names a retired file; site-color-review.yml is the only workflow that deploys to the staging alias in any literal --branch spelling (a branch set through a variable or expression is not matched); every test file keeps exactly one test-profile row with a non-empty profile list, so no row is dropped (137 rows before and after this part). BROWSER-ARCHIVES verifies the remaining browser consumers. Not yet implemented: the merge-drift restage and carried production eligibility (D-1, D-2, D-4, D-7, a later PR); strict stays on until it lands and the owner edits the ruleset (RULESET), and a real behind-main admission and drift restage are then observed (DRIFT-RUN).",
-      "checks": ["RETIRE", "BROWSER-ARCHIVES"],
+      "intent": "strict is off; a merge whose output differs from the last staged output is restaged on main automatically, and production can use an attested main eligibility record; probes move out and no test-profile row is dropped.",
+      "automated_scope": "RETIRE verifies the first part (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer, its site-checks caller and the five dispatch-only probes are absent; review/issue-221/retired-workflows.md has a row for each with a last-version link, and a last-run link for each probe (site-staging.yml never ran as its own workflow); no workflow names a retired file; only site-color-review.yml and site-main-restage.yml deploy to the staging alias in any literal --branch spelling, each behind the staging alias lock (a branch set through a variable or expression is not matched); every test file keeps exactly one test-profile row with a non-empty profile list. BROWSER-ARCHIVES verifies the remaining browser consumers. DRIFT verifies merge drift (D-1, D-2, D-4, D-7): site-main-restage.yml decides staged-head, carried or restage after each merge into main; an owner-merge violation always restages and is never production-eligible; a direct push or a violation in the range fails closed; one record per eligible main commit is attested by the record job only and read only through its Sigstore attestation; production and content-baseline readers fall back to the record only for a drifted merge, and production re-proves three equal plain manifests. BASE verifies merge-base binding: Basic checks and Navigation use the single merge-base of the PR with main, staging and content-baseline bind to the merge-base with the controller's main, criss-cross history fails closed, and later staging phases accept a controller that is protected main history. Strict stays on until this lands and the owner edits the ruleset (RULESET); a real behind-main admission and drift restage are then observed (DRIFT-RUN).",
+      "checks": ["RETIRE", "BROWSER-ARCHIVES", "DRIFT", "BASE"],
       "gates": ["REVIEW", "RULESET", "DRIFT-RUN"]
     },
     {
@@ -82,6 +82,14 @@
     "BROWSER-ARCHIVES": {
       "kind": "unittest",
       "test": "test_browser_archives.BrowserConsumerWiringTests.test_all_existing_consumers_restore_exact_sets_without_cdn_downloads"
+    },
+    "DRIFT": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_merge_drift"
+    },
+    "BASE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_base_binding"
     }
   },
   "gates": {

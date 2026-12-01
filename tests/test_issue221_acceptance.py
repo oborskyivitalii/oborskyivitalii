@@ -152,6 +152,50 @@ class Issue221AcceptanceTests(unittest.TestCase):
             for name in retired:
                 self.assertNotIn(".github/workflows/" + name, row["inputs"], row["path"])
 
+    def test_merge_drift(self):
+        # Issue 221 AC04 (D-1, D-2, D-4, D-7): the main restage decision and trust,
+        # attested eligibility records, and the production/content-baseline readers.
+        self.assert_passed(
+            run_node_modules(
+                "issue221",
+                [
+                    "tests/main-restage.test.cjs",
+                    "tests/staging.test.cjs",
+                    "tests/review-flow.test.cjs",
+                ],
+            )
+        )
+        workflow = (ROOT / ".github/workflows/site-main-restage.yml").read_text()
+        self.assertIn("workflows: [Accepted staging merge identity]", workflow)
+        self.assertIn("group: site-main-restage-run-${{ github.run_id }}", workflow)
+        self.assertIn("group: site-main-restage-${{ needs.resolve.outputs.main }}", workflow)
+        self.assertEqual(workflow.count("id-token: write"), 1)
+        merge = (ROOT / ".github/workflows/site-staging-merge.yml").read_text()
+        self.assertIn("identityReport(", merge)
+        policy = (ROOT / "tools/release/staging-policy.cjs").read_text()
+        self.assertIn("error.code !== staging.treeDiffers", policy)
+        candidate = (ROOT / ".github/workflows/site-release-candidate.yml").read_text()
+        self.assertIn("--accepted-record quality-reports/staging-authentication.json", candidate)
+        self.assertIn("attestations: read", candidate)
+
+    def test_base_binding(self):
+        # Issue 221 AC04: PR and main-owned jobs bind to the single merge-base with
+        # main; criss-cross history fails closed; later staging phases accept a
+        # controller that is protected main history.
+        self.assert_passed(
+            run_node_modules(
+                "issue221", ["tests/main-restage.test.cjs", "tests/content-baseline.test.cjs"]
+            )
+        )
+        checks = (ROOT / ".github/workflows/site-checks.yml").read_text()
+        self.assertEqual(checks.count("node tools/quality/delivery-git.cjs merge-base"), 2)
+        self.assertNotIn("SITE_BASE_SHA: ${{ github.event.pull_request.base.sha }}", checks)
+        guide = (ROOT / "tools/check_ri_ci.py").read_text()
+        self.assertIn('single_merge_base(root, event["base"]["sha"], head)', guide)
+        review = (ROOT / ".github/workflows/site-color-review.yml").read_text()
+        self.assertIn("target.base=require('./tools/quality/delivery-git.cjs').mergeBase(", review)
+        self.assertEqual(review.count("await flow.controllerInHistory("), 2)
+
     def test_workflows_parse_without_comment_truncation(self):
         # Issue 221 iteration 4: an unquoted " #" inside a GitHub expression is a
         # YAML comment, which made change-admission.yml invalid on GitHub.

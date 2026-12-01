@@ -273,8 +273,8 @@ is no longer required, because a check written by a main-owned run does not coun
 as a PR check. The required contexts are `checks`, `Local navigation and RI
 freshness` and `Owning issue deterministic acceptance mapping` from Actions15368
 and `Change admission` from App5453173. Strict up-to-date stays on until the issue 221 AC04
-merge-drift restage lands. The steps below are the historical
-activation record.
+main restage below is merged; the owner then turns strict off and allows merge commits
+only (RULESET gate). The steps below are the historical activation record.
 
 1. Deliver the enabling control PR through that unchanged full route and verify
    postmerge. The implemented conditional route does not itself change settings.
@@ -308,7 +308,9 @@ A refresh alone cannot synchronously revoke an old green. The `strict`
 up-to-date protected rule, which stays on until issue 221 AC04, rejects a head
 lacking current main. Since issue 221 the issuer binds only the PR head and its
 readiness before and after collection and again before success; the PR base is
-the merge-base. A moved head gets fresh checks, and admission runs again
+the merge-base. Basic checks and Navigation also measure the PR from its single
+merge-base with main, so a PR behind main is checked on its own changes;
+criss-cross history (several merge-bases) fails closed: merge main into the PR. A moved head gets fresh checks, and admission runs again
 automatically when they complete. Expected-head merge prevents
 following a changed candidate. These controls do not authorize public release.
 
@@ -422,8 +424,10 @@ the result can only waive staging, and any comparison error, or a failed,
 cancelled or empty comparison job, stages. A failed
 attempt is not retried automatically: only an owner `/stage` retries that head.
 Mark the visually approved prototype ready; skipped, failed, running or missing
-jobs never admit staging. While `strict` is on, update from current main before
-staging; a moved source/base invalidates merge admission.
+jobs never admit staging. Staging and content-baseline selection bind to the
+merge-base with the controller's main. Main may advance during a staging run: the
+deploy and promotion re-checks accept a controller that is protected main history
+(an ancestor of current main); a moved PR head still stops the run.
 Automatic runs queue per PR (`site-auto-stage-N`); an older head's run is not
 cancelled, but every deploy step re-checks the head and stops (owner decision
 D-A). Deploys wait their turn on the staging alias lock below (owner decision
@@ -720,10 +724,42 @@ events use distinct deferred names; a skipped job cannot impersonate admission.
 The ordinary Ready job fails closed until the exact source is actually staged.
 See [GitHub's event eligibility rule](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
 
+#### Main restage after merge (issue 221 AC04)
+
+The postmerge identity job (`Accepted staging merge identity`) reports whether the
+merged tree equals the tested head and whether the owner merged by hand; since
+issue 221 AC04 it never fails on drift and is advisory only. When it completes,
+`site-main-restage.yml` runs from protected main, resolves the merged PR and merge
+commit M by API and decides:
+
+| Decision | When | Result |
+| --- | --- | --- |
+| staged-head | Two-parent owner merge whose tested head H was staged and whose public output equals M's | Record, no deploy |
+| carried | M's output equals the record of its nearest recorded first-parent ancestor | Record, no deploy |
+| restage | Output differs, no usable record, a direct push in the range, or an owner-merge violation | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
+| superseded | A newer main commit already has a record | Nothing |
+
+A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
+Sigstore attestation, signed by the `record` job of this workflow on main. The
+`record` job re-hashes the promoted generation and requires it to equal both plain
+builds of M. An owner-merge violation always restages and its record is never
+production-eligible; a carry keeps that taint. The `Main staging` check on M is
+display only. Equal output is quiet; a restage, failure, supersession or violation
+comments on the PR and its owning issue. To retry, dispatch `Site main restage`
+with `main_sha` while that commit is still main.
+
+Production first tries the identical-tree path below. Only when the merged tree
+differs does it read M's attested record: the release PR is the PR whose merge
+commit is the release SHA, the record chain names the staging run whose package is
+reused, and the candidate build of M must produce the same plain manifest as the
+record and the staged generation. Content-baseline reuse reads the same record
+without requiring owner trust. After a drifted owner-merge violation there is no
+production path until a later owner merge is restaged (open residual, issue 221).
+
 The read-only postmerge observer authenticates the actual successful owner/main
 attempt, Cloudflare promotion and merge admission, and requires identical complete
-source trees between the tested PR and merge. Preserve the tested package without
-rebuilding main. `Staging admission` was once added to strict `protect-main`;
+source trees between the tested PR and merge for the identical-tree path. Preserve
+the tested package without rebuilding main. `Staging admission` was once added to strict `protect-main`;
 issue 221 removed it again (see the current required contexts above);
 retain the existing Basic/navigation contexts. Actual settings evidence remains
 separate. `SITE_PRODUCTION_ENABLED` stays absent/false during preparation.

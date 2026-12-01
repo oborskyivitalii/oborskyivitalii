@@ -578,7 +578,10 @@ if (require.main === module) {
         console.log(
           build(path.resolve(dir), {
             acceptedGeneration: path.resolve(extra[1]),
-            acceptedRecord: { authentication: path.resolve(extra[3]), plain: path.resolve(extra[5]) },
+            acceptedRecord: {
+              authentication: path.resolve(extra[3]),
+              plain: path.resolve(extra[5]),
+            },
           })
         );
       else if (extra.length !== 2)
