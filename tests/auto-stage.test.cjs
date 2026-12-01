@@ -463,9 +463,8 @@ test('static policy: every staging run consumer accepts the automatic route', ()
       /\['(?:workflow_dispatch|issue_comment)', '(?:workflow_dispatch|issue_comment)'\]\.includes\((?:run|source)\.event\)/,
       file + ' keeps a manual-only staging allow-list'
     );
-  // The legacy staging writer stays off the automatic path (its removal is AC04).
-  const legacy = fs.readFileSync(path.join(root, '.github/workflows/site-staging.yml'), 'utf8');
-  assert.doesNotMatch(legacy, /workflow_run:/);
+  // AC04 retired the legacy staging writer entirely.
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/site-staging.yml')), false);
 });
 
 test('static policy: an automatic staging completion can never cancel a real Change admission', () => {
@@ -520,10 +519,10 @@ test('static policy: the guards around the lock, the comment and the legacy writ
     /const comparison=require\('\.\/tools\/staging\/auto-stage\.cjs'\)\.comparisonFor\(process\.env\.REVIEW_COMPARISON,base,pr\.head\.sha\);\s*plan=require\('\.\/tools\/quality\/delivery-observation\.cjs'\)\.selection\(process\.cwd\(\),base,pr\.head\.sha,comparison\);/
   );
   assert.doesNotMatch(target, /JSON\.parse\(process\.env\.REVIEW_COMPARISON/);
-  // The legacy PR staging writer in Site basic checks stays off while PR staging is on.
+  // AC04 removed the legacy staging writer job from Site basic checks.
   const basic = fs.readFileSync(path.join(root, '.github/workflows/site-checks.yml'), 'utf8');
-  assert.match(jobBlock(basic, 'staging'), /vars\.SITE_PR_STAGING_ENABLED != 'true' &&/);
-  assert.match(jobBlock(basic, 'staging'), /github\.event_name == 'workflow_dispatch'/);
+  assert.doesNotMatch(basic, /\n {2}staging:\n/);
+  assert.doesNotMatch(basic, /site-staging\.yml/);
 });
 
 // Staging evidence: each check is bound to its run by the trusted target log.

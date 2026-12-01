@@ -98,6 +98,45 @@ class Issue221AcceptanceTests(unittest.TestCase):
         for job in ("  auto:", "  auto-output:", "  deploy-lock:", "  deploy-unlock:"):
             self.assertIn(job, workflow)
 
+    def test_retired_workflows(self):
+        # Issue 221 AC04 (owner decisions D-3, D-6): the legacy staging writer and
+        # five dispatch-only probes are retired with a linked record.
+        workflows = ROOT / ".github/workflows"
+        record = (ROOT / "review/issue-221/retired-workflows.md").read_text()
+        retired = (
+            "site-staging.yml",
+            "site-cause-fix-probe.yml",
+            "site-gtk-native-probe.yml",
+            "site-gtk-target-probe.yml",
+            "site-browser-gate-probe.yml",
+            "site-navigation-probe.yml",
+        )
+        for name in retired:
+            self.assertFalse((workflows / name).exists(), name)
+            self.assertRegex(
+                record,
+                r"\| `"
+                + re.escape(name)
+                + r"` \|.*/blob/[0-9a-f]{40}/\.github/workflows/"
+                + re.escape(name),
+                name,
+            )
+        writers = []
+        for path in sorted(workflows.glob("*.yml")):
+            text = path.read_text()
+            for name in retired:
+                self.assertNotIn("workflows/" + name, text, path.name)
+            if re.search(r"--branch=staging\b", text):
+                writers.append(path.name)
+        self.assertEqual(writers, ["site-color-review.yml"])
+        self.assertNotRegex((workflows / "site-checks.yml").read_text(), r"\n  staging:\n")
+        profiles = json.loads((ROOT / "tools/quality/test-profiles.json").read_text())
+        self.assertEqual(len(profiles["tests"]), 137)
+        for row in profiles["tests"]:
+            self.assertTrue(row["profiles"], row["path"])
+            for name in retired:
+                self.assertNotIn(".github/workflows/" + name, row["inputs"], row["path"])
+
     def test_workflows_parse_without_comment_truncation(self):
         # Issue 221 iteration 4: an unquoted " #" inside a GitHub expression is a
         # YAML comment, which made change-admission.yml invalid on GitHub.

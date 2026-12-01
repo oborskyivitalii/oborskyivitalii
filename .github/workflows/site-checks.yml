@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       candidate_sha:
-        description: Exact protected-main tip (manual staging source)
+        description: Exact commit to check (manual run)
         required: true
         type: string
 permissions:
@@ -244,25 +244,3 @@ jobs:
           path: quality-artifact/gate/release-manifest.json
           if-no-files-found: error
           retention-days: 30
-  staging:
-    needs: checks
-    if: >-
-      vars.SITE_STAGING_ENABLED == 'true' &&
-      vars.SITE_PR_STAGING_ENABLED != 'true' &&
-      github.repository == 'oborskyivitalii/oborskyivitalii' &&
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main' &&
-      github.sha == inputs.candidate_sha
-    permissions:
-      contents: read
-      actions: read
-      deployments: write
-      issues: write
-    uses: ./.github/workflows/site-staging.yml
-    with:
-      candidate_sha: ${{ inputs.candidate_sha }}
-      public_artifact_id: ${{ needs.checks.outputs.artifact_id }}
-      public_digest: ${{ needs.checks.outputs.public_digest }}
-      upload_digest: ${{ needs.checks.outputs.artifact_upload_digest }}
-      gate_artifact_id: ${{ needs.checks.outputs.gate_artifact_id }}
-      gate_upload_digest: ${{ needs.checks.outputs.gate_upload_digest }}

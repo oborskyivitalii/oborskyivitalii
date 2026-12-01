@@ -912,51 +912,43 @@ test('provisioning reuses an existing project and never converts permission/rate
   await assert.rejects(() => state.ensureProject(missing, create, true, 'production'));
   assert.equal(writes, 1);
 });
-test('staging workflow depends on successful immutable gates, serializes promotion and never uses privileged PR execution', () => {
-  const caller = fs.readFileSync(
-      path.resolve(__dirname, '../.github/workflows/site-checks.yml'),
-      'utf8'
-    ),
-    workflow = fs.readFileSync(
-      path.resolve(__dirname, '../.github/workflows/site-staging.yml'),
-      'utf8'
+test('the staging alias has one writer: the locked site-color-review promotion (issue 221 AC04)', () => {
+  const dir = path.resolve(__dirname, '../.github/workflows'),
+    retired = [
+      'site-staging.yml',
+      'site-navigation-probe.yml',
+      'site-browser-gate-probe.yml',
+      'site-cause-fix-probe.yml',
+      'site-gtk-native-probe.yml',
+      'site-gtk-target-probe.yml',
+    ];
+  for (const name of retired)
+    assert.equal(fs.existsSync(path.join(dir, name)), false, name + ' is retired');
+  const writers = [];
+  for (const name of fs.readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
+    const text = fs.readFileSync(path.join(dir, name), 'utf8');
+    assert.doesNotMatch(
+      text,
+      /site-staging\.yml/,
+      name + ' still calls the retired staging workflow'
     );
-  assert.match(caller, /needs: checks/);
-  assert.match(caller, /SITE_STAGING_ENABLED == 'true'/);
-  assert.match(caller, /github\.event_name == 'workflow_dispatch'/);
-  assert.match(caller, /github\.ref == 'refs\/heads\/main'/);
-  assert.match(caller, /github\.sha == inputs\.candidate_sha/);
-  assert.doesNotMatch(caller, /false &&/);
-  assert.doesNotMatch(workflow, /if: false &&/);
-  assert.doesNotMatch(caller, /pull_request\.number == 10|work\/site-v1-20261001/);
-  assert.match(caller, /issues: write/);
-  assert.match(workflow, /issues: write/);
-  assert.match(workflow, /SITE_GATE_UPLOAD_DIGEST/);
-  assert.match(workflow, /SITE_PACKAGE_UPLOAD_DIGEST/);
-  assert.doesNotMatch(caller, /secrets: inherit/, 'do not expose all repository secrets');
-  assert.match(workflow, /artifact-ids: \$\{\{ inputs.public_artifact_id \}\}/);
-  assert.match(workflow, /artifact-ids: \$\{\{ inputs.gate_artifact_id \}\}/);
-  assert.match(workflow, /environment: staging/);
-  assert.match(workflow, /cancel-in-progress: false/);
-  assert.doesNotMatch(workflow, /pull_request_target|--branch=production|gitHubToken:/);
-  assert.ok(workflow.indexOf('Candidate HTTPS') < workflow.indexOf('Promote identical'));
-  assert.ok(workflow.indexOf('state.cjs begin') < workflow.indexOf('Promote identical'));
-  assert.ok(workflow.indexOf('state.cjs candidate') > workflow.indexOf('Candidate HTTPS'));
-  assert.ok(workflow.indexOf('state.cjs candidate') < workflow.indexOf('site-staging-session-'));
-  assert.match(
-    workflow,
-    /steps.candidate_record.outcome != 'success'/,
-    'failed candidate identity recording must finalize the failed attempt'
-  );
-  assert.match(workflow, /steps.stable_smoke.outcome != 'success'/);
-  assert.match(workflow, /state.cjs verify-rollback-deployment/);
-  assert.match(workflow, /Fail the candidate even when recovery succeeds/);
-  const promotion = workflow.slice(workflow.indexOf('\n  promote:'));
-  assert.doesNotMatch(
-    promotion,
-    /steps\.prepare\./,
-    'recovery metadata must cross the job boundary'
-  );
-  assert.match(promotion, /needs\.deploy\.outputs\.rollback_artifact_id/);
-  assert.match(promotion, /needs\.deploy\.outputs\.rollback_sha/);
+    if (/--branch=staging\b/.test(text)) writers.push(name);
+  }
+  assert.deepEqual(writers, ['site-color-review.yml']);
+  const caller = fs.readFileSync(path.join(dir, 'site-checks.yml'), 'utf8');
+  assert.doesNotMatch(caller, /\n {2}staging:\n/, 'site-checks keeps no staging job');
+  const review = fs.readFileSync(path.join(dir, 'site-color-review.yml'), 'utf8'),
+    steps = review.split(/\n {6}- /);
+  let held = false,
+    deploys = 0;
+  for (const step of steps) {
+    if (/(?:^|\n)\s*name: Confirm this attempt (?:still )?holds the staging alias lock/.test(step))
+      held = true;
+    if (/--branch=staging\b/.test(step)) {
+      assert.ok(held, 'every staging alias deploy follows a lock confirmation');
+      deploys += 1;
+      held = false;
+    }
+  }
+  assert.equal(deploys, 2, 'promotion and rollback are the only staging alias deploys');
 });

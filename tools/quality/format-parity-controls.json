@@ -190,16 +190,6 @@
     "owner": "review/issue-58/2026-10-08-handoff.md"
   },
   {
-    "path": ".github/workflows/site-browser-gate-probe.yml",
-    "reason": "Move exactly the existing locked npm install before parser-dependent source checks/diagnostic derivation; preserve all guards, resources, profile cases and other step contents/order. Historical job hashes retain an exact reviewed move normalization with negative install controls.",
-    "owner": "review/issue-58/2026-10-08-handoff.md"
-  },
-  {
-    "path": ".github/workflows/site-cause-fix-probe.yml",
-    "reason": "Move exactly the existing locked npm install before parser-dependent source checks/diagnostic derivation; preserve all guards, resources, profile cases and other step contents/order. Historical job hashes retain an exact reviewed move normalization with negative install controls.",
-    "owner": "review/issue-58/2026-10-08-handoff.md"
-  },
-  {
     "path": ".github/workflows/site-cause-probe.yml",
     "reason": "Move exactly the existing locked npm install before parser-dependent source checks/diagnostic derivation; preserve all guards, resources, profile cases and other step contents/order. Historical job hashes retain an exact reviewed move normalization with negative install controls.",
     "owner": "review/issue-58/2026-10-08-handoff.md"

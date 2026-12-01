@@ -268,6 +268,13 @@ The actual `protect-main` ruleset24568553 starts with Actions15368 contexts
 `checks`, `Local navigation and RI freshness`, `Staging admission`, strict
 up-to-date enabled and no bypass actors. Preserve PR/deletion/force-push rules.
 
+Current state since issue 221 (owner change, 29 November 2026): `Staging admission`
+is no longer required, because a check written by a main-owned run does not count
+as a PR check. The required contexts are `checks`, `Local navigation and RI
+freshness` and `Owning issue deterministic acceptance mapping` from Actions15368
+and `Change admission` from App5453173. The steps below are the historical
+activation record.
+
 1. Deliver the enabling control PR through that unchanged full route and verify
    postmerge. The implemented conditional route does not itself change settings.
 2. Prepare the one meaningful repository-only acceptance PR and its exact source,

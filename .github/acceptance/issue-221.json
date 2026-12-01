@@ -28,8 +28,8 @@
     {
       "id": "AC04",
       "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
-      "automated_scope": "Not implemented in this iteration. The merge-base binding that it depends on is covered by ADMISSION under AC03; strict stays on until the merge-drift restage lands.",
-      "checks": [],
+      "automated_scope": "RETIRE verifies the first part (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer and its site-checks caller and the five dispatch-only probes are gone, each is linked in review/issue-221/retired-workflows.md with its last version and last run, no workflow references them and the locked site-color-review promotion is the only staging alias writer; every test-profile row stays consumed by a source profile, so no row is dropped (137 rows before and after). Not yet implemented: the merge-drift restage and carried production eligibility (D-1, D-2, D-4, D-7, a later PR); strict stays on until it lands and the owner edits the ruleset (RULESET gate).",
+      "checks": ["RETIRE", "BROWSER-ARCHIVES"],
       "gates": ["REVIEW", "RULESET"]
     },
     {
@@ -74,6 +74,14 @@
     "AUTOSTAGE": {
       "kind": "unittest",
       "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_staging"
+    },
+    "RETIRE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_retired_workflows"
+    },
+    "BROWSER-ARCHIVES": {
+      "kind": "unittest",
+      "test": "test_browser_archives.BrowserConsumerWiringTests.test_all_existing_consumers_restore_exact_sets_without_cdn_downloads"
     }
   },
   "gates": {
