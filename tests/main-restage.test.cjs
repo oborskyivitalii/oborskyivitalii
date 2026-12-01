@@ -1081,6 +1081,25 @@ test('production record path: typed fallback only, PR binding, restage job table
   assert.equal(trustFree.derivation, 'eligible-main-record');
   assert.equal(trustFree.requireTrust, false);
   pr.merged_by = { login: 'oborskyivitalii' };
+  // Round 10: the auto-merge violation falls back the same way for a trust-free
+  // reader, and never for the default (production) reader.
+  github.rest.issues.listEventsForTimeline = async () => [{ event: 'auto_merge_enabled' }];
+  await assert.rejects(
+    policy.authenticate(github, context, 7, M, options),
+    /auto-merge was enabled/
+  );
+  assert.equal(
+    (await policy.authenticate(github, context, 7, M, { ...options, requireTrust: false }))
+      .derivation,
+    'eligible-main-record'
+  );
+  // Any other verifyMerge error never falls back, even for a trust-free reader.
+  github.rest.issues.listEventsForTimeline = async () => null;
+  await assert.rejects(
+    policy.authenticate(github, context, 7, M, { ...options, requireTrust: false }),
+    /unavailable PR timeline/
+  );
+  github.rest.issues.listEventsForTimeline = async () => [];
   // Identical tree (D-1 waived head): with no Staging admission check on the
   // head, verifyMerge throws MERGED_HEAD_UNSTAGED and production reads M's record.
   const treeOf = github.rest.repos.getCommit;
@@ -2587,17 +2606,40 @@ test('rendition: staged-head and carried evidence require identical Color rendit
   assert.equal((await restage.evaluate(carried)).basis, 'carried');
   assert.deepEqual(pairs, [[L, M]]);
   carried.git.sameRendition = () => false;
-  const drift = await restage.evaluate(carried);
-  assert.equal(drift.action, 'restage');
-  assert.match(drift.reason, /^drift: output differs from the record of /);
+  // Round 10 (R10-m2, EX10-1): a rendition-only difference names its own cause.
+  assert.deepEqual(await restage.evaluate(carried), {
+    action: 'restage',
+    reason: 'the Color rendition inputs differ from the record of ' + L.slice(0, 12),
+    trust: 'owner-merge',
+  });
+  // A plain output drift keeps the drift cause even when the rendition differs too.
+  carried.output = { ...carried.output, manifestSha256: 'e'.repeat(64) };
+  assert.match(
+    (await restage.evaluate(carried)).reason,
+    /^drift: output differs from the record of /
+  );
 });
 
 test('rendition: sameRendition diffs exactly the Color inputs and fails closed', () => {
-  assert.deepEqual(restage.renditionInputs, require('../tools/site/effects.cjs').effectInputs);
+  // Round 10 F1: every effect input, the retained manifest and the transitive
+  // static requires of color.cjs and the effect modules.
+  const inputs = restage.renditionInputs();
+  for (const file of [
+    ...require('../tools/site/effects.cjs').effectInputs,
+    'site/retained/manifest.json',
+    'tools/staging/color.cjs',
+    'tools/site/edition-retention.cjs',
+    'tools/site/snapshot.cjs',
+    'tools/site/standalone.cjs',
+    'tools/quality/artifact.cjs',
+    'tools/build_site_previews.cjs',
+  ])
+    assert.ok(inputs.includes(file), file);
+  assert.deepEqual(inputs, [...new Set(inputs)].sort());
   const calls = [];
   const spawn = (status) => (command, argv) => (calls.push([command, argv]), { status });
   assert.equal(restage.sameRendition(L, M, spawn(0)), true);
-  assert.deepEqual(calls[0], ['git', ['diff', '--quiet', L, M, '--', ...restage.renditionInputs]]);
+  assert.deepEqual(calls[0], ['git', ['diff', '--quiet', L, M, '--', ...inputs]]);
   assert.equal(restage.sameRendition(L, M, spawn(1)), false);
   assert.equal(restage.sameRendition(L, M, spawn(128)), false);
   assert.equal(restage.sameRendition(L, M, spawn(null)), false);
@@ -2607,4 +2649,25 @@ test('rendition: sameRendition diffs exactly the Color inputs and fails closed',
     'utf8'
   );
   assert.ok(workflow.includes('sameRendition:(a,b)=>restage.sameRendition(a,b),'));
+});
+
+test('ownerMerge: a typed violation is false; an untyped error is rethrown whatever its text (round 10 F2)', async () => {
+  const pr = { number: 7, merged_by: { login: 'oborskyivitalii' }, auto_merge: null };
+  let timeline = async () => [];
+  const github = {
+    paginate: async () => timeline(),
+    rest: { issues: { listEventsForTimeline: () => {} } },
+  };
+  assert.equal(await restage.ownerMerge(github, context, pr), true);
+  timeline = async () => [{ event: 'auto_merge_enabled' }];
+  assert.equal(await restage.ownerMerge(github, context, pr), false);
+  timeline = async () => [];
+  assert.equal(
+    await restage.ownerMerge(github, context, { ...pr, merged_by: { login: 'someone' } }),
+    false
+  );
+  timeline = async () => {
+    throw new Error('owner lookup failed');
+  };
+  await assert.rejects(restage.ownerMerge(github, context, pr), /owner lookup failed/);
 });

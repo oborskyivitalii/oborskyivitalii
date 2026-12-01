@@ -9,6 +9,8 @@
 // check runs and the identity workflow's reports are never trusted.
 const assert = require('node:assert/strict');
 const cp = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const workflow = '.github/workflows/site-main-restage.yml';
 const identityWorkflow = '.github/workflows/site-staging-merge.yml';
@@ -25,15 +27,35 @@ function sha(value, label = 'commit') {
   assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
   return value;
 }
-// Issue 221 AC04 (Codex review on PR 241): the files the post-build Color
-// rendition reads; the plain output manifest does not cover them.
-const renditionInputs = require('./review-flow.cjs').colorInputs;
+// Issue 221 AC04 (Codex review on PR 241, round 10 F1): the files the post-build
+// Color rendition reads, which the plain output manifest does not cover: the
+// effect inputs, the retained-edition manifest, and every repository module that
+// tools/staging/color.cjs or an effect module loads through a static relative
+// require, followed transitively. Computed from the controller checkout.
+const renditionRoots = ['tools/staging/color.cjs', 'site/retained/manifest.json'];
+function renditionInputs(root = path.resolve(__dirname, '../..')) {
+  const found = new Set(),
+    queue = [...require('../site/effects.cjs').effectInputs, ...renditionRoots];
+  while (queue.length) {
+    const file = queue.shift();
+    if (found.has(file)) continue;
+    found.add(file);
+    if (!/\.c?js$/.test(file)) continue;
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const [, target] of text.matchAll(/require\('(\.{1,2}\/[^']+)'\)/g)) {
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), target));
+      assert.ok(fs.existsSync(path.join(root, resolved)), 'missing rendition input ' + resolved);
+      queue.push(resolved);
+    }
+  }
+  return [...found].sort();
+}
 // True when the rendition inputs are identical at commits a and b in the
 // checkout; any git failure is "different", so the decision restages.
-function sameRendition(a, b, spawn = cp.spawnSync) {
+function sameRendition(a, b, spawn = cp.spawnSync, inputs = renditionInputs()) {
   sha(a);
   sha(b);
-  const result = spawn('git', ['diff', '--quiet', a, b, '--', ...renditionInputs]);
+  const result = spawn('git', ['diff', '--quiet', a, b, '--', ...inputs]);
   return result.status === 0;
 }
 function positive(value) {
@@ -63,7 +85,7 @@ async function ownerMerge(github, context, pr) {
     await require('./admission.cjs').verifyOwnerMerge(github, context, pr);
     return !pr.auto_merge;
   } catch (error) {
-    if (/owner|auto-merge/.test(error.message)) return false;
+    if (error.code === require('./admission.cjs').ownerViolation) return false;
     throw error;
   }
 }
@@ -209,7 +231,10 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant, hint = null
   // restaged instead: its own restaged owner record then clears the taint.
   if (inherited) return { action: 'restage', reason: inheritedReason, trust: 'owner-merge' };
   if (!cause && carried?.record && !carried.equal)
-    cause = 'drift: output differs from the record of ' + String(carried.record.main).slice(0, 12);
+    cause =
+      (carried.renditionDiffers
+        ? 'the Color rendition inputs differ from the record of '
+        : 'drift: output differs from the record of ') + String(carried.record.main).slice(0, 12);
   return { action: 'restage', reason: cause || hint || 'drift', trust: 'owner-merge' };
 }
 
@@ -657,15 +682,17 @@ async function carriedInput(ctx, output) {
     const inputs = commits
       ? await rangeInputs(ctx, commits)
       : { range: [{ sha: main, trust: null }], cleared: new Set() };
+    const plain =
+      value.digest.algorithm === output.algorithm &&
+      String(value.digest.version) === String(output.version) &&
+      value.digest.manifestSha256 === output.manifestSha256;
+    // The Color rendition inputs of L and M must match too (see stagedHeadInput).
+    const rendition = git.sameRendition(entry.sha, main) === true;
     return {
       carried: {
         record: value,
-        // The Color rendition inputs of L and M must match too (see stagedHeadInput).
-        equal:
-          value.digest.algorithm === output.algorithm &&
-          String(value.digest.version) === String(output.version) &&
-          value.digest.manifestSha256 === output.manifestSha256 &&
-          git.sameRendition(entry.sha, main) === true,
+        equal: plain && rendition,
+        renditionDiffers: plain && !rendition,
         ...inputs,
       },
       hint: null,

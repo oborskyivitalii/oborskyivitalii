@@ -385,11 +385,18 @@ test('actual merge identity requires the complete tested tree and the real lates
     autoMerge: false,
   });
   p.merged_by = { login: 'agent-bot' };
-  await assert.rejects(admission.verifyMerge(api, context, p), /not made by the owner/);
+  // Issue 221 AC04 (round 10): both owner-merge violations carry the typed code.
+  const violation = (pattern) => (error) =>
+    pattern.test(error.message) && error.code === admission.ownerViolation;
+  await assert.rejects(admission.verifyMerge(api, context, p), violation(/not made by the owner/));
   p.merged_by = { login: context.repo.owner };
   for (const event of ['auto_merge_enabled', 'auto_squash_enabled', 'auto_rebase_enabled']) {
     timeline.push({ event });
-    await assert.rejects(admission.verifyMerge(api, context, p), /auto-merge was enabled/, event);
+    await assert.rejects(
+      admission.verifyMerge(api, context, p),
+      violation(/auto-merge was enabled/),
+      event
+    );
     timeline.pop();
   }
   timeline.push({ event: 'auto_merge_disabled' }, { event: 'review_requested' });
@@ -759,4 +766,46 @@ test('manual evaluation revokes and completes only its own source-bound aggregat
     if (previous === undefined) delete process.env.GITHUB_RUN_ATTEMPT;
     else process.env.GITHUB_RUN_ATTEMPT = previous;
   }
+});
+
+// Issue 221 AC04 (round 10): the advisory identity report records an owner-merge
+// violation by its typed code and rethrows every other error.
+test('identity report: a violation is reported, any other error is rethrown', async () => {
+  const pr = {
+    number: 73,
+    merged: true,
+    merged_by: { login: context.repo.owner },
+    base: { ref: 'main', repo: { full_name: flow.repository } },
+    head: { sha: source, repo: { full_name: flow.repository } },
+    merge_commit_sha: mainSHA,
+  };
+  let events = [];
+  const api = {
+    paginate: async () => events,
+    rest: {
+      issues: { listEventsForTimeline: () => {} },
+      repos: { getCommit: async () => ({ data: { commit: { tree: { sha: 'c'.repeat(40) } } } }) },
+    },
+  };
+  const report = await admission.identityReport(api, context, pr);
+  assert.equal(report.ownerMerge, 'ok');
+  assert.equal(report.tree, 'equal');
+  events = [{ event: 'auto_merge_enabled' }];
+  const auto = await admission.identityReport(api, context, pr);
+  assert.equal(auto.ownerMerge, 'violation');
+  assert.match(auto.ownerReason, /auto-merge was enabled/);
+  events = [];
+  const other = await admission.identityReport(api, context, {
+    ...pr,
+    merged_by: { login: 'agent-bot' },
+  });
+  assert.equal(other.ownerMerge, 'violation');
+  assert.match(other.ownerReason, /not made by the owner/);
+  // An unavailable timeline (or any untyped error, whatever its text) is not a violation.
+  events = null;
+  await assert.rejects(admission.identityReport(api, context, pr), /unavailable PR timeline/);
+  api.paginate = async () => {
+    throw new Error('owner lookup failed');
+  };
+  await assert.rejects(admission.identityReport(api, context, pr), /owner lookup failed/);
 });
