@@ -19,6 +19,7 @@ const trusts = ['owner-merge', 'violation'];
 const walkLimit = 50;
 const retentionDays = 90;
 const inheritedReason = 'inherited owner-merge violation; the restage clears it';
+const clearsNote = 'this restage clears an earlier owner-merge violation';
 
 function sha(value, label = 'commit') {
   assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
@@ -146,7 +147,8 @@ function rangeTrust(sourceTrust, range, cleared = new Set()) {
 // - carried: {record, equal, range} for the nearest recorded ancestor L, or null.
 // - descendant: an attested record exists for a newer main commit.
 // - hint: why evaluate found nothing to record (shown when no other cause applies).
-const unresolvedReason = 'a direct push or unresolved commit in the range (fails closed)';
+const unresolvedReason =
+  'a direct push or unresolved commit in the range; restaged instead of carrying';
 function decide({ main, ownerTrust, stagedHead, carried, descendant, hint = null }) {
   sha(main);
   let cause = null;
@@ -551,6 +553,34 @@ async function evaluate({
     }
   }
   const ownerTrust = merge.ownerMerge ? 'owner-merge' : 'violation';
+  // Best-effort disclosure (AC03): does an owner-trust restage of M clear an
+  // earlier violation? Walks M's first parents back to the newest restaged
+  // owner-trust record (within walkLimit). Never decides anything.
+  const clearsViolation = async () => {
+    if (ownerTrust !== 'owner-merge' || !head.parents[0]) return false;
+    try {
+      for (const entry of await firstParents(github, context, head.parents[0])) {
+        if (index.has(entry.sha)) {
+          const value = await authentic(entry.sha);
+          if (value && value.basis === 'restaged' && value.trust === 'owner-merge') return false;
+          if (value && value.trust === 'violation') return true;
+        }
+        if ((await mergeTrust(github, context, entry.sha)) === 'violation') return true;
+      }
+    } catch {
+      return false;
+    }
+    return false;
+  };
+  // D-7: an owner dispatch is a retry and always restages (it also resets a
+  // carried chain that can no longer be followed). It keeps M's own trust; no
+  // lookup can make it fail, the disclosure is best-effort.
+  if (force)
+    return {
+      action: 'restage',
+      reason: 'owner dispatch retry' + ((await clearsViolation()) ? '; ' + clearsNote : ''),
+      trust: ownerTrust,
+    };
   const trustEntries = async (commits) => {
     const entries = [];
     for (const commit of commits)
@@ -615,10 +645,10 @@ async function evaluate({
         break;
       }
       const range = git.firstParentRange(entry.sha, main);
+      // A range git cannot list is unresolved (trust null), not an output drift.
       carried = {
         record: value,
         equal:
-          range !== null &&
           value.digest.algorithm === output.algorithm &&
           String(value.digest.version) === String(output.version) &&
           value.digest.manifestSha256 === output.manifestSha256,
@@ -636,18 +666,15 @@ async function evaluate({
     descendant: null,
     hint,
   });
-  // D-7: an owner dispatch is a retry and always restages (it also resets a
-  // carried chain that can no longer be followed). It keeps M's own trust and
-  // says when its restaged owner record clears an inherited violation.
-  if (force)
-    return {
-      action: 'restage',
-      reason:
-        decision.reason === inheritedReason
-          ? 'owner dispatch retry; ' + inheritedReason
-          : 'owner dispatch retry',
-      trust: ownerTrust,
-    };
+  // Any owner-trust restage stages main's whole output, so it clears an earlier
+  // violation whatever its cause; the status says so.
+  if (
+    decision.action === 'restage' &&
+    decision.trust === 'owner-merge' &&
+    decision.reason !== inheritedReason &&
+    (await clearsViolation())
+  )
+    decision.reason += '; ' + clearsNote;
   return decision;
 }
 
@@ -732,19 +759,24 @@ function statusText(outcome, main) {
       '` was restaged and is eligible' +
       (outcome.trust === 'violation' ? ' (owner-merge violation: no automatic production)' : '') +
       '.' +
-      (String(outcome.reason || '').includes(inheritedReason)
+      (outcome.reason && outcome.reason !== inheritedReason
+        ? ' Cause: ' + outcome.reason.replace('; ' + clearsNote, '') + '.'
+        : '') +
+      ([inheritedReason, clearsNote].some((note) => String(outcome.reason || '').includes(note))
         ? ' This restage cleared an earlier owner-merge violation in main history: the changes of' +
           ' that violation are now part of an owner-staged main and eligible for production.'
-        : outcome.reason
-          ? ' Cause: ' + outcome.reason + '.'
-          : '')
+        : '')
     );
   if (outcome.action === 'superseded') return 'Main `' + short + '`: ' + outcome.reason + '.';
   if (outcome.action === 'disabled') return 'Main `' + short + '`: staging is disabled; no record.';
   return (
     'Main `' +
     short +
-    (outcome.step === 'record' ? '` recording failed: ' : '` restage failed: ') +
+    (outcome.step === 'record'
+      ? '` recording failed: '
+      : outcome.step === 'restage'
+        ? '` restage failed: '
+        : '` decision failed: ') +
     (outcome.reason || 'see the run') +
     (outcome.mainMoved
       ? '. Main has moved on, so a dispatch for this SHA is refused; the newer main is decided' +
@@ -757,11 +789,23 @@ function statusText(outcome, main) {
 // A restage overtaken by a newer main ends neutral (superseded), never red:
 // that newer main is decided by its own run and a dispatch for this SHA is refused.
 // gates: {job: result} of the jobs whose failure is never caused by main moving
-// (candidate, staging-source-shard, build, full, record). publish, deploy-lock and
+// (decide, candidate, staging-source-shard, build, full, record). publish, deploy-lock and
 // promote refuse by design once main moved, so they are not gates.
 function outcome({ disabled, action, decision = {}, record, promote, mainMoved, gates = {} }) {
   if (disabled) return { outcome: { action: 'disabled' }, conclusion: 'neutral' };
   if (action === 'superseded') return { outcome: decision, conclusion: 'neutral' };
+  // The decide group cancels an older queued decision for the same commit: a newer
+  // run decides it. Neutral and quiet; a dispatch remains if no other run follows.
+  if (!action && gates.decide === 'cancelled')
+    return {
+      outcome: {
+        action: 'superseded',
+        reason:
+          'the decision was cancelled (a newer run for this commit decides it, or it timed' +
+          ' out; dispatch Site main restage if no other run follows)',
+      },
+      conclusion: 'neutral',
+    };
   if (action === 'record' && record === 'success')
     return { outcome: decision, conclusion: 'success' };
   if (action === 'restage' && record === 'success')
@@ -814,6 +858,7 @@ module.exports = {
   walkLimit,
   inheritedReason,
   unresolvedReason,
+  clearsNote,
   stagedHeadEvidence,
   sourceRun,
   ownerMerge,

@@ -606,11 +606,13 @@ named in the round record and, where it affects the owner, in the RESIDUAL gate.
 - **Other equal-output restages (round 4 R4-M1):** an equal-output merge also
   restages at bootstrap (no record yet), when the staging evidence it would reuse
   has seven days or less left (this replaces "expired: restage by D-7 dispatch"),
-  and when its range holds a direct push. These go beyond the literal D-7 and are
+  when the record chain would pass its 50-link bound, and when its range holds a
+  direct push. These go beyond the literal D-7 and are
   listed for the owner in the RESIDUAL gate.
-- **Expired identical-tree evidence (round 4 E4-3):** production reads a record
-  only for a drifted or waived-head merge; an identical-tree merge whose PR staging
-  evidence expired is not released from its record (open limitation, RESIDUAL).
+- **Refused identical-tree staging (round 4 E4-3, round 5 E5-2):** production reads
+  a record only for a drifted or waived-head merge; an identical-tree merge whose PR
+  staging production refuses (expired evidence, or not triggered by the owner) is
+  not released from its record (open limitation, RESIDUAL).
 - **Content-baseline history (§6, M-4):** `authenticateHistory` and `verifyHistory`
   are not adapted to records. A repository-only merge whose merged tree differs from
   its tested head is not reused; the content PR takes the ordinary platform build

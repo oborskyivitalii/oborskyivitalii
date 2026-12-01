@@ -753,13 +753,17 @@ production-eligible. An owner merge whose range or carried source holds such a
 violation restages even when its output is equal (an exception to the literal D-2
 and D-7 text, accepted by the owner on 2026-12-01, issue 221), and its own restaged
 owner record clears the taint: the violation's changes then reach production
-through that owner-staged main, and the comment says so. A staged owner PR that
+through that owner-staged main. Any owner-trust restage (also for drift, a direct
+push or a dispatch) clears such a violation the same way, and its comment says so
+(found by walking main's first parents back to the newest restaged owner record,
+within 50 commits). A staged owner PR that
 branched after the violation does not include it in its range, so it records
 staged-head without a restage. Until the first record exists, an equal-output merge
 whose head was not staged has no record to carry and restages once (bootstrap). An
 equal-output merge also restages when the staging evidence it would reuse has seven
-days or less left, or when its range holds a direct push; these restages, like the
-bootstrap one, go beyond the literal D-7 and are open for the owner at closure
+days or less left, when the record chain would pass its bound of 50 links, or when
+its range holds a direct push; these restages, like the bootstrap one, go beyond the
+literal D-7 and are open for the owner at closure
 (RESIDUAL). The `Main staging` check on M is display only. A record or supersession
 is quiet; a restage (with its cause, also when the output was equal), a failure or
 an owner-merge violation comments on the PR and its owning issue. A run overtaken by
@@ -770,9 +774,10 @@ dispatch is refused and the newer main's own run decides.
 
 Production first tries the identical-tree path below. Only when the merged tree
 differs, or the merged head was never staged because its output was equal (D-1),
-does it read M's attested record (an identical-tree merge whose PR staging evidence
-expired is not read from the record: production waits for a later merge; open
-limitation, issue 221): the release PR is the PR whose merge
+does it read M's attested record (an identical-tree merge whose PR staging production
+refuses, because its evidence expired or someone other than the owner triggered it,
+is not read from the record: production waits for a later merge; open limitation,
+issue 221): the release PR is the PR whose merge
 commit is the release SHA, the record chain names the staging run whose package is
 reused, and the candidate build of M must produce the same plain manifest as the
 record and the staged generation. Content-baseline reuse of a drifted or waived-head

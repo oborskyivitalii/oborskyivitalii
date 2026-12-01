@@ -1789,7 +1789,7 @@ test('restage reasons: each equal-output restage names its own cause; a dispatch
   const dispatched = await restage.evaluate(evaluateArgs(tainted, { force: true }));
   assert.deepEqual(dispatched, {
     action: 'restage',
-    reason: 'owner dispatch retry; ' + restage.inheritedReason,
+    reason: 'owner dispatch retry; ' + restage.clearsNote,
     trust: 'owner-merge',
   });
   const done = restage.outcome({ action: 'restage', record: 'success', decision: dispatched });
@@ -1927,5 +1927,283 @@ test('plain build limit: --timeout-seconds bounds the build in seconds (WB4-3)',
     assert.match(side.reason, /timed out after 1000 ms/);
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
+  }
+});
+
+// ---- Round 5 corrections ----
+
+test('dispatch: an owner dispatch always restages, even when every lookup fails (R5-M1)', async () => {
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const args = evaluateArgs(entries, {
+    force: true,
+    git: {
+      mergeBase: () => {
+        throw new Error('git merge-base failed');
+      },
+      firstParentRange: () => {
+        throw new Error('git rev-list failed');
+      },
+    },
+  });
+  args.github.rest.repos.listPullRequestsAssociatedWithCommit = async () => {
+    throw new Error('API 502');
+  };
+  assert.deepEqual(await restage.evaluate(args), {
+    action: 'restage',
+    reason: 'owner dispatch retry',
+    trust: 'owner-merge',
+  });
+});
+
+test('clearing disclosure: any owner-trust restage over a violation says it clears it (M5-1, E5-1)', async () => {
+  const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const history = { extraCommits: { [M]: [V, H], [V]: [L] } };
+  // Output differs: the cause is drift, and the restage also clears V.
+  const drift = evaluateArgs(entries, {
+    head: { sha: M, tree: T, parents: [V, H] },
+    output: { ...built, manifestSha256: '0'.repeat(64) },
+    git: strictGit(V, null, { [L]: [M, V] }),
+  });
+  drift.github = rangeGitHub(entries, prs, history);
+  const decision = await restage.evaluate(drift);
+  assert.match(decision.reason, /^drift: output differs from the record of c{12}; /);
+  assert.ok(decision.reason.endsWith(restage.clearsNote));
+  const text = restage.statusText(
+    restage.outcome({ action: 'restage', record: 'success', decision }).outcome,
+    M
+  );
+  assert.match(text, /Cause: drift: output differs/);
+  assert.match(text, /cleared an earlier owner-merge violation/);
+  // A violation behind an unresolved commit is still disclosed.
+  const X2 = sha('4');
+  const behind = evaluateArgs(entries, {
+    head: { sha: M, tree: T, parents: [X2, H] },
+    git: strictGit(X2, null, { [L]: [M, X2, V] }),
+  });
+  behind.github = rangeGitHub(entries, prs, {
+    extraCommits: { [M]: [X2, H], [X2]: [V], [V]: [L] },
+  });
+  const unresolved = await restage.evaluate(behind);
+  assert.equal(unresolved.reason, restage.unresolvedReason + '; ' + restage.clearsNote);
+  // A restaged owner record in between stops the walk: nothing to disclose.
+  const newer = [
+    ...entries,
+    { run: 51, attempt: 1, value: restage.record(fields({ main: X2, run: 51 })) },
+  ];
+  const stopped = evaluateArgs(newer, {
+    head: { sha: M, tree: T, parents: [X2, H] },
+    output: { ...built, manifestSha256: '0'.repeat(64) },
+    git: strictGit(X2, null, { [X2]: [M], [L]: [M, X2, V] }),
+  });
+  stopped.github = rangeGitHub(newer, prs, { extraCommits: { [M]: [X2, H], [X2]: [V], [V]: [L] } });
+  assert.doesNotMatch((await restage.evaluate(stopped)).reason, /clears an earlier/);
+});
+
+test('carried reasons: a direct push or an unlistable range is unresolved, not drift (R5-m1, R5-m2)', async () => {
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const push = evaluateArgs(entries, { git: strictGit(L, null, { [L]: [M, X] }) });
+  push.github = rangeGitHub(entries, {});
+  assert.equal((await restage.evaluate(push)).reason, restage.unresolvedReason);
+  const unlisted = evaluateArgs(entries, { git: strictGit(L, null, {}) });
+  assert.equal((await restage.evaluate(unlisted)).reason, restage.unresolvedReason);
+});
+
+test('run outcome: a cancelled decide or gate is neutral; a failed decide is a decision failure (E5-3, WB5-4)', () => {
+  const cancelled = restage.outcome({ action: '', gates: { decide: 'cancelled' } });
+  assert.equal(cancelled.conclusion, 'neutral');
+  assert.match(restage.statusText(cancelled.outcome, M), /decision was cancelled/);
+  assert.equal(
+    restage.outcome({
+      action: 'restage',
+      promote: 'skipped',
+      mainMoved: true,
+      gates: { decide: 'success', build: 'cancelled' },
+    }).conclusion,
+    'neutral'
+  );
+  const failed = restage.outcome({ action: '', gates: { decide: 'failure' } });
+  assert.equal(failed.conclusion, 'failure');
+  assert.match(restage.statusText(failed.outcome, M), /decision failed/);
+});
+
+test('status wiring: each gate placeholder matches its job, and status-close needs every gate job (WB5-3)', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  const line = workflow.match(/RESTAGE_GATES: \$\{\{ format\('(.*?)', (.*?)\) \}\}/);
+  const pairs = [...line[1].matchAll(/"([a-z-]+)":"\{(\d)\}"/g)];
+  const args = line[2].split(', ');
+  for (const [, key, position] of pairs)
+    assert.equal(args[Number(position)], 'needs.' + key + '.result');
+  const close = workflow.match(/\n  status-close:\n    needs:\s*\[([^\]]*)\]/);
+  const needs = close[1].split(',').map((name) => name.trim());
+  for (const [, key] of pairs) assert.ok(needs.includes(key), key);
+});
+
+test('staged head evidence: the named attempt, the whole job table and the triggering actor (WB5-5)', async () => {
+  const admission = require('../tools/staging/admission.cjs');
+  const original = admission.stagingEvidence;
+  let failing = null,
+    attempts = [];
+  admission.stagingEvidence = async () => ({
+    runId: 30,
+    attempt: 2,
+    run: { actor: { login: 'oborskyivitalii' }, triggering_actor: { login: 'someone-else' } },
+  });
+  const github = {
+    paginate: async (method, params) => method(params),
+    rest: {
+      actions: {
+        listJobsForWorkflowRunAttempt: async ({ attempt_number }) => {
+          attempts.push(attempt_number);
+          return Object.entries(policy.prStagingJobs).map(([name, expected]) => ({
+            name,
+            status: 'completed',
+            conclusion: name === failing ? 'failure' : expected,
+          }));
+        },
+      },
+    },
+  };
+  try {
+    // The run actor is not the triggering actor: a re-run by someone else is refused.
+    await assert.rejects(
+      restage.stagedHeadEvidence(github, context, {}),
+      /not triggered by the owner/
+    );
+    admission.stagingEvidence = async () => ({
+      runId: 30,
+      attempt: 2,
+      run: { triggering_actor: { login: 'oborskyivitalii' } },
+    });
+    assert.deepEqual(await restage.stagedHeadEvidence(github, context, {}), {
+      run: 30,
+      attempt: 2,
+    });
+    assert.deepEqual(attempts, [2]);
+    for (const name of Object.keys(policy.prStagingJobs).filter(
+      (key) => policy.prStagingJobs[key] === 'success'
+    )) {
+      failing = name;
+      await assert.rejects(restage.stagedHeadEvidence(github, context, {}), new RegExp(name));
+    }
+  } finally {
+    admission.stagingEvidence = original;
+  }
+});
+
+test('restage job table: production requires every restage job except the decision-only output (WB5-7)', () => {
+  assert.deepEqual(restage.restageJobs, [
+    'resolve',
+    'decide',
+    'candidate',
+    'build',
+    'publish',
+    'full / build',
+    'full / static',
+    'full / host',
+    'full / staging',
+    'full / gate',
+    'deploy-lock',
+    'promote',
+    'record',
+  ]);
+});
+
+test('publicInputs runs the production content-baseline check on the gate manifest baseline (WB5-2)', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../tools/release/actions.cjs'), 'utf8');
+  const body = source.slice(source.indexOf('async function publicInputs('));
+  assert.match(
+    body.slice(0, body.indexOf('\n}\n')),
+    /const baseline = gate\.staging\.manifest\.contentRelease\?\.admission;\n\s*if \(baseline\) await verifyContentBaseline\(github, context, baseline\);/
+  );
+});
+
+test('production record path: a staged-head record reads the PR staging as the writer does (WB5-1)', async () => {
+  const headRecord = restage.record(
+    fields({
+      basis: 'staged-head',
+      from: { kind: 'staging', head: H, run: 30, attempt: 2 },
+      run: 81,
+    })
+  );
+  const entries = [{ run: 81, attempt: 1, value: headRecord }];
+  const pr = {
+    number: 7,
+    merged: true,
+    base: { ref: 'main', repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+    head: { sha: H, repo: { full_name: 'oborskyivitalii/oborskyivitalii' } },
+    merge_commit_sha: M,
+    merged_by: { login: 'oborskyivitalii' },
+  };
+  const names = policy.names(30, 2);
+  const github = recordsGitHub(entries);
+  const recordArtifacts = github.rest.actions.listWorkflowRunArtifacts;
+  let actor = 'oborskyivitalii',
+    attempt = 2,
+    failing = null,
+    head = H;
+  // The release PR read (first) keeps H; the staged PR read (second) sees `head`.
+  let reads = 0;
+  github.rest.pulls = {
+    get: async () => ({
+      data: { ...pr, head: { ...pr.head, sha: reads++ % 2 === 0 ? H : head } },
+    }),
+  };
+  github.rest.issues = { listEventsForTimeline: async () => [] };
+  github.rest.repos = {
+    getCommit: async ({ ref }) => ({ data: { commit: { tree: { sha: ref === H ? X : T } } } }),
+  };
+  github.rest.actions.listJobsForWorkflowRunAttempt = async ({ run_id }) =>
+    run_id === 30
+      ? Object.entries(policy.prStagingJobs).map(([name, expected]) => ({
+          name,
+          status: 'completed',
+          conclusion: name === failing ? 'failure' : expected,
+        }))
+      : [{ name: 'record', status: 'completed', conclusion: 'success' }];
+  github.rest.actions.listWorkflowRunArtifacts = async (params) =>
+    params.run_id === 30
+      ? [names.public, names.gate, ...names.reports].map((name, i) => ({
+          id: 7000 + i,
+          name,
+          expired: false,
+          digest: 'sha256:' + 'b'.repeat(64),
+          workflow_run: { id: 30, head_sha: L },
+        }))
+      : recordArtifacts(params);
+  const admission = require('../tools/staging/admission.cjs');
+  const original = admission.stagingEvidence;
+  admission.stagingEvidence = async () => ({
+    runId: 30,
+    attempt,
+    run: { id: 30, head_sha: L, triggering_actor: { login: actor } },
+    check: { id: 5 },
+  });
+  const options = { download: downloadFor(entries), runner: attestingRunner() };
+  try {
+    const proof = await policy.authenticate(github, context, 7, M, options);
+    assert.equal(proof.derivation, 'eligible-main-record');
+    assert.deepEqual(proof.staging, { kind: 'pr', pr: 7, head: H, run: 30, attempt: 2 });
+    assert.equal(proof.checkpointCheck, 5);
+    assert.equal(proof.public.name, names.public);
+    actor = 'someone-else';
+    await assert.rejects(policy.authenticate(github, context, 7, M, options), /someone-else/);
+    actor = 'oborskyivitalii';
+    attempt = 1;
+    await assert.rejects(
+      policy.authenticate(github, context, 7, M, options),
+      /record names another staging attempt/
+    );
+    attempt = 2;
+    failing = 'promote';
+    await assert.rejects(policy.authenticate(github, context, 7, M, options), /promote/);
+    failing = null;
+    head = X;
+    await assert.rejects(
+      policy.authenticate(github, context, 7, M, options),
+      /staged PR head moved/
+    );
+  } finally {
+    admission.stagingEvidence = original;
   }
 });
