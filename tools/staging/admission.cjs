@@ -52,9 +52,12 @@ async function requireAdmission(github, context, pr) {
   return evidence;
 }
 
-function controller(context, pr, main, expectedSource) {
+// Issue 221 AC04: with strict status checks off main may advance during the
+// staging run, so admission accepts a controller that is protected main
+// history, as the promote job does.
+async function controller(github, context, pr, main, expectedSource) {
   const flow = require('./review-flow.cjs');
-  flow.controller(context, main);
+  await flow.controllerInHistory(github, context, main);
   assert.equal(context.actor, context.repo.owner);
   flow.lease(pr, expectedSource);
   assert.equal(pr.base.ref, 'main');
@@ -74,7 +77,7 @@ async function beginMergeAdmission(
   main,
   attempt = process.env.GITHUB_RUN_ATTEMPT
 ) {
-  const flow = controller(context, pr, main, pr.head.sha);
+  const flow = await controller(github, context, pr, main, pr.head.sha);
   const identity = executionIdentity(context, attempt);
   const { data } = await github.rest.checks.create({
     ...context.repo,
@@ -124,7 +127,7 @@ async function publishMergeAdmission(
   id,
   attempt = process.env.GITHUB_RUN_ATTEMPT
 ) {
-  controller(context, pr, main, expectedSource);
+  await controller(github, context, pr, main, expectedSource);
   const evidence = await requireAdmission(github, context, pr);
   // Issue 221: a PR behind main stays admissible; merge drift is checked postmerge.
   assert.equal(outcomes.promote, 'success', 'stable Cloudflare verification failed');

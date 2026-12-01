@@ -55,9 +55,10 @@ function github(mutator = () => {}) {
         listJobsForWorkflowRun: () => {},
       },
       repos: {
-        compareCommitsWithBasehead: async () => ({
-          data: { merge_base_commit: { sha: mainSHA }, behind_by: 0 },
-        }),
+        compareCommitsWithBasehead: async ({ basehead }) =>
+          basehead === mainSHA + '...main'
+            ? { data: { status: 'identical' } }
+            : { data: { merge_base_commit: { sha: mainSHA }, behind_by: 0 } },
       },
       checks: {
         create: async (value) => {
@@ -181,7 +182,11 @@ test('merge admission is written only for current owner source accepted on Cloud
   );
   // Issue 221: a PR behind main stays admissible; drift is checked postmerge.
   const behind = github();
-  behind.rest.repos.compareCommitsWithBasehead = () => assert.fail('no current-main comparison');
+  behind.rest.repos.compareCommitsWithBasehead = async ({ basehead }) => {
+    // Only the controller history rule reads main; the PR head is never compared.
+    assert.equal(basehead, mainSHA + '...main', 'no current-main comparison');
+    return { data: { status: 'identical' } };
+  };
   const behindId = await admission.beginMergeAdmission(behind, context, pr(), main, '1');
   const accepted = await admission.publishMergeAdmission(
     behind,
@@ -194,6 +199,47 @@ test('merge admission is written only for current owner source accepted on Cloud
     '1'
   );
   assert.equal(accepted.conclusion, 'success');
+});
+
+// Issue 221 AC04 (Codex review on PR 241): main may advance during the run, so
+// admission accepts a controller in protected main history and rejects one that
+// is not.
+test('merge admission accepts a controller that main has moved past, not one off main', async () => {
+  const moved = { protected: true, commit: { sha: 'c'.repeat(40) } };
+  for (const status of ['ahead', 'identical']) {
+    const api = github();
+    const bases = [];
+    api.rest.repos.compareCommitsWithBasehead = async ({ basehead }) => {
+      bases.push(basehead);
+      return { data: { status } };
+    };
+    const id = await admission.beginMergeAdmission(api, context, pr(), moved, '1');
+    const result = await admission.publishMergeAdmission(
+      api,
+      context,
+      pr(),
+      moved,
+      source,
+      { promote: 'success' },
+      id,
+      '1'
+    );
+    assert.equal(result.conclusion, 'success');
+    assert.deepEqual(bases, [mainSHA + '...main', mainSHA + '...main']);
+  }
+  for (const status of ['diverged', 'behind']) {
+    const api = github();
+    api.rest.repos.compareCommitsWithBasehead = async () => ({ data: { status } });
+    await assert.rejects(
+      admission.beginMergeAdmission(api, context, pr(), moved, '1'),
+      /not protected main history/
+    );
+    await assert.rejects(
+      admission.publishMergeAdmission(api, context, pr(), moved, source, { promote: 'success' }),
+      /not protected main history/
+    );
+    assert.equal(api.writes.length, 0);
+  }
 });
 
 test('a fresh staging attempt supersedes old success and failure completes only its own check', async () => {
