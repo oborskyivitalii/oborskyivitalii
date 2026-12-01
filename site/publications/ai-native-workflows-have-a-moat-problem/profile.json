@@ -37,6 +37,10 @@
         "path": "site/assets/publications/ai-native-workflows-have-a-moat-problem/cover-web.jpg",
         "sha256": "11b50b3b2a4dd035b4b975444d87a37ceed0e68d8c983f4acc3b57b9d7dc1833"
       }
+    },
+    "sections": {
+      "references": "references",
+      "appendices": ["references", "author"]
     }
   }
 }

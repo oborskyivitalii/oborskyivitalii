@@ -28,7 +28,7 @@
     }
   },
   "limits": {
-    "linkedinCharacters": 22000,
+    "linkedinCharacters": 24000,
     "mediumCharacters": 30000
   },
   "reader": {
@@ -48,7 +48,7 @@
   "print": {
     "titleBlock": {
       "subtitle": "816836a6e529705c65b7ae6a6d01df933af1bb73a72864a475c3a31de83610cf",
-      "byline": "6c9af9de8ce3b7d63cdc6fd380803eee9160899cc9f911fd9f7d2e86fe846366"
+      "byline": "a13aba9247144231933446ca69181a325ad255742ec0e9495590119669c3e070"
     }
   },
   "distribution": {
