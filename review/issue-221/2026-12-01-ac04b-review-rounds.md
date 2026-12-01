@@ -91,3 +91,28 @@ Dispositions (fixed in `b78c37a8` unless noted):
 - Code m-2, Exploratory E3-4, Requirements minor 3, 5 and 6 (wording): the guide states that a staged PR branched after the violation records staged-head without a restage, the bootstrap restage, and the lock wait behind a main holder; the candidate step, the `authenticateRecord` header and reader comments name the waived-head path; the plan lists its implementation deviations.
 - Requirements minor 4 (PR body): acceptance is 7 of 8 locally, with `test_automatic_change_admission` failing identically at base; the guide record rebind after this round is listed.
 - Accepted, not changed: Code n-2 (`authenticateRecord` accepts the PR head as source for content-baseline reuse; production binds the release to M in `validateRecordPath`, now stated in its header), n-3 (owner-merge errors classified by message), n-4 (hand-minified inline scripts, kept to the existing workflow style; a later clean-up), White-box WB3-4 to WB3-8 (defence-in-depth bindings and dispatch-actor checks; DRIFT-RUN observes them live), Requirements minor 7 (issue body AC04 wording is the owner's to rewrite; the amendment note already overrides it).
+
+## Round 4 (head 257cc8b1)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | adbeb0a943afea760 | changes required: 0 blocking, 1 major, 7 minor; every round 3 disposition holds | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/6c2a37c3c8aa9dd13aeb450794b0a95c5e50f135/review/issue-221/ac04b-round4/requirements.md) |
+| Code Reviewer | a9650261a4ea51e53 | pass with 1 major, 4 minor, 6 nits | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/6c2a37c3c8aa9dd13aeb450794b0a95c5e50f135/review/issue-221/ac04b-round4/code.md) |
+| White-box QA | aa4d5a88a72bb8f99 | changes required (test gaps); 43 of 64 mutants killed, round 3 survivors killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/6c2a37c3c8aa9dd13aeb450794b0a95c5e50f135/review/issue-221/ac04b-round4/whitebox.md) |
+| Exploratory / Interaction QA | a3b944577f5ee2205 | no blocking; 5 minor; main moved and the PR had conflicts | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/6c2a37c3c8aa9dd13aeb450794b0a95c5e50f135/review/issue-221/ac04b-round4/exploratory.md) |
+
+Owner decision on 2026-12-01 (project thread, option 1): the inherited-violation restage is accepted as an exception to the literal D-2 and D-7.
+
+Dispositions (fixed in `68523c3b` unless noted; main merged in `4f68d31f`):
+
+- Code M-1, m-3 (a green record production refuses): the restage job table drops the decision-only `output` job (production re-proves M's plain manifest); a staged-head record needs an owner-triggered PR staging that passed the production PR job table (`stagedHeadEvidence`). Tests.
+- White-box WB4-1 (carried range from the first parent survived): a fixture with the record on an older L and a violation at the first parent restages; an owner merge there carries. Mutant E5e is killed.
+- White-box WB4-2, WB4-6, WB4-3, WB4-5, WB4-7, WB4-8 and Requirements R4-m2, R4-m3: tests for each evidence artifact, staging attempt 2, the build limit in seconds (a 1-second build times out at 1000 ms), an assertion error that keeps the original path, the gate wiring keys and the reasons. The production content-baseline check is a helper (`verifyContentBaseline`) with a test. All listed mutants now fail the suite.
+- Exploratory E4-1, E4-2, Requirements R4-m1, Code m-2 (every fallthrough said "drift"; dispatch did not say what it cleared): each restage names its cause (bootstrap, evidence lifetime, unreadable chain, failed build, output drift from L, direct push or unresolved commit); a dispatch that clears an inherited violation says so. Tests.
+- Exploratory E4-4, Code m-1, n-1, n-2: `decide` joins the gates; a recording failure says "recording failed"; a failed promotion says so; the moved-main hint says the newer main decides and to fix the cause in a new PR only if it fails the same way. A cancelled job stays out of the gates (a cancellation after main moved is usually the supersession itself).
+- Requirements R4-M1 (other equal-output restages beyond D-7): bootstrap, evidence-lifetime and direct-push restages are listed in the plan's deviations, the guide and RESIDUAL for the owner.
+- Exploratory E4-3 (identical-tree merge with expired PR evidence is not released from its record): recorded as an open limitation in the guide, plan and RESIDUAL.
+- Requirements R4-m4: round 3 said acceptance was 7 of 8 locally; with the injected git config unset it is 8 of 8 and delivery-admission test 23 passes too. The PR body says so.
+- Requirements R4-m5: the owner answered before merge (above). R4-m6: guide staged-head row, failure text and REPOSITORY-WORKFLOW wording fixed. Code m-4: the concurrency comment says what the decide group does.
+- Exploratory (conflicts): main (`26afbf03`, PR #240) merged in; RI/CI map and RI regenerated; the guide record is rebound to the new merge-base.
+- Accepted, not changed: Code n-3 to n-6 (an unattested same-main warning, `requireTrust:false` with no practical effect for owner merges, recovery ordering from before this PR, inline script style), Requirements R4-m7 (an earlier issue comment, corrected by 7313881110).
