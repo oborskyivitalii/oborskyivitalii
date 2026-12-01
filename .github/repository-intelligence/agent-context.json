@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "1524d5d33dc754248ad26647ee41ceeebe90fe6b21abd908f79293384a3ecd1d",
+    "digest": "0163b05fa571548f327adf641dd194df44b98ea8821f02cc6e858deff53428b2",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "ebbdc2a44e0de5c3ae95fa22722832e7bcf1cb3a20d6e5fb6316c6ee81d04519"
+        "sha256": "70fc4828efb1d9cd72ca9ead72f0c9299494c36751628e7e3fb26f9ee9ab044f"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -506,7 +506,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8db60bfe258617b7e1cb514f9febab1e8a754df70d5add9fb647da58745ee71a"
+        "sha256": "4cf3b7e9403b18693421d92fcd104924c1193305fda94694958b81321ecb4a2a"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "4f7277fe21923b9476b68a88f11c68f0e3b90a3699c34c2daf7ce3c1ad55ebcb"
+        "sha256": "1e58c08ad56463dbb7e2dceaf11844b769ab8b74e679fb2f53623aa977ffcca6"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
         "identity_mode": "content",
-        "sha256": "fb52b0f5ca1d40160786d6b42018184d3de2da2d2d014122ecb1da88f7006464"
+        "sha256": "93b899d3d8804d1503ff38eed3c37040c443da0a64e291732fa5637bb06f5622"
       },
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "2ca33e227017be5024a050239f850e84ac56c4cba2bec48e13577db7d445cbd0"
+        "sha256": "7d6170c1c207e19c8d2b4adedf136854c3e78830508bc95125717ca94ea0e6fd"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -13986,7 +13986,7 @@
       {
         "path": "tests/prototype-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "dfc6987c913a2e435b970383eb6f623da55c4264ad14f6834a79b89b6de39e50"
+        "sha256": "c83950215fb3fe9124d2a42985559a3be1fef32cd5ff7072c0c3a1ee45be4658"
       },
       {
         "path": "tests/publication-records.test.cjs",
@@ -15556,7 +15556,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "97c056aa37a937abf1b38363220523b8da0499d23d7732ab7c9eadb1e47a0657"
+        "sha256": "caf9dd009a3fbb3637fcbb3339cb5c0c62a5b2af2c7287c5f98bdc96d998979f"
       },
       {
         "path": "tools/staging/package.cjs",
