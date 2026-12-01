@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "05e89999c916165dc1476daf94fb6c0394cecc58b90c5015a08ad38f5577a2df",
+    "digest": "287da94c67632fb03c15fba5a8457f0689738f5d94c94fed77d6122eef67ab2c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "70fc4828efb1d9cd72ca9ead72f0c9299494c36751628e7e3fb26f9ee9ab044f"
+        "sha256": "fbdeae0c63a7fb6490197ea7645b118075a095c326035b094de672e54f2471bf"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -506,7 +506,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "4cf3b7e9403b18693421d92fcd104924c1193305fda94694958b81321ecb4a2a"
+        "sha256": "8180ce1d633a65b345ce1ff4e84b8ca21fc094fd048551f25112dc7b44739ed4"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "1e58c08ad56463dbb7e2dceaf11844b769ab8b74e679fb2f53623aa977ffcca6"
+        "sha256": "35638bd4978e8eee15699335c338555357f64980b39b5026f233958fdc24b30b"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
         "identity_mode": "content",
-        "sha256": "93b899d3d8804d1503ff38eed3c37040c443da0a64e291732fa5637bb06f5622"
+        "sha256": "d7eeaf392a086a5d65e1675a46dc82056e3af2d91472a9acfe94df178248853c"
       },
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "7d6170c1c207e19c8d2b4adedf136854c3e78830508bc95125717ca94ea0e6fd"
+        "sha256": "e6924c6ad64ccfd01e682081b1b27d83f756d46c3ea265e881847856a67bdbb3"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -15556,7 +15556,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "caf9dd009a3fbb3637fcbb3339cb5c0c62a5b2af2c7287c5f98bdc96d998979f"
+        "sha256": "9af5e6112636f06f567c9735834de4111e4ebce8e957c44ed93913a946c38072"
       },
       {
         "path": "tools/staging/package.cjs",
