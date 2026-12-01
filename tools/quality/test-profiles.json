@@ -1179,6 +1179,8 @@
       "surviving_route": "node tools/quality/source-tests.cjs --profile production",
       "inputs": [
         "tests/staging.test.cjs",
+        ".github/workflows/**",
+        "tools/quality/source-tests.cjs",
         "tools/quality/artifact.cjs",
         "tools/staging/package.cjs",
         "tools/staging/hosted.cjs",
@@ -1838,7 +1840,6 @@
         ".github/workflows/site-color-review.yml",
         ".github/workflows/change-admission.yml",
         ".github/workflows/site-checks.yml",
-        ".github/workflows/site-staging.yml",
         "tools/pages/controller.cjs",
         "tools/pages/migration.cjs"
       ]
@@ -2989,17 +2990,11 @@
         "tools/quality/browser-archives.json",
         ".github/actions/browser-archive/action.yml",
         ".github/workflows/browser-archives.yml",
-        ".github/workflows/site-browser-gate-probe.yml",
-        ".github/workflows/site-cause-fix-probe.yml",
         ".github/workflows/site-cause-probe.yml",
         ".github/workflows/site-color-review.yml",
-        ".github/workflows/site-gtk-native-probe.yml",
-        ".github/workflows/site-gtk-target-probe.yml",
-        ".github/workflows/site-navigation-probe.yml",
         ".github/workflows/site-pages-migration.yml",
         ".github/workflows/site-production.yml",
         ".github/workflows/site-release-checks.yml",
-        ".github/workflows/site-staging.yml",
         ".github/workflows/site-writing-probe.yml"
       ]
     },

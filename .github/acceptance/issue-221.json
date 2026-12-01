@@ -28,9 +28,9 @@
     {
       "id": "AC04",
       "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
-      "automated_scope": "Not implemented in this iteration. The merge-base binding that it depends on is covered by ADMISSION under AC03; strict stays on until the merge-drift restage lands.",
-      "checks": [],
-      "gates": ["REVIEW", "RULESET"]
+      "automated_scope": "RETIRE verifies the first part (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer, its site-checks caller and the five dispatch-only probes are absent; review/issue-221/retired-workflows.md has a row for each with a last-version link, and a last-run link for each probe (site-staging.yml never ran as its own workflow); no workflow names a retired file; site-color-review.yml is the only workflow that deploys to the staging alias in any literal --branch spelling (a branch set through a variable or expression is not matched); every test file keeps exactly one test-profile row with a non-empty profile list, so no row is dropped (137 rows before and after this part). BROWSER-ARCHIVES verifies the remaining browser consumers. Not yet implemented: the merge-drift restage and carried production eligibility (D-1, D-2, D-4, D-7, a later PR); strict stays on until it lands and the owner edits the ruleset (RULESET), and a real behind-main admission and drift restage are then observed (DRIFT-RUN).",
+      "checks": ["RETIRE", "BROWSER-ARCHIVES"],
+      "gates": ["REVIEW", "RULESET", "DRIFT-RUN"]
     },
     {
       "id": "AC05",
@@ -74,6 +74,14 @@
     "AUTOSTAGE": {
       "kind": "unittest",
       "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_staging"
+    },
+    "RETIRE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_retired_workflows"
+    },
+    "BROWSER-ARCHIVES": {
+      "kind": "unittest",
+      "test": "test_browser_archives.BrowserConsumerWiringTests.test_all_existing_consumers_restore_exact_sets_without_cdn_downloads"
     }
   },
   "gates": {
@@ -91,7 +99,11 @@
     },
     "RULESET": {
       "kind": "human",
-      "description": "Owner edits protect-main: strict off, Staging admission removed from required checks, merge commits only. Only after the AC04 merge-drift restage lands and Navigation binds the guide record to the merge-base instead of the PR event base."
+      "description": "Owner edits protect-main: strict off and merge commits only (Staging admission was already removed from the required checks on 2026-11-29). Only after the AC04 merge-drift restage lands and Navigation binds the guide record to the merge-base instead of the PR event base."
+    },
+    "DRIFT-RUN": {
+      "kind": "human",
+      "description": "After the RULESET edit: a real PR admitted while behind main merges, and the merged output that differs from the last staged output is restaged automatically on main; an output-equal merge restages nothing. Run links recorded in the issue."
     },
     "TRUST": {
       "kind": "human",

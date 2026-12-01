@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       candidate_sha:
-        description: Exact protected-main tip (manual staging source)
+        description: Exact commit to check (manual run)
         required: true
         type: string
 permissions:
@@ -67,6 +67,8 @@ jobs:
     if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # No job reads these since issue 221 retired the legacy staging job; keep them:
+    # tools/quality/workflow-artifacts.cjs binds the gate artifact identity here.
     outputs:
       artifact_id: ${{ steps.public.outputs.artifact-id }}
       artifact_upload_digest: ${{ steps.public.outputs.artifact-digest }}
@@ -244,25 +246,3 @@ jobs:
           path: quality-artifact/gate/release-manifest.json
           if-no-files-found: error
           retention-days: 30
-  staging:
-    needs: checks
-    if: >-
-      vars.SITE_STAGING_ENABLED == 'true' &&
-      vars.SITE_PR_STAGING_ENABLED != 'true' &&
-      github.repository == 'oborskyivitalii/oborskyivitalii' &&
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main' &&
-      github.sha == inputs.candidate_sha
-    permissions:
-      contents: read
-      actions: read
-      deployments: write
-      issues: write
-    uses: ./.github/workflows/site-staging.yml
-    with:
-      candidate_sha: ${{ inputs.candidate_sha }}
-      public_artifact_id: ${{ needs.checks.outputs.artifact_id }}
-      public_digest: ${{ needs.checks.outputs.public_digest }}
-      upload_digest: ${{ needs.checks.outputs.artifact_upload_digest }}
-      gate_artifact_id: ${{ needs.checks.outputs.gate_artifact_id }}
-      gate_upload_digest: ${{ needs.checks.outputs.gate_upload_digest }}
