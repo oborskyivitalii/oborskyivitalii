@@ -25,6 +25,17 @@ function sha(value, label = 'commit') {
   assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
   return value;
 }
+// Issue 221 AC04 (Codex review on PR 241): the files the post-build Color
+// rendition reads; the plain output manifest does not cover them.
+const renditionInputs = require('./review-flow.cjs').colorInputs;
+// True when the rendition inputs are identical at commits a and b in the
+// checkout; any git failure is "different", so the decision restages.
+function sameRendition(a, b, spawn = cp.spawnSync) {
+  sha(a);
+  sha(b);
+  const result = spawn('git', ['diff', '--quiet', a, b, '--', ...renditionInputs]);
+  return result.status === 0;
+}
 function positive(value) {
   assert.match(String(value), /^[1-9][0-9]*$/, 'positive decimal identity required');
   return Number(value);
@@ -599,6 +610,10 @@ async function stagedHeadInput(ctx, stagedHead, compareEqual) {
   const { github, context, head, merge, git, main } = ctx;
   const twoParent = head.parents.length === 2 && head.parents[1] === merge.pr.head;
   if (!stagedHead || !twoParent || compareEqual !== true) return { staged: null, hint: null };
+  // The plain manifest is taken before the Color rendition, so its inputs are
+  // compared separately: the staged rendition must be the one M delivers.
+  if (git.sameRendition(merge.pr.head, main) !== true)
+    return { staged: null, hint: 'the Color rendition inputs differ from the staged head' };
   const base = git.mergeBase(merge.pr.head, head.parents[0]);
   const commits = base ? git.firstParentRange(base, main) : null;
   if (!commits) return { staged: null, hint: null };
@@ -645,10 +660,12 @@ async function carriedInput(ctx, output) {
     return {
       carried: {
         record: value,
+        // The Color rendition inputs of L and M must match too (see stagedHeadInput).
         equal:
           value.digest.algorithm === output.algorithm &&
           String(value.digest.version) === String(output.version) &&
-          value.digest.manifestSha256 === output.manifestSha256,
+          value.digest.manifestSha256 === output.manifestSha256 &&
+          git.sameRendition(entry.sha, main) === true,
         ...inputs,
       },
       hint: null,
@@ -662,7 +679,9 @@ async function carriedInput(ctx, output) {
 // - output: {status, manifestSha256, algorithm, version} of M's plain build.
 // - compareEqual: true when compare(H, M) computed in this run is equal.
 // - stagedHead: {run, attempt} of H's accepted PR staging, or null.
-// - mergeBase(a, b) and firstParentRange(from, to) use the controller checkout.
+// - mergeBase(a, b) and firstParentRange(from, to) use the controller checkout;
+//   sameRendition(a, b) is true when the Color rendition inputs (renditionInputs)
+//   are identical at both commits.
 async function evaluate(args) {
   const { merge, output, compareEqual, stagedHead, force = false } = args;
   sha(merge.main);
@@ -885,6 +904,8 @@ function owningIssue(body) {
 }
 
 module.exports = {
+  renditionInputs,
+  sameRendition,
   workflow,
   identityWorkflow,
   recordKind,

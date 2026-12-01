@@ -461,7 +461,7 @@ test('evaluate: staged-head when the tested head output equals main and no newer
     },
     compareEqual: true,
     stagedHead: { run: 30, attempt: 1 },
-    git: { mergeBase: () => L, firstParentRange: () => [M] },
+    git: { mergeBase: () => L, firstParentRange: () => [M], sameRendition: () => true },
   });
   assert.equal(decision.action, 'record');
   assert.equal(decision.basis, 'staged-head');
@@ -480,7 +480,7 @@ test('evaluate: staged-head when the tested head output equals main and no newer
       },
       compareEqual: true,
       stagedHead: { run: 30, attempt: 1 },
-      git: { mergeBase: () => L, firstParentRange: () => [M] },
+      git: { mergeBase: () => L, firstParentRange: () => [M], sameRendition: () => true },
       ...changed,
     });
     assert.equal(other.action, 'restage');
@@ -773,7 +773,7 @@ function evaluateArgs(entries, overrides = {}) {
     output: built,
     compareEqual: false,
     stagedHead: null,
-    git: { mergeBase: () => L, firstParentRange: () => [M] },
+    git: { mergeBase: () => L, firstParentRange: () => [M], sameRendition: () => true },
     download: downloadFor(entries),
     runner: attestingRunner(),
     ...overrides,
@@ -799,7 +799,9 @@ test('evaluate carried: equal output carries L, a different manifest or algorith
   assert.equal(
     (
       await restage.evaluate(
-        evaluateArgs(entries, { git: { mergeBase: () => L, firstParentRange: () => null } })
+        evaluateArgs(entries, {
+          git: { mergeBase: () => L, firstParentRange: () => null, sameRendition: () => true },
+        })
       )
     ).action,
     'restage'
@@ -1070,6 +1072,14 @@ test('production record path: typed fallback only, PR binding, restage job table
     policy.authenticate(github, context, 7, M, options),
     /not made by the owner/
   );
+  // Issue 221 AC04 (Codex review on PR 241): a trust-free reader (content-baseline
+  // reuse) reads the restaged record of an owner-merge violation instead.
+  const trustFree = await policy.authenticate(github, context, 7, M, {
+    ...options,
+    requireTrust: false,
+  });
+  assert.equal(trustFree.derivation, 'eligible-main-record');
+  assert.equal(trustFree.requireTrust, false);
   pr.merged_by = { login: 'oborskyivitalii' };
   // Identical tree (D-1 waived head): with no Staging admission check on the
   // head, verifyMerge throws MERGED_HEAD_UNSTAGED and production reads M's record.
@@ -1241,7 +1251,7 @@ function stagedArgs(entries, prs, range) {
   const args = evaluateArgs(entries, {
     compareEqual: true,
     stagedHead: { run: 30, attempt: 1 },
-    git: { mergeBase: () => L, firstParentRange: () => range },
+    git: { mergeBase: () => L, firstParentRange: () => range, sameRendition: () => true },
   });
   args.github = rangeGitHub(entries, prs);
   return args;
@@ -1311,7 +1321,7 @@ test('evaluate carried: a violation in (L, M] or a tainted source restages; a di
   const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
   const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
   const args = evaluateArgs(entries, {
-    git: { mergeBase: () => L, firstParentRange: () => [M, V] },
+    git: { mergeBase: () => L, firstParentRange: () => [M, V], sameRendition: () => true },
   });
   args.github = rangeGitHub(entries, prs);
   assert.equal(
@@ -1547,6 +1557,7 @@ function strictGit(parent, base, ranges) {
   return {
     mergeBase: (a, b) => (a === H && b === parent ? base : null),
     firstParentRange: (from, to) => (to === M && ranges[from] ? ranges[from] : null),
+    sameRendition: () => true,
   };
 }
 
@@ -1608,7 +1619,11 @@ function chainArgs(n) {
   const { entries, top } = chainEntries(n);
   const args = evaluateArgs(entries, {
     head: { sha: M, tree: T, parents: [top, H] },
-    git: { mergeBase: () => null, firstParentRange: (from, to) => (to === M ? [M] : null) },
+    git: {
+      mergeBase: () => null,
+      firstParentRange: (from, to) => (to === M ? [M] : null),
+      sameRendition: () => true,
+    },
   });
   args.github.rest.repos.getCommit = async ({ ref }) => ({
     data: {
@@ -2548,4 +2563,48 @@ test('status-close always runs once the check is open (WB8 W12)', () => {
     workflow,
     /\n {2}status-close:\n[^]*?\n {4}if: always\(\) && needs\.status-open\.result == 'success'\n/
   );
+});
+
+// ---- Codex review on PR 241: Color rendition inputs ----
+
+test('rendition: staged-head and carried evidence require identical Color rendition inputs', async () => {
+  const prs = { [L]: ownerPR(12) };
+  const staged = stagedArgs([], prs, [M]);
+  const seen = [];
+  staged.git.sameRendition = (a, b) => (seen.push([a, b]), true);
+  assert.equal((await restage.evaluate(staged)).basis, 'staged-head');
+  assert.deepEqual(seen[0], [H, M]);
+  staged.git.sameRendition = () => false;
+  assert.deepEqual(await restage.evaluate(staged), {
+    action: 'restage',
+    reason: 'the Color rendition inputs differ from the staged head',
+    trust: 'owner-merge',
+  });
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const carried = evaluateArgs(entries, { git: strictGit(L, L, { [L]: [M] }) });
+  const pairs = [];
+  carried.git.sameRendition = (a, b) => (pairs.push([a, b]), true);
+  assert.equal((await restage.evaluate(carried)).basis, 'carried');
+  assert.deepEqual(pairs, [[L, M]]);
+  carried.git.sameRendition = () => false;
+  const drift = await restage.evaluate(carried);
+  assert.equal(drift.action, 'restage');
+  assert.match(drift.reason, /^drift: output differs from the record of /);
+});
+
+test('rendition: sameRendition diffs exactly the Color inputs and fails closed', () => {
+  assert.deepEqual(restage.renditionInputs, require('../tools/site/effects.cjs').effectInputs);
+  const calls = [];
+  const spawn = (status) => (command, argv) => (calls.push([command, argv]), { status });
+  assert.equal(restage.sameRendition(L, M, spawn(0)), true);
+  assert.deepEqual(calls[0], ['git', ['diff', '--quiet', L, M, '--', ...restage.renditionInputs]]);
+  assert.equal(restage.sameRendition(L, M, spawn(1)), false);
+  assert.equal(restage.sameRendition(L, M, spawn(128)), false);
+  assert.equal(restage.sameRendition(L, M, spawn(null)), false);
+  assert.throws(() => restage.sameRendition('main', M, spawn(0)), /exact commit SHA/);
+  const workflow = fs.readFileSync(
+    path.join(__dirname, '../.github/workflows/site-main-restage.yml'),
+    'utf8'
+  );
+  assert.ok(workflow.includes('sameRendition:(a,b)=>restage.sameRendition(a,b),'));
 });

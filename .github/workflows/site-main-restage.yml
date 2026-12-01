@@ -194,6 +194,7 @@ jobs:
             const git={
               mergeBase:(a,b)=>{const all=cp.execFileSync('git',['merge-base','--all',a,b],{encoding:'utf8'}).trim().split('\n').filter(Boolean);return all.length===1?all[0]:null;},
               firstParentRange:(from,to)=>{try{return cp.execFileSync('git',['rev-list','--first-parent',from+'..'+to],{encoding:'utf8'}).trim().split('\n').filter(Boolean);}catch{return null;}},
+              sameRendition:(a,b)=>restage.sameRendition(a,b),
             };
             let output={status:'failed'};
             try{const b=JSON.parse(e.RESTAGE_BUILD||'{}').side||{};if(b.status==='built')output={status:'built',manifestSha256:b.digest,algorithm:digest.algorithm,version:digest.version};}catch{}

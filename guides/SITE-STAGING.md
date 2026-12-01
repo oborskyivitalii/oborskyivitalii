@@ -744,10 +744,15 @@ commit M by API and decides:
 
 | Decision | When | Result |
 | --- | --- | --- |
-| staged-head | Two-parent owner merge whose tested head H was staged by the owner (PR staging job table passed), whose public output equals M's and whose PR staging evidence outlives seven more days | Record, no deploy |
-| carried | M's output equals the record of its nearest recorded first-parent ancestor, whose chain is readable and whose root staging evidence outlives seven more days | Record, no deploy |
+| staged-head | Two-parent owner merge whose tested head H was staged by the owner (PR staging job table passed), whose public output and Color rendition inputs equal M's and whose PR staging evidence outlives seven more days | Record, no deploy |
+| carried | M's output equals the record of its nearest recorded first-parent ancestor L, M's Color rendition inputs equal L's, and L's chain is readable and whose root staging evidence outlives seven more days | Record, no deploy |
 | restage | Output differs, no usable record or record chain, a direct push in the range, an owner-merge violation in M or inherited from the range or source, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
 | superseded | A newer main commit already has a record, main moved before the restage finished, or the decision was cancelled (a newer queued run for the commit, or possibly a timeout) | Nothing (neutral status; a cancelled decision on a commit that is still main comments, so the owner can dispatch) |
+
+The plain output manifest is taken before the Color rendition, so the files that
+rendition reads (`tools/site/effects.cjs` `effectInputs`) are compared separately
+with `git diff`: a staged head or carried record is reused only when they are
+identical, and any git failure restages.
 
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
 Sigstore attestation, signed by the `record` job of this workflow on main. The
@@ -787,7 +792,8 @@ issue 221): the release PR is the PR whose merge
 commit is the release SHA, the record chain names the staging run whose package is
 reused, and the candidate build of M must produce the same plain manifest as the
 record and the staged generation. Content-baseline reuse of a drifted or waived-head
-merge reads the same record. A violation merge itself never reaches production;
+merge reads the same record, and so does reuse of an owner-merge violation's
+restaged record, because reuse does not require owner trust. A violation merge itself never reaches production;
 production resumes at the next owner merge that restages, or that records
 staged-head from a PR branched after the violation (open residual m-8, issue 221).
 Content-baseline history checks of intervening repository-only merges
