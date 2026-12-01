@@ -95,7 +95,11 @@ test('decide: staged-head, carried, drift and superseded', () => {
   });
   assert.deepEqual(
     restage.decide({ main: M, ownerTrust: 'owner-merge', carried: { ...carried, equal: false } }),
-    { action: 'restage', reason: 'drift', trust: 'owner-merge' }
+    {
+      action: 'restage',
+      reason: 'drift: output differs from the record of cccccccccccc',
+      trust: 'owner-merge',
+    }
   );
   assert.equal(
     restage.decide({ main: M, ownerTrust: 'owner-merge', descendant: X }).action,
@@ -277,6 +281,8 @@ test('attestation: only the record job of this workflow on main, in the same run
 let evidenceExpiry = '2099-01-01T00:00:00Z';
 // Per-run and per-artifact override of the evidence expiry (round 3 WB3-3).
 let evidenceExpiryOf = () => evidenceExpiry;
+// The run attempt whose evidence a run lists (round 4 WB4-6).
+let evidenceAttemptOf = () => 1;
 function evidenceArtifacts(run, attempt) {
   const names = policy.names(run, attempt);
   return [names.public, names.gate, ...names.reports].map((name, i) => ({
@@ -307,7 +313,7 @@ function recordsGitHub(entries) {
               expired: false,
             })),
           // The staging evidence a record chain's root needs (kept 30 days).
-          ...evidenceArtifacts(run_id, 1),
+          ...evidenceArtifacts(run_id, evidenceAttemptOf(run_id)),
         ],
         listJobsForWorkflowRunAttempt: async () => [{ name: 'record', conclusion: 'success' }],
       },
@@ -426,7 +432,8 @@ test('evaluate: staged-head when the tested head output equals main and no newer
     rest: {
       actions: {
         listWorkflowRuns: async () => [],
-        listWorkflowRunArtifacts: async ({ run_id }) => evidenceArtifacts(run_id, 1),
+        listWorkflowRunArtifacts: async ({ run_id }) =>
+          evidenceArtifacts(run_id, evidenceAttemptOf(run_id)),
       },
       repos: {
         getBranch: async () => ({ data: { commit: { sha: M } } }),
@@ -1037,6 +1044,9 @@ test('production record path: typed fallback only, PR binding, restage job table
       workflow_run: { id: 80, head_sha: L },
     })),
   ];
+  // The output job only informs the decision: its failure does not void the restage (round 4 M-1).
+  assert.ok(!restage.restageJobs.includes('output'));
+  jobs.push({ name: 'output', status: 'completed', conclusion: 'failure' });
   const options = { download: downloadFor(entries), runner: attestingRunner() };
   const proof = await policy.authenticate(github, context, 7, M, options);
   assert.equal(proof.derivation, 'eligible-main-record');
@@ -1081,6 +1091,19 @@ test('production record path: typed fallback only, PR binding, restage job table
       download: async () => assert.fail('record read'),
     }),
     /checks API unavailable/
+  );
+  // A failed assertion inside the evidence check (e.g. the newest bound attempt failed) does not fall back either.
+  github.rest.checks = {
+    listForRef: async () => {
+      throw new assert.AssertionError({ message: 'newest staging attempt failed' });
+    },
+  };
+  await assert.rejects(
+    policy.authenticate(github, context, 7, M, {
+      ...options,
+      download: async () => assert.fail('record read'),
+    }),
+    /newest staging attempt failed/
   );
   github.rest.repos.getCommit = treeOf;
   delete github.rest.checks;
@@ -1249,7 +1272,7 @@ test('evaluate staged-head: a violation merged after the merge-base taints M, wh
   // A direct push in the range (no merged PR) fails closed.
   assert.deepEqual(await restage.evaluate(stagedArgs([], {}, [M, X])), {
     action: 'restage',
-    reason: 'drift',
+    reason: restage.unresolvedReason,
     trust: 'owner-merge',
   });
   // A clean range keeps staged-head.
@@ -1369,7 +1392,7 @@ test('run outcome: a failed build or check stays red even when main moved', () =
   // The overtaken failure names the gate and does not suggest a refused dispatch.
   const text = restage.statusText(red.outcome, M);
   assert.match(text, /failed in build/);
-  assert.match(text, /fix the failure in a new PR/);
+  assert.match(text, /fix the cause in a new PR/);
   assert.doesNotMatch(text, /Retry by dispatching/);
   // A record job that failed (e.g. determinism) stays red when main moved, for both actions.
   for (const action of ['record', 'restage'])
@@ -1625,12 +1648,18 @@ test('evidence margin: staged-head decisions and roots read the PR staging run, 
   try {
     // A staged-head decision whose PR staging evidence expires within the margin restages.
     evidenceExpiryOf = (run) => (run === 30 ? soon() : evidenceExpiry);
-    assert.equal((await restage.evaluate(stagedArgs([], {}, [M]))).reason, 'drift');
+    assert.equal(
+      (await restage.evaluate(stagedArgs([], {}, [M]))).reason,
+      'the staged head evidence expires within the margin'
+    );
     // Only the gate artifact, or only one report, expiring is enough.
-    for (const name of [names.gate, names.reports[0]]) {
+    for (const name of [names.public, names.gate, ...names.reports]) {
       evidenceExpiryOf = (run, artifact) =>
         run === 30 && artifact === name ? soon() : evidenceExpiry;
-      assert.equal((await restage.evaluate(stagedArgs([], {}, [M]))).reason, 'drift');
+      assert.equal(
+        (await restage.evaluate(stagedArgs([], {}, [M]))).reason,
+        'the staged head evidence expires within the margin'
+      );
     }
     evidenceExpiryOf = () => evidenceExpiry;
     assert.equal((await restage.evaluate(stagedArgs([], {}, [M]))).basis, 'staged-head');
@@ -1679,4 +1708,224 @@ test('plain build limit: the CLI takes the caller step limit, and the record pat
   assert.match(step, /--timeout-seconds 420 /);
   const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
   assert.match(workflow, /timeout 600 node [^\n]*build [^\n]*--timeout-seconds 540 /);
+});
+
+// ---- Round 4 corrections ----
+
+test('evaluate carried: the range starts at the recorded ancestor L, not at the first parent (WB4-1)', async () => {
+  // History: L (record) <- P1 (violation, no record) <- M.
+  const P1 = sha('5');
+  const prs = { [P1]: ownerPR(14, { events: [{ event: 'auto_merge_enabled' }] }) };
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const args = evaluateArgs(entries, {
+    head: { sha: M, tree: T, parents: [P1, H] },
+    git: strictGit(P1, null, { [L]: [M, P1], [P1]: [M] }),
+  });
+  args.github = rangeGitHub(entries, prs, { extraCommits: { [M]: [P1, H], [P1]: [L] } });
+  assert.equal((await restage.evaluate(args)).reason, restage.inheritedReason);
+  // With an owner merge at P1 the same record carries.
+  const clean = evaluateArgs(entries, {
+    head: { sha: M, tree: T, parents: [P1, H] },
+    git: strictGit(P1, null, { [L]: [M, P1], [P1]: [M] }),
+  });
+  clean.github = rangeGitHub(
+    entries,
+    { [P1]: ownerPR(14) },
+    { extraCommits: { [M]: [P1, H], [P1]: [L] } }
+  );
+  assert.equal((await restage.evaluate(clean)).basis, 'carried');
+});
+
+test('evidence attempt: staged-head decisions and roots read the staging attempt they name (WB4-6)', async () => {
+  try {
+    evidenceAttemptOf = (run) => (run === 30 ? 2 : 1);
+    const args = stagedArgs([], {}, [M]);
+    args.stagedHead = { run: 30, attempt: 2 };
+    assert.equal((await restage.evaluate(args)).basis, 'staged-head');
+    const root = restage.record(
+      fields({
+        main: L,
+        basis: 'staged-head',
+        from: { kind: 'staging', head: H, run: 30, attempt: 2 },
+        run: 61,
+      })
+    );
+    assert.equal(
+      (await restage.evaluate(evaluateArgs([{ run: 61, attempt: 1, value: root }]))).basis,
+      'carried'
+    );
+  } finally {
+    evidenceAttemptOf = () => 1;
+  }
+});
+
+test('restage reasons: each equal-output restage names its own cause; a dispatch says what it cleared', async () => {
+  // Bootstrap: no record yet.
+  assert.equal(
+    (await restage.evaluate(evaluateArgs([]))).reason,
+    'no record to carry (bootstrap, or none within the walk)'
+  );
+  // The plain build of main failed.
+  assert.equal(
+    (await restage.evaluate(evaluateArgs([], { output: { status: 'failed' } }))).reason,
+    'the plain build of main failed'
+  );
+  // A chain whose root evidence is short.
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  try {
+    evidenceExpiryOf = () => new Date(Date.now() + 2 * 24 * 3600 * 1000).toISOString();
+    assert.match((await restage.evaluate(evaluateArgs(entries))).reason, /cannot be followed/);
+  } finally {
+    evidenceExpiryOf = () => evidenceExpiry;
+  }
+  // A dispatch whose restage clears an inherited violation says so.
+  const tainted = [
+    {
+      run: 50,
+      attempt: 1,
+      value: restage.record(fields({ main: L, run: 50, trust: 'violation' })),
+    },
+  ];
+  const dispatched = await restage.evaluate(evaluateArgs(tainted, { force: true }));
+  assert.deepEqual(dispatched, {
+    action: 'restage',
+    reason: 'owner dispatch retry; ' + restage.inheritedReason,
+    trust: 'owner-merge',
+  });
+  const done = restage.outcome({ action: 'restage', record: 'success', decision: dispatched });
+  assert.match(restage.statusText(done.outcome, M), /cleared an earlier owner-merge violation/);
+});
+
+test('run outcome: reasons name the failed step; recording failures are not restage failures (WB4-8)', () => {
+  const both = restage.outcome({
+    action: 'restage',
+    promote: 'skipped',
+    gates: { candidate: 'failure', build: 'failure' },
+  });
+  assert.equal(both.outcome.reason, 'the restage failed in candidate, build');
+  const promotion = restage.outcome({ action: 'restage', promote: 'failure' });
+  assert.equal(promotion.outcome.reason, 'promotion failed');
+  const recording = restage.outcome({
+    action: 'record',
+    record: 'failure',
+    gates: { record: 'failure' },
+  });
+  assert.equal(recording.outcome.reason, 'the record job failed');
+  assert.match(restage.statusText(recording.outcome, M), /recording failed/);
+  assert.equal(
+    restage.outcome({ action: 'record', record: 'cancelled' }).outcome.reason,
+    'the record job did not finish'
+  );
+  // decide is a gate too.
+  assert.equal(
+    restage.outcome({ action: '', mainMoved: true, gates: { decide: 'failure' } }).conclusion,
+    'failure'
+  );
+});
+
+test('status wiring: the gate list holds decide, candidate, shard, build, full and record (WB4-7)', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  const line = workflow.match(/RESTAGE_GATES: \$\{\{ format\('(.*?)', (.*?)\) \}\}/);
+  assert.ok(line, 'RESTAGE_GATES expression');
+  const keys = [...line[1].matchAll(/"([a-z-]+)":"\{(\d)\}"/g)].map((match) => match[1]);
+  assert.deepEqual(keys, [
+    'decide',
+    'candidate',
+    'staging-source-shard',
+    'build',
+    'full',
+    'record',
+  ]);
+  const args = line[2].split(', ');
+  keys.forEach((key, index) => assert.equal(args[index], 'needs.' + key + '.result'));
+  assert.match(workflow, /gates:JSON\.parse\(e\.RESTAGE_GATES\)/);
+});
+
+test('staged head evidence: owner-triggered and the PR staging job table, as production reads it (round 4 m-3)', async () => {
+  const admission = require('../tools/staging/admission.cjs');
+  const original = admission.stagingEvidence;
+  let actor = 'oborskyivitalii',
+    conclusion = 'success';
+  admission.stagingEvidence = async () => ({
+    runId: 30,
+    attempt: 2,
+    run: { triggering_actor: { login: actor } },
+  });
+  const github = {
+    paginate: async (method, params) => method(params),
+    rest: {
+      actions: {
+        listJobsForWorkflowRunAttempt: async () =>
+          Object.entries(policy.prStagingJobs).map(([name, expected]) => ({
+            name,
+            status: 'completed',
+            conclusion: name === 'promote' ? conclusion : expected,
+          })),
+      },
+    },
+  };
+  try {
+    assert.deepEqual(await restage.stagedHeadEvidence(github, context, {}), {
+      run: 30,
+      attempt: 2,
+    });
+    actor = 'someone-else';
+    await assert.rejects(
+      restage.stagedHeadEvidence(github, context, {}),
+      /not triggered by the owner/
+    );
+    actor = 'oborskyivitalii';
+    conclusion = 'failure';
+    await assert.rejects(restage.stagedHeadEvidence(github, context, {}), /promote/);
+  } finally {
+    admission.stagingEvidence = original;
+  }
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  assert.match(workflow, /stagedHead=await restage\.stagedHeadEvidence\(github,context,pr\)/);
+});
+
+test('production owns the content-baseline trust rule: requireTrust false, recorded value must match (WB4-4)', async () => {
+  const actions = require('../tools/release/actions.cjs');
+  const seen = [];
+  const authenticate = async (github, ctx, pr, source, options) => {
+    seen.push(options);
+    return { pr, sourceCommit: source, requireTrust: false };
+  };
+  const baseline = { authentication: { pr: 7, sourceCommit: M, requireTrust: false } };
+  await actions.verifyContentBaseline({}, context, baseline, authenticate);
+  assert.deepEqual(seen, [{ requireTrust: false }]);
+  // A candidate manifest that records requireTrust true is refused, never obeyed.
+  await assert.rejects(
+    actions.verifyContentBaseline(
+      {},
+      context,
+      { authentication: { ...baseline.authentication, requireTrust: true } },
+      authenticate
+    ),
+    /content platform admission changed/
+  );
+  assert.deepEqual(seen[1], { requireTrust: false });
+});
+
+test('plain build limit: --timeout-seconds bounds the build in seconds (WB4-3)', () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'build-limit-'));
+  const out = path.join(temporary, 'build.json');
+  try {
+    const cli = path.join(__dirname, '../tools/quality/output-digest.cjs');
+    const root = path.join(__dirname, '..');
+    const head = cp
+      .execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' })
+      .trim();
+    const result = cp.spawnSync(
+      process.execPath,
+      [cli, 'build', '--repo', root, '--rev', head, '--timeout-seconds', '1', '--out', out],
+      { encoding: 'utf8', timeout: 120000 }
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const side = JSON.parse(fs.readFileSync(out, 'utf8')).side;
+    assert.equal(side.status, 'failed');
+    assert.match(side.reason, /timed out after 1000 ms/);
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
 });

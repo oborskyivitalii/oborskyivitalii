@@ -449,6 +449,7 @@ module.exports = {
   policy,
   names,
   prStagingJobs,
+  requireJobs,
   recordDerivation,
   authenticate,
   authenticateRecord,

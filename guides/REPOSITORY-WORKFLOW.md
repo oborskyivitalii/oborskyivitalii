@@ -264,8 +264,9 @@ which writes an attested eligibility record ([staging guide](SITE-STAGING.md#mai
 The `strict` up-to-date rule stays on until the owner turns it off after that
 change is merged (issue 221 RULESET gate). The owner's own manual
 merge of the admitted head is the control trust decision; agents never merge or
-enable auto-merge, and a merge by anyone else is restaged and never becomes
-eligible for automatic production.
+enable auto-merge, and a merge by anyone else is restaged and that merge commit
+never becomes eligible for automatic production (its changes can, through a later
+owner-staged main).
 Agents act with the owner's GitHub token, so an agent merge would look like the
 owner's own to that check; the owner must accept that residual risk, or name
 another control, before the first merge under this rule (issue 221 TRUST gate).

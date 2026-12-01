@@ -18,8 +18,10 @@ on:
 permissions:
   contents: read
   actions: read
-# A unique group per run: no merge decision can replace another one. Decisions
-# for one main commit are serialized by the decide job's group; deploys by the lock.
+# A unique group per run: no merge decision can replace another one. The decide
+# job's group runs one decision per main commit at a time (GitHub cancels an older
+# queued decide when a third is queued; that run ends without a record and the
+# newer one decides); deploys are serialized by the lock.
 concurrency:
   group: site-main-restage-run-${{ github.run_id }}
   cancel-in-progress: false
@@ -200,8 +202,7 @@ jobs:
             let stagedHead=null;
             try{
               const pr=(await github.rest.pulls.get({...context.repo,pull_number:Number(e.RESTAGE_PR)})).data;
-              const evidence=await require('./tools/staging/admission.cjs').stagingEvidence(github,context,pr);
-              stagedHead={run:Number(evidence.runId),attempt:Number(evidence.attempt)};
+              stagedHead=await restage.stagedHeadEvidence(github,context,pr);
             }catch(error){core.info('no accepted PR staging for the head: '+error.message);}
             const download=restage.downloader(github,context,process.env.RUNNER_TEMP);
             const merge={main,pr:{number:Number(e.RESTAGE_PR),head},ownerMerge:e.RESTAGE_OWNER_MERGE==='true'};
@@ -824,7 +825,7 @@ jobs:
           RESTAGE_OWNER_MERGE: ${{ needs.resolve.outputs.owner_merge }}
           # Jobs whose failure is never caused by main moving (publish, deploy-lock and
           # promote refuse by design once main moved): a failure here stays red.
-          RESTAGE_GATES: ${{ format('{{"candidate":"{0}","staging-source-shard":"{1}","build":"{2}","full":"{3}","record":"{4}"}}', needs.candidate.result, needs.staging-source-shard.result, needs.build.result, needs.full.result, needs.record.result) }}
+          RESTAGE_GATES: ${{ format('{{"decide":"{0}","candidate":"{1}","staging-source-shard":"{2}","build":"{3}","full":"{4}","record":"{5}"}}', needs.decide.result, needs.candidate.result, needs.staging-source-shard.result, needs.build.result, needs.full.result, needs.record.result) }}
         with:
           script: |
             const restage=require('./tools/staging/main-restage.cjs');

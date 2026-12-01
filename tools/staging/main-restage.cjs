@@ -145,8 +145,11 @@ function rangeTrust(sourceTrust, range, cleared = new Set()) {
 // - stagedHead: {accepted, equal, twoParent, range} or null.
 // - carried: {record, equal, range} for the nearest recorded ancestor L, or null.
 // - descendant: an attested record exists for a newer main commit.
-function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
+// - hint: why evaluate found nothing to record (shown when no other cause applies).
+const unresolvedReason = 'a direct push or unresolved commit in the range (fails closed)';
+function decide({ main, ownerTrust, stagedHead, carried, descendant, hint = null }) {
   sha(main);
+  let cause = null;
   if (descendant) return { action: 'superseded', reason: 'superseded by ' + descendant };
   if (ownerTrust === 'violation')
     return {
@@ -158,7 +161,8 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
   if (stagedHead?.accepted && stagedHead.twoParent && stagedHead.equal) {
     const trust = rangeTrust('owner-merge', stagedHead.range, stagedHead.cleared);
     if (trust === 'violation') inherited = true;
-    else if (trust)
+    else if (!trust) cause = unresolvedReason;
+    else
       return {
         action: 'record',
         basis: 'staged-head',
@@ -174,7 +178,8 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
   if (carried?.record && carried.equal) {
     const trust = rangeTrust(carried.record.trust, carried.range, carried.cleared);
     if (trust === 'violation') inherited = true;
-    else if (trust)
+    else if (!trust) cause = unresolvedReason;
+    else
       return {
         action: 'record',
         basis: 'carried',
@@ -190,7 +195,9 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
   // An owner merge that would inherit a violation from its range or source is
   // restaged instead: its own restaged owner record then clears the taint.
   if (inherited) return { action: 'restage', reason: inheritedReason, trust: 'owner-merge' };
-  return { action: 'restage', reason: 'drift', trust: 'owner-merge' };
+  if (!cause && carried?.record && !carried.equal)
+    cause = 'drift: output differs from the record of ' + String(carried.record.main).slice(0, 12);
+  return { action: 'restage', reason: cause || hint || 'drift', trust: 'owner-merge' };
 }
 
 function record(fields) {
@@ -404,9 +411,10 @@ async function authenticateEligibility(github, context, main, download, runner, 
 // The jobs a restage attempt must have passed before production may use its
 // staged package (plan revision 3.4, M-3). The record attestation stands in
 // for the PR staging checkpoint check.
+// The output job is not required: it only informs the decision, and the
+// production candidate re-proves the plain manifest of M itself.
 const restageJobs = [
   'resolve',
-  'output',
   'decide',
   'candidate',
   'build',
@@ -543,9 +551,6 @@ async function evaluate({
     }
   }
   const ownerTrust = merge.ownerMerge ? 'owner-merge' : 'violation';
-  // D-7: an owner dispatch is a retry and always restages (it also resets a
-  // carried chain that can no longer be followed).
-  if (force) return { action: 'restage', reason: 'owner dispatch retry', trust: ownerTrust };
   const trustEntries = async (commits) => {
     const entries = [];
     for (const commit of commits)
@@ -565,6 +570,7 @@ async function evaluate({
     return set;
   };
   const usable = output?.status === 'built' && /^[a-f0-9]{64}$/.test(output.manifestSha256 || '');
+  let hint = usable ? null : 'the plain build of main failed';
   let staged = null;
   const twoParent = head.parents.length === 2 && head.parents[1] === merge.pr.head;
   if (usable && stagedHead && twoParent && compareEqual === true) {
@@ -578,6 +584,7 @@ async function evaluate({
         basis: 'staged-head',
         from: { run: stagedHead.run, attempt: stagedHead.attempt },
       }));
+    if (range && !lasts) hint = 'the staged head evidence expires within the margin';
     if (lasts)
       staged = {
         accepted: true,
@@ -592,6 +599,7 @@ async function evaluate({
   }
   let carried = null;
   if (usable && head.parents[0]) {
+    hint ||= 'no record to carry (bootstrap, or none within the walk)';
     const chain = await firstParents(github, context, head.parents[0]);
     for (const entry of chain) {
       if (!index.has(entry.sha)) continue;
@@ -599,7 +607,13 @@ async function evaluate({
       if (!value) continue;
       // Carry only from a record whose own chain production can still follow
       // (bound and artifact retention); otherwise restage and start a new chain.
-      if (!(await chainFollows(github, context, value, download, runner, index))) break;
+      if (!(await chainFollows(github, context, value, download, runner, index))) {
+        hint =
+          'the record chain of ' +
+          entry.sha.slice(0, 12) +
+          ' cannot be followed (bound or staging evidence lifetime)';
+        break;
+      }
       const range = git.firstParentRange(entry.sha, main);
       carried = {
         record: value,
@@ -614,7 +628,27 @@ async function evaluate({
       break;
     }
   }
-  return decide({ main, ownerTrust, stagedHead: staged, carried, descendant: null });
+  const decision = decide({
+    main,
+    ownerTrust,
+    stagedHead: staged,
+    carried,
+    descendant: null,
+    hint,
+  });
+  // D-7: an owner dispatch is a retry and always restages (it also resets a
+  // carried chain that can no longer be followed). It keeps M's own trust and
+  // says when its restaged owner record clears an inherited violation.
+  if (force)
+    return {
+      action: 'restage',
+      reason:
+        decision.reason === inheritedReason
+          ? 'owner dispatch retry; ' + inheritedReason
+          : 'owner dispatch retry',
+      trust: ownerTrust,
+    };
+  return decision;
 }
 
 // True when the carried links below `value` resolve to a restaged or staged-head
@@ -660,6 +694,21 @@ async function evidenceLasts(github, context, root, now = Date.now()) {
   });
 }
 
+// The accepted PR staging of the merged head, held to the same conditions as
+// production reads it (staging-policy authenticateRecord): owner-triggered and
+// the PR staging job table. Otherwise no staged-head record is written.
+async function stagedHeadEvidence(github, context, pr) {
+  const evidence = await require('./admission.cjs').stagingEvidence(github, context, pr);
+  const policy = require('../release/staging-policy.cjs');
+  assert.equal(
+    evidence.run.triggering_actor?.login,
+    context.repo.owner,
+    'PR staging was not triggered by the owner'
+  );
+  await policy.requireJobs(github, context, evidence.runId, evidence.attempt, policy.prStagingJobs);
+  return { run: positive(evidence.runId), attempt: positive(evidence.attempt) };
+}
+
 // Markdown for the decide summary, the Main staging check and the PR/issue comment.
 function statusText(outcome, main) {
   const short = String(main).slice(0, 12);
@@ -683,7 +732,7 @@ function statusText(outcome, main) {
       '` was restaged and is eligible' +
       (outcome.trust === 'violation' ? ' (owner-merge violation: no automatic production)' : '') +
       '.' +
-      (outcome.reason === inheritedReason
+      (String(outcome.reason || '').includes(inheritedReason)
         ? ' This restage cleared an earlier owner-merge violation in main history: the changes of' +
           ' that violation are now part of an owner-staged main and eligible for production.'
         : outcome.reason
@@ -695,11 +744,11 @@ function statusText(outcome, main) {
   return (
     'Main `' +
     short +
-    '` restage failed: ' +
+    (outcome.step === 'record' ? '` recording failed: ' : '` restage failed: ') +
     (outcome.reason || 'see the run') +
     (outcome.mainMoved
-      ? '. Main has moved on, so a dispatch for this SHA is refused: fix the failure in a new PR;' +
-        ' the newer main is decided by its own run.'
+      ? '. Main has moved on, so a dispatch for this SHA is refused; the newer main is decided' +
+        ' by its own run. If that run fails the same way, fix the cause in a new PR.'
       : '. Retry by dispatching Site main restage with this SHA while it is still main.')
   );
 }
@@ -742,9 +791,11 @@ function outcome({ disabled, action, decision = {}, record, promote, mainMoved, 
         ? 'the record job failed after promotion'
         : failedGates.length
           ? 'the restage failed in ' + failedGates.join(', ')
-          : 'the restage did not reach promotion (' + (promote || 'not run') + ')';
+          : promote === 'failure'
+            ? 'promotion failed'
+            : 'the restage did not reach promotion (' + (promote || 'not run') + ')';
   return {
-    outcome: { action: 'failed', reason, mainMoved: Boolean(mainMoved) },
+    outcome: { action: 'failed', step: action, reason, mainMoved: Boolean(mainMoved) },
     conclusion: 'failure',
   };
 }
@@ -762,6 +813,8 @@ module.exports = {
   recordVersion,
   walkLimit,
   inheritedReason,
+  unresolvedReason,
+  stagedHeadEvidence,
   sourceRun,
   ownerMerge,
   resolveMerge,

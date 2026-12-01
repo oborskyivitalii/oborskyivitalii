@@ -601,8 +601,16 @@ named in the round record and, where it affects the owner, in the RESIDUAL gate.
 - **Inherited violation (round 2 E2-2):** an owner merge whose range or carried
   source holds an owner-merge violation restages even when its output is equal, and
   its restaged owner record clears the taint. This goes beyond the literal D-2 ("if
-  equal, nothing runs") and D-7 ("an output-equal drift does not restage"); the
-  owner is asked to accept it or to keep carrying violation trust.
+  equal, nothing runs") and D-7 ("an output-equal drift does not restage"). The
+  owner accepted it on 2026-12-01 (project thread decision card, option 1).
+- **Other equal-output restages (round 4 R4-M1):** an equal-output merge also
+  restages at bootstrap (no record yet), when the staging evidence it would reuse
+  has seven days or less left (this replaces "expired: restage by D-7 dispatch"),
+  and when its range holds a direct push. These go beyond the literal D-7 and are
+  listed for the owner in the RESIDUAL gate.
+- **Expired identical-tree evidence (round 4 E4-3):** production reads a record
+  only for a drifted or waived-head merge; an identical-tree merge whose PR staging
+  evidence expired is not released from its record (open limitation, RESIDUAL).
 - **Content-baseline history (§6, M-4):** `authenticateHistory` and `verifyHistory`
   are not adapted to records. A repository-only merge whose merged tree differs from
   its tested head is not reused; the content PR takes the ordinary platform build

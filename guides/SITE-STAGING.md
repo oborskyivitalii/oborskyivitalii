@@ -739,7 +739,7 @@ commit M by API and decides:
 
 | Decision | When | Result |
 | --- | --- | --- |
-| staged-head | Two-parent owner merge whose tested head H was staged and whose public output equals M's | Record, no deploy |
+| staged-head | Two-parent owner merge whose tested head H was staged by the owner (PR staging job table passed), whose public output equals M's and whose PR staging evidence outlives seven more days | Record, no deploy |
 | carried | M's output equals the record of its nearest recorded first-parent ancestor, whose chain is readable and whose root staging evidence outlives seven more days | Record, no deploy |
 | restage | Output differs, no usable record or record chain, a direct push in the range, an owner-merge violation in M or inherited from the range or source, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
 | superseded | A newer main commit already has a record, or main moved before the restage finished | Nothing (neutral status) |
@@ -751,20 +751,28 @@ build of M and, when it finished, the secretless build of M. Owner trust uses th
 enabled on the PR timeline. An owner-merge violation always restages and its record is never
 production-eligible. An owner merge whose range or carried source holds such a
 violation restages even when its output is equal (an exception to the literal D-2
-and D-7 text that awaits the owner's decision, issue 221), and its own restaged
+and D-7 text, accepted by the owner on 2026-12-01, issue 221), and its own restaged
 owner record clears the taint: the violation's changes then reach production
 through that owner-staged main, and the comment says so. A staged owner PR that
 branched after the violation does not include it in its range, so it records
 staged-head without a restage. Until the first record exists, an equal-output merge
-whose head was not staged has no record to carry and restages once (bootstrap). The `Main staging` check on M is
-display only. Equal output and supersession are quiet; a restage, a failure or an
-owner-merge violation comments on the PR and its owning issue. A restage overtaken by
-a newer main ends neutral unless a build or check failed. To retry, dispatch `Site main restage`
-with `main_sha` while that commit is still main.
+whose head was not staged has no record to carry and restages once (bootstrap). An
+equal-output merge also restages when the staging evidence it would reuse has seven
+days or less left, or when its range holds a direct push; these restages, like the
+bootstrap one, go beyond the literal D-7 and are open for the owner at closure
+(RESIDUAL). The `Main staging` check on M is display only. A record or supersession
+is quiet; a restage (with its cause, also when the output was equal), a failure or
+an owner-merge violation comments on the PR and its owning issue. A run overtaken by
+a newer main ends neutral unless its decide, candidate, shard, build, full or record
+job failed; that failure stays red and names the job. To retry, dispatch `Site main
+restage` with `main_sha` while that commit is still main; once main has moved, a
+dispatch is refused and the newer main's own run decides.
 
 Production first tries the identical-tree path below. Only when the merged tree
 differs, or the merged head was never staged because its output was equal (D-1),
-does it read M's attested record: the release PR is the PR whose merge
+does it read M's attested record (an identical-tree merge whose PR staging evidence
+expired is not read from the record: production waits for a later merge; open
+limitation, issue 221): the release PR is the PR whose merge
 commit is the release SHA, the record chain names the staging run whose package is
 reused, and the candidate build of M must produce the same plain manifest as the
 record and the staged generation. Content-baseline reuse of a drifted or waived-head
