@@ -173,7 +173,7 @@ class Issue221AcceptanceTests(unittest.TestCase):
         merge = (ROOT / ".github/workflows/site-staging-merge.yml").read_text()
         self.assertIn("identityReport(", merge)
         policy = (ROOT / "tools/release/staging-policy.cjs").read_text()
-        self.assertIn("error.code !== staging.treeDiffers", policy)
+        self.assertIn("[staging.treeDiffers, staging.mergedUnstaged].includes(error.code)", policy)
         candidate = (ROOT / ".github/workflows/site-release-candidate.yml").read_text()
         self.assertIn("--accepted-record quality-reports/staging-authentication.json", candidate)
         self.assertIn("attestations: read", candidate)
