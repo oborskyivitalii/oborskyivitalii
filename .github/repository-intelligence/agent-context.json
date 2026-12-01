@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "6912bfe5385fb7a96c3064c4bd42d270cd3402c9f56000b163b62c01949c8027",
+    "digest": "b662995dab3cb4c85908c05fa3b61eb55b600a4f7ca00efe872c6016f6c1ec60",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -365,6 +365,11 @@
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
       },
       {
+        "path": ".github/acceptance/issue-237.json",
+        "identity_mode": "content",
+        "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -491,7 +496,7 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "751a6a3d3a728ece8692c7ff190ab295b3f3339c71faf09d6df1700c207fcb36"
+        "sha256": "8767948904ba8e3110b451018ca828f99febd8931880facac8bf2c00eb925f9a"
       },
       {
         "path": ".github/ri-ci-map.json",
@@ -15096,7 +15101,7 @@
       {
         "path": "tools/quality/toolchain/package-lock.json",
         "identity_mode": "content",
-        "sha256": "495a831561cda23d412d122c4f213d0d14194c8c57b64d53f0003705041b77da"
+        "sha256": "b0d9c6525f09fc1f2947224e14952e115cbca86a8311350889913f555e00d3ba"
       },
       {
         "path": "tools/quality/toolchain/package.json",
@@ -16674,6 +16679,17 @@
         "AGENTS.md"
       ],
       "title": "issue-232.json"
+    },
+    {
+      "path": ".github/acceptance/issue-237.json",
+      "kind": "file",
+      "purpose": "Issue237 acceptance policy mapping the patched cross-spawn lock, advisory gate and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-237.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
