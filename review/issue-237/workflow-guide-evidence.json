@@ -1,0 +1,9 @@
+{
+  "base_sha": "938184e438b1ac00daf209d8d4ccde743a051957",
+  "scope_sha256": "8da3239de4ef968a153d8ac6d3ec5e081cc5efa948369b33951a1d233aa51dfe",
+  "paths": [".github/ri-ci-map.json", ".github/workflows/issue-acceptance.yml"],
+  "disposition": "unchanged",
+  "sections": ["Keeping this guide current", "Delivery routes and controls"],
+  "rationale": "The covered diff only adds the ordinary issue-specific acceptance policy issue-237.json to the acceptance-policy path list and digests of the RI/CI map, and to four existing ACCEPTANCE_POLICY toolchain-install conditions, following the issue 189, 217, 221 and 232 pattern. Keeping this guide current already says ordinary issue-specific acceptance policies and generated RI refreshes use their existing checks. Delivery routes and controls already states that a hosted-test toolchain lock change under tools/quality/toolchain keeps staging, which covers the out-of-scope cross-spawn 7.0.6 to 7.1.2 lock update. No route, admission, check or control behavior changes.",
+  "reviewer_execution": "Issue 237 PR: a fresh nonauthor subagent read the whole guide against the covered diff from 938184e4 to e4339e86, independently reproduced the guide-scope result and found no inaccurate or materially incomplete statement; verdict unchanged, no blocking findings. After the RI/CI coupling digest refresh, a second fresh nonauthor subagent re-checked the covered diff from 938184e4 to 355ccb72, confirmed the only new change is the regenerated digest and the repository-paths.json sha256, and kept the unchanged verdict."
+}
