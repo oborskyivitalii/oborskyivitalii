@@ -9181,6 +9181,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-221/2026-12-01-ac04b-review-rounds.md": {
+      "kind": "file",
+      "purpose": "Issue221 AC04 part 2 review rounds on PR 241, pinned results, plan re-checks and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-221/retired-workflows.md": {
       "kind": "file",
       "purpose": "Issue221 AC04 record of retired staging and probe workflows: purpose, last version and last run.",

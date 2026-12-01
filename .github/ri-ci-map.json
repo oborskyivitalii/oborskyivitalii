@@ -819,7 +819,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "823b439aa75a5e3d8b016f4957541fea738ed023033cf262b3c1e9db4e6dfce3",
+    "digest": "f02531dd9500acbb7cc6696d99c34ee66e6ecd98cdcd53c950e1efa84ba4fd5e",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -939,7 +939,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "130b5fa30de9e776ee159e1a3cb80c205036dfd34453ad92dc3dba79f9ad30ba"
+        "sha256": "f83b39be69d378b735d1fba3a330deb98bf1d2989afc5ef3ce60c9aac7844219"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1043,7 +1043,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "a3c175a3aba0428c8c1b60980f9307e4ffda94b6172a9dfd5c758c6d53c5db61"
+        "sha256": "732a50e32350cf5735590b71d29cdda0444af3cddb4cc447167f3d2b74e71b9c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1083,15 +1083,15 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "94b08cd77b47ec5f676566d10569e7255b123f5e433ee6ff2898805494696630"
+        "sha256": "bcbc679f8ceea102ffdda53065d68f41acbfca3298154208aa17156b315c0578"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "27b0af93f4af247c05b728fb048ba35cce9fe2cb1677ca84f74241eff989ca99"
+        "sha256": "7a98dcad74d4a0477272f1ff4d3af31f17f9c168136004d0f88c25206a52eda7"
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
-        "sha256": "7fb98e579897abe2a534f232a24a4f61d32e0c507eb0f6e5c103a578f014b9b0"
+        "sha256": "af0881a15129fd25868463f4f82f0446ddef6e5466376d02b6987a903d28c1b8"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1227,7 +1227,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "e9e4c4af21025be0d0f40d64244d258d07c57dcf17f9a311da2b8af0537d282d"
+        "sha256": "3aa9317aa820d639b0262800d0bde194e624450c9b3e6211b75f8e8208e835fa"
       },
       {
         "path": "tests/test_issue31_acceptance.py",

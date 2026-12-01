@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "2d95298be77aff3fb65e142a118f0dde925ce2d91398a2759dd1b9881eea2b97",
+    "digest": "c74bebe75d18a9c2682b5418482859c4145c31c3a830d8b1bec5f9e46a671a67",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "130b5fa30de9e776ee159e1a3cb80c205036dfd34453ad92dc3dba79f9ad30ba"
+        "sha256": "f83b39be69d378b735d1fba3a330deb98bf1d2989afc5ef3ce60c9aac7844219"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -496,12 +496,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "a3c175a3aba0428c8c1b60980f9307e4ffda94b6172a9dfd5c758c6d53c5db61"
+        "sha256": "732a50e32350cf5735590b71d29cdda0444af3cddb4cc447167f3d2b74e71b9c"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "5b91aee71c1d2689fb6e84a8983b2bcf7da5e2f146db940391af7660e7b28ff7"
+        "sha256": "3689ee93f1862097cc5b5b8b22c3fe7ac039895f9a270e5553a9a1ac40d5beba"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -551,17 +551,17 @@
       {
         "path": ".github/workflows/site-checks.yml",
         "identity_mode": "content",
-        "sha256": "94b08cd77b47ec5f676566d10569e7255b123f5e433ee6ff2898805494696630"
+        "sha256": "bcbc679f8ceea102ffdda53065d68f41acbfca3298154208aa17156b315c0578"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "27b0af93f4af247c05b728fb048ba35cce9fe2cb1677ca84f74241eff989ca99"
+        "sha256": "7a98dcad74d4a0477272f1ff4d3af31f17f9c168136004d0f88c25206a52eda7"
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
         "identity_mode": "content",
-        "sha256": "7fb98e579897abe2a534f232a24a4f61d32e0c507eb0f6e5c103a578f014b9b0"
+        "sha256": "af0881a15129fd25868463f4f82f0446ddef6e5466376d02b6987a903d28c1b8"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1770,7 +1770,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "b0bab94100852912a3fa1d21d14e93f872869bf82250f3b677093c5a2b4fa09c"
+        "sha256": "63539d54ffbccb09042d826adb714941ea732775322d872c3b223df8ede963ab"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6019,6 +6019,11 @@
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
         "identity_mode": "content",
         "sha256": "e4c513b17d73cb594dafc9f79c9ddf7c195d66b896fc3fe4775df6d265c33424"
+      },
+      {
+        "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
+        "identity_mode": "content",
+        "sha256": "bd18e84a5f7a6cb975db70d57ea4625753ac5b2df692c03be9cb6ab23af7c671"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -13871,7 +13876,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "580a4d2694a7a1bc129e8ed94b54ceed11ad96dc469d0b2d97faf566f84b2593"
+        "sha256": "9e1a8934d0ebddc4570793b90aaccd01f60743367907340d0b560f6efdd8dacf"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -14156,7 +14161,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "e9e4c4af21025be0d0f40d64244d258d07c57dcf17f9a311da2b8af0537d282d"
+        "sha256": "3aa9317aa820d639b0262800d0bde194e624450c9b3e6211b75f8e8208e835fa"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -14811,12 +14816,12 @@
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "a15b3a3a3ac26a667541a130cc810779d84ce9436f9d81b9cab35c66aff002bc"
+        "sha256": "9eca277ee8e1886856e1b9078bd85e08df99915b4639116cb34a830f4939cdcc"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
         "identity_mode": "content",
-        "sha256": "f115a4842ba0661b7bdfb85df92a398dd99fcc7fa32f06618a3eb1fb99c5d06b"
+        "sha256": "93d7733205e5b7345129ee1eeade658e50669dbb897d5e6ccf2adcacc70a460e"
       },
       {
         "path": "tools/quality/delivery-json.cjs",
@@ -15291,7 +15296,7 @@
       {
         "path": "tools/release/staging-policy.cjs",
         "identity_mode": "content",
-        "sha256": "e9b469aed03a68b9d3fbc51bc8f05dc8316bc00b6944634dbf6e1c986e173b0c"
+        "sha256": "3ec11187f128e60ad67d2acdee9adfb61ece0f27404c21a5062b284b86ff831c"
       },
       {
         "path": "tools/repository_intelligence.py",
@@ -15501,7 +15506,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "071aed11b995859ad201bf110c196ca12895c88c31a908229bb263700f2806d3"
+        "sha256": "1bd6f6e199a989fa38385d7de2bab3cf4d34f46758a6e1a10bf844676cfdf66e"
       },
       {
         "path": "tools/staging/package.cjs",
@@ -15511,7 +15516,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "aa5d0cfe06f3ce772f99cc1c99c29d5a5cdcfe2a70b482f8c15f746c642a0e55"
+        "sha256": "0d954d48ac938fc015bdf69a6ddb5fc2f02152d6590efa5750ef1685c511b5bb"
       },
       {
         "path": "tools/staging/selftest.cjs",
@@ -30216,6 +30221,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 AC04 part 1: review rounds (PR 239)"
+    },
+    {
+      "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
+      "kind": "file",
+      "purpose": "Issue221 AC04 part 2 review rounds on PR 241, pinned results, plan re-checks and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 AC04 part 2: review rounds (PR 241)"
     },
     {
       "path": "review/issue-221/retired-workflows.md",
