@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "63ff029869a92a66045dc70ceadafd67a14b0b74af0561aa7fbabd8bf415bbc4",
+    "digest": "ab1e71f7a2be00821c433c37194729299bb102052fd0f0d7cda62673ca2ebdb2",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -506,7 +506,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "d87ce54b37c899d1268c3d0d185fab4da4640b9ae401b3bdd45496ab8b2cee9c"
+        "sha256": "e2cc6f734e1e1a0295397628a9eceb85fb4c0925860fc49f176c36b348dd3d75"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "35638bd4978e8eee15699335c338555357f64980b39b5026f233958fdc24b30b"
+        "sha256": "1696a22544627ebd1e1053d35cf17dac2b5f44cab99182876516785f76f3d356"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6023,7 +6023,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
         "identity_mode": "content",
-        "sha256": "d7eeaf392a086a5d65e1675a46dc82056e3af2d91472a9acfe94df178248853c"
+        "sha256": "359608785059b3e071967d2918a2a2ec41509c381c12788db62005e706ead258"
       },
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
@@ -13921,7 +13921,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "e6924c6ad64ccfd01e682081b1b27d83f756d46c3ea265e881847856a67bdbb3"
+        "sha256": "7205f2e49da64c441a57dea73dd5776231cc151c2b80918f3351886b845b08d1"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -15186,7 +15186,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "bf4408982c2ce6c6fe18d4e7555179fe4170da6484723cea1143d90515d2e69f"
+        "sha256": "91072a1c17c015d6888868fefb16eaf1541b2c61e605b6fb19ff074acf26943b"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -15556,7 +15556,7 @@
       {
         "path": "tools/staging/main-restage.cjs",
         "identity_mode": "content",
-        "sha256": "9af5e6112636f06f567c9735834de4111e4ebce8e957c44ed93913a946c38072"
+        "sha256": "5119ff5e85636c0dd799541417acd24546131f74b8280db664d39ef58d069df5"
       },
       {
         "path": "tools/staging/package.cjs",
