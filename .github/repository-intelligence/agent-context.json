@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "bbe088f93cc6bde3a7a27a49a41ac6cbdc92a337954f7d07480e5eb1632ee434",
+    "digest": "1e30292c527a55cc5aad97b6773a57bd4ff1fe7b312eb3fe1787c9770c63012d",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "fbdeae0c63a7fb6490197ea7645b118075a095c326035b094de672e54f2471bf"
+        "sha256": "6e467845536d98084bdb19b15343dc91a2b077aa394993e6f835137bed22be32"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -506,7 +506,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8180ce1d633a65b345ce1ff4e84b8ca21fc094fd048551f25112dc7b44739ed4"
+        "sha256": "d87ce54b37c899d1268c3d0d185fab4da4640b9ae401b3bdd45496ab8b2cee9c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

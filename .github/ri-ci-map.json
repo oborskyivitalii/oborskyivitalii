@@ -821,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "04d27a25a133741222f9bfe95884e3d3d0dae00ab1bdd9b819fe8cd7a71fae8a",
+    "digest": "24fa755a5591ad9db08b9b4839f50d08bda9aa166ee914599f9640b8a0c07b1b",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -941,7 +941,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "fbdeae0c63a7fb6490197ea7645b118075a095c326035b094de672e54f2471bf"
+        "sha256": "6e467845536d98084bdb19b15343dc91a2b077aa394993e6f835137bed22be32"
       },
       {
         "path": ".github/acceptance/issue-224.json",
