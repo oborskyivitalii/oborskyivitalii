@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "53351a605dadae396e8f65a05334b65f51f435786bd9c2c644ac0613227df647",
+    "digest": "f94be0ef3da9287f6bf7b81a77d4da9695ea0003f7db1c8e92f0ee86b6abbd32",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "972108c50811f4d9677bb0cbe6ff0585469177db46188b517e03f22e846e690d"
+        "sha256": "563fa582820b43ff28d9bbacdce427e193242beafe46075e2a8b75c7798c2ff9"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6048,7 +6048,7 @@
       {
         "path": "review/issue-237/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "14f5986199b88b3401d10176b00964747a4a2624c1f8d501739c676cc59f8053"
+        "sha256": "bd93824c0e831bf147b3833424e43c4ca88ac35743db6dff28e4519c86891372"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
