@@ -15,8 +15,9 @@ Each link opens the last version of the file; the run link is its last hosted ru
 GitHub keeps listing a deleted workflow that has run history in the Actions tab, without a
 Run workflow button, so the five probe names stay visible there after this change.
 
-The probes' helper scripts and source tests stay in the repository (owner decision D-5):
-their test rows still run in the `diagnostic` and `pr-targeted` source profiles. Some, such as
+The probes' helper scripts and source tests stay in the repository: owner decision D-6 retires
+only the workflows, and D-5 drops no test row. Those rows still run in the `diagnostic` source
+profile and, as `pr-targeted` rows, in the `pr` profile when their inputs change. Some, such as
 `review/issue-169/r9/reader-runtime-probe.cjs`, still name a retired workflow path as history.
 
 ## Restoring a retired workflow
@@ -28,8 +29,12 @@ Restore the file from its last-version commit in a new PR under an owning issue,
 2. add its browser jobs back to `CONSUMERS` in `tests/test_browser_archives.py` and to the
    consumer table and counts in `guides/BROWSER-ARCHIVES.md`;
 3. add it to `.github/repository-paths.json` and `.github/ri-ci-map.json`
-   (`python3 tools/check_ri_ci.py refresh`), and to the test-profile inputs that listed it;
-4. for `site-staging.yml` only: it must not come back as a second staging alias writer
+   (`python3 tools/check_ri_ci.py refresh`), and to the inputs of the `tests/auto-stage.test.cjs`
+   (site-staging only) and `tests/test_browser_archives.py` rows in
+   `tools/quality/test-profiles.json`;
+4. for `site-browser-gate-probe.yml` and `site-cause-fix-probe.yml`, restore their entries in
+   `tools/quality/format-parity-controls.json`;
+5. for `site-staging.yml` only: it must not come back as a second staging alias writer
    (see SITE-STAGING).
 
 The diff of the PR that retired these files (issue 221 AC04 part 1) is the reverse recipe.

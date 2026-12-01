@@ -1179,6 +1179,8 @@
       "surviving_route": "node tools/quality/source-tests.cjs --profile production",
       "inputs": [
         "tests/staging.test.cjs",
+        ".github/workflows/**",
+        "tools/quality/source-tests.cjs",
         "tools/quality/artifact.cjs",
         "tools/staging/package.cjs",
         "tools/staging/hosted.cjs",

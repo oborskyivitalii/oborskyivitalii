@@ -818,7 +818,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9bd8cb91089d8ff0a0ccfbb6b0790676849ae7f2d06c3ecec12a84f197c05da7",
+    "digest": "0d84cf23ab61b6bb4878e32659849a7e108a04b951506aa3f1f9207e05e8abce",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1082,7 +1082,7 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "507c759624b5487f7209e395e7eca393e7c14e7d87f868ea477919e4f5b80abb"
+        "sha256": "c42672fc6cf2f1aac133c8126dd6682d6c4efe2984e0477eb59e57911ce765e5"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
@@ -1222,7 +1222,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "40939f960c7f7624ab900f5c70c4de4bc30997821cc65b40c216a3a51449cdca"
+        "sha256": "36755bc6babb8f4874b9aed0b57fd616e4a8a052f64569e212c16ebe6b0e4a73"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1338,7 +1338,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "845c4a5ca385592ca95058e89d614e58dfa38e9aebe5fc3cd6f0319abe593ace"
+        "sha256": "dee218791394cd1091d4eb1f9f10db655987656fc7b1c8db539662ce18208f6e"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

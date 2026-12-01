@@ -113,6 +113,7 @@ class Issue221AcceptanceTests(unittest.TestCase):
         )
         for name in retired:
             self.assertFalse((workflows / name).exists(), name)
+            self.assertFalse((workflows / (name[:-4] + ".yaml")).exists(), name)
             row = re.search(r"^\| `" + re.escape(name) + r"` \|.*$", record, re.M)
             self.assertIsNotNone(row, name)
             self.assertRegex(
@@ -121,7 +122,7 @@ class Issue221AcceptanceTests(unittest.TestCase):
             # site-staging.yml never ran as its own workflow; every probe did.
             if name != "site-staging.yml":
                 self.assertRegex(row.group(0), r"/actions/runs/\d+\)", name)
-        alias = re.compile(r"--branch(?:=|\s+)[\"']?staging(?![\w-])")
+        alias = re.compile(r"--branch(?:=|\s+)[\"']?staging(?![\w-])", re.I)
         writers = []
         for path in sorted(workflows.glob("*.y*ml")):
             text = path.read_text()

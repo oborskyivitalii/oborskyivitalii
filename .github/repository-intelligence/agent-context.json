@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f25c591deddd1de8a5588478b46eb00901b5f8ddb7e4b3bea7313bece1d4f035",
+    "digest": "761df38b59e7c1762d63400706980e0751fa3203d85e956dbc2a8570c4459675",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "421753ccc0aa0877a8f07e707df0277592bf8b063955055bbcc6cce33c50e906"
+        "sha256": "f4044f066edb143181c1265ee54417cb1b88c70495b2041571d964c7dd21476e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -551,7 +551,7 @@
       {
         "path": ".github/workflows/site-checks.yml",
         "identity_mode": "content",
-        "sha256": "507c759624b5487f7209e395e7eca393e7c14e7d87f868ea477919e4f5b80abb"
+        "sha256": "c42672fc6cf2f1aac133c8126dd6682d6c4efe2984e0477eb59e57911ce765e5"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
@@ -1670,7 +1670,7 @@
       {
         "path": "guides/BROWSER-ARCHIVES.md",
         "identity_mode": "content",
-        "sha256": "61a66125ae95173d15e6740d530fcaa118285550e35c4c3af1147f5f062749ae"
+        "sha256": "a5ab71c785af92b543ec314376a085382174057d4209842e0ef24a1c163bcde1"
       },
       {
         "path": "guides/CODE-STYLE.md",
@@ -6003,7 +6003,7 @@
       {
         "path": "review/issue-221/retired-workflows.md",
         "identity_mode": "content",
-        "sha256": "fb200ed3d5600d1fb34ca6fcc4bf15ad29974d2f1f638b2bc1bc0729f27b3f68"
+        "sha256": "de3e14f238034a0cf2c472af73bd9ac55341847ac92ccaad6bef15020c594b71"
       },
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
@@ -14046,7 +14046,7 @@
       {
         "path": "tests/staging.test.cjs",
         "identity_mode": "content",
-        "sha256": "fd3eb088b288ab5dfcf5e15f93b9703f9ccb8c3a7b5fd1f2e86f0994a82ce9e4"
+        "sha256": "93569af12fce9ad0f1c1f90b74d3122621a9ffd8dee4692781b8d0158756fcfe"
       },
       {
         "path": "tests/test-profile-selection.test.cjs",
@@ -14116,7 +14116,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "40939f960c7f7624ab900f5c70c4de4bc30997821cc65b40c216a3a51449cdca"
+        "sha256": "36755bc6babb8f4874b9aed0b57fd616e4a8a052f64569e212c16ebe6b0e4a73"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -15081,7 +15081,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "845c4a5ca385592ca95058e89d614e58dfa38e9aebe5fc3cd6f0319abe593ace"
+        "sha256": "09aa3085132fb7d64a4daece23447e150de0500159d2d7fdec4a9d34638fb9d3"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",

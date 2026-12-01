@@ -912,8 +912,11 @@ test('provisioning reuses an existing project and never converts permission/rate
   await assert.rejects(() => state.ensureProject(missing, create, true, 'production'));
   assert.equal(writes, 1);
 });
-// Issue 221 AC04: a Cloudflare deploy to the staging alias, in any spelling.
-const STAGING_ALIAS = /--branch(?:=|\s+)["']?staging(?![\w-])/;
+// Issue 221 AC04: a Cloudflare deploy to the staging alias, in any literal
+// spelling (aliases are lowercased). A dynamic --branch value is not matched:
+// site-color-review's preview branch is limited to pr-N or candidate-staging-<sha>
+// by tools/staging/review-flow.cjs and its tests.
+const STAGING_ALIAS = /--branch(?:=|\s+)["']?staging(?![\w-])/i;
 function stagingWriters(files) {
   return Object.keys(files)
     .filter((name) => STAGING_ALIAS.test(files[name]))
@@ -932,6 +935,8 @@ function stagingDeploys(text) {
       else unlocked += 1;
       held = false;
     }
+    // A chunk ends with any following job header: the next job starts unlocked.
+    if (/\n {2}[\w-]+:\n/.test(step)) held = false;
   }
   return { locked, unlocked };
 }
@@ -941,6 +946,7 @@ test('staging alias guards reject other spellings, other writers and unlocked de
     '--branch staging',
     '--branch="staging"',
     "--branch='staging'",
+    '--branch=Staging',
   ])
     assert.deepEqual(stagingWriters({ 'x.yml': 'command: pages deploy p ' + spelling + ' --x' }), [
       'x.yml',
@@ -953,6 +959,11 @@ test('staging alias guards reject other spellings, other writers and unlocked de
   assert.deepEqual(stagingDeploys('jobs:' + lock + deploy), { locked: 1, unlocked: 0 });
   assert.deepEqual(stagingDeploys('jobs:' + deploy), { locked: 0, unlocked: 1 });
   assert.deepEqual(stagingDeploys('jobs:' + deploy + lock), { locked: 0, unlocked: 1 });
+  // A confirmation in an earlier job does not cover a later job.
+  assert.deepEqual(stagingDeploys('jobs:' + lock + '\n  other:\n    steps:' + deploy), {
+    locked: 0,
+    unlocked: 1,
+  });
   // One confirmation covers one deploy only.
   assert.deepEqual(stagingDeploys('jobs:' + lock + deploy + deploy), { locked: 1, unlocked: 1 });
 });
@@ -967,7 +978,12 @@ test('the staging alias has one writer: the locked site-color-review promotion (
       'site-gtk-target-probe.yml',
     ];
   for (const name of retired)
-    assert.equal(fs.existsSync(path.join(dir, name)), false, name + ' is retired');
+    for (const ext of ['.yml', '.yaml'])
+      assert.equal(
+        fs.existsSync(path.join(dir, name.replace(/\.yml$/, ext))),
+        false,
+        name + ' is retired'
+      );
   const files = {};
   for (const name of fs.readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
     files[name] = fs.readFileSync(path.join(dir, name), 'utf8');
@@ -975,6 +991,15 @@ test('the staging alias has one writer: the locked site-color-review promotion (
       assert.doesNotMatch(files[name], new RegExp(old.replace('.', '\\.')), name + ' names ' + old);
   }
   assert.deepEqual(stagingWriters(files), ['site-color-review.yml']);
+  // A PR that changes any workflow selects this guard.
+  const selector = require('../tools/quality/source-tests.cjs');
+  for (const changed of ['.github/workflows/site-production.yml', '.github/workflows/new.yaml'])
+    assert.ok(
+      selector
+        .select(path.resolve(__dirname, '..'), 'pr', { changedPaths: [changed] })
+        .modules.includes('tests/staging.test.cjs'),
+      changed
+    );
   assert.doesNotMatch(
     files['site-checks.yml'],
     /\n {2}staging:\n/,

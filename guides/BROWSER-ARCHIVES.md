@@ -89,7 +89,7 @@ one's last version and last run. Their historical results keep their original
 source and meaning. No remaining required Firefox, native-platform, hosted,
 staging or production gate changed browser.
 
-**Consumers never launch a browser.** Cold/performance/GTK jobs retain their
+**Consumers never launch a browser.** Cold and performance jobs retain their
 no-prior-launch contract. Their actual tests perform the first launch exactly
 where they did before. The preparer's launch check runs on a different machine.
 All browser sets, test selections, metrics, budgets, native platforms and OS
