@@ -553,6 +553,10 @@
       "sha256": "a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec",
       "bases": ["original-text", "original-diagram"]
     },
+    "publications/sdlc-out-of-balance/materials/reading-r14.pdf": {
+      "sha256": "2a3c78ad3baf9d6bd93aba8c604645eb4725aa00a38e078c6200eca2374f647a",
+      "bases": ["original-text", "original-diagram"]
+    },
     "publications/cheaper-code-engineers/fig02-two-prices.png": {
       "sha256": "449de12bce6cdb6e489237fe5a47e2609173648ecf7ec6dfb3d8fee9d421b083",
       "bases": ["original-diagram"]
@@ -837,6 +841,10 @@
     },
     "article-media/c3686dce007b399d3fb175d5b235a51b1000500a3e4bc6f024be9767bfb33996/reading-r12.pdf": {
       "sha256": "c3686dce007b399d3fb175d5b235a51b1000500a3e4bc6f024be9767bfb33996",
+      "bases": ["retained-edition"]
+    },
+    "article-media/a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec/reading-r13.pdf": {
+      "sha256": "a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec",
       "bases": ["retained-edition"]
     },
     "article-snapshots/59ff20803833d9228a2cd1ef68058787e10f96bb41e3818e61889fcced95a052/ai-governance-is-control-theory.html": {

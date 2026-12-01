@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "c6e699a02dbcaa3a3520e424b62b3ef14a73b85e37dd8883685e5839ff6b333e",
+    "digest": "4d9f036fd90262215360a72b5b77f95db9a44e17c8df1f2828f63433b18c3c3f",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -6068,7 +6068,7 @@
       {
         "path": "review/issue-236/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "adf63ff1e3f74a168f51372cce7efbf4d1a5df8cb29e084eef8f167b4237c039"
+        "sha256": "571f5851dbb0148af5773f91a48360db654fc2cb1bf9471c5c40965f7e836d18"
       },
       {
         "path": "review/issue-237/workflow-guide-evidence.json",
@@ -13321,7 +13321,7 @@
       {
         "path": "site/rights.json",
         "identity_mode": "content",
-        "sha256": "d8fc795e462e94017ac1a897daad2df24a125fd6f227d87aba07cf5be3b401b4"
+        "sha256": "f7b7ba326918c730606be6028f93f779cd2c59a5c3877e1b81e83a103b44e815"
       },
       {
         "path": "site/routes.json",
@@ -15086,7 +15086,7 @@
       {
         "path": "tools/quality/secrets-issue236.json",
         "identity_mode": "content",
-        "sha256": "7936667204179586858a4bd0c0db1f9d8a7fb42010d0ac67e9d9b23c9ebdb72d"
+        "sha256": "09d57f68e07e5e9ad133966a021f9b77beeede95c5ab2584a2954a4257f068b6"
       },
       {
         "path": "tools/quality/secrets-publication.json",
