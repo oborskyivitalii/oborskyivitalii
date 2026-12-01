@@ -156,3 +156,19 @@ Dispositions (fixed in `3bed3a39`):
 - White-box WB6-1, WB6-5, WB6-7, WB6-9, WB6-10, Requirements n6-1, n6-2: tests for the walk's catch, a violation dispatch with no clearing note, "restage failed" text, `RESTAGE_RECORD`/`RESTAGE_PROMOTE` wiring, the cause line without the note, and the unresolved reason wording ("restaged instead of recording", also correct for a staged-head range, Code n6-3).
 - White-box WB6-3, WB6-4: production's staged-head path and the writer are tested against every job-table row (skipped rows included), the staging run id, the named attempt and the triggering actor (not the run actor). All listed mutants fail the suite.
 - Accepted, not changed: Code n6-4 (a run cancelled before decide shows red; errs toward red), White-box T8 (accepted in round 5), Exploratory observation that a refused staged head's reason is in the decide log only.
+
+## Round 7 (delta review, head a02912c1)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a7be608a15a24b0ad | pass: 0 blocking, 0 major, 1 minor, 3 nits; ready to leave Draft from a requirements view | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/7dd366389ef4245c074b2cf361cc612e7292bb85/review/issue-221/ac04b-round7/requirements.md) |
+| Code Reviewer | a33ff2c97e5fdd535 | accept: no blocking, major or minor; 2 nits; ESLint clean, refactor gives the same decisions | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/7dd366389ef4245c074b2cf361cc612e7292bb85/review/issue-221/ac04b-round7/code.md) |
+| White-box QA | abc0242c433ac87e1 | changes required (4 minor test gaps, 1 nit; every surviving mutant fails closed); 96 of 122 mutants killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/7dd366389ef4245c074b2cf361cc612e7292bb85/review/issue-221/ac04b-round7/whitebox.md) |
+| Exploratory / Interaction QA | a700b6da0d8693e7c | pass with 2 minor; round 6 findings fixed, refactor byte-identical outside intended rows | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/7dd366389ef4245c074b2cf361cc612e7292bb85/review/issue-221/ac04b-round7/exploratory.md) |
+
+Dispositions (fixed in `b5e4fc2f`):
+
+- White-box WB7-1, WB7-2, WB7-3, WB7-4, WB7-5: tests for production's tested source and staging tree of a staged-head record, supersession only by a newer authenticated record, the exact comment condition and the promote need of status-close, a carry rooted at another PR's staged head (the staged PR and its evidence are read, not the release PR), and a violation several commits back. Each listed mutant (AR14, AR22, SB2, SB3, W6, AR25, AR26, CV9) now fails the suite.
+- Exploratory F7-1: the clearing walk stops without a note at a listed record that does not authenticate. Test.
+- Exploratory F7-2, Requirements R7-m1, R7-n1, R7-n3: the dispatch claim names only the decision's lookups (resolving M itself can still fail a dispatch); the test title, the outcome and workflow comments and the guide mention the cancelled-decision comment; the plan lists the terminal-status deviation. R7-n2: the round 6 record said the moved-main text "names the newer run"; it says the newer main is decided by its own run.
+- Accepted, not changed: Code n7-1 (when staged-head evidence is short and the chain also cannot be followed, the staged-head cause is named; same decision), n7-2 and Exploratory's note (a dispatch skips the supersession check inside the decision; resolve refuses a dispatch unless its commit is main, and publish, deploy-lock and promote refuse after main moved, so a race costs one build and ends neutral).
