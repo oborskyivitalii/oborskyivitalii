@@ -459,7 +459,12 @@ than two hours old; an object without a readable time is never taken over. The
 owner can delete the tag. A failed lock read or head check is retried, and three
 failed polls in a row end the wait. The wait re-checks
 the PR head, not main: `promote` re-checks main before it deploys. The lock is
-cooperative: any token with `contents: write` can delete it.
+cooperative: any token with `contents: write` can delete it. Since issue 221 AC04
+the main restage (`site-main-restage.yml`) takes the same lock with a main holder
+that names the main commit it stages, and waits for it the same way, re-checking
+that its commit is still main. A PR staging that waits behind a main restage
+waits within the same 60-minute bound; when that ends, the run fails and the owner
+posts `/stage` to retry.
 
 The source edition selects base or the authored Color rendition explicitly in its
 artifact. A pipeline-only PR based on main retains its unchanged source rendition. The
@@ -744,8 +749,14 @@ Sigstore attestation, signed by the `record` job of this workflow on main. The
 `record` job re-hashes the promoted generation and requires it to equal the plain
 build of M and, when it finished, the secretless build of M. Owner trust uses the AC03 rule: merged by the owner and auto-merge never
 enabled on the PR timeline. An owner-merge violation always restages and its record is never
-production-eligible; the next owner merge that would inherit the taint restages too,
-and its own record clears it. The `Main staging` check on M is
+production-eligible. An owner merge whose range or carried source holds such a
+violation restages even when its output is equal (an exception to the literal D-2
+and D-7 text that awaits the owner's decision, issue 221), and its own restaged
+owner record clears the taint: the violation's changes then reach production
+through that owner-staged main, and the comment says so. A staged owner PR that
+branched after the violation does not include it in its range, so it records
+staged-head without a restage. Until the first record exists, an equal-output merge
+whose head was not staged has no record to carry and restages once (bootstrap). The `Main staging` check on M is
 display only. Equal output and supersession are quiet; a restage, a failure or an
 owner-merge violation comments on the PR and its owning issue. A restage overtaken by
 a newer main ends neutral unless a build or check failed. To retry, dispatch `Site main restage`
@@ -756,10 +767,14 @@ differs, or the merged head was never staged because its output was equal (D-1),
 does it read M's attested record: the release PR is the PR whose merge
 commit is the release SHA, the record chain names the staging run whose package is
 reused, and the candidate build of M must produce the same plain manifest as the
-record and the staged generation. Content-baseline reuse of a drifted owner merge
-reads the same record. A violation merge itself never reaches production; the next
-owner merge restages automatically and production resumes there (open residual m-8,
-issue 221).
+record and the staged generation. Content-baseline reuse of a drifted or waived-head
+merge reads the same record. A violation merge itself never reaches production;
+production resumes at the next owner merge that restages, or that records
+staged-head from a PR branched after the violation (open residual m-8, issue 221).
+Content-baseline history checks of intervening repository-only merges
+(`authenticateHistory`) are not adapted to records: a repository merge whose merged
+tree differs from its tested head is not reused, and the content PR takes the
+ordinary platform build (fails closed; recorded deviation, issue 221).
 
 The read-only postmerge observer authenticates the actual successful owner/main
 attempt, Cloudflare promotion and merge admission, and requires identical complete

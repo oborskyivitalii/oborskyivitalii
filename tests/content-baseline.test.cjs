@@ -893,6 +893,24 @@ test('accepted content retains S and authenticates the complete repository M bef
   }
 });
 
+test('issue 221 AC04 deviation: a repository merge behind main (tree differs) is not reused; reuse falls back closed', async (t) => {
+  // authenticateHistory is not adapted to attested records (recorded deviation):
+  // a repository merge whose merged tree differs from its tested head throws the
+  // typed MERGED_TREE_DIFFERS, so selectAccepted records it and builds the platform.
+  const f = historyFixture(t);
+  const treeOf = f.github.rest.repos.getCommit;
+  f.github.rest.repos.getCommit = async ({ ref }) =>
+    ref === f.pr.head.sha
+      ? { data: { commit: { tree: { sha: '0'.repeat(40) } } } }
+      : treeOf({ ref });
+  await assert.rejects(
+    baseline.authenticateHistory(f.github, f.repo, f.directory, f.accepted, f.main, f.candidate, [
+      f.pr,
+    ]),
+    (error) => error.code === 'MERGED_TREE_DIFFERS'
+  );
+});
+
 test('complete history rejects a reverted policy change and candidate policy cannot exempt itself', (t) => {
   const f = historyFixture(t);
   f.git('checkout', '-qb', 'reverted-control', f.main);

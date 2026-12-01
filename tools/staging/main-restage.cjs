@@ -18,6 +18,7 @@ const bases = ['staged-head', 'carried', 'restaged'];
 const trusts = ['owner-merge', 'violation'];
 const walkLimit = 50;
 const retentionDays = 90;
+const inheritedReason = 'inherited owner-merge violation; the restage clears it';
 
 function sha(value, label = 'commit') {
   assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
@@ -188,12 +189,7 @@ function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
   }
   // An owner merge that would inherit a violation from its range or source is
   // restaged instead: its own restaged owner record then clears the taint.
-  if (inherited)
-    return {
-      action: 'restage',
-      reason: 'inherited owner-merge violation; the restage clears it',
-      trust: 'owner-merge',
-    };
+  if (inherited) return { action: 'restage', reason: inheritedReason, trust: 'owner-merge' };
   return { action: 'restage', reason: 'drift', trust: 'owner-merge' };
 }
 
@@ -574,7 +570,15 @@ async function evaluate({
   if (usable && stagedHead && twoParent && compareEqual === true) {
     const base = git.mergeBase(merge.pr.head, head.parents[0]);
     const range = base ? git.firstParentRange(base, main) : null;
-    if (range)
+    // The PR staging evidence production reuses must outlive the margin too
+    // (as for a carry root); otherwise M restages instead of recording.
+    const lasts =
+      range &&
+      (await evidenceLasts(github, context, {
+        basis: 'staged-head',
+        from: { run: stagedHead.run, attempt: stagedHead.attempt },
+      }));
+    if (lasts)
       staged = {
         accepted: true,
         twoParent,
@@ -656,9 +660,13 @@ async function evidenceLasts(github, context, root, now = Date.now()) {
   });
 }
 
-// Markdown for the Main staging check and the PR/issue comment.
+// Markdown for the decide summary, the Main staging check and the PR/issue comment.
 function statusText(outcome, main) {
   const short = String(main).slice(0, 12);
+  if (outcome.action === 'restage')
+    return (
+      'Main `' + short + '` needs a restage (' + outcome.reason + '); the restage jobs run next.'
+    );
   if (outcome.action === 'record')
     return (
       'Main `' +
@@ -674,7 +682,13 @@ function statusText(outcome, main) {
       short +
       '` was restaged and is eligible' +
       (outcome.trust === 'violation' ? ' (owner-merge violation: no automatic production)' : '') +
-      '.'
+      '.' +
+      (outcome.reason === inheritedReason
+        ? ' This restage cleared an earlier owner-merge violation in main history: the changes of' +
+          ' that violation are now part of an owner-staged main and eligible for production.'
+        : outcome.reason
+          ? ' Cause: ' + outcome.reason + '.'
+          : '')
     );
   if (outcome.action === 'superseded') return 'Main `' + short + '`: ' + outcome.reason + '.';
   if (outcome.action === 'disabled') return 'Main `' + short + '`: staging is disabled; no record.';
@@ -683,30 +697,32 @@ function statusText(outcome, main) {
     short +
     '` restage failed: ' +
     (outcome.reason || 'see the run') +
-    '. Retry by dispatching Site main restage with this SHA while it is still main.'
+    (outcome.mainMoved
+      ? '. Main has moved on, so a dispatch for this SHA is refused: fix the failure in a new PR;' +
+        ' the newer main is decided by its own run.'
+      : '. Retry by dispatching Site main restage with this SHA while it is still main.')
   );
 }
 
 // The final outcome of a run for the Main staging check, from job results.
 // A restage overtaken by a newer main ends neutral (superseded), never red:
 // that newer main is decided by its own run and a dispatch for this SHA is refused.
-function outcome({
-  disabled,
-  action,
-  decision = {},
-  record,
-  promote,
-  mainMoved,
-  gateFailed = false,
-}) {
+// gates: {job: result} of the jobs whose failure is never caused by main moving
+// (candidate, staging-source-shard, build, full, record). publish, deploy-lock and
+// promote refuse by design once main moved, so they are not gates.
+function outcome({ disabled, action, decision = {}, record, promote, mainMoved, gates = {} }) {
   if (disabled) return { outcome: { action: 'disabled' }, conclusion: 'neutral' };
   if (action === 'superseded') return { outcome: decision, conclusion: 'neutral' };
   if (action === 'record' && record === 'success')
     return { outcome: decision, conclusion: 'success' };
   if (action === 'restage' && record === 'success')
-    return { outcome: { action: 'restaged', trust: decision.trust }, conclusion: 'success' };
-  // A build, shard or check that actually failed stays red even if main moved.
-  if (mainMoved && !gateFailed)
+    return {
+      outcome: { action: 'restaged', trust: decision.trust, reason: decision.reason },
+      conclusion: 'success',
+    };
+  const failedGates = Object.keys(gates).filter((name) => gates[name] === 'failure');
+  // A build, shard, check or record job that actually failed stays red even if main moved.
+  if (mainMoved && !failedGates.length)
     return {
       outcome: {
         action: 'superseded',
@@ -716,13 +732,21 @@ function outcome({
       conclusion: 'neutral',
     };
   let reason = 'the decision did not finish';
-  if (action === 'record') reason = 'the record job did not finish';
+  if (action === 'record')
+    reason = failedGates.includes('record')
+      ? 'the record job failed'
+      : 'the record job did not finish';
   if (action === 'restage')
     reason =
       promote === 'success'
         ? 'the record job failed after promotion'
-        : 'the restage did not reach promotion (' + (promote || 'not run') + ')';
-  return { outcome: { action: 'failed', reason }, conclusion: 'failure' };
+        : failedGates.length
+          ? 'the restage failed in ' + failedGates.join(', ')
+          : 'the restage did not reach promotion (' + (promote || 'not run') + ')';
+  return {
+    outcome: { action: 'failed', reason, mainMoved: Boolean(mainMoved) },
+    conclusion: 'failure',
+  };
 }
 
 // The owning issue named by a References/Refs line of the PR body, if any.
@@ -737,6 +761,7 @@ module.exports = {
   recordKind,
   recordVersion,
   walkLimit,
+  inheritedReason,
   sourceRun,
   ownerMerge,
   resolveMerge,

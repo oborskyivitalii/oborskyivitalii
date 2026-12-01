@@ -319,7 +319,8 @@ jobs:
       actions: read
       checks: read
       pull-requests: read
-      # Issue 221 AC04: content-baseline reuse of a drifted merge reads its attested record.
+      # Issue 221 AC04: content-baseline reuse of a drifted or waived-head merge reads
+      # its attested record.
       attestations: read
     if: >-
       always() && needs.target.result == 'success' && !cancelled() &&

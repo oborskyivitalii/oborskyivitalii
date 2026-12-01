@@ -230,13 +230,22 @@ function main(argv = process.argv.slice(2)) {
   if (command === 'build') {
     const options = {};
     for (let i = 0; i < rest.length; i += 2) {
-      assert.ok(['--repo', '--rev', '--out'].includes(rest[i]), 'unknown argument ' + rest[i]);
+      assert.ok(
+        ['--repo', '--rev', '--out', '--timeout-seconds'].includes(rest[i]),
+        'unknown argument ' + rest[i]
+      );
       options[rest[i].slice(2)] = rest[i + 1];
     }
     for (const key of ['rev', 'out']) assert.ok(options[key], '--' + key + ' required');
+    // The caller's step limit bounds one build; the default stays buildAt's own.
+    let timeout;
+    if (options['timeout-seconds'] !== undefined) {
+      assert.match(options['timeout-seconds'], /^[1-9][0-9]{0,3}$/, 'bad --timeout-seconds');
+      timeout = Number(options['timeout-seconds']) * 1000;
+    }
     const root = path.resolve(options.repo || path.join(__dirname, '../..'));
     const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'output-digest-'));
-    const side = buildAt(root, options.rev, directory);
+    const side = buildAt(root, options.rev, directory, timeout);
     const report = { kind: 'output-digest-build', version, algorithm, side };
     fs.writeFileSync(options.out, JSON.stringify(report, null, 2) + '\n');
     return report;

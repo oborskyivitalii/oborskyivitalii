@@ -557,7 +557,7 @@ async function selectAccepted({
         prs
       );
       const classification = { mode: 'content', ...selection.content };
-      // Issue 221 AC04: a drifted merge is accepted through its attested record;
+      // Issue 221 AC04: a drifted or waived-head merge is accepted through its attested record;
       // reuse does not require owner trust (it never publishes on its own).
       const authentication = await require('../release/staging-policy.cjs').authenticate(
         github,

@@ -136,10 +136,12 @@ async function authenticate(github, context, number, source, options = {}) {
   };
 }
 
-// Issue 221 AC04 (plan revision 3.4, M-3/M-4): the merged tree differs from the
-// tested head, so the attested main eligibility record of the merge commit M
-// names the staging run whose bytes equal M's plain output. The production
-// build of M re-proves that equality (artifact.cjs --accepted-record).
+// Issue 221 AC04 (plan revision 3.4, M-3/M-4; D-1): the merged tree differs from
+// the tested head, or the head's staging was waived (equal output, no staging run),
+// so the attested main eligibility record of the merge commit M names the staging
+// run whose bytes equal M's plain output. The production build of M re-proves that
+// equality (artifact.cjs --accepted-record). Content-baseline reuse passes the PR
+// head as source; production binds the release to M itself (validateRecordPath).
 async function authenticateRecord(github, context, pr, source, options) {
   const restage = require('../staging/main-restage.cjs');
   const requireTrust = options.requireTrust ?? true;

@@ -592,3 +592,23 @@ record taints M. Test: violation merge X after the merge-base, then staged-head 
 Recorded as **open**, not accepted: after a drifted owner-merge violation there is
 no manual production path until a later owner merge is restaged. The owner is asked
 to accept or reject it at AC04 closure, together with the D-2 residual gate.
+
+## Implementation deviations (recorded in review round 3)
+
+The implementation in PR #241 differs from this plan in these places. Each is
+named in the round record and, where it affects the owner, in the RESIDUAL gate.
+
+- **Inherited violation (round 2 E2-2):** an owner merge whose range or carried
+  source holds an owner-merge violation restages even when its output is equal, and
+  its restaged owner record clears the taint. This goes beyond the literal D-2 ("if
+  equal, nothing runs") and D-7 ("an output-equal drift does not restage"); the
+  owner is asked to accept it or to keep carrying violation trust.
+- **Content-baseline history (§6, M-4):** `authenticateHistory` and `verifyHistory`
+  are not adapted to records. A repository-only merge whose merged tree differs from
+  its tested head is not reused; the content PR takes the ordinary platform build
+  (fails closed, tested in `tests/content-baseline.test.cjs`). `selectAccepted`
+  and `inspect` do read records.
+- **Restage ordering (round 1 R-M2):** the early exit on an existing record, the
+  re-check under the lock and the per-M concurrency group are implemented as in
+  the workflow rather than exactly as §5 words them; the readers still verify every
+  record, so these only change how often a restage runs.

@@ -275,13 +275,15 @@ test('attestation: only the record job of this workflow on main, in the same run
 
 // A GitHub stub that lists record artifacts of completed restage runs.
 let evidenceExpiry = '2099-01-01T00:00:00Z';
-function evidenceArtifacts(run, attempt, expiresAt) {
+// Per-run and per-artifact override of the evidence expiry (round 3 WB3-3).
+let evidenceExpiryOf = () => evidenceExpiry;
+function evidenceArtifacts(run, attempt) {
   const names = policy.names(run, attempt);
   return [names.public, names.gate, ...names.reports].map((name, i) => ({
     id: run * 1000 + i,
     name,
     expired: false,
-    expires_at: expiresAt,
+    expires_at: evidenceExpiryOf(run, name),
   }));
 }
 function recordsGitHub(entries) {
@@ -305,7 +307,7 @@ function recordsGitHub(entries) {
               expired: false,
             })),
           // The staging evidence a record chain's root needs (kept 30 days).
-          ...evidenceArtifacts(run_id, 1, evidenceExpiry),
+          ...evidenceArtifacts(run_id, 1),
         ],
         listJobsForWorkflowRunAttempt: async () => [{ name: 'record', conclusion: 'success' }],
       },
@@ -422,7 +424,10 @@ test('evaluate: staged-head when the tested head output equals main and no newer
   const github = {
     paginate: async (method, params) => method(params),
     rest: {
-      actions: { listWorkflowRuns: async () => [] },
+      actions: {
+        listWorkflowRuns: async () => [],
+        listWorkflowRunArtifacts: async ({ run_id }) => evidenceArtifacts(run_id, 1),
+      },
       repos: {
         getBranch: async () => ({ data: { commit: { sha: M } } }),
         getCommit: async ({ ref }) => ({
@@ -475,7 +480,7 @@ test('evaluate: staged-head when the tested head output equals main and no newer
   }
 });
 
-test('production authentication falls back to a record only for a drifted merge', async () => {
+test('production authentication falls back to a record only for a drifted or waived-head merge', async () => {
   const pr = {
     number: 7,
     merged: true,
@@ -1056,15 +1061,29 @@ test('production record path: typed fallback only, PR binding, restage job table
     /not made by the owner/
   );
   pr.merged_by = { login: 'oborskyivitalii' };
-  // An identical tree takes the original path (no record is read).
+  // Identical tree (D-1 waived head): with no Staging admission check on the
+  // head, verifyMerge throws MERGED_HEAD_UNSTAGED and production reads M's record.
+  const treeOf = github.rest.repos.getCommit;
   github.rest.repos.getCommit = async () => ({ data: { commit: { tree: { sha: T } } } });
+  github.rest.checks = { listForRef: async () => [] };
+  const waived = await policy.authenticate(github, context, 7, M, options);
+  assert.equal(waived.derivation, 'eligible-main-record');
+  assert.equal(waived.sourceCommit, M);
+  // Any other staging-evidence error keeps the original path: no record is read.
+  github.rest.checks = {
+    listForRef: async () => {
+      throw new Error('checks API unavailable');
+    },
+  };
   await assert.rejects(
     policy.authenticate(github, context, 7, M, {
       ...options,
       download: async () => assert.fail('record read'),
     }),
-    (error) => !/record read/.test(error.message)
+    /checks API unavailable/
   );
+  github.rest.repos.getCommit = treeOf;
+  delete github.rest.checks;
   // validateRecordPath: production equals record equals staged generation.
   const admission = {
     staging: { authentication: { ...proof, record: restaged } },
@@ -1343,13 +1362,71 @@ test('run outcome: a failed build or check stays red even when main moved', () =
     action: 'restage',
     promote: 'skipped',
     mainMoved: true,
-    gateFailed: true,
+    gates: { candidate: 'success', build: 'failure', full: 'skipped', record: 'skipped' },
   });
   assert.equal(red.conclusion, 'failure');
-  assert.match(red.outcome.reason, /did not reach promotion/);
+  assert.equal(red.outcome.reason, 'the restage failed in build');
+  // The overtaken failure names the gate and does not suggest a refused dispatch.
+  const text = restage.statusText(red.outcome, M);
+  assert.match(text, /failed in build/);
+  assert.match(text, /fix the failure in a new PR/);
+  assert.doesNotMatch(text, /Retry by dispatching/);
+  // A record job that failed (e.g. determinism) stays red when main moved, for both actions.
+  for (const action of ['record', 'restage'])
+    assert.equal(
+      restage.outcome({
+        action,
+        promote: 'success',
+        record: 'failure',
+        mainMoved: true,
+        gates: { record: 'failure' },
+      }).conclusion,
+      'failure'
+    );
+  // Publish or promote refusing after main moved is not a gate: neutral.
+  assert.equal(
+    restage.outcome({
+      action: 'restage',
+      promote: 'failure',
+      record: 'skipped',
+      mainMoved: true,
+      gates: { candidate: 'success', build: 'success', full: 'success', record: 'skipped' },
+    }).conclusion,
+    'neutral'
+  );
+  // Without main moving, the hint is a dispatch retry.
+  const plain = restage.outcome({ action: 'restage', promote: 'failure', mainMoved: false });
+  assert.match(restage.statusText(plain.outcome, M), /Retry by dispatching/);
 });
 
-test('production: a waived equal-output merge (identical tree, no staging run) reads its record (D-1)', async () => {
+test('status text: the decide summary of a restage is not a failure; an inherited restage names its cause', () => {
+  const decision = restage.decide({
+    main: M,
+    ownerTrust: 'owner-merge',
+    carried: {
+      record: { main: L, run: 9, attempt: 1, trust: 'violation' },
+      equal: true,
+      range: [{ sha: M, trust: 'owner-merge' }],
+    },
+  });
+  const summary = restage.statusText(decision, M);
+  assert.match(summary, /needs a restage \(inherited owner-merge violation/);
+  assert.doesNotMatch(summary, /failed/);
+  assert.doesNotMatch(
+    restage.statusText({ action: 'restage', reason: 'drift', trust: 'owner-merge' }, M),
+    /failed/
+  );
+  const done = restage.outcome({ action: 'restage', record: 'success', decision }).outcome;
+  assert.match(restage.statusText(done, M), /cleared an earlier owner-merge violation/);
+  const drift = restage.outcome({
+    action: 'restage',
+    record: 'success',
+    decision: { action: 'restage', reason: 'drift', trust: 'owner-merge' },
+  }).outcome;
+  assert.match(restage.statusText(drift, M), /Cause: drift\./);
+});
+
+test('production: the typed fallback list names the waived-head code (text; behaviour runs in the production record path test)', async () => {
   const admission = require('../tools/staging/admission.cjs');
   assert.equal(admission.mergedUnstaged, 'MERGED_HEAD_UNSTAGED');
   const source = fs.readFileSync(
@@ -1437,4 +1514,169 @@ test('BASE: staging identity refuses a controller outside protected main history
     if (previous === undefined) delete process.env.GITHUB_RUN_ATTEMPT;
     else process.env.GITHUB_RUN_ATTEMPT = previous;
   }
+});
+
+// ---- Round 3 corrections ----
+
+// Git stub that answers only for the arguments the code must pass (WB3-1).
+// mergeBase(H, parent) returns `base`; firstParentRange(from, M) returns ranges[from].
+function strictGit(parent, base, ranges) {
+  return {
+    mergeBase: (a, b) => (a === H && b === parent ? base : null),
+    firstParentRange: (from, to) => (to === M && ranges[from] ? ranges[from] : null),
+  };
+}
+
+test('evaluate staged-head: the range starts at the merge-base of the PR head, not at the first parent (WB3-1)', async () => {
+  // History: B (merge-base) <- V (violation) <- L (first parent) <- M; the PR branched at B.
+  const B = sha('6');
+  const prs = {
+    [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }),
+    [L]: ownerPR(12),
+  };
+  const args = stagedArgs([], prs, null);
+  args.git = strictGit(L, B, { [B]: [M, L, V], [L]: [M] });
+  assert.deepEqual(await restage.evaluate(args), {
+    action: 'restage',
+    reason: restage.inheritedReason,
+    trust: 'owner-merge',
+  });
+  // The same PR branched at L (merge-base = first parent) does not include V.
+  const fromParent = stagedArgs([], prs, null);
+  fromParent.git = strictGit(L, L, { [B]: [M, L, V], [L]: [M] });
+  assert.equal((await restage.evaluate(fromParent)).basis, 'staged-head');
+  // Criss-cross history (no single merge-base) fails closed to a restage.
+  const crissCross = stagedArgs([], prs, null);
+  crissCross.git = strictGit(L, null, { [L]: [M] });
+  assert.equal((await restage.evaluate(crissCross)).action, 'restage');
+});
+
+test('evaluate carried: the range is (L, M] for the recorded ancestor L', async () => {
+  const entries = [{ run: 50, attempt: 1, value: restage.record(fields({ main: L, run: 50 })) }];
+  const args = evaluateArgs(entries, { git: strictGit(L, L, { [L]: [M] }) });
+  assert.equal((await restage.evaluate(args)).basis, 'carried');
+  // A range git lists only from another commit fails closed.
+  const other = evaluateArgs(entries, { git: strictGit(L, L, { [X]: [M] }) });
+  assert.equal((await restage.evaluate(other)).action, 'restage');
+});
+
+// Records L0 (restaged) .. L(n-1) carried, each carrying its predecessor.
+function chainEntries(n) {
+  const commits = Array.from({ length: n }, (_, i) => (i + 10).toString(16).padStart(40, '0'));
+  const entries = commits.map((main, i) => ({
+    run: 100 + i,
+    attempt: 1,
+    value: restage.record(
+      fields({
+        main,
+        run: 100 + i,
+        ...(i
+          ? {
+              basis: 'carried',
+              from: { kind: 'record', main: commits[i - 1], run: 99 + i, attempt: 1 },
+            }
+          : {}),
+      })
+    ),
+  }));
+  return { commits, entries, top: commits[n - 1] };
+}
+function chainArgs(n) {
+  const { entries, top } = chainEntries(n);
+  const args = evaluateArgs(entries, {
+    head: { sha: M, tree: T, parents: [top, H] },
+    git: { mergeBase: () => null, firstParentRange: (from, to) => (to === M ? [M] : null) },
+  });
+  args.github.rest.repos.getCommit = async ({ ref }) => ({
+    data: {
+      sha: ref,
+      commit: { tree: { sha: T } },
+      parents: ref === M ? [{ sha: top }, { sha: H }] : [],
+    },
+  });
+  return args;
+}
+
+test('chain bound: the writer restages exactly at walkLimit records, the reader refuses walkLimit + 1 (WB3-2)', async () => {
+  const limit = restage.walkLimit;
+  // A carry from a walkLimit - 1 record chain makes a walkLimit chain: still readable.
+  assert.equal((await restage.evaluate(chainArgs(limit - 1))).basis, 'carried');
+  // A carry from a walkLimit chain would make walkLimit + 1: M restages.
+  assert.equal((await restage.evaluate(chainArgs(limit))).action, 'restage');
+  // Reader: a walkLimit chain is followed to its root, walkLimit + 1 is refused.
+  const read = async (n) => {
+    const { entries, top } = chainEntries(n);
+    return restage.acceptedFromRecord({
+      github: recordsGitHub(entries),
+      context,
+      main: top,
+      requireTrust: true,
+      download: downloadFor(entries),
+      runner: attestingRunner(),
+    });
+  };
+  assert.equal((await read(limit)).chain.length, limit);
+  await assert.rejects(read(limit + 1), /carried record chain exceeds its bound/);
+});
+
+test('evidence margin: staged-head decisions and roots read the PR staging run, and every artifact counts (WB3-3)', async () => {
+  const soon = () => new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString();
+  const names = policy.names(30, 1);
+  try {
+    // A staged-head decision whose PR staging evidence expires within the margin restages.
+    evidenceExpiryOf = (run) => (run === 30 ? soon() : evidenceExpiry);
+    assert.equal((await restage.evaluate(stagedArgs([], {}, [M]))).reason, 'drift');
+    // Only the gate artifact, or only one report, expiring is enough.
+    for (const name of [names.gate, names.reports[0]]) {
+      evidenceExpiryOf = (run, artifact) =>
+        run === 30 && artifact === name ? soon() : evidenceExpiry;
+      assert.equal((await restage.evaluate(stagedArgs([], {}, [M]))).reason, 'drift');
+    }
+    evidenceExpiryOf = () => evidenceExpiry;
+    assert.equal((await restage.evaluate(stagedArgs([], {}, [M]))).basis, 'staged-head');
+    // A carry whose root is a staged-head record reads the PR staging run (30), not the record run (61).
+    const root = restage.record(
+      fields({
+        main: L,
+        basis: 'staged-head',
+        from: { kind: 'staging', head: H, run: 30, attempt: 1 },
+        run: 61,
+      })
+    );
+    const entries = [{ run: 61, attempt: 1, value: root }];
+    evidenceExpiryOf = (run) => (run === 30 ? soon() : evidenceExpiry);
+    assert.equal((await restage.evaluate(evaluateArgs(entries))).action, 'restage');
+    evidenceExpiryOf = (run) => (run === 61 ? soon() : evidenceExpiry);
+    assert.equal((await restage.evaluate(evaluateArgs(entries))).basis, 'carried');
+  } finally {
+    evidenceExpiryOf = () => evidenceExpiry;
+  }
+});
+
+test('plain build limit: the CLI takes the caller step limit, and the record path uses it (F-4)', () => {
+  const cli = path.join(__dirname, '../tools/quality/output-digest.cjs');
+  for (const bad of ['0', '-1', 'x', '99999'])
+    assert.notEqual(
+      cp.spawnSync(process.execPath, [
+        cli,
+        'build',
+        '--rev',
+        M,
+        '--out',
+        '/dev/null',
+        '--timeout-seconds',
+        bad,
+      ]).status,
+      0,
+      bad
+    );
+  const candidate = fs.readFileSync(
+    path.join(__dirname, '../.github/workflows/site-release-candidate.yml'),
+    'utf8'
+  );
+  const step = candidate.match(/- name: Build main plain[^\n]*\n(?:\s{8}[^\n]*\n)+/)[0];
+  assert.match(step, /timeout-minutes: 8\n/);
+  assert.match(step, /--timeout-seconds 420 /);
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  assert.match(workflow, /timeout 600 node [^\n]*build [^\n]*--timeout-seconds 540 /);
 });

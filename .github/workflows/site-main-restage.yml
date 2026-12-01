@@ -140,7 +140,7 @@ jobs:
           git fetch --no-tags origin "$RESTAGE_MAIN" "$RESTAGE_HEAD"
           cp -r tools/quality "$RUNNER_TEMP/controller"
           build="$RUNNER_TEMP/build.json"
-          timeout 600 node "$RUNNER_TEMP/controller/output-digest.cjs" build --repo . --rev "$RESTAGE_MAIN" --out "$build" || echo '{"side":{"status":"failed","reason":"build failed or timed out"}}' > "$build"
+          timeout 600 node "$RUNNER_TEMP/controller/output-digest.cjs" build --repo . --rev "$RESTAGE_MAIN" --timeout-seconds 540 --out "$build" || echo '{"side":{"status":"failed","reason":"build failed or timed out"}}' > "$build"
           comparison="$RUNNER_TEMP/comparison.json"
           timeout 780 node "$RUNNER_TEMP/controller/output-digest.cjs" compare --repo . --base "$RESTAGE_HEAD" --head "$RESTAGE_MAIN" --out "$comparison" ||
             node "$RUNNER_TEMP/controller/output-digest.cjs" failed --base "$RESTAGE_HEAD" --head "$RESTAGE_MAIN" --reason "comparison failed or timed out" --out "$comparison"
@@ -822,14 +822,16 @@ jobs:
           RESTAGE_RECORD: ${{ needs.record.result }}
           RESTAGE_PROMOTE: ${{ needs.promote.result }}
           RESTAGE_OWNER_MERGE: ${{ needs.resolve.outputs.owner_merge }}
-          RESTAGE_GATE_FAILED: ${{ contains(fromJSON(format('["{0}","{1}","{2}","{3}"]', needs.candidate.result, needs.staging-source-shard.result, needs.build.result, needs.full.result)), 'failure') }}
+          # Jobs whose failure is never caused by main moving (publish, deploy-lock and
+          # promote refuse by design once main moved): a failure here stays red.
+          RESTAGE_GATES: ${{ format('{{"candidate":"{0}","staging-source-shard":"{1}","build":"{2}","full":"{3}","record":"{4}"}}', needs.candidate.result, needs.staging-source-shard.result, needs.build.result, needs.full.result, needs.record.result) }}
         with:
           script: |
             const restage=require('./tools/staging/main-restage.cjs');
             const e=process.env,main=e.RESTAGE_MAIN;
             const decision=e.RESTAGE_DECISION?JSON.parse(e.RESTAGE_DECISION):{};
             const mainMoved=!(await require('./tools/staging/lock.cjs').mainCurrent(github,context,main));
-            const {outcome,conclusion}=restage.outcome({disabled:e.RESTAGE_DISABLED==='true',action:e.RESTAGE_ACTION,decision,record:e.RESTAGE_RECORD,promote:e.RESTAGE_PROMOTE,mainMoved,gateFailed:e.RESTAGE_GATE_FAILED==='true'});
+            const {outcome,conclusion}=restage.outcome({disabled:e.RESTAGE_DISABLED==='true',action:e.RESTAGE_ACTION,decision,record:e.RESTAGE_RECORD,promote:e.RESTAGE_PROMOTE,mainMoved,gates:JSON.parse(e.RESTAGE_GATES)});
             const violation=e.RESTAGE_OWNER_MERGE==='false';
             const text=restage.statusText(outcome,main)+(violation&&outcome.action!=='restaged'?' Owner-merge violation (AC03): this merge is never eligible for automatic production.':'');
             await github.rest.checks.update({...context.repo,check_run_id:Number(e.RESTAGE_CHECK),status:'completed',conclusion,output:{title:text.slice(0,250),summary:text}});

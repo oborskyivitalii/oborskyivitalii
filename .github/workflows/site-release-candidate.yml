@@ -15,7 +15,8 @@ permissions:
   actions: read
   checks: read
   pull-requests: read
-  # Issue 221 AC04: verify the attested main eligibility record of a drifted merge.
+  # Issue 221 AC04: verify the attested main eligibility record of a drifted merge
+  # or of an equal-output merge whose head staging was waived (D-1).
   attestations: read
 concurrency:
   group: author-production-candidate
@@ -23,7 +24,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    # Issue 221 AC04: the record path adds one plain build of main (step limit 8).
+    # Issue 221 AC04: the record path adds one plain build of main (7-minute build
+    # limit inside an 8-minute step).
     timeout-minutes: 20
     outputs:
       public_id: ${{ steps.public.outputs.artifact-id }}
@@ -77,10 +79,10 @@ jobs:
         run: npm ci --prefix tools/publishing/toolchain --ignore-scripts
       - name: Prepare canonical publication media before source-bound article verification
         uses: ./.github/actions/publication-media
-      - name: Build main plain to prove the record's output (drifted merge only)
+      - name: Build main plain to prove the record's output (record path only)
         if: steps.source_identity.outputs.record == 'true'
         timeout-minutes: 8
-        run: node tools/quality/output-digest.cjs build --repo . --rev "$GITHUB_SHA" --out quality-reports/main-plain.json
+        run: node tools/quality/output-digest.cjs build --repo . --rev "$GITHUB_SHA" --timeout-seconds 420 --out quality-reports/main-plain.json
       - name: Freeze the production edition from the accepted staged generation
         env:
           SITE_RECORD_PATH: ${{ steps.source_identity.outputs.record }}

@@ -132,7 +132,8 @@ jobs:
       deployments: write
       pages: write
       id-token: write
-      # Issue 221 AC04: re-verify the attested main eligibility record of a drifted merge.
+      # Issue 221 AC04: re-verify the attested main eligibility record of a drifted or
+      # waived-head (D-1) merge.
       attestations: read
     env:
       GH_TOKEN: ${{ github.token }}
