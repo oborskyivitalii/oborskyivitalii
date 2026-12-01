@@ -1,9 +1,9 @@
 # Issue 221 AC04 part 1: review rounds (PR 239)
 
-Base main `938184e4` (rebased onto `b9554b0a` after round 1). Owner decisions D-3, D-5, D-6.
+Base main `938184e4`, rebased onto `b9554b0a` after round 1; main `39172c8f` merged in (merge commit, so pinned report commits stay reachable) after round 3. Owner decisions D-3, D-5, D-6.
 Each role was a fresh general-purpose agent launched without the author's conversation,
 given the repository, the diff range, its role section in CONTRIBUTING.md and the issue.
-Round 1 results are pinned at commit `58a60225`, round 2 results at `fc3cc923`.
+Round 1 results are pinned at commit `58a60225`, round 2 results at `fc3cc923`, round 3 results at `8a88eca9`.
 
 ## Round 1 (head 39d86fc1)
 
@@ -28,7 +28,7 @@ Dispositions (fixed in `58a60225` unless noted):
 - Requirements 7 (DRIFT-RUN gate): added to AC04 with its description; the RULESET gate no longer lists the already removed Staging admission.
 - Requirements 4 (PR body): not done in round 1 (round 2 Requirements 1); corrected after round 2.
 - Code 5, Exploratory 6 (unused site-checks outputs): removed in round 1, which broke the local `check` (round 2 Exploratory 1); restored in round 2.
-- Code 1 (guide record pending reviewer): filled after round 2.
+- Code 1 (guide record pending reviewer): filled after round 3 (it still said pending after round 2).
 - White-box F6 (test title): renamed.
 - Code 6 (state.cjs/hosted.cjs CLI modes now unused): not changed here; recorded as a follow-up on issue 221.
 - White-box F3/F4 (lock step found by name; renamed job): accepted; auto-stage.test.cjs covers lock-step content.
@@ -45,8 +45,8 @@ Dispositions (fixed in `58a60225` unless noted):
 Dispositions (fixed in `fc3cc923` unless noted):
 
 - Exploratory 1 (high: removing the site-checks outputs broke `workflow-artifacts.cjs` and the local `check`): outputs restored; `node tools/dev/cli.cjs check` passes locally.
-- Exploratory 2 (pushed on a failing check): accepted; the Development environment run is now checked before review.
-- Requirements 1 (PR body unchanged; no exact after-count record): PR body rewritten; after counts posted on issue 221 at the final head.
+- Exploratory 2 (pushed on a failing check): accepted. Round 3 was still launched on a head with no CI (main had moved and the PR conflicted); the Development environment result is checked on the final head before Ready.
+- Requirements 1 (PR body unchanged; no exact after-count record): PR body rewritten after round 3; after counts posted on issue 221 at `c794fb52` (blob `76c62fd7`) and re-confirmed at the final head.
 - Requirements 2 (D-5/D-6 wording, `pr-targeted`): corrected in retired-workflows.md.
 - Requirements 3 (Code 6 deferral only inside this PR): recorded on issue 221.
 - Requirements 4, Code 6 (guide record reviewer pending): filled after round 3.
@@ -60,6 +60,24 @@ Dispositions (fixed in `fc3cc923` unless noted):
 - Exploratory 3 (restore recipe incomplete): exact test-profile rows and format-parity entries added.
 - Exploratory 4 (BROWSER-ARCHIVES GTK wording): corrected.
 
-## Round 3
+## Round 3 (head c794fb52)
 
-Pending.
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | ad26b1c74885ba3c7 | accept, 2 medium record items | [prA-r3-requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/8a88eca9ca69c53604ee202194f538f149b1b884/review/issue-221/ac04-round3/prA-r3-requirements.md) |
+| Code Reviewer | aba4b91ee2c8b9ab1 | accept, 2 low, 1 nit | [prA-r3-code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/8a88eca9ca69c53604ee202194f538f149b1b884/review/issue-221/ac04-round3/prA-r3-code.md) |
+| White-box QA | ac1b275434781c997 | pass, all required mutations caught, 3 low | [prA-r3-whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/8a88eca9ca69c53604ee202194f538f149b1b884/review/issue-221/ac04-round3/prA-r3-whitebox.md) |
+| Exploratory / Interaction QA | a1d6209c978368cb6 | changes required (conflict, no CI on head) | [prA-r3-exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/8a88eca9ca69c53604ee202194f538f149b1b884/review/issue-221/ac04-round3/prA-r3-exploratory.md) |
+
+Dispositions (in `8a88eca9` and later; no test or tool logic changed after round 3):
+
+- Exploratory F1, Requirements 1 (conflict with main, no CI): main merged in with a merge commit; RI/CI map and RI regenerated; guide record rebound.
+- Exploratory F2: see round 2 Exploratory 2 above.
+- Requirements 2: round 2 record line corrected.
+- Requirements 3 (policy overclaims "any --branch spelling"): now "any literal --branch spelling".
+- Requirements 4: corrected above; the guide record names round 3.
+- Requirements 5 (follow-up owner): recorded on issue 221; the owner is decided when that cleanup PR is planned.
+- Code L2: comment in site-checks.yml says why the outputs stay.
+- Code L1, White-box F2 (job-header reset misses commented, quoted, CRLF or `uses:` headers): accepted as low; the exact `locked: 2` assertion on the real workflow still fails on any such change.
+- White-box F1 (only `gate_artifact_id` is guarded): accepted; the others have no reader.
+- White-box F3, Code N1, Exploratory F3/F4: accepted; the recipe ends with "the diff is the reverse recipe", and the issue comment states its exact SHAs.

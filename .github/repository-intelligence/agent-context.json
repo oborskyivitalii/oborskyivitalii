@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "4954e4152f964f3a994442adfff4f7097e24cf032bbfcd5ed6f2333d280362f8",
+    "digest": "0ac152e6b3faaa3790eacf20f6521912e06e9b7577cadc901110acebd010588e",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "51c00d0aa909c4563de1592a9ccc13cdbd8223cb97cec5f48b29f5c74f9f4e82"
+        "sha256": "e7d8fb69865de86f64c02996b50d1df8f54bb018eb5d201b28bf9e1d7c2bd955"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -501,7 +501,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8278d9f90d4c70dc5304df5b269378a59999475e85e18d5bd02428ce58f0a73d"
+        "sha256": "bf9e7f1f919b684213ad978494755e207b104d6c51ab4b70d9015002ec4d85aa"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -551,7 +551,7 @@
       {
         "path": ".github/workflows/site-checks.yml",
         "identity_mode": "content",
-        "sha256": "c42672fc6cf2f1aac133c8126dd6682d6c4efe2984e0477eb59e57911ce765e5"
+        "sha256": "e3de99ed0b4cd5abc1d8ac25096d5101560c6f3daf3b1d2b35f1a99a4982aa11"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
@@ -6008,7 +6008,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "21da7040861ea5454e6cab42132bc3709dc384bb6470423e26e977e123680045"
+        "sha256": "61ef1d0915a4a690252feb73f9fd299db88c4c077f74fbe983d790b00e3f1930"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
