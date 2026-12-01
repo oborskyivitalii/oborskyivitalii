@@ -2511,3 +2511,31 @@ test('production record path: a carry rooted at another PR staged head reads tha
     admission.stagingEvidence = original;
   }
 });
+
+// ---- Round 8 nits ----
+
+test('clearing walk: an unverifiable record of the violation merge itself still gives the note (m8-1)', async () => {
+  const prs = { [V]: ownerPR(11, { events: [{ event: 'auto_merge_enabled' }] }) };
+  const listed = [
+    {
+      run: 53,
+      attempt: 1,
+      value: restage.record(fields({ main: V, run: 53, trust: 'violation' })),
+    },
+  ];
+  const args = evaluateArgs(listed, {
+    head: { sha: M, tree: T, parents: [V, H] },
+    output: { ...built, manifestSha256: '0'.repeat(64) },
+  });
+  args.github = rangeGitHub(listed, prs, { extraCommits: { [M]: [V, H], [V]: [L] } });
+  args.runner = () => ({ status: 1, stdout: '', stderr: 'no attestation' });
+  assert.ok((await restage.evaluate(args)).reason.endsWith(restage.clearsNote));
+});
+
+test('status-close always runs once the check is open (WB8 W12)', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../' + restage.workflow), 'utf8');
+  assert.match(
+    workflow,
+    /\n {2}status-close:\n[^]*?\n {4}if: always\(\) && needs\.status-open\.result == 'success'\n/
+  );
+});
