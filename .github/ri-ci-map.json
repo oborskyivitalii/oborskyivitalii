@@ -821,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "580f8eeeb599f7ad0c56979e1d5acf2b325bbe31f9ab1c35c00a3ae16a25b854",
+    "digest": "caeeb09b25c6979118d527f6eda3ab454b39dbc3f76f8b5449d0d3994e192f5f",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1097,7 +1097,7 @@
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
-        "sha256": "e0d6218d891f1a194b338e2b67ab176435d26675e1118f9f4c1455ac763cc1ab"
+        "sha256": "0398f25008599e19055ed5421a46005d7fa8801372ab90e541b4c7cc4ed431ed"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
