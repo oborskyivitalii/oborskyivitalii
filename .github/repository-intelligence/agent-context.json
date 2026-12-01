@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "bafc5c5b54c411bbe5d2d7227298fde4e49e9f7b06f5bc45ef5073e92dccfb86",
+    "digest": "56b88c1cc003a5b5c6b9bf0a675bc06651deaadfbc241584caefa5d23087c9aa",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -6033,7 +6033,7 @@
       {
         "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
         "identity_mode": "content",
-        "sha256": "1f22d7459ef592ec770bbb1900683018391a88e4eda7e90f5266b1187896b191"
+        "sha256": "7fe414e9a9c76520a4f2da3cce31a9f8ef3c976b5014ee878d1935aaa20ac5b6"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -6043,7 +6043,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "b39b3ff0b6001430d150f8ae0259acb03df3a1a5187a7ac8c0fef89284beb082"
+        "sha256": "d1bb9dc719e528bdfacba7586b69f859430e66dba8a175e33f37fa3c1a813ef1"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
