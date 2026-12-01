@@ -19,25 +19,25 @@
     "vitalii-oborskyi-cutout.webp",
     "writing-paradigm.svg"
   ],
-  "content": "cb1a99ea93b5e05f9dde33a2cbcb391ba07a4c338c6732a4aa5ff2bd8279d444",
+  "content": "a5891ec4580efd8e97eac92e54e6e3f914c9cdd4474fe93d2c8c13d3dd7a1e15",
   "routes": {
     "index": {
-      "version": "1dc7fa803770d500dbc1ae3ce6ca95ddb24d876b09ca4914ebffc17b98d8bb1a",
-      "url": "snapshots/1dc7fa803770d500dbc1ae3ce6ca95ddb24d876b09ca4914ebffc17b98d8bb1a/index.html",
-      "sha256": "b4f747aac43abea9082ec8d167812c658218ce480094fa6510c112cd2fea207c"
+      "version": "621ff64060fe6766cea83a07cbe5ed19f0c94aad0c9987322b964483ac46e928",
+      "url": "snapshots/621ff64060fe6766cea83a07cbe5ed19f0c94aad0c9987322b964483ac46e928/index.html",
+      "sha256": "47c58605ea872ecb1461df1fba9559718abbbc787e65f43d8589d9ba17a7eaed"
     },
     "research": {
-      "version": "7fbf3301645ef41507e34549ee0b49242d15f492a6389c4d08f219cb5332f7ac",
-      "url": "snapshots/7fbf3301645ef41507e34549ee0b49242d15f492a6389c4d08f219cb5332f7ac/research.html",
-      "sha256": "39a7e140851c32f3147a3af40ea17fbe290f83946eace03d1a36c8311bbdbf96",
+      "version": "8382b3bd74b14c1f6522738a09d377382a0ba1840b71ba52e4cb10c9142ddc6a",
+      "url": "snapshots/8382b3bd74b14c1f6522738a09d377382a0ba1840b71ba52e4cb10c9142ddc6a/research.html",
+      "sha256": "d6a1a61d138bf8c3fc1627d25ed4f84ff296e2261dfd42dc0d8870dc2eb15cca",
       "assets": [
         "article-media/1259bc8ed7fc67542d03370fdf9291ddb30cbdcffbdea93f20ef4ee43b41c618/research-fallback.svg"
       ]
     },
     "writing": {
-      "version": "33673e1928e1eeb419ea2ecfc377218858fa27afe3817926d914db8d9c3c83d4",
-      "url": "snapshots/33673e1928e1eeb419ea2ecfc377218858fa27afe3817926d914db8d9c3c83d4/writing.html",
-      "sha256": "87082e389cf532749e56808e1b82d81ccea9ad16e449f48e7bbde12b2c818488",
+      "version": "64c9fa935887e2022b9466fe0172ac436b2937cd353f44ca9f83d8e0827480cf",
+      "url": "snapshots/64c9fa935887e2022b9466fe0172ac436b2937cd353f44ca9f83d8e0827480cf/writing.html",
+      "sha256": "848a3c0a71e01e6073036862981dadc563bba136f51b259e68ed561a92cdca43",
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ]
@@ -129,9 +129,9 @@
       "semanticSha256": "dc71ab3e09a044a3b2a06f0b787c244c182440540ad236b6fd881a28560b08b7"
     },
     "ai-native-workflows-have-a-moat-problem:en": {
-      "version": "3f64b1172aca16a5830a7ec357b9a241d402e1e8e34a21fb85cb01fc362b1cb0",
-      "url": "article-snapshots/3f64b1172aca16a5830a7ec357b9a241d402e1e8e34a21fb85cb01fc362b1cb0/ai-native-workflows-have-a-moat-problem.html",
-      "sha256": "0ad27f0f6d8d828cdfb0661a85282880d34dd6402306ac25710140f4714a9285",
+      "version": "3d94a2c08238bf4057aff2179234edca1aecb8566f012280b6474c8c810124d6",
+      "url": "article-snapshots/3d94a2c08238bf4057aff2179234edca1aecb8566f012280b6474c8c810124d6/ai-native-workflows-have-a-moat-problem.html",
+      "sha256": "0a205f297873a1ce37417e270a9e26f90dec46936465dc3bc85fc7aedd9ab602",
       "alias": "articles/ai-native-workflows-have-a-moat-problem.html",
       "scene": "writing",
       "assets": [
@@ -148,9 +148,9 @@
       },
       "candidate": false,
       "articleId": "ai-native-workflows-have-a-moat-problem",
-      "contentEdition": "ai-native-workflows-have-a-moat-problem-en-20261116-editorial",
-      "sourceSha256": "ddf2ec36fc5682a2c3a3675631d915ecf45ddb7951e9b6db3d0394d250def43d",
-      "semanticSha256": "826eefa5066c237e7880d4d4e7faa2058e3f2b4676f13e1a108e18964082d3ba"
+      "contentEdition": "ai-native-workflows-have-a-moat-problem-en-20261201-references",
+      "sourceSha256": "3c9a5d23fffdf69e317b96c12602aef745b5811a598edd97931c6182bc35f64a",
+      "semanticSha256": "d284f10ae2167e2be1446ec0f0fc38f868e006ddbd95240df64c4149381a2af6"
     },
     "ai-verification-crisis:en": {
       "version": "1b2402066a78d0861bb2fbc3d793feb35930b998e3f6e8a85b66f8460dc3f9e6",
@@ -241,9 +241,9 @@
       "semanticSha256": "93175025cfe8d468c2b6b3d2202a1f84f666a95d4aedc104c2eb09aba8c6452a"
     },
     "sdlc-out-of-balance:en": {
-      "version": "c6f76547fad4924863faab9ff5616cd49cb55a9f11c3ef55f29693d0722032e3",
-      "url": "article-snapshots/c6f76547fad4924863faab9ff5616cd49cb55a9f11c3ef55f29693d0722032e3/the-sdlc-is-out-of-balance.html",
-      "sha256": "3ef3a954ec58dff1d4aff20f0c6deab19bf940884b6a0b94738c2a3f27d62066",
+      "version": "4aaa5c4306cbb4e688c74b12431b33a3b0a8e2cb74471986c7eade52b3f032e4",
+      "url": "article-snapshots/4aaa5c4306cbb4e688c74b12431b33a3b0a8e2cb74471986c7eade52b3f032e4/the-sdlc-is-out-of-balance.html",
+      "sha256": "de66e26ebdd4de205e9e9a80362a7ae2926945314de5f2d4922f18bdf68682af",
       "alias": "articles/the-sdlc-is-out-of-balance.html",
       "scene": "writing",
       "assets": [
@@ -253,7 +253,7 @@
         "article-media/ca7ba278e0efe6e7fc12301ff5c0a4155a4efdcd5ce8c3e0aa1c757a0108a551/comprehension-gap-r7.webp",
         "article-media/8082d70ee11d652202f57db57cb427c704de971ba734b26905febc1ee000526f/asymmetry-r9.webp",
         "article-media/7144d8165842a07ac8194e88a7301b777f11dac41ca1dcf8d88f6ba4cbecb27f/hero-web-social.jpg",
-        "article-media/a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec/reading-r13.pdf",
+        "article-media/2a3c78ad3baf9d6bd93aba8c604645eb4725aa00a38e078c6200eca2374f647a/reading-r14.pdf",
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ],
       "socialImage": {
@@ -264,13 +264,13 @@
         "alt": "An accelerated coding stage tilts the delivery chain while people support the downstream work."
       },
       "downloads": [
-        "article-media/a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec/reading-r13.pdf"
+        "article-media/2a3c78ad3baf9d6bd93aba8c604645eb4725aa00a38e078c6200eca2374f647a/reading-r14.pdf"
       ],
       "candidate": false,
       "articleId": "sdlc-out-of-balance",
-      "contentEdition": "sdlc-out-of-balance-en-r13-20261121",
-      "sourceSha256": "0d60c9bf68e768c7d33dce9f70b7500b6ea89867ba6997e16c66a5e7f04ff633",
-      "semanticSha256": "3615e0d99071eaaec6238fce5753ad74e1c6b190bc80c2e8e4f6e2deb0a80e74"
+      "contentEdition": "sdlc-out-of-balance-en-r14-20261201",
+      "sourceSha256": "67047200aaef7cb763118af0ba723b27ed6e3a4257ff4c346c2c54589fb916d6",
+      "semanticSha256": "a83bdb8aebf911bdcda7a17489283170bdb16f5706f50e34ff9669d366c9b21d"
     },
     "thinking-systems:en": {
       "version": "577f1ca0bac2d0b46c345e711030a303ba0b950dc05b933ef9f17e05b5a820b3",
