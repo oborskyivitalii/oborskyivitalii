@@ -226,7 +226,7 @@ jobs:
               let plan=null;
               try{
                 require('node:child_process').execFileSync('git',['fetch','--no-tags','origin',pr.head.sha]);
-                const base=require('node:child_process').execFileSync('git',['merge-base',context.sha,pr.head.sha],{encoding:'utf8'}).trim();
+                const base=require('./tools/quality/delivery-git.cjs').mergeBase(process.cwd(),context.sha,pr.head.sha);
                 // A missing comparison (the job failed or was cancelled) is a failed one.
                 const comparison=require('./tools/staging/auto-stage.cjs').comparisonFor(process.env.REVIEW_COMPARISON,base,pr.head.sha);
                 plan=require('./tools/quality/delivery-observation.cjs').selection(process.cwd(),base,pr.head.sha,comparison);
@@ -240,14 +240,16 @@ jobs:
               }
             }
             const target=flow.resolve(context,pr,main);
-            target.base=pr.base.sha;
+            // Issue 221 AC04: bind to the single merge-base with the controller's main
+            // (staging) or the event's base (preview); criss-cross history fails closed.
+            require('node:child_process').execFileSync('git',['fetch','--no-tags','origin',pr.head.sha,pr.base.sha]);
+            target.base=require('./tools/quality/delivery-git.cjs').mergeBase(process.cwd(),target.mode==='staging'?context.sha:pr.base.sha,pr.head.sha);
             target.evidence=String(flow.previewEvidence(context));
             target.enabled=String(process.env[target.mode==='preview'?'REVIEW_PREVIEW_ENABLED':'REVIEW_STAGING_ENABLED']==='true');
             target.repository_only='false';
             const select=require('./tools/quality/delivery-observation.cjs').selection;
             if(select && target.mode==='preview'){
-              require('node:child_process').execFileSync('git',['fetch','--no-tags','origin',pr.head.sha]);
-              const plan=select(process.cwd(),pr.base.sha,pr.head.sha);
+              const plan=select(process.cwd(),target.base,pr.head.sha);
               if(plan.repositoryOnly){
                 target.enabled='false';
                 target.repository_only='true';
@@ -719,7 +721,7 @@ jobs:
             const flow=require('./tools/staging/review-flow.cjs');
             const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:flow.positive(process.env.REVIEW_PR)});
             flow.lease(pr,process.env.SITE_CANDIDATE_SHA);
-            if(process.env.REVIEW_MODE==='staging')flow.controller(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
+            if(process.env.REVIEW_MODE==='staging')await flow.controllerInHistory(github,context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
       - id: deploy
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
@@ -1012,7 +1014,7 @@ jobs:
             const flow=require('./tools/staging/review-flow.cjs');
             const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:flow.positive(process.env.REVIEW_PR)});
             flow.lease(pr,process.env.SITE_CANDIDATE_SHA);
-            flow.controller(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
+            await flow.controllerInHistory(github,context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
             await require('./tools/staging/admission.cjs').requireAdmission(github,context,pr);
       - name: Confirm this attempt holds the staging alias lock before promotion
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd

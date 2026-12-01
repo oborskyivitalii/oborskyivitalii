@@ -151,11 +151,14 @@ async function publicInputs(github, context, core) {
     );
   const baseline = gate.staging.manifest.contentRelease?.admission;
   if (baseline) {
+    // Issue 221 AC04: a content baseline taken from an attested record keeps the
+    // trust rule it was accepted under (reuse does not require owner trust).
     const accepted = await require('./staging-policy.cjs').authenticate(
       github,
       context,
       baseline.authentication.pr,
-      baseline.authentication.sourceCommit
+      baseline.authentication.sourceCommit,
+      { requireTrust: baseline.authentication.requireTrust ?? true }
     );
     assert.deepEqual(accepted, baseline.authentication, 'content platform admission changed');
   }

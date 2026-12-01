@@ -780,7 +780,13 @@ test('accepted baseline uses the full platform route before history and keeps cu
   };
   const github = {
     rest: {
-      repos: { getBranch: async () => ({ data: main }) },
+      repos: {
+        getBranch: async () => ({ data: main }),
+        // Issue 221 AC04: base must be protected main history (an ancestor of main).
+        compareCommitsWithBasehead: async ({ basehead }) => ({
+          data: { status: basehead === f.main + '...main' && main.commit.sha !== f.accepted ? 'ahead' : 'behind' },
+        }),
+      },
       pulls: { list: historical, get: historical },
       actions: { downloadArtifact: historical, getWorkflowRun: historical },
       checks: { listForRef: historical },
@@ -798,7 +804,7 @@ test('accepted baseline uses the full platform route before history and keeps cu
   await assert.rejects(baseline.selectAccepted(input));
   main.protected = true;
   main.commit.sha = f.accepted;
-  await assert.rejects(baseline.selectAccepted(input), /protected main moved/);
+  await assert.rejects(baseline.selectAccepted(input), /not protected main history/);
   main.commit.sha = f.main;
   fs.rmSync(path.join(f.directory, 'site/rights.json'));
   await assert.rejects(

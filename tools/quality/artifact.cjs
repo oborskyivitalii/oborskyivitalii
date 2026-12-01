@@ -403,7 +403,41 @@ function composeContentGeneration({ projectRoot = root, out, contentBaseline, ar
   };
 }
 
-function stagedGeneration(out, directory, articleCandidates) {
+// Issue 221 AC04 (plan revision 3.4, M-2 option a): on the record path the
+// staged generation comes from another source tree whose plain output equals
+// the plain build of HEAD. `acceptedRecord` holds the authentication file and
+// the plain build report of HEAD; the identical-tree path is unchanged.
+function recordGeneration(staged, directory, acceptedRecord) {
+  const digest = require('./output-digest.cjs');
+  const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const authentication = read(acceptedRecord.authentication);
+  const plain = read(acceptedRecord.plain);
+  const head = git(['rev-parse', 'HEAD']);
+  const record = require('../staging/main-restage.cjs').validateRecord(authentication.record);
+  const expected = record.digest.manifestSha256;
+  if (
+    authentication.derivation !== 'eligible-main-record' ||
+    authentication.sourceCommit !== head ||
+    record.main !== head ||
+    record.tree !== git(['rev-parse', 'HEAD^{tree}']) ||
+    staged.sourceCommit !== authentication.testedSource ||
+    staged.sourceTree !== authentication.stagingTree
+  )
+    throw Error('Accepted record does not name HEAD and the staged source');
+  if (
+    plain.kind !== 'output-digest-build' ||
+    plain.algorithm !== record.digest.algorithm ||
+    String(plain.version) !== String(record.digest.version) ||
+    plain.side?.status !== 'built' ||
+    plain.side.commit !== head ||
+    plain.side.digest !== expected
+  )
+    throw Error('Plain output of HEAD differs from the eligibility record');
+  if (digest.manifest(generationPaths(directory).publicDir).digest !== expected)
+    throw Error('Staged generation differs from the eligibility record');
+}
+
+function stagedGeneration(out, directory, articleCandidates, acceptedRecord = null) {
   for (const [first, second] of [
     [out, directory],
     [directory, out],
@@ -413,9 +447,10 @@ function stagedGeneration(out, directory, articleCandidates) {
       throw Error('Accepted generation output must be separate from its immutable input');
   }
   const staged = JSON.parse(fs.readFileSync(path.join(directory, 'artifact.json')));
+  if (acceptedRecord) recordGeneration(staged, directory, acceptedRecord);
   if (
     staged.sourceDirty ||
-    staged.sourceTree !== git(['rev-parse', 'HEAD^{tree}']) ||
+    (!acceptedRecord && staged.sourceTree !== git(['rev-parse', 'HEAD^{tree}'])) ||
     staged.edition?.id !== 'staging' ||
     JSON.stringify(staged.articleCandidates || []) !== JSON.stringify(articleCandidates)
   )
@@ -427,7 +462,10 @@ function stagedGeneration(out, directory, articleCandidates) {
   });
   const builder = require('../site/build.cjs');
   const { config } = builder.configuration(root);
+  // On the record path the platform may differ while the output is equal; the
+  // three equal plain manifests above replace the fingerprint guard.
   if (
+    !acceptedRecord &&
     !require('node:util').isDeepStrictEqual(
       trusted.generation.components,
       builder.fingerprints(root, config, builder.catalog(root), {
@@ -454,6 +492,7 @@ function build(
   {
     contentBaseline,
     acceptedGeneration,
+    acceptedRecord,
     articlePreviewMode = process.env.SITE_ARTICLE_PREVIEW,
   } = {}
 ) {
@@ -463,7 +502,12 @@ function build(
   let contentRelease;
   if (acceptedGeneration) {
     if (contentBaseline) throw Error('Choose one generation input');
-    ({ generation, contentRelease } = stagedGeneration(out, acceptedGeneration, articleCandidates));
+    ({ generation, contentRelease } = stagedGeneration(
+      out,
+      acceptedGeneration,
+      articleCandidates,
+      acceptedRecord
+    ));
   } else if (contentBaseline) {
     const composed = composeContentGeneration({
       out,
@@ -530,12 +574,23 @@ if (require.main === module) {
   if (mode === 'build') {
     const extra = process.argv.slice(4);
     if (extra[0] === '--accepted-generation') {
-      if (extra.length !== 2) throw Error('Accepted generation requires one explicit directory');
-      console.log(
-        build(path.resolve(dir), {
-          acceptedGeneration: path.resolve(extra[1]),
-        })
-      );
+      if (extra.length === 6 && extra[2] === '--accepted-record' && extra[4] === '--plain-build')
+        console.log(
+          build(path.resolve(dir), {
+            acceptedGeneration: path.resolve(extra[1]),
+            acceptedRecord: { authentication: path.resolve(extra[3]), plain: path.resolve(extra[5]) },
+          })
+        );
+      else if (extra.length !== 2)
+        throw Error(
+          'Accepted generation requires one directory, optionally with --accepted-record FILE --plain-build FILE'
+        );
+      else
+        console.log(
+          build(path.resolve(dir), {
+            acceptedGeneration: path.resolve(extra[1]),
+          })
+        );
     } else {
       const contentBaseline = {};
       const options = {
@@ -574,5 +629,6 @@ module.exports = {
   trustedContentBaseline,
   composeContentGeneration,
   stagedGeneration,
+  recordGeneration,
   retainFinalSnapshots,
 };

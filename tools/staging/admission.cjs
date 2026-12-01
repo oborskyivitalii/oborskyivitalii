@@ -245,6 +245,43 @@ async function verifyOwnerMerge(github, context, pr) {
   return { mergedBy: pr.merged_by.login, autoMerge: false };
 }
 
+const treeDiffers = 'MERGED_TREE_DIFFERS';
+
+// Issue 221 AC04: the advisory identity report for site-staging-merge.yml. It
+// never throws on drift or an owner-merge violation; the trusted main restage
+// decides. verifyMerge and verifyOwnerMerge keep throwing for every other caller.
+async function identityReport(github, context, pr) {
+  const flow = require('./review-flow.cjs');
+  assert.equal(pr.merged, true);
+  assert.equal(pr.base.ref, 'main');
+  for (const endpoint of [pr.base, pr.head]) assert.equal(endpoint.repo.full_name, flow.repository);
+  let ownerMerge = 'ok',
+    ownerReason = null;
+  try {
+    await verifyOwnerMerge(github, context, pr);
+  } catch (error) {
+    if (!/owner|auto-merge/.test(error.message)) throw error;
+    ownerMerge = 'violation';
+    ownerReason = error.message;
+  }
+  const commits = await Promise.all(
+    [pr.head.sha, pr.merge_commit_sha].map(
+      async (ref) => (await github.rest.repos.getCommit({ ...context.repo, ref })).data
+    )
+  );
+  return {
+    schema: 1,
+    kind: 'merge-identity-report',
+    advisory: true,
+    pr: pr.number,
+    testedSource: pr.head.sha,
+    mergedSource: pr.merge_commit_sha,
+    tree: commits[0].commit.tree.sha === commits[1].commit.tree.sha ? 'equal' : 'different',
+    ownerMerge,
+    ownerReason,
+  };
+}
+
 async function verifyMerge(github, context, pr, repositoryBase = null) {
   const flow = require('./review-flow.cjs');
   assert.equal(pr.merged, true);
@@ -256,11 +293,13 @@ async function verifyMerge(github, context, pr, repositoryBase = null) {
       async (ref) => (await github.rest.repos.getCommit({ ...context.repo, ref })).data
     )
   );
-  assert.equal(
-    commits[0].commit.tree.sha,
-    commits[1].commit.tree.sha,
-    'merged source tree differs from the tested PR; stage the changed source'
-  );
+  // Issue 221 AC04: a typed error, so production readers fall back to an
+  // attested main eligibility record only for this reason.
+  if (commits[0].commit.tree.sha !== commits[1].commit.tree.sha)
+    throw Object.assign(
+      new Error('merged source tree differs from the tested PR; stage the changed source'),
+      { code: treeDiffers }
+    );
   let appFailure;
   if (repositoryBase) {
     try {
@@ -492,6 +531,8 @@ async function finishChangeAdmission(github, context, number, source, id, passed
 }
 
 module.exports = {
+  treeDiffers,
+  identityReport,
   routes,
   validateRun,
   requireAdmission,

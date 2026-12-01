@@ -1,0 +1,578 @@
+'use strict';
+// Issue 221 AC04: merge drift. After every merge into main the trusted main-only
+// workflow site-main-restage.yml decides whether the merged output is already
+// staged (staged-head or carried) or must be restaged, and writes one attested
+// eligibility record per eligible main commit. Owner decisions D-1, D-2, D-4, D-7.
+//
+// Authority: a record is trusted only through its Sigstore attestation, signed by
+// the record job of site-main-restage.yml on refs/heads/main. Artifact names,
+// check runs and the identity workflow's reports are never trusted.
+const assert = require('node:assert/strict');
+const cp = require('node:child_process');
+
+const workflow = '.github/workflows/site-main-restage.yml';
+const identityWorkflow = '.github/workflows/site-staging-merge.yml';
+const recordKind = 'main-eligibility';
+const recordVersion = 1;
+const bases = ['staged-head', 'carried', 'restaged'];
+const trusts = ['owner-merge', 'violation'];
+const walkLimit = 50;
+
+function sha(value, label = 'commit') {
+  assert.match(String(value), /^[a-f0-9]{40}$/, 'exact ' + label + ' SHA required');
+  return value;
+}
+function positive(value) {
+  assert.match(String(value), /^[1-9][0-9]*$/, 'positive decimal identity required');
+  return Number(value);
+}
+
+// The trusted source check for a workflow_run trigger. Anything else is "not a
+// merge into main" and ends the run quietly (no merge commit to report on).
+function sourceRun(context) {
+  const run = context.payload?.workflow_run;
+  const full = context.repo.owner + '/' + context.repo.repo;
+  if (
+    !run ||
+    run.path !== identityWorkflow ||
+    run.event !== 'pull_request' ||
+    run.head_repository?.full_name !== full
+  )
+    return null;
+  return { head: sha(run.head_sha, 'head'), run: positive(run.id) };
+}
+
+function ownerMerge(pr, owner) {
+  return Boolean(pr.merged_by && pr.merged_by.login === owner && !pr.auto_merge);
+}
+
+// Resolve the merged PR and its merge commit by API from the PR head.
+async function resolveMerge(github, context, head) {
+  sha(head, 'head');
+  const { data } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+    ...context.repo,
+    commit_sha: head,
+    per_page: 100,
+  });
+  const merged = data.filter(
+    (pr) => pr.merged_at && pr.base?.ref === 'main' && pr.head?.sha === head
+  );
+  if (merged.length !== 1) return null;
+  const listed = merged[0];
+  // The list endpoint may omit merge details: read the PR itself.
+  const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: listed.number })).data;
+  if (!pr.merged || pr.base.ref !== 'main' || pr.head.sha !== head) return null;
+  const main = sha(pr.merge_commit_sha, 'merge commit');
+  if (!(await reachable(github, context, main))) return null;
+  return {
+    pr: { number: pr.number, head },
+    main,
+    ownerMerge: ownerMerge(pr, context.repo.owner),
+    body: pr.body || '',
+  };
+}
+
+async function reachable(github, context, commit) {
+  const { data } = await github.rest.repos.compareCommitsWithBasehead({
+    ...context.repo,
+    basehead: commit + '...main',
+    per_page: 1,
+  });
+  return data.status === 'ahead' || data.status === 'identical';
+}
+
+async function commitInfo(github, context, commit) {
+  const { data } = await github.rest.repos.getCommit({ ...context.repo, ref: commit });
+  return {
+    sha: sha(data.sha),
+    tree: sha(data.commit.tree.sha, 'tree'),
+    parents: data.parents.map((x) => sha(x.sha)),
+  };
+}
+
+// First-parent chain from `from` (inclusive) down at most `limit` commits.
+async function firstParents(github, context, from, limit = walkLimit) {
+  const chain = [];
+  let current = from;
+  while (current && chain.length < limit) {
+    const info = await commitInfo(github, context, current);
+    chain.push(info);
+    current = info.parents[0];
+  }
+  return chain;
+}
+
+// The owner-merge status of a first-parent main commit, by its merged PR.
+// null: no merged PR names it (direct push or unresolvable): callers fail closed.
+async function mergeTrust(github, context, commit) {
+  const { data } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+    ...context.repo,
+    commit_sha: commit,
+    per_page: 100,
+  });
+  const merged = data.filter((pr) => pr.merged_at && pr.merge_commit_sha === commit);
+  if (merged.length !== 1) return null;
+  const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: merged[0].number })).data;
+  return ownerMerge(pr, context.repo.owner) ? 'owner-merge' : 'violation';
+}
+
+// Trust of a non-restaged record over the first-parent commits in its range.
+// `range` lists the commits after the source (exclusive) up to M (inclusive);
+// `cleared` holds commits that have their own restaged owner-trust record.
+function rangeTrust(sourceTrust, range, cleared = new Set()) {
+  if (sourceTrust === 'violation') return 'violation';
+  for (const entry of range) {
+    if (entry.trust === null) return null;
+    if (entry.trust === 'violation' && !cleared.has(entry.sha)) return 'violation';
+  }
+  return 'owner-merge';
+}
+
+// The decision for merge commit M. Pure: every input is gathered by the caller.
+// - violation: M itself is an owner-merge violation (always restages, AC03).
+// - stagedHead: {accepted, equal, twoParent, range} or null.
+// - carried: {record, equal, range} for the nearest recorded ancestor L, or null.
+// - descendant: an attested record exists for a newer main commit.
+function decide({ main, ownerTrust, stagedHead, carried, descendant }) {
+  sha(main);
+  if (descendant) return { action: 'superseded', reason: 'superseded by ' + descendant };
+  if (ownerTrust === 'violation')
+    return { action: 'restage', reason: 'owner-merge violation always restages', trust: 'violation' };
+  if (stagedHead?.accepted && stagedHead.twoParent && stagedHead.equal) {
+    const trust = rangeTrust('owner-merge', stagedHead.range, stagedHead.cleared);
+    if (trust)
+      return {
+        action: 'record',
+        basis: 'staged-head',
+        trust,
+        from: { kind: 'staging', head: stagedHead.head, run: stagedHead.run, attempt: stagedHead.attempt },
+      };
+  }
+  if (carried?.record && carried.equal) {
+    const trust = rangeTrust(carried.record.trust, carried.range, carried.cleared);
+    if (trust)
+      return {
+        action: 'record',
+        basis: 'carried',
+        trust,
+        from: {
+          kind: 'record',
+          main: carried.record.main,
+          run: carried.record.run,
+          attempt: carried.record.attempt,
+        },
+      };
+  }
+  return { action: 'restage', reason: 'drift', trust: 'owner-merge' };
+}
+
+function record(fields) {
+  const value = {
+    kind: recordKind,
+    version: recordVersion,
+    main: sha(fields.main),
+    tree: sha(fields.tree, 'tree'),
+    digest: {
+      algorithm: fields.digest.algorithm,
+      version: fields.digest.version,
+      manifestSha256: fields.digest.manifestSha256,
+    },
+    basis: fields.basis,
+    from: fields.from || null,
+    trust: fields.trust,
+    pr: { number: positive(fields.pr.number), head: sha(fields.pr.head, 'head') },
+    run: positive(fields.run),
+    attempt: positive(fields.attempt),
+    controller: sha(fields.controller, 'controller'),
+  };
+  return validateRecord(value);
+}
+
+function validateRecord(value) {
+  assert.equal(value.kind, recordKind, 'not a main eligibility record');
+  assert.equal(value.version, recordVersion, 'unsupported main eligibility record version');
+  sha(value.main);
+  sha(value.tree, 'tree');
+  assert.match(String(value.digest?.manifestSha256), /^[a-f0-9]{64}$/, 'record digest required');
+  assert.ok(value.digest.algorithm && value.digest.version, 'record digest algorithm required');
+  assert.ok(bases.includes(value.basis), 'unknown record basis');
+  assert.ok(trusts.includes(value.trust), 'unknown record trust');
+  if (value.basis === 'restaged') assert.equal(value.from, null, 'a restaged record has no source');
+  else {
+    assert.ok(value.from, 'a ' + value.basis + ' record needs its source');
+    assert.equal(value.from.kind, value.basis === 'carried' ? 'record' : 'staging');
+    positive(value.from.run);
+    positive(value.from.attempt);
+  }
+  positive(value.pr.number);
+  sha(value.pr.head, 'head');
+  positive(value.run);
+  positive(value.attempt);
+  return value;
+}
+
+// AC03: no automatic production after an owner-merge violation, and a carry
+// never launders that taint.
+function productionEligible(value) {
+  return validateRecord(value).trust === 'owner-merge';
+}
+
+function artifactName(main, run, attempt) {
+  return recordKind + '-' + sha(main) + '-' + positive(run) + '-' + positive(attempt);
+}
+
+// Several records for one main commit: the highest run, then attempt, wins.
+function choose(records) {
+  return (
+    records
+      .slice()
+      .sort((a, b) => b.run - a.run || b.attempt - a.attempt)[0] || null
+  );
+}
+
+// Candidate record artifacts from completed main runs of this workflow whose
+// record job succeeded in the artifact's attempt, keyed by main commit.
+// Authenticity is decided by the attestation (verifyAttestation), never by
+// these listings alone.
+async function recordIndex(github, context) {
+  const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+    ...context.repo,
+    workflow_id: workflow.split('/').pop(),
+    branch: 'main',
+    status: 'completed',
+    per_page: 100,
+  });
+  const index = new Map();
+  for (const run of runs) {
+    if (run.path !== workflow || run.head_branch !== 'main') continue;
+    if (!['workflow_run', 'workflow_dispatch'].includes(run.event)) continue;
+    const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+      ...context.repo,
+      run_id: run.id,
+    });
+    for (const artifact of artifacts) {
+      const match = artifact.name.match(/^main-eligibility-([a-f0-9]{40})-([0-9]+)-([0-9]+)$/);
+      if (!match || Number(match[2]) !== run.id || artifact.expired) continue;
+      const attempt = Number(match[3]);
+      const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+        ...context.repo,
+        run_id: run.id,
+        attempt_number: attempt,
+        per_page: 100,
+      });
+      if (!jobs.some((job) => job.name === 'record' && job.conclusion === 'success')) continue;
+      const list = index.get(match[1]) || [];
+      list.push({ run: run.id, attempt, artifact: { id: artifact.id, name: artifact.name } });
+      index.set(match[1], list);
+    }
+  }
+  return index;
+}
+async function recordCandidates(github, context, main, index = null) {
+  sha(main);
+  return ((index || (await recordIndex(github, context))).get(main) || []).slice();
+}
+
+// The certificate identity a record attestation must carry.
+function signerIdentity(context) {
+  return (
+    'https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/' + workflow + '@refs/heads/main'
+  );
+}
+
+// Verify a downloaded record file with gh attestation verify and bind the
+// certificate's run invocation and event to the record. Returns the record.
+function verifyAttestation(context, file, expected, runner = cp.spawnSync) {
+  const repository = context.repo.owner + '/' + context.repo.repo;
+  const result = runner(
+    'gh',
+    [
+      'attestation',
+      'verify',
+      file,
+      '--repo',
+      repository,
+      '--cert-identity',
+      signerIdentity(context),
+      '--cert-oidc-issuer',
+      'https://token.actions.githubusercontent.com',
+      '--deny-self-hosted-runners',
+      '--format',
+      'json',
+    ],
+    { encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }
+  );
+  assert.equal(result.status, 0, 'record attestation did not verify: ' + (result.stderr || '').trim());
+  const verified = JSON.parse(result.stdout);
+  assert.ok(Array.isArray(verified) && verified.length, 'no verified attestation');
+  const certificate = certificateOf(verified[0]);
+  const invocation = String(certificate.runInvocationURI || '');
+  const want =
+    'https://github.com/' + repository + '/actions/runs/' + expected.run + '/attempts/' + expected.attempt;
+  assert.equal(invocation, want, 'attestation was signed by another run attempt');
+  assert.ok(
+    ['workflow_run', 'workflow_dispatch'].includes(certificate.githubWorkflowTrigger),
+    'attestation was signed from an unexpected event'
+  );
+  assert.equal(certificate.sourceRepositoryRef, 'refs/heads/main', 'attestation was not signed on main');
+  assert.equal(certificate.buildConfigURI, signerIdentity(context), 'attestation build config differs');
+  return certificate;
+}
+
+function certificateOf(entry) {
+  const result = entry?.verificationResult?.signature?.certificate;
+  assert.ok(result, 'attestation has no certificate summary');
+  return result;
+}
+
+// Read, verify and validate one record candidate. `download(artifactId)` returns
+// the path of the extracted record file and its parsed JSON.
+async function authenticateCandidate(context, candidate, main, download, runner) {
+  const { file, value } = await download(candidate.artifact.id);
+  verifyAttestation(context, file, candidate, runner);
+  validateRecord(value);
+  assert.equal(value.main, main, 'record names another main commit');
+  assert.equal(value.run, candidate.run, 'record names another run');
+  assert.equal(value.attempt, candidate.attempt, 'record names another attempt');
+  return value;
+}
+
+// The authenticated record for M, or null.
+async function authenticateEligibility(github, context, main, download, runner, index = null) {
+  const candidates = await recordCandidates(github, context, main, index);
+  const records = [];
+  for (const candidate of candidates) {
+    try {
+      records.push(await authenticateCandidate(context, candidate, main, download, runner));
+    } catch (error) {
+      // An unverifiable candidate is ignored; it never becomes authority.
+      if (process.env.GITHUB_ACTIONS) console.log('::warning::ignored record: ' + error.message);
+    }
+  }
+  return choose(records);
+}
+
+// The jobs a restage attempt must have passed before production may use its
+// staged package (plan revision 3.4, M-3). The record attestation stands in
+// for the PR staging checkpoint check.
+const restageJobs = [
+  'resolve',
+  'output',
+  'decide',
+  'candidate',
+  'build',
+  'publish',
+  'full / build',
+  'full / static',
+  'full / host',
+  'full / staging',
+  'full / gate',
+  'deploy-lock',
+  'promote',
+  'record',
+];
+
+// Download one artifact by id with the API token of the calling job and
+// extract it into a fresh directory. Returns the single JSON file inside.
+function downloader(github, context, temporaryRoot = require('node:os').tmpdir()) {
+  const fs = require('node:fs'),
+    path = require('node:path');
+  return async (id) => {
+    const response = await github.rest.actions.downloadArtifact({
+      ...context.repo,
+      artifact_id: positive(id),
+      archive_format: 'zip',
+    });
+    const directory = fs.mkdtempSync(path.join(temporaryRoot, 'main-record-'));
+    const zip = path.join(directory, 'record.zip');
+    fs.writeFileSync(zip, Buffer.from(response.data));
+    const extracted = path.join(directory, 'x');
+    const result = cp.spawnSync('unzip', ['-q', zip, '-d', extracted], { encoding: 'utf8' });
+    assert.equal(result.status, 0, 'record artifact did not extract: ' + (result.stderr || ''));
+    const names = fs.readdirSync(extracted).filter((name) => name.endsWith('.json'));
+    assert.equal(names.length, 1, 'a record artifact holds exactly one JSON file');
+    const file = path.join(extracted, names[0]);
+    return { file, value: JSON.parse(fs.readFileSync(file, 'utf8')) };
+  };
+}
+
+// The attested record for M and the staging run that holds its bytes.
+// Carried records are followed to the restaged or staged-head record they
+// came from; every link is authenticated by its own attestation.
+// requireTrust: production (true) refuses owner-merge violation records;
+// content-baseline reuse (false) accepts them, since it never publishes alone.
+async function acceptedFromRecord({ github, context, main, requireTrust, download, runner, index = null }) {
+  sha(main);
+  assert.equal(typeof requireTrust, 'boolean', 'requireTrust must be stated');
+  const records = index || (await recordIndex(github, context));
+  const record = await authenticateEligibility(github, context, main, download, runner, records);
+  assert.ok(record, 'no attested main eligibility record for ' + main);
+  if (requireTrust)
+    assert.ok(productionEligible(record), 'owner-merge violation record: no automatic production');
+  const chain = [record];
+  let current = record;
+  while (current.basis === 'carried') {
+    assert.ok(chain.length < walkLimit, 'carried record chain exceeds its bound');
+    const source = current.from;
+    const candidate = (await recordCandidates(github, context, sha(source.main), records)).find(
+      (entry) => entry.run === source.run && entry.attempt === source.attempt
+    );
+    assert.ok(candidate, 'carried record source is missing or expired: ' + source.main);
+    current = await authenticateCandidate(context, candidate, source.main, download, runner);
+    assert.equal(current.digest.manifestSha256, record.digest.manifestSha256, 'carried chain changed output');
+    chain.push(current);
+  }
+  const staging =
+    current.basis === 'restaged'
+      ? { kind: 'restage', main: current.main, tree: current.tree, run: current.run, attempt: current.attempt }
+      : {
+          kind: 'pr',
+          pr: current.pr.number,
+          head: sha(current.from.head, 'head'),
+          run: current.from.run,
+          attempt: current.from.attempt,
+        };
+  return { record, chain, staging };
+}
+
+// Gather every input of decide() for merge commit M and return the decision.
+// - merge: resolveMerge() result; head: commitInfo(M).
+// - output: {status, manifestSha256, algorithm, version} of M's plain build.
+// - compareEqual: true when compare(H, M) computed in this run is equal.
+// - stagedHead: {run, attempt} of H's accepted PR staging, or null.
+// - mergeBase(a, b) and firstParentRange(from, to) use the controller checkout.
+async function evaluate({ github, context, merge, head, output, compareEqual, stagedHead, git, download, runner }) {
+  const main = sha(merge.main);
+  const index = await recordIndex(github, context);
+  const verified = new Map();
+  const authentic = async (commit) => {
+    if (!verified.has(commit))
+      verified.set(commit, await authenticateEligibility(github, context, commit, download, runner, index));
+    return verified.get(commit);
+  };
+  // A newer main commit with its own record supersedes this decision.
+  const tip = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data.commit.sha;
+  if (tip !== main) {
+    for (const entry of await firstParents(github, context, tip)) {
+      if (entry.sha === main) break;
+      if (index.has(entry.sha) && (await authentic(entry.sha)))
+        return { action: 'superseded', reason: 'superseded by ' + entry.sha };
+    }
+  }
+  const ownerTrust = merge.ownerMerge ? 'owner-merge' : 'violation';
+  const trustEntries = async (commits) => {
+    const entries = [];
+    for (const commit of commits)
+      entries.push({
+        sha: commit,
+        trust: commit === main ? ownerTrust : await mergeTrust(github, context, commit),
+      });
+    return entries;
+  };
+  const cleared = async (commits) => {
+    const set = new Set();
+    for (const commit of commits) {
+      if (!index.has(commit)) continue;
+      const value = await authentic(commit);
+      if (value && value.basis === 'restaged' && value.trust === 'owner-merge') set.add(commit);
+    }
+    return set;
+  };
+  const usable = output?.status === 'built' && /^[a-f0-9]{64}$/.test(output.manifestSha256 || '');
+  let staged = null;
+  const twoParent = head.parents.length === 2 && head.parents[1] === merge.pr.head;
+  if (usable && stagedHead && twoParent && compareEqual === true) {
+    const base = git.mergeBase(merge.pr.head, head.parents[0]);
+    const range = base ? git.firstParentRange(base, main) : null;
+    if (range)
+      staged = {
+        accepted: true,
+        twoParent,
+        equal: true,
+        head: merge.pr.head,
+        run: stagedHead.run,
+        attempt: stagedHead.attempt,
+        range: await trustEntries(range),
+        cleared: await cleared(range),
+      };
+  }
+  let carried = null;
+  if (usable && head.parents[0]) {
+    const chain = await firstParents(github, context, head.parents[0]);
+    for (const entry of chain) {
+      if (!index.has(entry.sha)) continue;
+      const value = await authentic(entry.sha);
+      if (!value) continue;
+      const range = git.firstParentRange(entry.sha, main);
+      carried = {
+        record: value,
+        equal:
+          range !== null &&
+          value.digest.algorithm === output.algorithm &&
+          String(value.digest.version) === String(output.version) &&
+          value.digest.manifestSha256 === output.manifestSha256,
+        range: range ? await trustEntries(range) : [{ sha: main, trust: null }],
+        cleared: range ? await cleared(range) : new Set(),
+      };
+      break;
+    }
+  }
+  const decision = decide({ main, ownerTrust, stagedHead: staged, carried, descendant: null });
+  // A restage builds on L (the last recorded main commit) or, without one, M^1.
+  decision.base = carried?.record?.main || head.parents[0];
+  return decision;
+}
+
+// Markdown for the Main staging check and the PR/issue comment.
+function statusText(outcome, main) {
+  const short = String(main).slice(0, 12);
+  if (outcome.action === 'record')
+    return (
+      'Main `' + short + '` is eligible (' + outcome.basis + (outcome.trust === 'violation' ? ', owner-merge violation: no automatic production' : '') + ').'
+    );
+  if (outcome.action === 'restaged')
+    return 'Main `' + short + '` was restaged and is eligible' + (outcome.trust === 'violation' ? ' (owner-merge violation: no automatic production)' : '') + '.';
+  if (outcome.action === 'superseded') return 'Main `' + short + '`: ' + outcome.reason + '.';
+  if (outcome.action === 'disabled') return 'Main `' + short + '`: staging is disabled; no record.';
+  return 'Main `' + short + '` restage failed: ' + (outcome.reason || 'see the run') + '. Retry by dispatching Site main restage with this SHA while it is still main.';
+}
+
+// The owning issue named by a References/Refs line of the PR body, if any.
+function owningIssue(body) {
+  const match = String(body || '').match(/^\s*(?:Refs|References)\s*#([0-9]+)\b/im);
+  return match ? Number(match[1]) : null;
+}
+
+module.exports = {
+  workflow,
+  identityWorkflow,
+  recordKind,
+  recordVersion,
+  walkLimit,
+  sourceRun,
+  ownerMerge,
+  resolveMerge,
+  reachable,
+  commitInfo,
+  firstParents,
+  mergeTrust,
+  rangeTrust,
+  decide,
+  evaluate,
+  record,
+  validateRecord,
+  productionEligible,
+  artifactName,
+  choose,
+  recordIndex,
+  recordCandidates,
+  signerIdentity,
+  verifyAttestation,
+  authenticateCandidate,
+  authenticateEligibility,
+  restageJobs,
+  downloader,
+  acceptedFromRecord,
+  statusText,
+  owningIssue,
+};

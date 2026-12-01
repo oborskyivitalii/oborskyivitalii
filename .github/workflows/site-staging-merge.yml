@@ -98,8 +98,13 @@ jobs:
               fs.writeFileSync('merge-reports/identity.json',JSON.stringify(record,null,2)+'\n');
               await core.summary.addHeading(plan.output?.waived?'Accepted merge with site staging waived (equal public output, row '+plan.output.row+')':record.website==='not-applicable'?'Accepted repository merge':'Accepted staging merge').addRaw('Tested source: '+record.testedSource+'; merged source: '+record.mergedSource+'; identical source tree: '+record.sourceTree+'. '+(record.acceptedSite||'The tested package remains unchanged.')).write();
             }catch(error){
-              fs.writeFileSync('merge-reports/identity.json',JSON.stringify({pass:false,error:error.message},null,2)+'\n');
-              throw error;
+              // Issue 221 AC04: drift and owner-merge violations are recorded, not
+              // thrown; Site main restage decides from main. Only an unreadable
+              // merge still fails this advisory job.
+              const pr=(await github.rest.pulls.get({...context.repo,pull_number:context.payload.pull_request.number})).data;
+              const report=await require('./tools/staging/admission.cjs').identityReport(github,context,pr);
+              fs.writeFileSync('merge-reports/identity.json',JSON.stringify({pass:false,error:error.message,...report},null,2)+'\n');
+              await core.summary.addHeading('Merge recorded for Site main restage').addRaw('Tree '+report.tree+', owner merge '+report.ownerMerge+'. '+require('./tools/quality/output-digest.cjs').plain(error.message)+' Site main restage decides whether main is restaged.').write();
             }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()

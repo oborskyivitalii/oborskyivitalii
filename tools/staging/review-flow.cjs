@@ -62,7 +62,7 @@ function previewEvidence(context) {
   assert.equal(context.actor, context.repo.owner, 'stage evidence actor must be the owner');
   return true;
 }
-function controller(context, main) {
+function controller(context, main, options = {}) {
   // Issue 221 AC02: workflow_run is the automatic route; tools/staging/auto-stage.cjs
   // decides eligibility before target resolves it.
   assert.ok(
@@ -78,12 +78,49 @@ function controller(context, main) {
     );
   assert.equal(context.ref, 'refs/heads/main', 'staging controller must run from main');
   assert.equal(main?.protected, true, 'protect main before enabling staging');
-  assert.equal(
-    main.commit.sha,
-    context.sha,
-    'main moved during this run; post /stage to stage this head from the new main'
-  );
+  if (!options.history)
+    assert.equal(
+      main.commit.sha,
+      context.sha,
+      'main moved during this run; post /stage to stage this head from the new main'
+    );
   sha(context.sha);
+}
+// Issue 221 AC04: with strict status checks off main may advance while a PR
+// staging runs. Later phases accept a controller that is protected main
+// history (an ancestor of current main) instead of the exact main tip.
+async function inMainHistory(github, context, commit) {
+  sha(commit);
+  const { data } = await github.rest.repos.compareCommitsWithBasehead({
+    ...context.repo,
+    basehead: commit + '...main',
+    per_page: 1,
+  });
+  return data.status === 'ahead' || data.status === 'identical';
+}
+async function controllerInHistory(github, context, main) {
+  controller(context, main, { history: true });
+  assert.ok(
+    await inMainHistory(github, context, context.sha),
+    'staging controller is not protected main history'
+  );
+}
+// Issue 221 AC04: the controller rule of the main restage. No owner-trigger
+// rule on the source run, so an owner-merge violation still restages (AC03);
+// a dispatch retry is owner-only and allowed only while main is that commit.
+function mainController(context, main, target) {
+  assert.ok(
+    ['workflow_run', 'workflow_dispatch'].includes(context.eventName),
+    'a main restage starts from a merge or an owner dispatch'
+  );
+  if (context.eventName === 'workflow_dispatch')
+    assert.equal(context.actor, context.repo.owner, 'only the owner can retry a main restage');
+  assert.equal(context.ref, 'refs/heads/main', 'the main restage controller must run from main');
+  assert.equal(main?.protected, true, 'protect main before enabling staging');
+  sha(target);
+  if (context.eventName === 'workflow_dispatch')
+    assert.equal(main.commit.sha, target, 'retry only while main is still this commit');
+  return true;
 }
 function lease(pr, source) {
   assert.equal(pr.state, 'open', 'PR is no longer open');
@@ -449,21 +486,28 @@ async function readyHttp(base, record, fetcher = fetch, options = {}) {
   save();
   return result;
 }
-async function findRecovery(github, context) {
+// Issue 221 AC04: PR staging (this workflow) and the main restage
+// (site-main-restage.yml) share one staging alias and one recovery chain. The
+// latest successful promote job of either workflow is the live package. A run
+// still in progress counts once its promote job succeeded, because the alias
+// lock is released before the run ends.
+const mainWorkflow = '.github/workflows/site-main-restage.yml';
+const recoveryWorkflows = [workflow, mainWorkflow];
+const recoveryEvents = {
+  [workflow]: ['workflow_dispatch', 'issue_comment', 'workflow_run'],
+  [mainWorkflow]: ['workflow_dispatch', 'workflow_run'],
+};
+async function latestRecovery(github, context, path) {
   const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
     ...context.repo,
-    workflow_id: workflow.split('/').pop(),
+    workflow_id: path.split('/').pop(),
     branch: 'main',
-    status: 'completed',
     per_page: 100,
   });
   for (const run of runs) {
-    if (
-      String(run.id) === String(context.runId) ||
-      !['workflow_dispatch', 'issue_comment', 'workflow_run'].includes(run.event)
-    )
+    if (String(run.id) === String(context.runId) || !recoveryEvents[path].includes(run.event))
       continue;
-    assert.equal(run.path, workflow);
+    assert.equal(run.path, path);
     assert.equal(run.head_branch, 'main');
     sha(run.head_sha);
     const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
@@ -474,15 +518,13 @@ async function findRecovery(github, context) {
     });
     // Ordinary PR comments and disabled staging requests can finish successfully
     // without promotion; they never replace the last accepted recovery record.
-    if (
-      !jobs.some(
-        (job) =>
-          job.name === 'promote' &&
-          job.conclusion === 'success' &&
-          Number(job.run_attempt) === positive(run.run_attempt)
-      )
-    )
-      continue;
+    const promote = jobs.find(
+      (job) =>
+        job.name === 'promote' &&
+        job.conclusion === 'success' &&
+        Number(job.run_attempt) === positive(run.run_attempt)
+    );
+    if (!promote) continue;
     const mirrorRecovery = jobs.find((job) => job.name === 'mirror-recovery');
     if (mirrorRecovery && mirrorRecovery.conclusion !== 'skipped') {
       assert.equal(
@@ -501,19 +543,33 @@ async function findRecovery(github, context) {
     );
     assert.ok(state, 'previous successful staging recovery expired; reconcile before promotion');
     return {
-      runId: String(run.id),
-      attempt: String(run.run_attempt),
-      controller: run.head_sha,
-      stateId: String(state.id),
+      found: {
+        runId: String(run.id),
+        attempt: String(run.run_attempt),
+        controller: run.head_sha,
+        stateId: String(state.id),
+        workflow: path,
+      },
+      finished: Date.parse(promote.completed_at || '') || 0,
     };
   }
   return null;
+}
+async function findRecovery(github, context) {
+  let best = null;
+  for (const path of recoveryWorkflows) {
+    const candidate = await latestRecovery(github, context, path);
+    if (candidate && (!best || candidate.finished > best.finished)) best = candidate;
+  }
+  return best ? best.found : null;
 }
 function recoveryState(state, previous) {
   assert.equal(state.schema, 1);
   assert.equal(state.kind, 'ci-staging-recovery');
   assert.equal(state.project, project);
-  assert.equal(state.workflow, workflow);
+  assert.ok(recoveryWorkflows.includes(state.workflow), 'unknown recovery workflow');
+  // The record must come from the workflow it was found in (older callers pass none).
+  if (previous.workflow) assert.equal(state.workflow, previous.workflow);
   assert.equal(state.runId, previous.runId);
   assert.equal(state.attempt, previous.attempt);
   assert.equal(state.controller, previous.controller);
@@ -689,13 +745,18 @@ if (require.main === module)
     process.exitCode = 1;
   });
 module.exports = {
+  inMainHistory,
+  controllerInHistory,
   repository,
   project,
   workflow,
+  mainWorkflow,
+  recoveryWorkflows,
   positive,
   stageComment,
   previewEvidence,
   controller,
+  mainController,
   lease,
   resolve,
   configuration,

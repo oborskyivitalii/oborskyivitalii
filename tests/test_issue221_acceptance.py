@@ -130,7 +130,8 @@ class Issue221AcceptanceTests(unittest.TestCase):
                 self.assertNotIn(name, text, path.name)
             if alias.search(text):
                 writers.append(path.name)
-        self.assertEqual(writers, ["site-color-review.yml"])
+        # Issue 221 AC04 D-1: the main restage is the second writer, behind the same lock.
+        self.assertEqual(writers, ["site-color-review.yml", "site-main-restage.yml"])
         for spelling in ("--branch staging", '--branch="staging"'):
             self.assertRegex("pages deploy p " + spelling, alias)
         self.assertNotRegex("pages deploy p --branch=staging-preview", alias)

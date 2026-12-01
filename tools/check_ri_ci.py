@@ -736,7 +736,17 @@ def pull_request_guide_review(root):
     ).strip()
     if checked_out != head:
         raise ValueError("Guide review head does not match the PR checkout")
-    return guide_review(root, event["base"]["sha"], head)
+    # Issue 221 AC04: bind to the merge-base, so a PR behind main reviews only its own changes.
+    return guide_review(root, single_merge_base(root, event["base"]["sha"], head), head)
+
+
+def single_merge_base(root, base, head):
+    bases = subprocess.check_output(
+        ["git", "-C", str(root), "merge-base", "--all", base, head], text=True
+    ).split()
+    if len(bases) != 1:
+        raise ValueError(f"PR has {len(bases)} merge-bases with main; merge main into the PR")
+    return bases[0]
 
 
 def verify(root, map_path=MAP, base=None, head=None):

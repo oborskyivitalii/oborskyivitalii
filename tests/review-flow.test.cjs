@@ -1016,7 +1016,7 @@ test('recovery uses only actual successful main promotions from dispatch or owne
     },
     paginate: async (method, args) =>
       method === workflowRuns
-        ? runs
+        ? runs.filter((x) => x.path.endsWith('/' + args.workflow_id))
         : method === jobs
           ? [
               {
@@ -1029,7 +1029,13 @@ test('recovery uses only actual successful main promotions from dispatch or owne
           : records,
   };
   const previous = await flow.findRecovery(api, { ...context, runId: 20 });
-  assert.deepEqual(previous, { runId: '10', attempt: '2', controller, stateId: '11' });
+  assert.deepEqual(previous, {
+    runId: '10',
+    attempt: '2',
+    controller,
+    stateId: '11',
+    workflow: flow.workflow,
+  });
   run.conclusion = 'failure';
   assert.deepEqual(
     await flow.findRecovery(api, { ...context, runId: 20 }),

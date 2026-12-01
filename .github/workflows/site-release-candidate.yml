@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       release_pr:
-        description: Merged PR with successful unchanged staging source
+        description: The PR whose merge commit is the release SHA
         required: true
         type: string
 permissions:
@@ -15,13 +15,16 @@ permissions:
   actions: read
   checks: read
   pull-requests: read
+  # Issue 221 AC04: verify the attested main eligibility record of a drifted merge.
+  attestations: read
 concurrency:
   group: author-production-candidate
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # Issue 221 AC04: the record path adds one plain build of main (step limit 8).
+    timeout-minutes: 20
     outputs:
       public_id: ${{ steps.public.outputs.artifact-id }}
       upload_digest: ${{ steps.public.outputs.artifact-digest }}
@@ -44,6 +47,8 @@ jobs:
       - name: Authenticate an owner request on exact protected main
         id: source_identity
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          GH_TOKEN: ${{ github.token }}
         with:
           script: |
             require('./tools/pages/controller.cjs').controller(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
@@ -54,7 +59,7 @@ jobs:
             fs.writeFileSync('quality-reports/staging-authentication.json',JSON.stringify(proof,null,2)+'\n');
             const previous=await require('./tools/pages/controller.cjs').activeProduction(github,context);
             fs.writeFileSync('quality-reports/publication-base.json',JSON.stringify(previous,null,2)+'\n');
-            for(const [key,value] of Object.entries({stage_run:proof.runId,public_id:proof.public.id,public_digest:proof.public.digest,gate_id:proof.gate.id,gate_digest:proof.gate.digest}))core.setOutput(key,value);
+            for(const [key,value] of Object.entries({stage_run:proof.runId,public_id:proof.public.id,public_digest:proof.public.digest,gate_id:proof.gate.id,gate_digest:proof.gate.digest,record:String(proof.derivation==='eligible-main-record')}))core.setOutput(key,value);
       - name: Retrieve authenticated staging artifact and original gate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -72,9 +77,19 @@ jobs:
         run: npm ci --prefix tools/publishing/toolchain --ignore-scripts
       - name: Prepare canonical publication media before source-bound article verification
         uses: ./.github/actions/publication-media
-      - name: Freeze the production edition from the accepted identical source tree
+      - name: Build main plain to prove the record's output (drifted merge only)
+        if: steps.source_identity.outputs.record == 'true'
+        timeout-minutes: 8
+        run: node tools/quality/output-digest.cjs build --repo . --rev "$GITHUB_SHA" --out quality-reports/main-plain.json
+      - name: Freeze the production edition from the accepted staged generation
+        env:
+          SITE_RECORD_PATH: ${{ steps.source_identity.outputs.record }}
         run: |
-          node tools/quality/artifact.cjs build quality-artifact --accepted-generation quality-reports/staging/public
+          if [ "$SITE_RECORD_PATH" = true ]; then
+            node tools/quality/artifact.cjs build quality-artifact --accepted-generation quality-reports/staging/public --accepted-record quality-reports/staging-authentication.json --plain-build quality-reports/main-plain.json
+          else
+            node tools/quality/artifact.cjs build quality-artifact --accepted-generation quality-reports/staging/public
+          fi
           node tools/staging/color.cjs quality-artifact
           node tools/release/edition.cjs build quality-artifact color
           node tools/release/edition.cjs verify quality-artifact
@@ -85,7 +100,7 @@ jobs:
           node tools/release/rights.cjs verify quality-artifact quality-artifact/rights.json
           node -e "const r=require('./quality-artifact/rights.json');require('node:fs').appendFileSync(process.env.GITHUB_OUTPUT,'digest='+r.inventoryDigest+'\npolicy_status='+r.policy.status+'\n')"
       - name: Bind production derivation to the original successful staging
-        run: node tools/release/staging-policy.cjs bind quality-artifact quality-reports/staging-authentication.json quality-reports/staging/public quality-reports/staging/gate/release-manifest.json quality-reports/publication-base.json
+        run: node tools/release/staging-policy.cjs bind quality-artifact quality-reports/staging-authentication.json quality-reports/staging/public quality-reports/staging/gate/release-manifest.json quality-reports/publication-base.json $( [ -f quality-reports/main-plain.json ] && echo quality-reports/main-plain.json )
       - id: public
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:

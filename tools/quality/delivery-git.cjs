@@ -223,6 +223,22 @@ function outside(directory, roots) {
   fs.mkdirSync(resolved, { recursive: true });
   return resolved;
 }
+// Issue 221 AC04: with strict status checks off a PR may be behind main, so its
+// own changes are measured from the single merge-base with main. Several
+// merge-bases (criss-cross history) fail closed.
+function mergeBase(root, base, head) {
+  for (const commit of [base, head]) assert.match(commit || '', objectId, 'full commit ID required');
+  const bases = text(git(root, ['merge-base', '--all', base, head]))
+    .split('\n')
+    .filter(Boolean);
+  assert.equal(
+    bases.length,
+    1,
+    'PR has ' + bases.length + ' merge-bases with main; merge main into the PR'
+  );
+  assert.match(bases[0], objectId);
+  return bases[0];
+}
 function receipt(file, bytes) {
   // Exclusive creation rejects existing symlinks/files and preserves previous receipts.
   fs.writeFileSync(file, bytes, { flag: 'wx', mode: 0o600 });
@@ -244,4 +260,11 @@ module.exports = {
   outside,
   receipt,
   compare,
+  mergeBase,
 };
+
+if (require.main === module) {
+  const [mode, base, head] = process.argv.slice(2);
+  if (mode !== 'merge-base') throw Error('Usage: delivery-git.cjs merge-base BASE HEAD');
+  process.stdout.write(mergeBase(process.cwd(), base, head) + '\n');
+}

@@ -739,7 +739,12 @@ async function stageIdentity(github, context, number, expectedSource) {
   assert.equal(context.actor, owner);
   const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
   assert.equal(main.protected, true);
-  assert.equal(main.commit.sha, context.sha);
+  // Issue 221 AC04: main may advance during the run; the controller must stay
+  // protected main history.
+  assert.ok(
+    await require('../staging/review-flow.cjs').inMainHistory(github, context, context.sha),
+    'staging controller is not protected main history'
+  );
   const pr = (
     await github.rest.pulls.get({
       ...context.repo,

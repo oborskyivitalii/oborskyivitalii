@@ -967,7 +967,7 @@ test('staging alias guards reject other spellings, other writers and unlocked de
   // One confirmation covers one deploy only.
   assert.deepEqual(stagingDeploys('jobs:' + lock + deploy + deploy), { locked: 1, unlocked: 1 });
 });
-test('the staging alias has one writer: the locked site-color-review promotion (issue 221 AC04)', () => {
+test('the staging alias has two locked writers: the PR promotion and the main restage (issue 221 AC04)', () => {
   const dir = path.resolve(__dirname, '../.github/workflows'),
     retired = [
       'site-staging.yml',
@@ -990,7 +990,7 @@ test('the staging alias has one writer: the locked site-color-review promotion (
     for (const old of retired)
       assert.doesNotMatch(files[name], new RegExp(old.replace('.', '\\.')), name + ' names ' + old);
   }
-  assert.deepEqual(stagingWriters(files), ['site-color-review.yml']);
+  assert.deepEqual(stagingWriters(files), ['site-color-review.yml', 'site-main-restage.yml']);
   // A PR that changes any workflow selects this guard.
   const selector = require('../tools/quality/source-tests.cjs');
   for (const changed of ['.github/workflows/site-production.yml', '.github/workflows/new.yaml'])
@@ -1009,5 +1009,10 @@ test('the staging alias has one writer: the locked site-color-review promotion (
     stagingDeploys(files['site-color-review.yml']),
     { locked: 2, unlocked: 0 },
     'promotion and rollback are the only staging alias deploys, each after a lock confirmation'
+  );
+  assert.deepEqual(
+    stagingDeploys(files['site-main-restage.yml']),
+    { locked: 2, unlocked: 0 },
+    'the main restage promotes and rolls back only after a lock confirmation'
   );
 });
