@@ -189,3 +189,35 @@ All four roles accept. Nits applied afterwards in `ff9e8604`, exactly as the rev
 - Requirements n8-1: a decide timeout "may" end as cancelled (guide, plan, comment); observed at DRIFT-RUN. Code n8-1, Requirements n8-2: the guide names the unverifiable-record stop.
 - Accepted, not changed: White-box WB8-2 (walk bound probed only at small limits; best-effort note), Requirements n8-3 (historical wording in the round 7 comment; SB3 is killed).
 - CI note: the Change admission preparation run 46705151941 on `d99ab4c1` failed in "Dedicated admission issuer preparation" with "App API request failed: HTTP 404". That run executes main's controller (`26afbf03`), not this PR's code; earlier admission runs on the same main succeeded. It is rechecked when the PR leaves Draft.
+
+## Round 9 (CI and Codex delta review, head 57a2e1e6)
+
+After round 8 the PR was marked ready at `0e051b10`. CI and the Codex bot review then found three problems, fixed in `20ef34bf`..`57a2e1e6` with the PR back in Draft:
+
+- The security job failed: Bandit had no rows for the new `single_merge_base` git call in `tools/check_ri_ci.py`, and the secret scan had no ledger rows for the two new public SHA-256 identifiers. Rows added in `20ef34bf` and `132a9a0c`.
+- The issue 221 acceptance job failed on AC04 only in CI (job 142864160794; one re-run, job 142882033983, failed the same way). The report artifact could not be downloaded from this environment. Reproduced locally with a warm npm cache and a Python without the media toolchain pin: `npm ci` finished inside the 1 s limit of test WB4-3 and the build then failed on the Pillow pin, so the reason did not match. The test now puts a stand-in npm on PATH (`04854fa5`).
+- Codex P2 (review comment 4758613907): the final Staging admission still required the exact main tip, so a run that promoted after main moved was refused. Begin and publish admission now use the protected-main-history rule (`a16ca661`).
+- Codex P2 (review comment 4758613917): an expired or unreconciled recovery of one writer blocked staging before the newer promotion of the other writer was compared. The newest promotion is now chosen first (`a9b33dc2`).
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a4afac850db38fd96 | pass: 0 blocking, 0 major, 1 minor, 3 nits; ready to leave Draft | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/19470bcb4d53664adc12deff1afa5901dc4f2cc8/review/issue-221/ac04b-round9/requirements.md) |
+| Code Reviewer | a4443b5cb1c86933f | accept: 2 minor, 4 nits | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/19470bcb4d53664adc12deff1afa5901dc4f2cc8/review/issue-221/ac04b-round9/code.md) |
+| White-box QA | acd4d3cfefb15e5a9 | accept: 16 of 18 mutants killed; 2 low test gaps | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/19470bcb4d53664adc12deff1afa5901dc4f2cc8/review/issue-221/ac04b-round9/whitebox.md) |
+| Exploratory / Interaction QA | aa1f28213bde25d46 | acceptable: 3 minor, 2 nits, 1 observation on older code | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/19470bcb4d53664adc12deff1afa5901dc4f2cc8/review/issue-221/ac04b-round9/exploratory.md) |
+
+Applied afterwards in `8912aef9` (not re-reviewed):
+
+- Exploratory F9-1 and N9-1: the guide says main may advance only after the target job, and names begin admission; before the target job the run stops and an owner `/stage` retries.
+- Code N4: the ledger reason names the hashed subprocess line.
+- Requirements R9-m1: this section records round 9 and the Codex dispositions; the guide record names the round 9 reviewers.
+
+Accepted, not changed (for RESIDUAL or a follow-up):
+
+- Code M1 and N2, White-box WB9-1: a promotion without `completed_at` counts as time 0, and on a tie the PR staging writer wins. `priorStable` still compares the selected record with what staging serves, so a wrong pick fails closed with a less clear message.
+- Code M2, White-box WB9-2: untested corners (PR writer newest and erroring, ties, missing times, in-progress runs in the two-writer setup; the limit applied only to npm).
+- Exploratory F9-2 and F9-3: recovery and history messages do not name the blocking writer or run, and a never-uploaded record is reported as expired.
+- Code N1, Exploratory N9-2: the Staging admission summary names the current main tip, not the controller commit.
+- Exploratory O-1 (older code): within one writer recovery picks the newest-created run, not the newest promotion; `priorStable` stops the run in that case. Observed at DRIFT-RUN.
+- Requirements R9-n1: the new final-admission test runs under ADMISSION (AC03), not BASE.
+- Requirements R9-n3: the Bandit policy review date is 2026-12-06 for every row; a merge after that date needs a policy review first.
