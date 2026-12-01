@@ -272,7 +272,8 @@ Current state since issue 221 (owner change, 29 November 2026): `Staging admissi
 is no longer required, because a check written by a main-owned run does not count
 as a PR check. The required contexts are `checks`, `Local navigation and RI
 freshness` and `Owning issue deterministic acceptance mapping` from Actions15368
-and `Change admission` from App5453173. The steps below are the historical
+and `Change admission` from App5453173. Strict up-to-date stays on until the issue 221 AC04
+merge-drift restage lands. The steps below are the historical
 activation record.
 
 1. Deliver the enabling control PR through that unchanged full route and verify
@@ -536,7 +537,7 @@ preflight passed separately. Every full-stage failure remains evidence.
    | `CLOUDFLARE_PAGES_PROJECT` | `oborskyi-author-ci-staging` |
    | `SITE_PR_PREVIEW_ENABLED` | `true` |
    | `SITE_PR_STAGING_ENABLED` | `true` after the reviewed controller is integrated into protected main |
-   | Legacy `SITE_STAGING_ENABLED` | absent or `false` |
+   | Legacy `SITE_STAGING_ENABLED` | unused since issue 221 retired its only reader; the owner may delete it |
 
 4. [Protect main](https://github.com/oborskyivitalii/oborskyivitalii/settings/branches)
    with reviewed PRs and basic checks; expensive staging suites are not required
@@ -702,10 +703,11 @@ cannot admit a new attempt.
 GitHub does not accept Actions checks from `issue_comment` or `workflow_dispatch`
 as required PR checks. Since issue 221, the completed staging run starts Change
 admission, whose issuer verifies the staging run directly and posts the
-`Staging admission` check on the PR head itself, so no PR-body edit is needed.
+`Staging admission` check on the PR head itself, so no PR-body edit is needed
+(no longer a required context since 29 November 2026).
 Since issue 221 AC02 the PR-event job (every PR event except labeled) is only the
 `Preview admission observation`: it records whether a staging proof exists for
-the head and never fails or produces the required `Staging admission` context.
+the head and never fails or produces the `Staging admission` context.
 That context comes from the staging run's `begin-admission`/`merge-admission`
 and from Change admission. For recovery without the App, an owner `/stage`
 produces it through the staging run's merge-admission. A staging proof used
@@ -721,8 +723,8 @@ See [GitHub's event eligibility rule](https://docs.github.com/en/pull-requests/h
 The read-only postmerge observer authenticates the actual successful owner/main
 attempt, Cloudflare promotion and merge admission, and requires identical complete
 source trees between the tested PR and merge. Preserve the tested package without
-rebuilding main. Add `Staging admission` to strict `protect-main` through the
-existing administration route after the new controller is integrated and observed;
+rebuilding main. `Staging admission` was once added to strict `protect-main`;
+issue 221 removed it again (see the current required contexts above);
 retain the existing Basic/navigation contexts. Actual settings evidence remains
 separate. `SITE_PRODUCTION_ENABLED` stays absent/false during preparation.
 

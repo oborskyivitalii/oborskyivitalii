@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f94be0ef3da9287f6bf7b81a77d4da9695ea0003f7db1c8e92f0ee86b6abbd32",
+    "digest": "aa4ab95e9b27ac49045d9075e57b74a91cacf331ed429d5aa00a574fe4336714",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "2af386e489bf4d03fd810c10ebd6288cc1ee52340813e22dfc96e5164b8f2ee5"
+        "sha256": "51c00d0aa909c4563de1592a9ccc13cdbd8223cb97cec5f48b29f5c74f9f4e82"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -496,12 +496,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "2934d23970ea7d9cc22409394cc512a55cb7d83f8f5bb3c3a4df307ace4c71ee"
+        "sha256": "df03334219f35326f34a6dc02a4e78c8c21a5da009537efc1d4f911c9d7defa0"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "563fa582820b43ff28d9bbacdce427e193242beafe46075e2a8b75c7798c2ff9"
+        "sha256": "3b3f254c22bc25306acaa1c814af4036138ceae9873c0d6c1ea8a66e61e75a91"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -539,19 +539,9 @@
         "sha256": "a69abdadb442869c446c8c1126f780b2f394f4b54c45d5cbfb0ebec309411786"
       },
       {
-        "path": ".github/workflows/site-browser-gate-probe.yml",
-        "identity_mode": "content",
-        "sha256": "62db099aaf073d27bfb5e4053f834a263966d00fa0be84f2b033dce0ea6ea7a5"
-      },
-      {
         "path": ".github/workflows/site-candidate-evidence.yml",
         "identity_mode": "content",
         "sha256": "744789b2449b688ccc4a35fa3344068f138580cec08fbffc30d2285584965cc6"
-      },
-      {
-        "path": ".github/workflows/site-cause-fix-probe.yml",
-        "identity_mode": "content",
-        "sha256": "839efb2b698d7943dc9621d7803f82255b428ad95699377ea69ad20b722eb7db"
       },
       {
         "path": ".github/workflows/site-cause-probe.yml",
@@ -561,27 +551,12 @@
       {
         "path": ".github/workflows/site-checks.yml",
         "identity_mode": "content",
-        "sha256": "fca500009f5cdc2b12a0d34947a0e0b6079fb5cda3d21779d24d390ba29cf738"
+        "sha256": "507c759624b5487f7209e395e7eca393e7c14e7d87f868ea477919e4f5b80abb"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
         "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
-      },
-      {
-        "path": ".github/workflows/site-gtk-native-probe.yml",
-        "identity_mode": "content",
-        "sha256": "0378bb6535be9a928f6c7754b4b0b07618932b99b3b26b165e5dfa924fd3f1df"
-      },
-      {
-        "path": ".github/workflows/site-gtk-target-probe.yml",
-        "identity_mode": "content",
-        "sha256": "a48ba172d2f4e786decaf75b333d66b9523163329aec778cb0abfa7b88076321"
-      },
-      {
-        "path": ".github/workflows/site-navigation-probe.yml",
-        "identity_mode": "content",
-        "sha256": "1e2aaeef31c626e70e10cacca304e10171cc6e4bde5a71a4cdbd9f115bfaa19d"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -612,11 +587,6 @@
         "path": ".github/workflows/site-staging-merge.yml",
         "identity_mode": "content",
         "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
-      },
-      {
-        "path": ".github/workflows/site-staging.yml",
-        "identity_mode": "content",
-        "sha256": "6e52d1ed8fa57bb5609bafed212da26c393596fc101d2387427526fab3e0a895"
       },
       {
         "path": ".github/workflows/site-writing-probe.yml",
@@ -1700,7 +1670,7 @@
       {
         "path": "guides/BROWSER-ARCHIVES.md",
         "identity_mode": "content",
-        "sha256": "73635af3faacd7919bc6a2dab7a78e34f68a96c9b180e7a9cfab7f61e2444d20"
+        "sha256": "61a66125ae95173d15e6740d530fcaa118285550e35c4c3af1147f5f062749ae"
       },
       {
         "path": "guides/CODE-STYLE.md",
@@ -1730,7 +1700,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "0f78f547097272c4954d83f2f1f5510625e9dda6bc96462100728a4101065f39"
+        "sha256": "708c653ea4aa97800388ba19bcafd963d386d6d751c4cc66f7677778cb522c73"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1790,7 +1760,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "927c81681b5c9258f97d797980e50af8acf5b2a6c799eeefdaea8429f3eb4fb3"
+        "sha256": "90abbe9e520f7e54eaef14c57e44a20032857f1cc34fcb6e245e7ce085d778f9"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6026,9 +5996,14 @@
         "sha256": "f09ab07bffdf06a8ddd0743d2ec909e17491c27092ccc0579f398bd37a1abdda"
       },
       {
+        "path": "review/issue-221/retired-workflows.md",
+        "identity_mode": "content",
+        "sha256": "fb200ed3d5600d1fb34ca6fcc4bf15ad29974d2f1f638b2bc1bc0729f27b3f68"
+      },
+      {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "efba3da88981ec47792f1d6b2c500005545ae44256fbe7291f8d3ddd1a955adb"
+        "sha256": "5a727e8641c79d1a911e7d6e6911603315423e58571057e235b6a394e4a87dc7"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -13616,7 +13591,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "5f1256fe4646384a22b3a41ef34e749103300636e0934a514692ceb8bea9d552"
+        "sha256": "b1d8675573261850b1b7c08907e4c727499cffc6891bf3fc4b498ccfaf748164"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
@@ -14066,7 +14041,7 @@
       {
         "path": "tests/staging.test.cjs",
         "identity_mode": "content",
-        "sha256": "148ccf57c7e9b43c511a0886edf5787a85b54e13490b08fa7d39902fbcf484e4"
+        "sha256": "fd3eb088b288ab5dfcf5e15f93b9703f9ccb8c3a7b5fd1f2e86f0994a82ce9e4"
       },
       {
         "path": "tests/test-profile-selection.test.cjs",
@@ -14076,7 +14051,7 @@
       {
         "path": "tests/test_browser_archives.py",
         "identity_mode": "content",
-        "sha256": "977e30a4f7d268a64d0e28cbdabe3a435af24db2e3458f7d39cd71757b4016f5"
+        "sha256": "b66cc535af2f5ba4d01eb971e250133f022975c7a2ac5f882e265b518b421c65"
       },
       {
         "path": "tests/test_code_style.py",
@@ -14136,7 +14111,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "bf90de163682ea2b5fea2cb7b397d19bf8d1eaa935f56bb8725674e7bb7c262f"
+        "sha256": "40939f960c7f7624ab900f5c70c4de4bc30997821cc65b40c216a3a51449cdca"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -14846,7 +14821,7 @@
       {
         "path": "tools/quality/format-parity-controls.json",
         "identity_mode": "content",
-        "sha256": "339ffce0052bb5caedab9fdd3c761bb6c566019258f09719ba90743e308816f7"
+        "sha256": "d359084ecfca37e2f279a77b43f75a930d279c56899b05ac2c9491ad2d62b758"
       },
       {
         "path": "tools/quality/format-parity.cjs",
@@ -15101,7 +15076,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "9d06242b1c20cc0e9e507af911b1a47a3e1bdda88c243574713123bd0c934070"
+        "sha256": "845c4a5ca385592ca95058e89d614e58dfa38e9aebe5fc3cd6f0319abe593ace"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -17071,17 +17046,6 @@
       "title": "navigation.yml"
     },
     {
-      "path": ".github/workflows/site-browser-gate-probe.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Browser gate causal diagnostic; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-browser-gate-probe.yml"
-    },
-    {
       "path": ".github/workflows/site-candidate-evidence.yml",
       "kind": "file",
       "purpose": "Optional manual full production diagnostics retaining native/browser/performance/captures and bounded passive ZAP without a publisher dependency.",
@@ -17091,17 +17055,6 @@
         "AGENTS.md"
       ],
       "title": "site-candidate-evidence.yml"
-    },
-    {
-      "path": ".github/workflows/site-cause-fix-probe.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Confirm cause corrections and cold native attribution; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-cause-fix-probe.yml"
     },
     {
       "path": ".github/workflows/site-cause-probe.yml",
@@ -17135,39 +17088,6 @@
         "AGENTS.md"
       ],
       "title": "site-color-review.yml"
-    },
-    {
-      "path": ".github/workflows/site-gtk-native-probe.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Retain exact GTK WebProcess offline abort stack; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-gtk-native-probe.yml"
-    },
-    {
-      "path": ".github/workflows/site-gtk-target-probe.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Attribute GTK disabled-script target crashes; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-gtk-target-probe.yml"
-    },
-    {
-      "path": ".github/workflows/site-navigation-probe.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Site navigation diagnostic; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-navigation-probe.yml"
     },
     {
       "path": ".github/workflows/site-pages-migration.yml",
@@ -17234,17 +17154,6 @@
         "AGENTS.md"
       ],
       "title": "site-staging-merge.yml"
-    },
-    {
-      "path": ".github/workflows/site-staging.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Verified site staging; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-staging.yml"
     },
     {
       "path": ".github/workflows/site-writing-probe.yml",
@@ -30192,6 +30101,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 — 2026-11-29 AC02 review rounds on PR 229"
+    },
+    {
+      "path": "review/issue-221/retired-workflows.md",
+      "kind": "file",
+      "purpose": "Issue221 AC04 record of retired staging and probe workflows: purpose, last version and last run.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Workflows retired by issue 221 AC04 (2026-12-01)"
     },
     {
       "path": "review/issue-221/workflow-guide-evidence.json",

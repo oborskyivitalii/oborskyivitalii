@@ -482,7 +482,7 @@ test('static policy: an automatic staging completion can never cancel a real Cha
   assert.match(text, /\n {2}cancel-in-progress: true\n/);
 });
 
-test('static policy: the guards around the lock, the comment and the legacy writer stay in place', () => {
+test('static policy: the guards around the lock and the comment stay in place and the legacy writer stays gone', () => {
   const text = fs.readFileSync(path.join(root, '.github/workflows/site-color-review.yml'), 'utf8');
   const unlock = jobBlock(text, 'deploy-unlock');
   assert.match(unlock, /if: always\(\) && needs\.deploy-lock\.result == 'success'/);

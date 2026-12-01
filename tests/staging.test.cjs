@@ -912,6 +912,50 @@ test('provisioning reuses an existing project and never converts permission/rate
   await assert.rejects(() => state.ensureProject(missing, create, true, 'production'));
   assert.equal(writes, 1);
 });
+// Issue 221 AC04: a Cloudflare deploy to the staging alias, in any spelling.
+const STAGING_ALIAS = /--branch(?:=|\s+)["']?staging(?![\w-])/;
+function stagingWriters(files) {
+  return Object.keys(files)
+    .filter((name) => STAGING_ALIAS.test(files[name]))
+    .sort();
+}
+// Each staging alias deploy step must come after its own lock confirmation.
+function stagingDeploys(text) {
+  let held = false,
+    locked = 0,
+    unlocked = 0;
+  for (const step of text.split(/\n {6}- /)) {
+    if (/(?:^|\n)\s*name: Confirm this attempt (?:still )?holds the staging alias lock/.test(step))
+      held = true;
+    if (STAGING_ALIAS.test(step)) {
+      if (held) locked += 1;
+      else unlocked += 1;
+      held = false;
+    }
+  }
+  return { locked, unlocked };
+}
+test('staging alias guards reject other spellings, other writers and unlocked deploys', () => {
+  for (const spelling of [
+    '--branch=staging',
+    '--branch staging',
+    '--branch="staging"',
+    "--branch='staging'",
+  ])
+    assert.deepEqual(stagingWriters({ 'x.yml': 'command: pages deploy p ' + spelling + ' --x' }), [
+      'x.yml',
+    ]);
+  for (const other of ['--branch=staging-preview', '--branch=pr-7', '--branch=production'])
+    assert.deepEqual(stagingWriters({ 'x.yml': 'command: pages deploy p ' + other }), []);
+  const lock =
+      '\n      - name: Confirm this attempt holds the staging alias lock before promotion\n',
+    deploy = '\n      - id: deploy\n        command: pages deploy p --branch=staging\n';
+  assert.deepEqual(stagingDeploys('jobs:' + lock + deploy), { locked: 1, unlocked: 0 });
+  assert.deepEqual(stagingDeploys('jobs:' + deploy), { locked: 0, unlocked: 1 });
+  assert.deepEqual(stagingDeploys('jobs:' + deploy + lock), { locked: 0, unlocked: 1 });
+  // One confirmation covers one deploy only.
+  assert.deepEqual(stagingDeploys('jobs:' + lock + deploy + deploy), { locked: 1, unlocked: 1 });
+});
 test('the staging alias has one writer: the locked site-color-review promotion (issue 221 AC04)', () => {
   const dir = path.resolve(__dirname, '../.github/workflows'),
     retired = [
@@ -924,31 +968,21 @@ test('the staging alias has one writer: the locked site-color-review promotion (
     ];
   for (const name of retired)
     assert.equal(fs.existsSync(path.join(dir, name)), false, name + ' is retired');
-  const writers = [];
+  const files = {};
   for (const name of fs.readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
-    const text = fs.readFileSync(path.join(dir, name), 'utf8');
-    assert.doesNotMatch(
-      text,
-      /site-staging\.yml/,
-      name + ' still calls the retired staging workflow'
-    );
-    if (/--branch=staging\b/.test(text)) writers.push(name);
+    files[name] = fs.readFileSync(path.join(dir, name), 'utf8');
+    for (const old of retired)
+      assert.doesNotMatch(files[name], new RegExp(old.replace('.', '\\.')), name + ' names ' + old);
   }
-  assert.deepEqual(writers, ['site-color-review.yml']);
-  const caller = fs.readFileSync(path.join(dir, 'site-checks.yml'), 'utf8');
-  assert.doesNotMatch(caller, /\n {2}staging:\n/, 'site-checks keeps no staging job');
-  const review = fs.readFileSync(path.join(dir, 'site-color-review.yml'), 'utf8'),
-    steps = review.split(/\n {6}- /);
-  let held = false,
-    deploys = 0;
-  for (const step of steps) {
-    if (/(?:^|\n)\s*name: Confirm this attempt (?:still )?holds the staging alias lock/.test(step))
-      held = true;
-    if (/--branch=staging\b/.test(step)) {
-      assert.ok(held, 'every staging alias deploy follows a lock confirmation');
-      deploys += 1;
-      held = false;
-    }
-  }
-  assert.equal(deploys, 2, 'promotion and rollback are the only staging alias deploys');
+  assert.deepEqual(stagingWriters(files), ['site-color-review.yml']);
+  assert.doesNotMatch(
+    files['site-checks.yml'],
+    /\n {2}staging:\n/,
+    'site-checks keeps no staging job'
+  );
+  assert.deepEqual(
+    stagingDeploys(files['site-color-review.yml']),
+    { locked: 2, unlocked: 0 },
+    'promotion and rollback are the only staging alias deploys, each after a lock confirmation'
+  );
 });

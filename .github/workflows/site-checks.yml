@@ -67,12 +67,6 @@ jobs:
     if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    outputs:
-      artifact_id: ${{ steps.public.outputs.artifact-id }}
-      artifact_upload_digest: ${{ steps.public.outputs.artifact-digest }}
-      public_digest: ${{ steps.identity.outputs.digest }}
-      gate_artifact_id: ${{ steps.gate.outputs.artifact-id }}
-      gate_upload_digest: ${{ steps.gate.outputs.artifact-digest }}
     env:
       SITE_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || inputs.candidate_sha }}
       SITE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
