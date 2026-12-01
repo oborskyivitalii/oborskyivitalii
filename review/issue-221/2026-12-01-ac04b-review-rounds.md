@@ -137,3 +137,22 @@ Dispositions (fixed in `20d29bf6` unless noted):
 - White-box WB5-1: a production fixture reads a staged-head record through the PR staging (owner trigger, job table, attempt, staged PR head); each check fails the test when removed. WB5-2: the `publicInputs` call of `verifyContentBaseline` is checked as text. WB5-3: each gate placeholder must match its job's position and status-close must need every gate job. WB5-4: a cancelled gate stays neutral (asserted). WB5-5: the staged head check reads the named attempt, the whole PR job table and the triggering actor. WB5-7: the restage job table is pinned.
 - Requirements nit: the `outcome()` comment lists decide.
 - Accepted, not changed: Code n5-2 (in-function requires; load order checked safe), n5-3 (a job timeout reports cancelled and so stays neutral after main moved; watched at DRIFT-RUN), n5-4 (inline script style), White-box WB5-8 (the npm ci step limit is not observed separately), and the PR body's test-profile counts (blob unchanged at 26afbf03; the body says so).
+
+## Round 6 (delta review, head 05fe4446)
+
+| Role | Agent | Verdict | Report |
+| --- | --- | --- | --- |
+| Requirements & Acceptance Reviewer | a9dd37be66f3e57bc | pass with 2 minor, 3 nits; ready to leave Draft from a requirements view | [requirements.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/05fe79fef231d5af15960f6e0971daf11baeb5e2/review/issue-221/ac04b-round6/requirements.md) |
+| Code Reviewer | adb7335029cda4670 | changes required: 1 major (lint), 2 minor, 4 nits; safety properties hold | [code.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/05fe79fef231d5af15960f6e0971daf11baeb5e2/review/issue-221/ac04b-round6/code.md) |
+| White-box QA | a16bf131b4cd7fe0e | changes required (test gaps, no logic fault); 43 of 64 mutants killed, 19 of 21 round 5 survivors killed | [whitebox.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/05fe79fef231d5af15960f6e0971daf11baeb5e2/review/issue-221/ac04b-round6/whitebox.md) |
+| Exploratory / Interaction QA | a0f9797a85ce3c658 | acceptable to leave Draft; 3 minor wording findings | [exploratory.md](https://github.com/oborskyivitalii/oborskyivitalii/blob/05fe79fef231d5af15960f6e0971daf11baeb5e2/review/issue-221/ac04b-round6/exploratory.md) |
+
+Dispositions (fixed in `3bed3a39`):
+
+- Code M6-1 (Basic ESLint would fail: `evaluate` cognitive complexity 49 of 25, a `no-regex-spaces` error): `evaluate` is split into `evaluationContext`, `supersededBy`, `clearsViolation`, `rangeInputs`, `stagedHeadInput` and `carriedInput`; the regex uses quantifiers. ESLint with the repository config reports nothing on the PR's JavaScript; no exception added.
+- Requirements R6-m1, White-box WB6-2, Exploratory F6-3, Code n6-1 (dispatch claim broader than the code): the dispatch now runs only the best-effort record index and clearing walk, inside a catch, before returning; the claim names the range, merge-base, trust, chain and record lookups. Tests with a failing PR lookup reached by the walk, and with failing run listing and branch reads.
+- Code m6-1, Exploratory F6-1, White-box WB6-6 (the walk passed staged-head and carried owner records and overclaimed): the walk stops at any owner-trust record; the guide says so and that the note is best-effort. Test with a staged-head owner record between the violation and M.
+- Requirements R6-m2, Code m6-2, Exploratory F6-2, White-box WB6-8 (a timed-out decide on current main was quiet; the moved-main hint suggested a refused dispatch): a cancelled decide stays neutral but comments while its commit is still main; after main moved it names the newer run. Guide table updated. Tests.
+- White-box WB6-1, WB6-5, WB6-7, WB6-9, WB6-10, Requirements n6-1, n6-2: tests for the walk's catch, a violation dispatch with no clearing note, "restage failed" text, `RESTAGE_RECORD`/`RESTAGE_PROMOTE` wiring, the cause line without the note, and the unresolved reason wording ("restaged instead of recording", also correct for a staged-head range, Code n6-3).
+- White-box WB6-3, WB6-4: production's staged-head path and the writer are tested against every job-table row (skipped rows included), the staging run id, the named attempt and the triggering actor (not the run actor). All listed mutants fail the suite.
+- Accepted, not changed: Code n6-4 (a run cancelled before decide shows red; errs toward red), White-box T8 (accepted in round 5), Exploratory observation that a refused staged head's reason is in the decide log only.
