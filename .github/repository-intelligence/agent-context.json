@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "4062ff15fb28c5b06cbfc5a3a134f1a34260539fe29b8913e33f735326696782",
+    "digest": "08b2860b7373f49b05f5f065cb13998d213445d05d26864ef08f771a3b1a0120",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5081,7 +5081,7 @@
       {
         "path": "review/issue-172/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "ced6e0eab770917e66e9b49bd87f0d6702e7e194e996efe067e0054c518cb052"
+        "sha256": "b42602c104270ac488f377f550d0d7451a71bf766a0cb6c0e37818a05d913982"
       },
       {
         "path": "review/issue-177/2026-11-08-article-analytics.md",

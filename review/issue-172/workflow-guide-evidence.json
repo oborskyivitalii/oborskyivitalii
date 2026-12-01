@@ -1,6 +1,6 @@
 {
-  "base_sha": "f4405e49fbfe0698e1101cd604dd35b65c5de2ec",
-  "scope_sha256": "7e6d98a5e59cc854065a75eb333d432d01f6bc5c1a315094edafe7ca25d16fcb",
+  "base_sha": "938184e438b1ac00daf209d8d4ccde743a051957",
+  "scope_sha256": "8799f0dbf6ef7678b83bf3cad77ffbeb847828251f38a4610a46a4161355c7e7",
   "paths": [
     "guides/ARTICLE-WORKFLOW.md",
     "tests/publishing.test.cjs",
@@ -17,5 +17,5 @@
     "Keeping this guide current"
   ],
   "rationale": "ARTICLE-WORKFLOW.md gains one required step inside the article publication sequence: export the reading PDF and select it in the materials allowlist; the guide links that sequence. tools/publishing is already described as producing separate PDF candidates at build time, and the exact-pinned DejaVu font package in the publisher lock is one more build-only input; no workflow, install step or route changed. The publishing test adds export cases to an existing permanent suite. The two secret ledgers only append exact path/rule/hash rows, and scanners.cjs only appends two exact article-snapshot directory tuples to the existing reviewedInventoryPaths set; rules, closed inputs, limits and bounds are unchanged. Changed public output and rights keep staging as the guide already states.",
-  "reviewer_execution": "Fresh nonauthor subagents read the whole guide and judged it unchanged: ac935cfb0e0df4513 at a954753a and aec4eb1383b1383e8 at 686f18a3; the latter prescribed the 13 snapshot rows and two inventory tuples applied in 37ec5c95. Earlier passes: acaece864bf5fb571 (a8774175), a44d321e6756b7ed8 (68045543). See review/issue-172/2026-11-30-reading-pdf.md. After the Bandit B406 fix renamed the article snapshot folders again, 11 more rows of the same reviewed kinds (data-article-rights and data-materials-binding at the new snapshot paths) were appended; the covered paths and dispositions are otherwise unchanged."
+  "reviewer_execution": "Fresh nonauthor subagents read the whole guide and judged it unchanged: ac935cfb0e0df4513 at a954753a and aec4eb1383b1383e8 at 686f18a3; the latter prescribed the 13 snapshot rows and two inventory tuples applied in 37ec5c95. Earlier passes: acaece864bf5fb571 (a8774175), a44d321e6756b7ed8 (68045543). See review/issue-172/2026-11-30-reading-pdf.md. After the Bandit B406 fix renamed the article snapshot folders again, 11 more rows of the same reviewed kinds (data-article-rights and data-materials-binding at the new snapshot paths) were appended; the covered paths and dispositions are otherwise unchanged. On 2026-12-01 main advanced to 938184e4 (PR #233); guides/REPOSITORY-WORKFLOW.md is unchanged between f4405e49 and 938184e4, the covered path set is the same, and this PR's own change to each covered path is unchanged apart from 13 further rows of the reviewed snapshot kinds and one inventory tuple, so the reviewed unchanged disposition carries over to the new base."
 }
