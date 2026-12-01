@@ -609,6 +609,16 @@ named in the round record and, where it affects the owner, in the RESIDUAL gate.
   when the record chain would pass its 50-link bound, and when its range holds a
   direct push. These go beyond the literal D-7 and are
   listed for the owner in the RESIDUAL gate.
+- **Color rendition inputs (Codex review of PR 241, review round 10):** the plain
+  manifest of §4 is taken before the Color rendition, so staged-head and carried
+  reuse also require identical rendition inputs (the effect inputs, the retained
+  manifest and every module `tools/staging/color.cjs` loads transitively, including
+  build and quality tooling); otherwise, or on a git failure, M restages. This adds
+  equal-output restages beyond the literal D-7, listed in the RESIDUAL gate.
+- **Content-baseline reuse of a violation record (Codex review of PR 241):** a
+  trust-free reader (`requireTrust: false`) reads the restaged record of an
+  owner-merge violation, as §6 and M-4 intended; production still requires owner
+  trust.
 - **Refused identical-tree staging (round 4 E4-3, round 5 E5-2):** production reads
   a record only for a drifted or waived-head merge; an identical-tree merge whose PR
   staging production refuses (expired evidence, or not triggered by the owner) is
