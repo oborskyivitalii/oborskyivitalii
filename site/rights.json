@@ -553,6 +553,10 @@
       "sha256": "a967d35ecd0b16674bbafb2dcf4f02e2bbc33aa51b6780fccf6fc5057fed93ec",
       "bases": ["original-text", "original-diagram"]
     },
+    "publications/cheaper-code-engineers/materials/reading-r4.pdf": {
+      "sha256": "e0f2d0596bfa66ecc2335150b55dfa6cfc1b640f75057acc44b5e8ad58791a2d",
+      "bases": ["original-text", "original-diagram"]
+    },
     "publications/cheaper-code-engineers/fig02-two-prices.png": {
       "sha256": "449de12bce6cdb6e489237fe5a47e2609173648ecf7ec6dfb3d8fee9d421b083",
       "bases": ["original-diagram"]

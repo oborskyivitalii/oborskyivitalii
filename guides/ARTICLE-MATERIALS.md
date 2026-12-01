@@ -3,7 +3,9 @@
 Owner: [issue106](https://github.com/oborskyivitalii/oborskyivitalii/issues/106).
 The author approved this reader integration on19October2026. The reusable
 campaign stays in PR107; the existing reader in PR79 owns its minimal integration
-hook. Neither campaign completion nor optional materials gate article publication.
+hook. Campaign completion and other materials never gate article publication. The
+[reading PDF](#reading-pdf) is required: every new article or website edition
+ships it in the same release.
 
 ## One public allowlist
 
@@ -53,6 +55,46 @@ Only observed LinkedIn, Medium or supported video-host links match their declare
 channel. HTTPS, channel-host and public-host checks reject staging/preview URLs,
 credentials, IP literals and reserved/private test domains. These checks do not
 make an observation or approve platform admission for the author.
+
+## Reading PDF
+
+Every new article and every new website edition publishes a compact reading PDF
+through this allowlist in the same website release, so readers who prefer a
+document can download it from the article page. Export it from the frozen
+edition with the repository producer:
+
+```sh
+node tools/publishing/reading-pdf.cjs <article-id> \
+  site/assets/publications/<article-id>/materials/reading-rN.pdf --label "RN edition"
+```
+
+[reading-pdf.cjs](../tools/publishing/reading-pdf.cjs) loads the validated
+article and its native publisher AST;
+[reading-pdf.py](../tools/publishing/reading-pdf.py) renders the house layout
+with the pinned ReportLab in the quality toolchain venv (`SITE_MEDIA_PYTHON`
+overrides it). The layout is A4 and compact: title, subtitle and byline, the
+first declared image as a small hero without caption, every other figure with its
+declared caption, blockquotes, lists, tables, a numbered reference list and the
+footer “vitaliioborskyi.ai · title · label” with page numbers. Fenced code uses
+DejaVu Sans Mono; tall figures shrink to fit one page with their caption. Fonts are
+DejaVu Sans from the exact-pinned `dejavu-fonts-ttf` package in the publisher
+toolchain (`npm ci --ignore-scripts` there); a character they cannot draw fails
+the export. The same source gives the same bytes. The file is written
+under a temporary name and installed only after the 2 MB material limit passes.
+The publishing suite re-exports the selected cheaper-code PDF and compares bytes
+where the interpreter has the pinned ReportLab (the full toolchain venv); the
+pillow-only source-test shards check the selected file's identity and links
+only. No check yet refuses a new edition without a PDF item, so reviewers verify
+that step.
+
+Then declare a `pdf` item with label “Download the illustrated PDF — RN edition”,
+register the bytes in `site/rights.json` and the path catalog, write the review
+record under `materials/reviews/` and compute its approval binding. Inspect every
+page and check that each manuscript URL survives as a link before approval. A new
+edition adds a new file and item; it keeps old PDFs as historical files. The
+[cheaper-code R4 material](../site/publications/cheaper-code-engineers/materials.json)
+is the reference declaration. `render --pdf` remains the separate print-kit
+export for platform handoff.
 
 ## Review binding and rendering
 
