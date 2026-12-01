@@ -1,6 +1,6 @@
 {
-  "base_sha": "b9554b0ae928606c40b761280577b1651f787a12",
-  "scope_sha256": "adf71ab942fade93abe949e3d7381350f638e2a2800920690a17fe72ae045b08",
+  "base_sha": "39172c8fe3980f73c5f0ea543669f66cc4642f5f",
+  "scope_sha256": "597f68691dfd761632a8b0737635d466d3c5d576158f012ba713f4fdfcfdacf4",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -22,5 +22,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "Issue 221 AC04 part 1 (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer and the staging job in Site basic checks that called it are deleted, and the five dispatch-only probes (site-cause-fix-probe, site-gtk-native-probe, site-gtk-target-probe, site-browser-gate-probe, site-navigation-probe) are retired with their last version and last run recorded in review/issue-221/retired-workflows.md. The \"Preview and staging\" row of \"Delivery routes and controls\" no longer links the separate trusted staging entry and says site-color-review is the only staging alias writer, linking the retired-workflows record. SITE-STAGING gains the current required contexts (Staging admission removed by the owner on 29 November 2026). SITE-STAGING also marks the legacy SITE_STAGING_ENABLED variable unused and the old Staging admission requirement text as historical. Path catalog, RI/CI map, test-profile inputs and tests follow the deletions and change no other guide text; no test-profile row is dropped.",
-  "reviewer_execution": "pending: round 3 in review/issue-221/2026-12-01-ac04-review-rounds.md"
+  "reviewer_execution": "review/issue-221/2026-12-01-ac04-review-rounds.md: round 3 Requirements & Acceptance Reviewer (agent ad26b1c74885ba3c7) and Code Reviewer (agent aba4b91ee2c8b9ab1), fresh general-purpose launches without this conversation, judged the guide changes (REPOSITORY-WORKFLOW preview and staging row, SITE-STAGING current required contexts, BROWSER-ARCHIVES) accurate at c794fb52, with guide-review matching the record; reports pinned at 8a88eca9. After round 3 only main was merged in (regenerated RI/CI map and RI) and a comment and the AC04 scope wording changed, so the guide text they reviewed is unchanged."
 }
