@@ -21913,6 +21913,12 @@
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
+    "tools/quality/secrets-issue236.json": {
+      "kind": "file",
+      "purpose": "Issue236 checksum-only secret-scan ledger for public SHA-256 identities in the numbered-reference editions, R14 PDF and regenerated article pages.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
     "tools/quality/secrets-publication.json": {
       "kind": "file",
       "purpose": "Exact individually recomputed public generation and reviewed-validator checksum dispositions for the publication controllers; no broad secret exclusion.",

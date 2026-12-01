@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "6c5e1b2e0f6fdc3c8d1ada44ac5e78c1aa8b2d81ea0995f2f5fde7e694b6e278",
+    "digest": "c2fb8c7a75ac83d2938b4a7a179dd7b2c59f4dc5ea2ee4dd563ad6d2b8d1cf74",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -496,12 +496,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "8d1ad6223c5ce3523d2a470682309e5fc2025d22ecc1a9853e14899dbccb080a"
+        "sha256": "b0df479427bfae87771f377fef03e5407badc373f2b6981529f9d39d1ce3c7da"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "330a9dfeb3950d93a30074a18ed2d906d9955e2805c190d35cd469e7ce8f588a"
+        "sha256": "d48c76b682c5a76cbcae274b1c759a6e590ec4353a8ff3c78d3a6cd4526c528a"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -13991,7 +13991,7 @@
       {
         "path": "tests/quality-sources.test.cjs",
         "identity_mode": "content",
-        "sha256": "e60d836b121be0a1220c6f0cac3491865ff01d23c53ed1279e5fd6acdd681570"
+        "sha256": "c53ba6a4a5e031e72c2239d91f556e5c6870033db9fc8f0702449113752a58ef"
       },
       {
         "path": "tests/quality.test.cjs",
@@ -15046,7 +15046,7 @@
       {
         "path": "tools/quality/scanners.cjs",
         "identity_mode": "content",
-        "sha256": "df3d157c3e72b72732015746717851147f0ddf65097c7af872dda88f171e79e9"
+        "sha256": "6a72413619ae3efa630a22c0105de9b4817f6c2ac9e993362406d4b05657d512"
       },
       {
         "path": "tools/quality/scroll-browser.cjs",
@@ -15072,6 +15072,11 @@
         "path": "tools/quality/secrets-issue232.json",
         "identity_mode": "content",
         "sha256": "14db2b31d3e82ee02e14912b442128af024ed11348f1cf97ed0f61ed8414f6fe"
+      },
+      {
+        "path": "tools/quality/secrets-issue236.json",
+        "identity_mode": "content",
+        "sha256": "7936667204179586858a4bd0c0db1f9d8a7fb42010d0ac67e9d9b23c9ebdb72d"
       },
       {
         "path": "tools/quality/secrets-publication.json",
@@ -50967,6 +50972,17 @@
         "AGENTS.md"
       ],
       "title": "secrets-issue232.json"
+    },
+    {
+      "path": "tools/quality/secrets-issue236.json",
+      "kind": "file",
+      "purpose": "Issue236 checksum-only secret-scan ledger for public SHA-256 identities in the numbered-reference editions, R14 PDF and regenerated article pages.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "secrets-issue236.json"
     },
     {
       "path": "tools/quality/secrets-publication.json",
