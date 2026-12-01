@@ -826,7 +826,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "c6f1b64cef4e9bbc607defa554fa3200792ae7c05598d3333381fe772f2a2858",
+    "digest": "901ca634141bcf0cc9c364d06b823cf35aca769f18da312bfa920d432a37adc4",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1054,7 +1054,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "c2d4b0b744f3a0f24aa361efe22d03614c01ad855c3d27b04dbaf346a84060d9"
+        "sha256": "8ea70f841c0df486f9da1826c821e0f41a2a18fb9607fdd018aa20b3f9593880"
       },
       {
         "path": ".github/workflows/browser-archives.yml",

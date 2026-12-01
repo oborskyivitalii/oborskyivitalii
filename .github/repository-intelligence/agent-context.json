@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "250ec691808aa0ecfbf37122dbd75da03bb8fb854b079a95cd3ad4418616583c",
+    "digest": "c6e699a02dbcaa3a3520e424b62b3ef14a73b85e37dd8883685e5839ff6b333e",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -501,12 +501,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "c2d4b0b744f3a0f24aa361efe22d03614c01ad855c3d27b04dbaf346a84060d9"
+        "sha256": "8ea70f841c0df486f9da1826c821e0f41a2a18fb9607fdd018aa20b3f9593880"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "8034ff03b523d6cb986fb6baf15afd4d58694962f22cffc012c6f2251920a5ff"
+        "sha256": "56cb0f7477cf6e4a8f2069e677883a1605924887fc25e5d99ac69d76511fd14f"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6064,6 +6064,11 @@
         "path": "review/issue-236/r14-pdf-renderer.py.txt",
         "identity_mode": "content",
         "sha256": "296c9b29387519d425d5d2c2e8569f6a359f547ed94afd16ee7f61150f2327ad"
+      },
+      {
+        "path": "review/issue-236/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "adf63ff1e3f74a168f51372cce7efbf4d1a5df8cb29e084eef8f167b4237c039"
       },
       {
         "path": "review/issue-237/workflow-guide-evidence.json",
@@ -30330,6 +30335,17 @@
         "AGENTS.md"
       ],
       "title": "r14-pdf-renderer.py.txt"
+    },
+    {
+      "path": "review/issue-236/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue236 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-237/workflow-guide-evidence.json",

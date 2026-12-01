@@ -9253,6 +9253,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-236/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue236 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-237": {
       "kind": "directory",
       "purpose": "Issue237 cross-spawn advisory fix independent reviews and dispositions.",
