@@ -44,7 +44,7 @@ intent, PRs own execution.
 | --- | --- | --- |
 | High | trust, delivery, routing, rights, production, acceptance rules, cross-page runtime, recovery guards | Required before Ready: one fresh reviewer subagent by default, all four roles only by explicit decision |
 | Medium | engine code, templates, styles, build or publishing tools, tests and their oracles | One fresh reviewer before Ready |
-| Low | T0 content on an existing template, guide prose that changes no rule, copy, metadata | None. Build checks and the author's approval are enough |
+| Low | T0 content on an existing template, guide prose that changes no rule, copy, metadata, deterministic regeneration | None. Build checks and the author's approval are enough |
 
    Self-review is never independent review. Post the result as a PR comment or summary;
    add a `review/issue-N/` file only for a decision that must outlive the merge.

@@ -68,7 +68,9 @@ resolve contradictory evidence or waive a missing role.
 
 ## Execution receipt and result
 
-The orchestrator records separately for each execution:
+For a high-risk change the orchestrator records separately for each execution
+the fields below. For a medium-risk change the PR summary names the role, the
+reviewed base and head, and the result with findings and their resolution.
 
 | Field | Required evidence |
 | --- | --- |

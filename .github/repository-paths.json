@@ -9253,6 +9253,18 @@
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
+    "review/issue-226": {
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-226/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-232": {
       "kind": "directory",
       "purpose": "Issue232 numbered reference-style independent reviews and dispositions.",

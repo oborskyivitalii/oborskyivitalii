@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "70199a564e8ee3d45a09ce42949ce85ea0cabd62b68151d0e0418d3c14bf0388",
+    "digest": "16e00f45edca1be6633b8ba3ba107ac71eca9bb67ffe05fd464fa597976ea6ae",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -511,12 +511,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "bcb74eb83e723c98185b1ae9d531ba748bfe13f27532abf261aded54db85631e"
+        "sha256": "f8d228f737006daff4572719c0a2af162ede78a358b34418fee7cd30d569a700"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "76c3b084981b5c64b82727d5747a76c3ab47cb09456ba6a84cc0312668584415"
+        "sha256": "1c842a1f415e2b8ebd0e5a833a200896f3677814200f89d79fe2aab91cf62f8c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -621,12 +621,12 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "a7632043ad849b545948b983fc074908ad3d71c822f4dc005d6cd80dd268f4fa"
+        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
       },
       {
         "path": "ARCHITECTURE.md",
         "identity_mode": "content",
-        "sha256": "e92c3b3852bd12c43ea9943bffffd8e65ad1c38553e376d77bae6e722a306bfd"
+        "sha256": "55c954750aead5b5948062f6cdfa1928224bdf19884a7dbcb611b4ca0e74c5d1"
       },
       {
         "path": "CONTRIBUTING.md",
@@ -710,7 +710,7 @@
       {
         "path": "agents/reviewers/README.md",
         "identity_mode": "content",
-        "sha256": "96356ea4b736d74c0cd4230c049f1ed53da3992a72ae5cfa33588cddbb94d67c"
+        "sha256": "5aa9923086e62d82466f9237e8bb3ab5e218037a708bc86c41eafa6c219e1853"
       },
       {
         "path": "agents/reviewers/code-review.md",
@@ -1735,7 +1735,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "5ba118b8af995d86a61b95233ba67f3fc83aaa4c9d5ecdd9c1224a27227468c1"
+        "sha256": "5097fb543fab24b2369282aeb962b45fc7d134f1201bf337387c6e9524abe15f"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -6069,6 +6069,11 @@
         "path": "review/issue-224/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "d6b2d243d2fe9ab8d4c76039df1e83cae8aef23837784850f12eae892d6376de"
+      },
+      {
+        "path": "review/issue-226/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
       },
       {
         "path": "review/issue-232/workflow-guide-evidence.json",
@@ -30408,6 +30413,17 @@
       "title": "workflow-guide-evidence.json"
     },
     {
+      "path": "review/issue-226/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
       "path": "review/issue-232/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue232 source-bound independent workflow-guide review disposition for covered control changes.",
@@ -54576,6 +54592,16 @@
       "path": "review/issue-224",
       "kind": "directory",
       "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-226",
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

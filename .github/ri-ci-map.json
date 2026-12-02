@@ -823,7 +823,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "5e0ecb61f4a40109f7fbf7527b189c55345779eda04d97fa49928734cd850300",
+    "digest": "8eebcd2e21eb744a21f28b1686d56eb3a8200ca6e8ea1930ad9e76ff590bd642",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1059,7 +1059,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "bcb74eb83e723c98185b1ae9d531ba748bfe13f27532abf261aded54db85631e"
+        "sha256": "f8d228f737006daff4572719c0a2af162ede78a358b34418fee7cd30d569a700"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1139,7 +1139,7 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "a7632043ad849b545948b983fc074908ad3d71c822f4dc005d6cd80dd268f4fa"
+        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
       },
       {
         "path": "CONTRIBUTING.md",
@@ -1151,7 +1151,7 @@
       },
       {
         "path": "agents/reviewers/README.md",
-        "sha256": "96356ea4b736d74c0cd4230c049f1ed53da3992a72ae5cfa33588cddbb94d67c"
+        "sha256": "5aa9923086e62d82466f9237e8bb3ab5e218037a708bc86c41eafa6c219e1853"
       },
       {
         "path": "agents/reviewers/code-review.md",

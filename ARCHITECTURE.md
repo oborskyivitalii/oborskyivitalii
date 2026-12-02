@@ -42,8 +42,8 @@ flowchart LR
 
 Articles, PDFs, talks and posts are prepared by role agents launched from a parent
 session. Each role is a prompt in `agents/editorial/` that declares its skills (from
-`.agents/skills/`) and a model tier. Reviewing roles must run on a different model from
-the role whose work they check: the critic differs from the analyst, and the editor and
+`.agents/skills/`) and a model tier. Reviewing roles ask for a different model from the
+role whose work they check, and the author is warned when that is not met: the critic differs from the analyst, and the editor and
 reference checker differ from the drafter. The author decides at each gate.
 
 ```mermaid

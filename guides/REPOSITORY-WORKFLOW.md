@@ -61,13 +61,16 @@ and versioned handoff. The role name describes the work the agent is responsible
 | [White-box QA](../agents/reviewers/white-box-qa.md) | Derive structural risks, test scenarios and independent expected outcomes. Map applicable cases to their existing suite or workflow. |
 | [Exploratory / Interaction QA](../agents/reviewers/exploratory-interaction-qa.md) | Exercise the applicable reader, operator or workflow surface. Record observations, uncovered limits and regression candidates. |
 
-Since issue 226 review is proportional to risk. High-risk changes (trust,
-delivery, routing, rights, production, acceptance rules, cross-page runtime)
-need one fresh reviewer before Ready, and all four roles only by explicit
-decision. Medium-risk changes (engine code, templates, build tools, tests) need
-one fresh reviewer before Ready. Low-risk changes (content on an existing
-template, guides, copy, metadata) need no reviewer subagent: build checks and
-the author's approval are enough. A fresh launch uses `fork_turns="none"` or a
+Since issue 226 review is proportional to risk, as defined in
+[CONTRIBUTING](../CONTRIBUTING.md#independent-quality-agents). High-risk changes
+(trust, delivery, routing, rights, production, acceptance rules, cross-page
+runtime, recovery guards) need one fresh reviewer before Ready, and all four
+roles only by explicit decision. Medium-risk changes (engine code, templates,
+styles, build or publishing tools, tests and their oracles) need one fresh
+reviewer before Ready. Low-risk changes (content on an existing template, guide
+prose that changes no rule, copy, metadata, deterministic regeneration) need no
+reviewer subagent: build checks and the author's approval are enough. Mixed
+changes take the highest class and an unclear class counts as high. A fresh launch uses `fork_turns="none"` or a
 verified equivalent; the reviewer gets the role prompt, rules, intent and
 diff, never the author's conversation or other verdicts. Its result goes in
 the PR as a comment or summary, and a fresh reviewer rechecks substantive
