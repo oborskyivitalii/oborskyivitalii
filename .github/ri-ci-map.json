@@ -193,7 +193,8 @@
         ".github/acceptance/issue-232.json",
         ".github/acceptance/issue-236.json",
         ".github/acceptance/issue-237.json",
-        ".github/acceptance/issue-242.json"
+        ".github/acceptance/issue-242.json",
+        ".github/acceptance/issue-244.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -822,7 +823,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "f61727c4e7f331d348cc2fe30641a6850cf9f36c98627906180a2673e7f5774a",
+    "digest": "9b6ea9d072c493aa7ec1ecae655349440c8d2e2b4ab0ab16c4430de52584cb75",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -958,11 +959,15 @@
       },
       {
         "path": ".github/acceptance/issue-237.json",
-        "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
+        "sha256": "cbf9b10c3b93d243fa8940b37157006a3f64940bce947911a1f83a849e8bc361"
       },
       {
         "path": ".github/acceptance/issue-242.json",
-        "sha256": "e8dc83e720f9f964b76da30ecd96216ea46f09f1bf9022f26a70b28b698f5a2a"
+        "sha256": "598f92764999c7cd6524c9bbb9535c2a93aabae2c6e85b7dc883c6e16efe1263"
+      },
+      {
+        "path": ".github/acceptance/issue-244.json",
+        "sha256": "a868dc309f2f9698669681a4736ae1d7a92a8274ee4a38c6d99b4d5a6c530e9b"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -1054,7 +1059,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "a4deba85126528745220b68ca6eb9d09efa94320374ff7f9a5c1fdee6de9f4be"
+        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1078,7 +1083,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "cdaafdd8941a180af4379412cbb4bb5bd6f763b0b477476c650c723a33d6a4f3"
+        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
       },
       {
         "path": ".github/workflows/navigation.yml",

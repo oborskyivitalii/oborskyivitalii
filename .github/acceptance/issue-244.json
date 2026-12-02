@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 244,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/244",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The advisory criteria of the issue 237 and 242 policies state that BASIC does not run the scanners and name the Site basic checks scanner step under REVIEW as their evidence.",
+      "automated_scope": "BASIC runs the fixed local check; the three corrected strings and the unchanged checks, gates and intents are reviewed.",
+      "checks": ["BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Generated Repository Intelligence views and the RI/CI map stay current after the policy text change.",
+      "automated_scope": "CURRENT-RI verifies catalog completeness and fresh generated views; RI-CI verifies the repository map and CI routes.",
+      "checks": ["CURRENT-RI", "RI-CI", "BASIC"],
+      "gates": ["MERGE"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the three corrected automated_scope strings in the issue 244 PR."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 244 PR after green CI on its head."
+    }
+  }
+}

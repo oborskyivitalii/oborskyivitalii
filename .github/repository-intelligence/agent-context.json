@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "25458ae90f21a337c1d42420d0166dc3562bcf911354a9413d8e973437e3b90d",
+    "digest": "f6377a587b024dcdba19629a650cb0f7338dc8cd3385dfa2126eaf9aac62c39f",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -372,12 +372,17 @@
       {
         "path": ".github/acceptance/issue-237.json",
         "identity_mode": "content",
-        "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
+        "sha256": "cbf9b10c3b93d243fa8940b37157006a3f64940bce947911a1f83a849e8bc361"
       },
       {
         "path": ".github/acceptance/issue-242.json",
         "identity_mode": "content",
-        "sha256": "e8dc83e720f9f964b76da30ecd96216ea46f09f1bf9022f26a70b28b698f5a2a"
+        "sha256": "598f92764999c7cd6524c9bbb9535c2a93aabae2c6e85b7dc883c6e16efe1263"
+      },
+      {
+        "path": ".github/acceptance/issue-244.json",
+        "identity_mode": "content",
+        "sha256": "a868dc309f2f9698669681a4736ae1d7a92a8274ee4a38c6d99b4d5a6c530e9b"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -506,12 +511,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "a4deba85126528745220b68ca6eb9d09efa94320374ff7f9a5c1fdee6de9f4be"
+        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "ed70b8b216973c2e0e88e2d8ca95f3bb4f263c6b6d16c5afa7725ba13f1ec7d4"
+        "sha256": "27d91d74cb83225dc971fbe0f0cb129786396f8d31d4101a6fc72a63bd6f6341"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -541,7 +546,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "cdaafdd8941a180af4379412cbb4bb5bd6f763b0b477476c650c723a33d6a4f3"
+        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -6084,6 +6089,11 @@
         "path": "review/issue-242/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "ff5fc78d1cf4c7792efadfd85be305acadd0cc4fc1257a92e0a7a131ecbbca4c"
+      },
+      {
+        "path": "review/issue-244/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "5a1d427945bf0ea6428f13358589cff3c0631ebf81342d60c2cf7e14251e8f70"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -16817,6 +16827,17 @@
         "AGENTS.md"
       ],
       "title": "issue-242.json"
+    },
+    {
+      "path": ".github/acceptance/issue-244.json",
+      "kind": "file",
+      "purpose": "Issue244 acceptance policy mapping the corrected advisory scope wording and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-244.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -30418,6 +30439,17 @@
       "path": "review/issue-242/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue242 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-244/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue244 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -54568,6 +54600,16 @@
       "path": "review/issue-242",
       "kind": "directory",
       "purpose": "Issue242 minimatch and ws advisory fix independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-244",
+      "kind": "directory",
+      "purpose": "Issue244 advisory acceptance scope wording correction independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
