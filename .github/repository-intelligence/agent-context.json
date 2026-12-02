@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "d52dab7573bf727e1d4ba8642fd9ca4affdd22417caa7a37f61e27d063ab3499",
+    "digest": "339e2683e1ad22752950386d4d8bd15d0a03913e1618408337b2780f6fbc2cad",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -360,6 +360,11 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-226.json",
+        "identity_mode": "content",
+        "sha256": "25f6f221573c4e5c19b681beebf897ff6a1bf624831bac12f848cace5102b216"
+      },
+      {
         "path": ".github/acceptance/issue-232.json",
         "identity_mode": "content",
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
@@ -511,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "f8d228f737006daff4572719c0a2af162ede78a358b34418fee7cd30d569a700"
+        "sha256": "4bc729f47430569eae60e8c30627046481a1094386f9cba7cd7fb1d0df129198"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "1c842a1f415e2b8ebd0e5a833a200896f3677814200f89d79fe2aab91cf62f8c"
+        "sha256": "70f74ed0f027a7f29ba38bb7359b6fce0d51aaadc5506ffe4af46a74bd49352d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -546,7 +551,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
+        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -14756,7 +14761,7 @@
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "b0dd4e991e41b34de9eed09da725880cf2301fadd36d8d0ab5b0f2dca79d9e08"
+        "sha256": "b6d931b9d08bdcdcfe8a24c9d74c99a1f7db8496f36e4074cdf72121d35aaef8"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
@@ -16793,6 +16798,17 @@
         "AGENTS.md"
       ],
       "title": "issue-224.json"
+    },
+    {
+      "path": ".github/acceptance/issue-226.json",
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-226.json"
     },
     {
       "path": ".github/acceptance/issue-232.json",
