@@ -378,7 +378,7 @@ owns boundaries and the issue159 review retains original failures and QA disposi
 ## QA findings to GitHub Actions
 
 The [independent quality-agent protocol](../CONTRIBUTING.md#independent-quality-agents)
-owns four separate role executions. Requirements review checks intent/AC quality;
+owns the risk-proportional reviewer roles. Requirements review checks intent/AC quality;
 both QA roles propose test cases; code review examines the resulting code and tests.
 They execute during development/review. The existing Actions jobs run selected
 tests, not LLM reviewers, and cannot prove that independent agent work occurred.

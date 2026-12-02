@@ -24,6 +24,7 @@ ROOT_FILES = {
     ".gitignore",
     "README.md",
     "AGENTS.md",
+    "ARCHITECTURE.md",
     "CONTRIBUTING.md",
     "LICENSING.md",
     "LICENSE-CODE.md",

@@ -194,7 +194,8 @@
         ".github/acceptance/issue-236.json",
         ".github/acceptance/issue-237.json",
         ".github/acceptance/issue-242.json",
-        ".github/acceptance/issue-244.json"
+        ".github/acceptance/issue-244.json",
+        ".github/acceptance/issue-226.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -281,6 +282,7 @@
         "tools/quality/secrets-issue172.json",
         "tools/quality/secrets-issue232.json",
         "tools/quality/secrets-issue236.json",
+        "tools/quality/secrets-issue226.json",
         "tools/quality/generated-checksums.cjs",
         "tools/quality/python_toolchain.py",
         "tools/quality/toolchain/requirements.txt",
@@ -823,11 +825,11 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9b6ea9d072c493aa7ec1ecae655349440c8d2e2b4ab0ab16c4430de52584cb75",
+    "digest": "c4057323a13c2d7595e3a5d2374f77b4099d9603d31a4ff9be2a47eb02d57575",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
-        "sha256": "6b67e083df18236a8bc347a8346ef03beda426ebd2a1608896ba82359cfa5e81"
+        "sha256": "fb7eabf3c31a8f8810a11957c07e980b5757be2aa180a1ab0e2be1facc2fe82a"
       },
       {
         "path": ".github/ISSUE_TEMPLATE/research-input.md",
@@ -835,11 +837,11 @@
       },
       {
         "path": ".github/ISSUE_TEMPLATE/work-item.md",
-        "sha256": "f77e11c6e8cc1d323ebec943df2bebe3a0a4250e3f0b922b7fa79242732b4b04"
+        "sha256": "ac49ac7e9d01a6dde2e85db0c20277a1abe99ed653bf27e1c2350ec542018781"
       },
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
-        "sha256": "a36ec4c503ca04dfa34201d482e9c734039e850eae518b161b6f4a81152a9fc2"
+        "sha256": "50d2057464ce1ac97e4e927b40b611f7dc2526366bd7919b80f8835142fead6b"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -950,6 +952,10 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-226.json",
+        "sha256": "25f6f221573c4e5c19b681beebf897ff6a1bf624831bac12f848cace5102b216"
+      },
+      {
         "path": ".github/acceptance/issue-232.json",
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
       },
@@ -1047,7 +1053,7 @@
       },
       {
         "path": ".github/pull_request_template.md",
-        "sha256": "87a1617019e822d161e9b7b6764a08d9c9ab1fe128d8490f2439a06b34b5fba0"
+        "sha256": "9cd15e94fb5d5b616087230e10a7085c5f04ad29314edc0501f35e15acf4d9ef"
       },
       {
         "path": ".github/repository-intelligence-config.json",
@@ -1055,11 +1061,11 @@
       },
       {
         "path": ".github/repository-layout.json",
-        "sha256": "5cd3543472e35ab237d8bfe99c87dd131d1d5bdbeb246605469e72afeecacdde"
+        "sha256": "352af5e2abbccaafbf7730f80c89a70973a0483b37343291c306bad697445f9d"
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "23d44110628ac60c70a0ee51693faaad0d695a626fe40fbc2300fec414b35ad9"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1083,7 +1089,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
+        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1139,11 +1145,11 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "46031d11a70a14d4cf358094aa37506fc4eda2d89c1d568b171bcd2fde6f58b2"
+        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
+        "sha256": "76bd2be10c0d2a80f6dcdfdfe44c8c19702a391e857789c9a5e54b9577408ec3"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1151,11 +1157,11 @@
       },
       {
         "path": "agents/reviewers/README.md",
-        "sha256": "725c8432ec1f2fea9a61cdbaba01d32676778b3e83b7a73fe2faea422b4ea0a8"
+        "sha256": "5aa9923086e62d82466f9237e8bb3ab5e218037a708bc86c41eafa6c219e1853"
       },
       {
         "path": "agents/reviewers/code-review.md",
-        "sha256": "26b3fba125bf65126455bcd1aa7d2500d4f1766f2865bae5041378893a970697"
+        "sha256": "0db5de895c291aa699953ba04316be90030f3cb3f682c27702b1b10c1e90e9cc"
       },
       {
         "path": "agents/reviewers/exploratory-interaction-qa.md",
@@ -1175,11 +1181,11 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
+        "sha256": "c60d94474e17793bd69bf25a6753326815e5c851d5fe7646bf00465c4dbb1df7"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
-        "sha256": "4629677a48375fc25ef316b33e07f6265a8fb8da8e5b703965d6dbd0bb108e66"
+        "sha256": "5fbbb5860c001c32aeabad50ec050fddaab59314157423380834ffdc3c46fa24"
       },
       {
         "path": "review/issue-5/2026-10-20-controller-bootstrap.md",
@@ -1323,7 +1329,7 @@
       },
       {
         "path": "tests/test_root_layout.py",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "55f8a09fdcece17380cf8a17b5635c41f15b0cea5230bc7ca5b196eff5cfda27"
       },
       {
         "path": "tools/check_code_style.py",
@@ -1331,7 +1337,7 @@
       },
       {
         "path": "tools/check_repository_layout.py",
-        "sha256": "bb72d6bd8f5d8d2eea158023168ddd7ff99fc37513d9a51e45273caddd18c42b"
+        "sha256": "5182cbd3c9d721694a440f906486e04a85cd475b105696c8260bc75cf9eb5eb7"
       },
       {
         "path": "tools/check_ri_ci.py",

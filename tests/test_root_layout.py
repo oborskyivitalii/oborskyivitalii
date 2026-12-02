@@ -255,5 +255,84 @@ class RootLayoutTests(unittest.TestCase):
             layout.validate_current_owners(self.root, self.data)
 
 
+def architecture_problems(text, root=REPO):
+    """Return the paths and editorial roles named in ARCHITECTURE.md that do not exist."""
+    import re
+
+    names = set(re.findall(r"`([A-Za-z0-9_.\-/]+)`", text))
+    names |= set(
+        re.findall(
+            r"(?<![\w./])((?:site|tools|agents|guides|docs|\.agents|\.github)/[A-Za-z0-9_.\-/]+)",
+            text,
+        )
+    )
+    names |= set(re.findall(r"\(([A-Za-z0-9_.\-/]+\.md)(?:#[a-z0-9-]+)?\)", text))
+    missing = set()
+    for name in names:
+        path = name.rstrip("/")
+        if "<" in path or path.startswith("prod-") or path.endswith("-N"):
+            continue
+        if path.endswith(".yml") and "/" not in path:
+            path = ".github/workflows/" + path
+        elif "/" not in path and not path.endswith(".md"):
+            continue
+        if not (root / path).exists():
+            missing.add(path)
+    # Workflow files and site/ subfolders named inside mermaid labels.
+    for workflow in re.findall(r"([A-Za-z0-9_.\-]+\.yml)", text):
+        if not (root / ".github/workflows" / workflow).is_file():
+            missing.add(".github/workflows/" + workflow)
+    block = re.search(r'subgraph site\["site/[^\]]*\](.*?)\n\s*end', text, re.S)
+    for folder in re.findall(r'\["([A-Za-z0-9_.\-]+)/', block.group(1) if block else ""):
+        if not (root / "site" / folder).is_dir():
+            missing.add("site/" + folder)
+    for extra in re.findall(r'\["[a-z]+/ \+ ([a-z]+)/', block.group(1) if block else ""):
+        if not (root / "site" / extra).is_dir():
+            missing.add("site/" + extra)
+    # Every node in the editorial-agent diagram is a role file, except author gates and outcomes.
+    agents = re.search(r"## Editorial agents.*?```mermaid(.*?)```", text, re.S)
+    roles = set()
+    for label in re.findall(r'\w+\["([^"]+)"\]', agents.group(1) if agents else ""):
+        roles.add(label)
+    for role in roles:
+        if not (root / "agents/editorial" / (role + ".md")).is_file():
+            missing.add("agents/editorial/" + role + ".md")
+    return sorted(missing), sorted(roles)
+
+
+class ArchitectureGuideTests(unittest.TestCase):
+    """ARCHITECTURE.md stays current: every path, workflow and role it names exists."""
+
+    def setUp(self):
+        self.text = (REPO / "ARCHITECTURE.md").read_text(encoding="utf-8")
+
+    def test_named_paths_workflows_and_roles_exist(self):
+        missing, roles = architecture_problems(self.text)
+        self.assertEqual(missing, [], "ARCHITECTURE.md names missing paths or roles")
+        self.assertGreaterEqual(len(roles), 7)
+
+    def test_missing_path_workflow_folder_or_role_fails(self):
+        mutations = [
+            (self.text + "\n`tools/does-not-exist.cjs`\n", "tools/does-not-exist.cjs"),
+            (
+                self.text.replace("site-production.yml", "site-prod-missing.yml"),
+                ".github/workflows/site-prod-missing.yml",
+            ),
+            (self.text.replace('content["content/', 'content["contentX/'), "site/contentX"),
+            (
+                self.text.replace('["search-analyst"]', '["Search analyst"]'),
+                "agents/editorial/Search analyst.md",
+            ),
+            (
+                self.text.replace('["source-researcher"]', '["sourceresearcher"]'),
+                "agents/editorial/sourceresearcher.md",
+            ),
+        ]
+        for text, expected in mutations:
+            self.assertNotEqual(text, self.text, expected)
+            missing, _ = architecture_problems(text)
+            self.assertIn(expected, missing)
+
+
 if __name__ == "__main__":
     unittest.main()

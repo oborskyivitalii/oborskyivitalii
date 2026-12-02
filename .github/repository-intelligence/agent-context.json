@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f6377a587b024dcdba19629a650cb0f7338dc8cd3385dfa2126eaf9aac62c39f",
+    "digest": "0f255778596183eebf4239a34ac43a2215693b7b40b52bae498466261ce78aa9",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -207,7 +207,7 @@
       {
         "path": ".github/ACCEPTANCE.md",
         "identity_mode": "content",
-        "sha256": "6b67e083df18236a8bc347a8346ef03beda426ebd2a1608896ba82359cfa5e81"
+        "sha256": "fb7eabf3c31a8f8810a11957c07e980b5757be2aa180a1ab0e2be1facc2fe82a"
       },
       {
         "path": ".github/ISSUE_TEMPLATE/research-input.md",
@@ -217,12 +217,12 @@
       {
         "path": ".github/ISSUE_TEMPLATE/work-item.md",
         "identity_mode": "content",
-        "sha256": "f77e11c6e8cc1d323ebec943df2bebe3a0a4250e3f0b922b7fa79242732b4b04"
+        "sha256": "ac49ac7e9d01a6dde2e85db0c20277a1abe99ed653bf27e1c2350ec542018781"
       },
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
         "identity_mode": "content",
-        "sha256": "a36ec4c503ca04dfa34201d482e9c734039e850eae518b161b6f4a81152a9fc2"
+        "sha256": "50d2057464ce1ac97e4e927b40b611f7dc2526366bd7919b80f8835142fead6b"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -360,6 +360,11 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-226.json",
+        "identity_mode": "content",
+        "sha256": "25f6f221573c4e5c19b681beebf897ff6a1bf624831bac12f848cace5102b216"
+      },
+      {
         "path": ".github/acceptance/issue-232.json",
         "identity_mode": "content",
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
@@ -492,7 +497,7 @@
       {
         "path": ".github/pull_request_template.md",
         "identity_mode": "content",
-        "sha256": "87a1617019e822d161e9b7b6764a08d9c9ab1fe128d8490f2439a06b34b5fba0"
+        "sha256": "9cd15e94fb5d5b616087230e10a7085c5f04ad29314edc0501f35e15acf4d9ef"
       },
       {
         "path": ".github/repository-intelligence-config.json",
@@ -506,17 +511,17 @@
       {
         "path": ".github/repository-layout.json",
         "identity_mode": "content",
-        "sha256": "5cd3543472e35ab237d8bfe99c87dd131d1d5bdbeb246605469e72afeecacdde"
+        "sha256": "352af5e2abbccaafbf7730f80c89a70973a0483b37343291c306bad697445f9d"
       },
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "23d44110628ac60c70a0ee51693faaad0d695a626fe40fbc2300fec414b35ad9"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "27d91d74cb83225dc971fbe0f0cb129786396f8d31d4101a6fc72a63bd6f6341"
+        "sha256": "d85a3ffb87d2ba5ff9e08d307e3c896e0476fe5f1f74213a48d285dc324302e5"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -546,7 +551,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
+        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -621,12 +626,17 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "46031d11a70a14d4cf358094aa37506fc4eda2d89c1d568b171bcd2fde6f58b2"
+        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "identity_mode": "content",
+        "sha256": "55c954750aead5b5948062f6cdfa1928224bdf19884a7dbcb611b4ca0e74c5d1"
       },
       {
         "path": "CONTRIBUTING.md",
         "identity_mode": "content",
-        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
+        "sha256": "76bd2be10c0d2a80f6dcdfdfe44c8c19702a391e857789c9a5e54b9577408ec3"
       },
       {
         "path": "LICENSE-CODE.md",
@@ -646,7 +656,7 @@
       {
         "path": "MEMORY.md",
         "identity_mode": "content",
-        "sha256": "d24105ce70d69ee13875d865e94bad8779a44771e24b4e8ea6bbdc2177023019"
+        "sha256": "6a0200dfceae8375f3c7f612720430158d24a8e7c82c9af3bc75d6a623f27328"
       },
       {
         "path": "NOTICE.md",
@@ -705,12 +715,12 @@
       {
         "path": "agents/reviewers/README.md",
         "identity_mode": "content",
-        "sha256": "725c8432ec1f2fea9a61cdbaba01d32676778b3e83b7a73fe2faea422b4ea0a8"
+        "sha256": "5aa9923086e62d82466f9237e8bb3ab5e218037a708bc86c41eafa6c219e1853"
       },
       {
         "path": "agents/reviewers/code-review.md",
         "identity_mode": "content",
-        "sha256": "26b3fba125bf65126455bcd1aa7d2500d4f1766f2865bae5041378893a970697"
+        "sha256": "0db5de895c291aa699953ba04316be90030f3cb3f682c27702b1b10c1e90e9cc"
       },
       {
         "path": "agents/reviewers/exploratory-interaction-qa.md",
@@ -1715,7 +1725,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "8a32c7e282b582850d23016b36efa0b9137e19b92761cbbd02e3fc09312844b8"
+        "sha256": "c65aa1fc2e54287b4392137ed78b818002a307a5db208dbfc4eba74d070ecbad"
       },
       {
         "path": "guides/README.md",
@@ -1730,7 +1740,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "8fb64e53476bcdf3eae8431657504154d8e95430d5c94837f0e567fc81505bf3"
+        "sha256": "5097fb543fab24b2369282aeb962b45fc7d134f1201bf337387c6e9524abe15f"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1740,7 +1750,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
+        "sha256": "c60d94474e17793bd69bf25a6753326815e5c851d5fe7646bf00465c4dbb1df7"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
@@ -1805,7 +1815,7 @@
       {
         "path": "review/REVIEW-TEMPLATE.md",
         "identity_mode": "content",
-        "sha256": "4629677a48375fc25ef316b33e07f6265a8fb8da8e5b703965d6dbd0bb108e66"
+        "sha256": "5fbbb5860c001c32aeabad50ec050fddaab59314157423380834ffdc3c46fa24"
       },
       {
         "path": "review/assets/site-day-night-concept-20261002.png",
@@ -6064,6 +6074,11 @@
         "path": "review/issue-224/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "d6b2d243d2fe9ab8d4c76039df1e83cae8aef23837784850f12eae892d6376de"
+      },
+      {
+        "path": "review/issue-226/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "bc45306c8b6318265260b4c633a6e9cdc9a06097aef2d2870411871d05c0e884"
       },
       {
         "path": "review/issue-232/workflow-guide-evidence.json",
@@ -14041,7 +14056,7 @@
       {
         "path": "tests/quality-sources.test.cjs",
         "identity_mode": "content",
-        "sha256": "c53ba6a4a5e031e72c2239d91f556e5c6870033db9fc8f0702449113752a58ef"
+        "sha256": "b94a154d9661d89edb742910bb7ae75321d0baa4ebd5641809da609a8d4a6b59"
       },
       {
         "path": "tests/quality.test.cjs",
@@ -14336,7 +14351,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "55f8a09fdcece17380cf8a17b5635c41f15b0cea5230bc7ca5b196eff5cfda27"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",
@@ -14436,7 +14451,7 @@
       {
         "path": "tools/check_repository_layout.py",
         "identity_mode": "content",
-        "sha256": "bb72d6bd8f5d8d2eea158023168ddd7ff99fc37513d9a51e45273caddd18c42b"
+        "sha256": "5182cbd3c9d721694a440f906486e04a85cd475b105696c8260bc75cf9eb5eb7"
       },
       {
         "path": "tools/check_ri_ci.py",
@@ -14746,7 +14761,7 @@
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "b0dd4e991e41b34de9eed09da725880cf2301fadd36d8d0ab5b0f2dca79d9e08"
+        "sha256": "968366557086ea05be1aff80ae84d7a7afdb2603a9486b16119dce1d2e156b72"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
@@ -15106,7 +15121,7 @@
       {
         "path": "tools/quality/scanners.cjs",
         "identity_mode": "content",
-        "sha256": "27e0b417563c571764f324f39cada0ec3fab074170469873e69b7a39aaeb3a21"
+        "sha256": "999fa883fe327d61a3017c09e2c3d7613c88cc7f3dfa9a42af3af3be229a472a"
       },
       {
         "path": "tools/quality/scroll-browser.cjs",
@@ -15127,6 +15142,11 @@
         "path": "tools/quality/secrets-issue213.json",
         "identity_mode": "content",
         "sha256": "682ee5126cf3fef41b1db4811d35bc307f4edaf51df0d074f47e33bb177ca1f2"
+      },
+      {
+        "path": "tools/quality/secrets-issue226.json",
+        "identity_mode": "content",
+        "sha256": "26ffc208dc036d6b8764ba622d373a8bbf60bcffac128e3cf07389f07b5c0a9e"
       },
       {
         "path": "tools/quality/secrets-issue232.json",
@@ -16785,6 +16805,17 @@
       "title": "issue-224.json"
     },
     {
+      "path": ".github/acceptance/issue-226.json",
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-226.json"
+    },
+    {
       "path": ".github/acceptance/issue-232.json",
       "kind": "file",
       "purpose": "Issue232 acceptance policy mapping the numbered reference-style contract and editorial rule criteria to checks and gates.",
@@ -17359,7 +17390,7 @@
     {
       "path": "AGENTS.md",
       "kind": "file",
-      "purpose": "Compact agent bootstrap, authority routes, issue-first work and completion rules.",
+      "purpose": "Compact agent guide: issue-first routes, risk-proportional review, checks, reporting and prohibitions.",
       "role": "guide",
       "owner": "AGENTS.md",
       "instructions": [
@@ -17368,9 +17399,20 @@
       "title": "Agent guide"
     },
     {
+      "path": "ARCHITECTURE.md",
+      "kind": "file",
+      "purpose": "Short human map of the site modules, editorial agent chain and pull-request-to-production path, with mermaid diagrams.",
+      "role": "guide",
+      "owner": "ARCHITECTURE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Architecture"
+    },
+    {
       "path": "CONTRIBUTING.md",
       "kind": "file",
-      "purpose": "Canonical issue-to-PR protocol, four independently executed quality-agent roles, requirements quality, test-design handoff, source evidence and closure.",
+      "purpose": "Canonical issue-to-PR protocol, risk-proportional independent review, research intake, failure diagnosis and closure.",
       "role": "guide",
       "owner": "CONTRIBUTING.md",
       "instructions": [
@@ -17414,7 +17456,7 @@
     {
       "path": "MEMORY.md",
       "kind": "file",
-      "purpose": "Bounded dated session handoff: verified baseline, decisions, open acceptance and next step.",
+      "purpose": "Pointer to the active owning issues; live work state stays in issues and PRs.",
       "role": "memory",
       "owner": "CONTRIBUTING.md",
       "instructions": [
@@ -30384,6 +30426,17 @@
       "path": "review/issue-224/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-226/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -51160,6 +51213,17 @@
       "title": "secrets-issue213.json"
     },
     {
+      "path": "tools/quality/secrets-issue226.json",
+      "kind": "file",
+      "purpose": "Issue226 checksum-only secret-scan ledger for the workflow-guide receipt and the rebound Bandit source digest of the layout tool.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "secrets-issue226.json"
+    },
+    {
       "path": "tools/quality/secrets-issue232.json",
       "kind": "file",
       "purpose": "Issue232 checksum-only secret-scan ledger for public SHA-256 identities that moved with regenerated native article snapshots.",
@@ -54560,6 +54624,16 @@
       "path": "review/issue-224",
       "kind": "directory",
       "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-226",
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
