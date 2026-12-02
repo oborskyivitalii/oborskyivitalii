@@ -589,6 +589,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-226.json": {
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer, evidence outside Git) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -3195,7 +3201,7 @@
     },
     "review": {
       "kind": "directory",
-      "purpose": "Dated plans, evidence, captures and renditions; current Color/export inputs are explicitly marked.",
+      "purpose": "Short Markdown and JSON decision records; legacy captures and renditions are frozen and listed in review/legacy-evidence.json.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
@@ -3204,6 +3210,18 @@
       "purpose": "Single versioned review format for independent role executions, requirements quality, QA scenarios/oracles, findings and acceptance evidence.",
       "role": "guide",
       "owner": "CONTRIBUTING.md"
+    },
+    "review/README.md": {
+      "kind": "file",
+      "purpose": "Index of review records: what may be added, where evidence outside Git goes, and the frozen legacy groups.",
+      "role": "guide",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/legacy-evidence.json": {
+      "kind": "file",
+      "purpose": "Frozen per-folder counts and bytes of legacy binary or oversized review evidence; counts may fall but not rise.",
+      "role": "configuration",
+      "owner": "tests/test_root_layout.py"
     },
     "review/assets": {
       "kind": "directory",
@@ -9244,6 +9262,18 @@
     "review/issue-224/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-226": {
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-226/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },

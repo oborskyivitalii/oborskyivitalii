@@ -194,7 +194,8 @@
         ".github/acceptance/issue-236.json",
         ".github/acceptance/issue-237.json",
         ".github/acceptance/issue-242.json",
-        ".github/acceptance/issue-244.json"
+        ".github/acceptance/issue-244.json",
+        ".github/acceptance/issue-226.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -823,7 +824,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9b6ea9d072c493aa7ec1ecae655349440c8d2e2b4ab0ab16c4430de52584cb75",
+    "digest": "ce06f4e29dd6bccc6761651b7c7e258110602992a7a85350a4f609c0459256d1",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -950,6 +951,10 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-226.json",
+        "sha256": "968ce0380ccbab2bd86e86629f73a528f5b809044a0367e645f4dce4122a965e"
+      },
+      {
         "path": ".github/acceptance/issue-232.json",
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
       },
@@ -1059,7 +1064,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "f220cead63c8f86c29710c001bf3aa743103119af869e2cc790111c17aa36b49"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1083,7 +1088,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
+        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1323,7 +1328,7 @@
       },
       {
         "path": "tests/test_root_layout.py",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "c553d0975a329605002648f552805f4edbb9e8baf00f33b69259fbf3d3a06c71"
       },
       {
         "path": "tools/check_code_style.py",

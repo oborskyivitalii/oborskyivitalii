@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f6377a587b024dcdba19629a650cb0f7338dc8cd3385dfa2126eaf9aac62c39f",
+    "digest": "6cee939c0069cfae189745a24ec4f8e08ca0f260d43fa5352c8c64a9da8c64fb",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -360,6 +360,11 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-226.json",
+        "identity_mode": "content",
+        "sha256": "968ce0380ccbab2bd86e86629f73a528f5b809044a0367e645f4dce4122a965e"
+      },
+      {
         "path": ".github/acceptance/issue-232.json",
         "identity_mode": "content",
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
@@ -511,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "f220cead63c8f86c29710c001bf3aa743103119af869e2cc790111c17aa36b49"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "27d91d74cb83225dc971fbe0f0cb129786396f8d31d4101a6fc72a63bd6f6341"
+        "sha256": "e79e658855d187be26356798451f888b27985b8a1b114397c607a6c704723089"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -546,7 +551,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
+        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1801,6 +1806,11 @@
         "path": "guides/github-pages-domains.json",
         "identity_mode": "content",
         "sha256": "d9f079e816a98a05cba6f315ac036ee3ce664cedc23f7b8f53c22bc9e4993330"
+      },
+      {
+        "path": "review/README.md",
+        "identity_mode": "content",
+        "sha256": "f51882fde6766f19fc10b49809bb71b3307846155fe0dc2cb9d34a5616af9a37"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -6066,6 +6076,11 @@
         "sha256": "d6b2d243d2fe9ab8d4c76039df1e83cae8aef23837784850f12eae892d6376de"
       },
       {
+        "path": "review/issue-226/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "0da799c141c9ffadffbc71ca4f6bcae262508713334aea6380d45d4db305d704"
+      },
+      {
         "path": "review/issue-232/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "da69967bde838e84f79bdbb01848075ef20ae4287051831a53f6ad56e5ce2081"
@@ -7348,6 +7363,11 @@
         "path": "review/issue-76/2026-10-12-admission.md",
         "identity_mode": "content",
         "sha256": "b01f2a233b01796d575d21d187a7d00eb2faa0bf91c00d79730f0f9fa9dd5e5f"
+      },
+      {
+        "path": "review/legacy-evidence.json",
+        "identity_mode": "content",
+        "sha256": "a678143cb80b3a33884c045bb919213f2f202a1ca1506a6f39cb365de56fec9a"
       },
       {
         "path": "review/public-responses-20261006/README.md",
@@ -14336,7 +14356,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "c553d0975a329605002648f552805f4edbb9e8baf00f33b69259fbf3d3a06c71"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",
@@ -16783,6 +16803,17 @@
         "AGENTS.md"
       ],
       "title": "issue-224.json"
+    },
+    {
+      "path": ".github/acceptance/issue-226.json",
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer, evidence outside Git) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-226.json"
     },
     {
       "path": ".github/acceptance/issue-232.json",
@@ -19962,6 +19993,17 @@
         "AGENTS.md"
       ],
       "title": "github-pages-domains.json"
+    },
+    {
+      "path": "review/README.md",
+      "kind": "file",
+      "purpose": "Index of review records: what may be added, where evidence outside Git goes, and the frozen legacy groups.",
+      "role": "guide",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Review records"
     },
     {
       "path": "review/REVIEW-TEMPLATE.md",
@@ -30392,6 +30434,17 @@
       "title": "workflow-guide-evidence.json"
     },
     {
+      "path": "review/issue-226/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
       "path": "review/issue-232/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue232 source-bound independent workflow-guide review disposition for covered control changes.",
@@ -33459,6 +33512,17 @@
         "AGENTS.md"
       ],
       "title": "Issue76 — 12 October 2026 Color admission review"
+    },
+    {
+      "path": "review/legacy-evidence.json",
+      "kind": "file",
+      "purpose": "Frozen per-folder counts and bytes of legacy binary or oversized review evidence; counts may fall but not rise.",
+      "role": "configuration",
+      "owner": "tests/test_root_layout.py",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "legacy-evidence.json"
     },
     {
       "path": "review/public-responses-20261006/README.md",
@@ -53959,7 +54023,7 @@
     {
       "path": "review",
       "kind": "directory",
-      "purpose": "Dated plans, evidence, captures and renditions; current Color/export inputs are explicitly marked.",
+      "purpose": "Short Markdown and JSON decision records; legacy captures and renditions are frozen and listed in review/legacy-evidence.json.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
@@ -54560,6 +54624,16 @@
       "path": "review/issue-224",
       "kind": "directory",
       "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-226",
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
