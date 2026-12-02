@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f6377a587b024dcdba19629a650cb0f7338dc8cd3385dfa2126eaf9aac62c39f",
+    "digest": "0180928dbd5eb7bfea484e87f80a8ba495ba5fda548fe118150b3c97fae95478",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -511,12 +511,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "d93b35111518690bf62c39c3e14da824bd6e26ad206d796a4743651a19f66a7d"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "27d91d74cb83225dc971fbe0f0cb129786396f8d31d4101a6fc72a63bd6f6341"
+        "sha256": "b747abacd99e56f9937665c5e3f50b57adfe256224cb49ef753203a7d8aa3225"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1801,6 +1801,11 @@
         "path": "guides/github-pages-domains.json",
         "identity_mode": "content",
         "sha256": "d9f079e816a98a05cba6f315ac036ee3ce664cedc23f7b8f53c22bc9e4993330"
+      },
+      {
+        "path": "review/README.md",
+        "identity_mode": "content",
+        "sha256": "5502924bdffb4f017abfedb735fcc1f218bdd26277a98bb761270074d5afc369"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -7348,6 +7353,11 @@
         "path": "review/issue-76/2026-10-12-admission.md",
         "identity_mode": "content",
         "sha256": "b01f2a233b01796d575d21d187a7d00eb2faa0bf91c00d79730f0f9fa9dd5e5f"
+      },
+      {
+        "path": "review/legacy-evidence.json",
+        "identity_mode": "content",
+        "sha256": "f736891003c677d8f81d35ec34c9d15d9f3ad93f7b52412948578ecabc1da1bc"
       },
       {
         "path": "review/public-responses-20261006/README.md",
@@ -14336,7 +14346,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "330b036bfa8c63456d698ab089fd98c83c2c7d81af9fb5ee17cc5108ae2323c2"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",
@@ -19962,6 +19972,17 @@
         "AGENTS.md"
       ],
       "title": "github-pages-domains.json"
+    },
+    {
+      "path": "review/README.md",
+      "kind": "file",
+      "purpose": "Index of review records: what may be added, where evidence outside Git goes, and the frozen legacy groups.",
+      "role": "guide",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Review records"
     },
     {
       "path": "review/REVIEW-TEMPLATE.md",
@@ -33459,6 +33480,17 @@
         "AGENTS.md"
       ],
       "title": "Issue76 — 12 October 2026 Color admission review"
+    },
+    {
+      "path": "review/legacy-evidence.json",
+      "kind": "file",
+      "purpose": "Frozen per-folder counts and bytes of legacy binary or oversized review evidence; counts may fall but not rise.",
+      "role": "configuration",
+      "owner": "tests/test_root_layout.py",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "legacy-evidence.json"
     },
     {
       "path": "review/public-responses-20261006/README.md",
@@ -53959,7 +53991,7 @@
     {
       "path": "review",
       "kind": "directory",
-      "purpose": "Dated plans, evidence, captures and renditions; current Color/export inputs are explicitly marked.",
+      "purpose": "Short Markdown and JSON decision records; legacy captures and renditions are frozen and listed in review/legacy-evidence.json.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

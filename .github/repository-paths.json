@@ -3195,7 +3195,7 @@
     },
     "review": {
       "kind": "directory",
-      "purpose": "Dated plans, evidence, captures and renditions; current Color/export inputs are explicitly marked.",
+      "purpose": "Short Markdown and JSON decision records; legacy captures and renditions are frozen and listed in review/legacy-evidence.json.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
@@ -3204,6 +3204,18 @@
       "purpose": "Single versioned review format for independent role executions, requirements quality, QA scenarios/oracles, findings and acceptance evidence.",
       "role": "guide",
       "owner": "CONTRIBUTING.md"
+    },
+    "review/README.md": {
+      "kind": "file",
+      "purpose": "Index of review records: what may be added, where evidence outside Git goes, and the frozen legacy groups.",
+      "role": "guide",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/legacy-evidence.json": {
+      "kind": "file",
+      "purpose": "Frozen per-folder counts and bytes of legacy binary or oversized review evidence; counts may fall but not rise.",
+      "role": "configuration",
+      "owner": "tests/test_root_layout.py"
     },
     "review/assets": {
       "kind": "directory",
