@@ -1,9 +1,9 @@
 {
-  "base_sha": "8459fc51efdf394a5b6f7bd3f2e09188376eeaca",
-  "scope_sha256": "4ee9f6573175b7b13022ca827fb18873d0d35728a961d550883e0c4a948cb196",
+  "base_sha": "5735a49d376c31bf48ecd500880aab9b29dc2665",
+  "scope_sha256": "d98ac7e06da12b3da67a6e59556973883363857225f77f82a37a7ab2b1ab0394",
   "paths": [".github/ri-ci-map.json", ".github/workflows/issue-acceptance.yml"],
   "disposition": "unchanged",
   "sections": ["Keeping this guide current", "Delivery routes and controls"],
   "rationale": "The covered diff only adds the ordinary issue-specific acceptance policy issue-244.json to the acceptance-policy path list and digests of the RI/CI map, and to the four existing ACCEPTANCE_POLICY toolchain-install conditions, following the issue 189, 232, 237 and 242 pattern. Keeping this guide current already says ordinary issue-specific acceptance policies and generated RI refreshes use their existing checks. Delivery routes and controls already describes owning acceptance reporting on the PR source. The out-of-scope policy edits only reword automated_scope strings, and the guide makes no claim about what BASIC runs or where scanner evidence comes from. No route, admission, check or control behavior changes.",
-  "reviewer_execution": "Issue 244 PR: a fresh nonauthor subagent (ae076869) read the whole guide against the covered diff from 8459fc51 to b82e9e27, independently reproduced the guide-scope result (scope_sha256 4ee9f657) and found no inaccurate or materially incomplete statement; verdict unchanged, no blocking findings."
+  "reviewer_execution": "Issue 244 PR: a fresh nonauthor subagent (ae076869) read the whole guide against the covered diff from 8459fc51 to b82e9e27, independently reproduced the guide-scope result (scope_sha256 4ee9f657) and found no inaccurate or materially incomplete statement; verdict unchanged, no blocking findings. After merging main 5735a49d (PR #241 guide changes), a second fresh nonauthor subagent (a07e7c47) re-read the whole guide against the covered diff from 5735a49d to de7243ee, reproduced scope_sha256 d98ac7e0 and kept the unchanged verdict."
 }
