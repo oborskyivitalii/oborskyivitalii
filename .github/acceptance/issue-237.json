@@ -14,7 +14,7 @@
     {
       "id": "AC02",
       "intent": "The npm advisory gate passes with no exception for GHSA-ghv9-86vm-4v8m.",
-      "automated_scope": "BASIC runs the source security and advisory scanners against the installed toolchain; the unchanged advisory exception file is reviewed.",
+      "automated_scope": "BASIC runs the fixed local site check (node tools/quality/local.cjs), not the scanners; the scanners.cjs security and advisories step of Site basic checks on the PR head is the advisory evidence, reviewed under REVIEW with the unchanged advisory exception file.",
       "checks": ["BASIC"],
       "gates": ["REVIEW"]
     },

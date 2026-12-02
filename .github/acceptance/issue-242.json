@@ -14,14 +14,14 @@
     {
       "id": "AC02",
       "intent": "The npm advisory gate passes with no exception for GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 or GHSA-37g9-w4hg-h9qr.",
-      "automated_scope": "BASIC runs the source security and advisory scanners against the installed toolchain; the unchanged advisory exception file is reviewed.",
+      "automated_scope": "BASIC runs the fixed local site check (node tools/quality/local.cjs), not the scanners; the scanners.cjs security and advisories step of Site basic checks on the PR head is the advisory evidence, reviewed under REVIEW with the unchanged advisory exception file.",
       "checks": ["BASIC"],
       "gates": ["REVIEW"]
     },
     {
       "id": "AC03",
       "intent": "The expiring picomatch advisory review is re-reviewed against the current npm advisory feed and recorded in the issue.",
-      "automated_scope": "BASIC runs the advisory gate, which consults an exception only for a matching finding; the dated re-review is reviewed.",
+      "automated_scope": "BASIC (node tools/quality/local.cjs) does not run the advisory gate; the advisories step of Site basic checks on the PR head, which consults an exception only for a matching finding, and the dated re-review are reviewed under REVIEW.",
       "checks": ["BASIC"],
       "gates": ["REVIEW"]
     },
