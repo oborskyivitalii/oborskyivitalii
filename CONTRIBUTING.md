@@ -210,6 +210,9 @@ explicit `fork_turns="none"` or a verified equivalent, give it the issue and ACs
 applicable instructions, the base and candidate identities and the actual diff, and do
 not pass it the author's conversation or earlier verdicts.
 [agents/reviewers/README.md](agents/reviewers/README.md) owns the launch contract.
+The parent-mediated adapter in `tools/orchestration/reviewer-admission.cjs` still
+selects roles by surface, up to all four for trust, routing and acceptance. Until
+issue #226 updates it, a change routed through that adapter runs every role it selects.
 Choose the role prompt that fits the risk:
 
 | Independent role | Canonical detailed prompt |

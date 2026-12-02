@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "16e4d0c5302b3f8c6e006cba09d7801a2cea2a5a4773464ac31d6252d429f84a",
+    "digest": "0f255778596183eebf4239a34ac43a2215693b7b40b52bae498466261ce78aa9",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -521,7 +521,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "6cabd038fcebbb029382c4599d39c5d97580ba07072898a842f1ec437dbccced"
+        "sha256": "d85a3ffb87d2ba5ff9e08d307e3c896e0476fe5f1f74213a48d285dc324302e5"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -636,7 +636,7 @@
       {
         "path": "CONTRIBUTING.md",
         "identity_mode": "content",
-        "sha256": "990cedc0f640d245dc84bac79c04fc4a4e1888901d33a86b241b2b824013a1a3"
+        "sha256": "76bd2be10c0d2a80f6dcdfdfe44c8c19702a391e857789c9a5e54b9577408ec3"
       },
       {
         "path": "LICENSE-CODE.md",
@@ -6078,7 +6078,7 @@
       {
         "path": "review/issue-226/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "30245b91beb3a0b1c8c0fe5a057fca9c6642349134cb707d51fe35e8863da6b4"
+        "sha256": "bc45306c8b6318265260b4c633a6e9cdc9a06097aef2d2870411871d05c0e884"
       },
       {
         "path": "review/issue-232/workflow-guide-evidence.json",
@@ -14761,7 +14761,7 @@
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "b6d931b9d08bdcdcfe8a24c9d74c99a1f7db8496f36e4074cdf72121d35aaef8"
+        "sha256": "968366557086ea05be1aff80ae84d7a7afdb2603a9486b16119dce1d2e156b72"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
