@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "ff7c0b94b14f7ba26cee3006702b9b867bcba3568d4f2e1c8f0ea29479a02a22",
+    "digest": "8b17f58d6102e58660612ef574aa977f7cde1dc5574f95da659430f905b2e6fe",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "e7d8fb69865de86f64c02996b50d1df8f54bb018eb5d201b28bf9e1d7c2bd955"
+        "sha256": "6e467845536d98084bdb19b15343dc91a2b077aa394993e6f835137bed22be32"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -506,12 +506,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "ad12cefc5e9125e96ce738dcc6bdb6448e358bf9a532ae7593947ecdf930e7c9"
+        "sha256": "a4deba85126528745220b68ca6eb9d09efa94320374ff7f9a5c1fdee6de9f4be"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "afa018d8d824d7b384e1eeabf865375dacf1d06d8ced0447a08e1d8f548b2f80"
+        "sha256": "ed70b8b216973c2e0e88e2d8ca95f3bb4f263c6b6d16c5afa7725ba13f1ec7d4"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -561,12 +561,17 @@
       {
         "path": ".github/workflows/site-checks.yml",
         "identity_mode": "content",
-        "sha256": "da8dc5fcdf22260314210340634ba4477450d66b6bfbad760fb529226a695f82"
+        "sha256": "bcbc679f8ceea102ffdda53065d68f41acbfca3298154208aa17156b315c0578"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
+        "sha256": "779f688f8b283c58ae10c9f9bb9d99bb9489fb8c770d6a0a377d355b32384d08"
+      },
+      {
+        "path": ".github/workflows/site-main-restage.yml",
+        "identity_mode": "content",
+        "sha256": "0398f25008599e19055ed5421a46005d7fa8801372ab90e541b4c7cc4ed431ed"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -576,12 +581,12 @@
       {
         "path": ".github/workflows/site-production.yml",
         "identity_mode": "content",
-        "sha256": "6428be26a7400e14bb11c74afa8911ecff883d8f35ce0ef29721aaba2b787955"
+        "sha256": "a81085591429db100fa3fa88ad0dd2ef17c02d68103fa7156833845075287da7"
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
         "identity_mode": "content",
-        "sha256": "cd8e609f949aeb0ee1f55e968251191812803319cc342d2db5d9e76c8f817241"
+        "sha256": "e33c6926d7bc62f4574360fe42065995b420c3678d393d4ce2291be066a57b1c"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -596,7 +601,7 @@
       {
         "path": ".github/workflows/site-staging-merge.yml",
         "identity_mode": "content",
-        "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
+        "sha256": "1ed60499fa16b5ed46d408ef15f70f824168250d9c07ff22323fc00b68d7e266"
       },
       {
         "path": ".github/workflows/site-writing-probe.yml",
@@ -1720,7 +1725,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "708c653ea4aa97800388ba19bcafd963d386d6d751c4cc66f7677778cb522c73"
+        "sha256": "8fb64e53476bcdf3eae8431657504154d8e95430d5c94837f0e567fc81505bf3"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1780,7 +1785,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "90abbe9e520f7e54eaef14c57e44a20032857f1cc34fcb6e245e7ce085d778f9"
+        "sha256": "1696a22544627ebd1e1053d35cf17dac2b5f44cab99182876516785f76f3d356"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6021,9 +6026,19 @@
         "sha256": "f09ab07bffdf06a8ddd0743d2ec909e17491c27092ccc0579f398bd37a1abdda"
       },
       {
+        "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
+        "identity_mode": "content",
+        "sha256": "359608785059b3e071967d2918a2a2ec41509c381c12788db62005e706ead258"
+      },
+      {
         "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
         "identity_mode": "content",
         "sha256": "e4c513b17d73cb594dafc9f79c9ddf7c195d66b896fc3fe4775df6d265c33424"
+      },
+      {
+        "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
+        "identity_mode": "content",
+        "sha256": "7a324dfc49c34d4b11f9f5fabc70b6f3f66b399bdb3d152f3f00fd46dbb25792"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -6033,7 +6048,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "9c11cb7b668d78c2fb92113f27690ff37de54675c80b4bedff0f29bbe2ef51c1"
+        "sha256": "8a304b6855033b3fd4e005f8526807821d4cde97af95ec59d233d7237247bc60"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -13731,7 +13746,7 @@
       {
         "path": "tests/content-baseline.test.cjs",
         "identity_mode": "content",
-        "sha256": "20c2198e32850b42412a4cc133256e44d4dc832ae2369a97b0e77e2e0ccff141"
+        "sha256": "c63f59cb7d8df2f55ea7a70d12e00bba8456273a0a9ca7337a58e88538ede2e0"
       },
       {
         "path": "tests/content-delivery.test.cjs",
@@ -13914,6 +13929,11 @@
         "sha256": "4a997fcbd6985805736ec2c7c5dfb4cce38f1d96eee71afd28b0f2ba59ed9c30"
       },
       {
+        "path": "tests/main-restage.test.cjs",
+        "identity_mode": "content",
+        "sha256": "7205f2e49da64c441a57dea73dd5776231cc151c2b80918f3351886b845b08d1"
+      },
+      {
         "path": "tests/native-display.test.cjs",
         "identity_mode": "content",
         "sha256": "1df71ef38b76fe007d61533fa13e68dcd230a3e41c9fbfd88738dcb1d427caf3"
@@ -13976,7 +13996,7 @@
       {
         "path": "tests/prototype-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "6c1224b6e3c72c55d9d079cc91017bb8fa46dd3cdbfb21e37eb34bd8202f16d3"
+        "sha256": "c83950215fb3fe9124d2a42985559a3be1fef32cd5ff7072c0c3a1ee45be4658"
       },
       {
         "path": "tests/publication-records.test.cjs",
@@ -14056,7 +14076,7 @@
       {
         "path": "tests/review-flow.test.cjs",
         "identity_mode": "content",
-        "sha256": "a6ac172ee923e67df55e5a3ba54b3a49cb86f73d9f674c6d839ad463785e8876"
+        "sha256": "b41f27e698fd5bb77b605fc75c4c3e642b32c340617002f5bfcaf566aa24c32e"
       },
       {
         "path": "tests/reviewer-admission.test.cjs",
@@ -14126,7 +14146,7 @@
       {
         "path": "tests/staging.test.cjs",
         "identity_mode": "content",
-        "sha256": "a2f27cf38c486f660b6177f140444033c4eedc86e6dbb008351e0a8f514d1111"
+        "sha256": "6c070669b884fe06866c75579febf61a3c5e8bc99948901f2edd56441661b863"
       },
       {
         "path": "tests/test-profile-selection.test.cjs",
@@ -14196,7 +14216,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "36755bc6babb8f4874b9aed0b57fd616e4a8a052f64569e212c16ebe6b0e4a73"
+        "sha256": "763f7927c5e8d3426ff5acca31cbcb402b3a987c9204643284de21cab160a9f9"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -14411,7 +14431,7 @@
       {
         "path": "tools/check_ri_ci.py",
         "identity_mode": "content",
-        "sha256": "b1e84510b1fa6cb8243049100c055062603cb4c79a27417f68919e14370aa29c"
+        "sha256": "f2229e706dd3719ff2fb68e3454c7bb090a53fcb87a14ee01856dbdfb1a1a104"
       },
       {
         "path": "tools/check_site_contrast.cjs",
@@ -14711,12 +14731,12 @@
       {
         "path": "tools/quality/artifact.cjs",
         "identity_mode": "content",
-        "sha256": "f019aebae68dcdbd8d04bc12bd4accbe7cfd6555604f7dbb004a303cff0e8ed5"
+        "sha256": "31b444179e4b8967673564e671bb45df562dc39a01305eb86aed89b95e84685a"
       },
       {
         "path": "tools/quality/bandit-policy.json",
         "identity_mode": "content",
-        "sha256": "a272c8a22bc6518b0d27e30bd8e782a31c154ba8f4e1e52bd9907d83c000b14f"
+        "sha256": "b0dd4e991e41b34de9eed09da725880cf2301fadd36d8d0ab5b0f2dca79d9e08"
       },
       {
         "path": "tools/quality/bandit-triage.cjs",
@@ -14801,7 +14821,7 @@
       {
         "path": "tools/quality/content-baseline.cjs",
         "identity_mode": "content",
-        "sha256": "9f866081300629c0b5528d939eaeff03eec4d628957b2b71f83ff7f3ddfe8771"
+        "sha256": "483dbaf5d5612848f6ce80e046efd2337f3044aff7bcc76bc0aa1a52321ea77a"
       },
       {
         "path": "tools/quality/content-browser.cjs",
@@ -14816,7 +14836,7 @@
       {
         "path": "tools/quality/content-gate.cjs",
         "identity_mode": "content",
-        "sha256": "2d556a5b7ce083f0bd090810d23767751ddb449d36a923689a3ef5c282bf2de3"
+        "sha256": "8bae2a42b0e1b67a49b163e8df8ba40c2a820238defe979ca320357d98de5eb0"
       },
       {
         "path": "tools/quality/control-lock.cjs",
@@ -14851,12 +14871,12 @@
       {
         "path": "tools/quality/delivery-admission.cjs",
         "identity_mode": "content",
-        "sha256": "720d74f6891eef029fcb844bd1f8ab9165d958bb4878eeba7b050864caa5bb0e"
+        "sha256": "9eca277ee8e1886856e1b9078bd85e08df99915b4639116cb34a830f4939cdcc"
       },
       {
         "path": "tools/quality/delivery-git.cjs",
         "identity_mode": "content",
-        "sha256": "61155d35e9c2dc568df7dbe1913d93f9678b97c8ef318af2d2bb1b5bf96429b2"
+        "sha256": "93d7733205e5b7345129ee1eeade658e50669dbb897d5e6ccf2adcacc70a460e"
       },
       {
         "path": "tools/quality/delivery-json.cjs",
@@ -15011,7 +15031,7 @@
       {
         "path": "tools/quality/output-digest.cjs",
         "identity_mode": "content",
-        "sha256": "f4247705f05896d44d043183ef1473f33a839faa4c86174c9dacbb649d0e4743"
+        "sha256": "23e9265e728a617f353c0cf2af0fc2d67ff325d930c1ffbf86f46b0c869562ed"
       },
       {
         "path": "tools/quality/performance.cjs",
@@ -15111,7 +15131,7 @@
       {
         "path": "tools/quality/secrets-publication.json",
         "identity_mode": "content",
-        "sha256": "39d302f801646eff88d2862804a2080ff9f78ebbe863745f13db7c836c9107b3"
+        "sha256": "bafbb398c0d5aa5ec72508e6b7c21d4a52610145586fa978a2bc6e206addeeb1"
       },
       {
         "path": "tools/quality/secrets-reviewed-checksums.json",
@@ -15176,7 +15196,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "dee218791394cd1091d4eb1f9f10db655987656fc7b1c8db539662ce18208f6e"
+        "sha256": "91072a1c17c015d6888868fefb16eaf1541b2c61e605b6fb19ff074acf26943b"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -15286,7 +15306,7 @@
       {
         "path": "tools/release/actions.cjs",
         "identity_mode": "content",
-        "sha256": "3f6b1b82ed1ca25b7ec26e3b8f5d00403db057ef5e54c1eeaf02ba4a552b500d"
+        "sha256": "69778451b540d3caf8cb0489f77316f49ef027542b5675eff9ea0a6b75ad3072"
       },
       {
         "path": "tools/release/archive.cjs",
@@ -15336,7 +15356,7 @@
       {
         "path": "tools/release/staging-policy.cjs",
         "identity_mode": "content",
-        "sha256": "7e846f52299ad16ccf4fa9690b90fbc83f75d350a99da00dd6cbcbad6c9b2ed7"
+        "sha256": "28851b795c3be3d2831686c159703607609febe116406622ee4ae182d39a7d9b"
       },
       {
         "path": "tools/repository_intelligence.py",
@@ -15516,7 +15536,7 @@
       {
         "path": "tools/staging/admission.cjs",
         "identity_mode": "content",
-        "sha256": "62b476598edfc8c580503b4868fb6289d811eab82533b70fef3e696957b485d7"
+        "sha256": "fd6d0484b0231b5b61a4799bdc3cff28acf01cec52e3ac0e299af20e2728c8d8"
       },
       {
         "path": "tools/staging/auto-stage.cjs",
@@ -15541,7 +15561,12 @@
       {
         "path": "tools/staging/lock.cjs",
         "identity_mode": "content",
-        "sha256": "f48911051b4c32c8ee624ac70af721b78c307101ef42891cf2b3d95fc6908ae1"
+        "sha256": "228e5726b2735458c937d7f65f9bfba72703b49412ced12dcdd0481e32be29e8"
+      },
+      {
+        "path": "tools/staging/main-restage.cjs",
+        "identity_mode": "content",
+        "sha256": "5119ff5e85636c0dd799541417acd24546131f74b8280db664d39ef58d069df5"
       },
       {
         "path": "tools/staging/package.cjs",
@@ -15551,7 +15576,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "ea126b7e3c6932e2e67157ef05ad2928ef840e33316e9c16e6097734cae5e941"
+        "sha256": "92e48b2298ee0e84e6a497bc7fe624eb24bc0ee7418e52d6df5ce2cf3d17aacc"
       },
       {
         "path": "tools/staging/selftest.cjs",
@@ -17210,6 +17235,17 @@
         "AGENTS.md"
       ],
       "title": "site-color-review.yml"
+    },
+    {
+      "path": ".github/workflows/site-main-restage.yml",
+      "kind": "file",
+      "purpose": "Issue 221 AC04 main restage after each merge: staged-head, carried or restage decision and one attested main eligibility record.",
+      "role": "workflow",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "site-main-restage.yml"
     },
     {
       "path": ".github/workflows/site-pages-migration.yml",
@@ -30258,6 +30294,17 @@
       "title": "Issue 221 — 2026-11-29 AC02 review rounds on PR 229"
     },
     {
+      "path": "review/issue-221/2026-12-01-ac04-drift-plan.md",
+      "kind": "file",
+      "purpose": "Issue221 AC04 merge drift plan (PR B), revisions 3 to 3.4 after independent Requirements re-checks.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 AC04 merge drift plan (PR B), consolidated 2026-12-01"
+    },
+    {
       "path": "review/issue-221/2026-12-01-ac04-review-rounds.md",
       "kind": "file",
       "purpose": "Issue221 AC04 part 1 review rounds on PR 239, pinned first results and dispositions.",
@@ -30267,6 +30314,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 AC04 part 1: review rounds (PR 239)"
+    },
+    {
+      "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
+      "kind": "file",
+      "purpose": "Issue221 AC04 part 2 review rounds on PR 241, pinned results, plan re-checks and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 AC04 part 2: review rounds (PR 241)"
     },
     {
       "path": "review/issue-221/retired-workflows.md",
@@ -48452,6 +48510,17 @@
       "title": "local-catalog-relationships.test.cjs"
     },
     {
+      "path": "tests/main-restage.test.cjs",
+      "kind": "file",
+      "purpose": "Behavioral/adversarial tests for merge drift: restage decision, attested records, record readers and merge-base binding.",
+      "role": "test",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "main-restage.test.cjs"
+    },
+    {
       "path": "tests/native-display.test.cjs",
       "kind": "file",
       "purpose": "Behavioral/adversarial tests and fixtures for native display.",
@@ -52036,6 +52105,17 @@
         "AGENTS.md"
       ],
       "title": "lock.cjs"
+    },
+    {
+      "path": "tools/staging/main-restage.cjs",
+      "kind": "file",
+      "purpose": "Main restage decision, trust range and Sigstore-attested eligibility records, and the record readers for production and content baseline.",
+      "role": "source",
+      "owner": "guides/SITE-STAGING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "main-restage.cjs"
     },
     {
       "path": "tools/staging/package.cjs",
