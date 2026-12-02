@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "a6f90fb55c4632d82aba0040973a4d99a7d8eac2de460db30574d9b3dfac163a",
+    "digest": "110f31e1a268e335db427fc278b179c7ec48b6b5eb0353e339456c64f796806e",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -11286,7 +11286,7 @@
       {
         "path": "site/effects/flight.css",
         "identity_mode": "content",
-        "sha256": "62a9f9d9b8e8272883a43ff888a4e0a6715ecaa0cc7f93d9f8ca9707043a12cd"
+        "sha256": "80df2314e215ef5570a48752bf67f95d5f942935256dad033c16d8bf133c247c"
       },
       {
         "path": "site/effects/reading-surfaces.css",
@@ -15586,7 +15586,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "92e48b2298ee0e84e6a497bc7fe624eb24bc0ee7418e52d6df5ce2cf3d17aacc"
+        "sha256": "607ff8adac410b3362949df3b22b374055ed271525a8014773f861caeea5da41"
       },
       {
         "path": "tools/staging/selftest.cjs",
