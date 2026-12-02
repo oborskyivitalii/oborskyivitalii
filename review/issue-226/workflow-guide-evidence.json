@@ -1,0 +1,16 @@
+{
+  "base_sha": "173be5968dbe5fba2d0fd1b0f6d40d5a350247e1",
+  "scope_sha256": "bb8cfc7f63db35442a90cec4c162b1ce173cc5748d84a8d00b4243c7215e5404",
+  "paths": [
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    "tests/test_root_layout.py"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Harness and ownership",
+    "Keeping this guide current"
+  ],
+  "rationale": "The covered diff adds the ordinary issue-specific acceptance policy issue-226.json to the acceptance-policy path list, the RI/CI map digests and the four existing ACCEPTANCE_POLICY toolchain-install conditions, following the issue 244 pattern, and adds ReviewEvidenceTests to the existing root-layout test module. Keeping this guide current already routes ordinary acceptance policies and generated RI refreshes through their existing checks. Harness and ownership describes versioned review records without claiming that binary captures belong in review/, so the new rule in review/README.md does not make it inaccurate. No route, admission or control behavior changes; the added test sits in an existing module.",
+  "reviewer_execution": "Issue 226 evidence PR: a fresh nonauthor subagent (af36edf5) read the whole guide against the covered diff from 173be596 to 18b0c885, reproduced scope_sha256 a76190ea and the three covered paths, and kept the unchanged verdict with no blocking findings; its wording nit is applied. Adding this receipt to the path catalog then changed only the RI/CI map digests, giving scope_sha256 bb8cfc7f over the same three paths."
+}

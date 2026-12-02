@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "919d456be4926f714df3711b088922df78015b433e9d8ebb0b868ff22b66bb8d",
+    "digest": "6cee939c0069cfae189745a24ec4f8e08ca0f260d43fa5352c8c64a9da8c64fb",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -360,6 +360,11 @@
         "sha256": "bd7b097fb855629dfff166a61add91e2338f9c003912a7e3164cfa186a626a10"
       },
       {
+        "path": ".github/acceptance/issue-226.json",
+        "identity_mode": "content",
+        "sha256": "968ce0380ccbab2bd86e86629f73a528f5b809044a0367e645f4dce4122a965e"
+      },
+      {
         "path": ".github/acceptance/issue-232.json",
         "identity_mode": "content",
         "sha256": "fc07150ad6fc5fd6a51030dc89047fe00433092354a7e19bbc6cbd824b691ff7"
@@ -511,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "d93b35111518690bf62c39c3e14da824bd6e26ad206d796a4743651a19f66a7d"
+        "sha256": "f220cead63c8f86c29710c001bf3aa743103119af869e2cc790111c17aa36b49"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "a008f038d67229385f9bddbad65deb8e906f3c8d7dc26425068c493186353a6c"
+        "sha256": "e79e658855d187be26356798451f888b27985b8a1b114397c607a6c704723089"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -546,7 +551,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "87676719c55881d2faea34087d2a5ea3b53ca3fb5733dc953ecf68b115fef534"
+        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -6069,6 +6074,11 @@
         "path": "review/issue-224/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "d6b2d243d2fe9ab8d4c76039df1e83cae8aef23837784850f12eae892d6376de"
+      },
+      {
+        "path": "review/issue-226/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "0da799c141c9ffadffbc71ca4f6bcae262508713334aea6380d45d4db305d704"
       },
       {
         "path": "review/issue-232/workflow-guide-evidence.json",
@@ -16793,6 +16803,17 @@
         "AGENTS.md"
       ],
       "title": "issue-224.json"
+    },
+    {
+      "path": ".github/acceptance/issue-226.json",
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer, evidence outside Git) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-226.json"
     },
     {
       "path": ".github/acceptance/issue-232.json",
@@ -30405,6 +30426,17 @@
       "path": "review/issue-224/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-226/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -54592,6 +54624,16 @@
       "path": "review/issue-224",
       "kind": "directory",
       "purpose": "Issue224 RI Git-blob identity independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-226",
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
