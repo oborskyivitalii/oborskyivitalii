@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "0180928dbd5eb7bfea484e87f80a8ba495ba5fda548fe118150b3c97fae95478",
+    "digest": "2d4bed58ecb39be9333fdcb3561fc93e3e63855aff083cf5ace9a5fcb6ddd0b3",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,7 +516,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "b747abacd99e56f9937665c5e3f50b57adfe256224cb49ef753203a7d8aa3225"
+        "sha256": "2fa396dc5c5fd804b66173653c7fab5fbdb11417b87c8b046d920243760e3db8"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1805,7 +1805,7 @@
       {
         "path": "review/README.md",
         "identity_mode": "content",
-        "sha256": "5502924bdffb4f017abfedb735fcc1f218bdd26277a98bb761270074d5afc369"
+        "sha256": "f51882fde6766f19fc10b49809bb71b3307846155fe0dc2cb9d34a5616af9a37"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
@@ -7357,7 +7357,7 @@
       {
         "path": "review/legacy-evidence.json",
         "identity_mode": "content",
-        "sha256": "f736891003c677d8f81d35ec34c9d15d9f3ad93f7b52412948578ecabc1da1bc"
+        "sha256": "a678143cb80b3a33884c045bb919213f2f202a1ca1506a6f39cb365de56fec9a"
       },
       {
         "path": "review/public-responses-20261006/README.md",
@@ -14346,7 +14346,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "330b036bfa8c63456d698ab089fd98c83c2c7d81af9fb5ee17cc5108ae2323c2"
+        "sha256": "2e057b86a6595ab117025183d4c40031f0a6219ead0c4004055ccefe4bb1b85c"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",
