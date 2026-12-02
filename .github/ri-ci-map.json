@@ -192,7 +192,8 @@
         ".github/acceptance/issue-224.json",
         ".github/acceptance/issue-232.json",
         ".github/acceptance/issue-236.json",
-        ".github/acceptance/issue-237.json"
+        ".github/acceptance/issue-237.json",
+        ".github/acceptance/issue-242.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -820,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "e2569e48894d5a68d55743a5f8551eddc05e364f1cdd0f20557bab283b655e01",
+    "digest": "bdc6f1601352ebbccad0aaaf6c54ad722ad3f1548d23f5c3add6f12aa1f952d3",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -959,6 +960,10 @@
         "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
       },
       {
+        "path": ".github/acceptance/issue-242.json",
+        "sha256": "e8dc83e720f9f964b76da30ecd96216ea46f09f1bf9022f26a70b28b698f5a2a"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
       },
@@ -1048,7 +1053,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "6e782ce6ff5868f086c7ce437886d979a0107d325b11fae4958dda96e7e6fe2d"
+        "sha256": "ad12cefc5e9125e96ce738dcc6bdb6448e358bf9a532ae7593947ecdf930e7c9"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1072,7 +1077,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "2347a04007e30a1c296d455e294617b3140eb2560b7cf4bde247bf7e5827ced8"
+        "sha256": "cdaafdd8941a180af4379412cbb4bb5bd6f763b0b477476c650c723a33d6a4f3"
       },
       {
         "path": ".github/workflows/navigation.yml",

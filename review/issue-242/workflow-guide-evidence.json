@@ -1,0 +1,9 @@
+{
+  "base_sha": "26afbf031b8a7dc401669429b29adce33c96612a",
+  "scope_sha256": "6f5d7a3381c26845f5d956465cca13cc5a7a367fe399268e4fa8aa44a0b5f479",
+  "paths": [".github/ri-ci-map.json", ".github/workflows/issue-acceptance.yml"],
+  "disposition": "unchanged",
+  "sections": ["Keeping this guide current", "Delivery routes and controls"],
+  "rationale": "The covered diff only adds the ordinary issue-specific acceptance policy issue-242.json to the acceptance-policy path list and digests of the RI/CI map, and to the four existing ACCEPTANCE_POLICY toolchain-install conditions, following the issue 189, 232 and 237 pattern. Keeping this guide current already says ordinary issue-specific acceptance policies and generated RI refreshes use their existing checks. Delivery routes and controls already states that a hosted-test toolchain lock change under tools/quality/toolchain keeps staging, which covers the out-of-scope minimatch 11.0.1 to 11.0.10 override and ws 7.5.13 to 7.5.14 and 8.22.0 to 8.23.1 lock update. No route, admission, check or control behavior changes.",
+  "reviewer_execution": "Issue 242 PR: a fresh nonauthor subagent (ad0b6035) read the whole guide against the covered diff from 26afbf03 to 1467fa9d, independently reproduced the guide-scope result (scope_sha256 6f5d7a33) and found no inaccurate or materially incomplete statement; verdict unchanged, no blocking findings."
+}
