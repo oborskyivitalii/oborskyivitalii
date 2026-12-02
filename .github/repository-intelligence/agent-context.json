@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "2d4bed58ecb39be9333fdcb3561fc93e3e63855aff083cf5ace9a5fcb6ddd0b3",
+    "digest": "919d456be4926f714df3711b088922df78015b433e9d8ebb0b868ff22b66bb8d",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,7 +516,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "2fa396dc5c5fd804b66173653c7fab5fbdb11417b87c8b046d920243760e3db8"
+        "sha256": "a008f038d67229385f9bddbad65deb8e906f3c8d7dc26425068c493186353a6c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -14346,7 +14346,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "2e057b86a6595ab117025183d4c40031f0a6219ead0c4004055ccefe4bb1b85c"
+        "sha256": "c553d0975a329605002648f552805f4edbb9e8baf00f33b69259fbf3d3a06c71"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",
