@@ -19,10 +19,19 @@ function positive(value) {
   assert.ok(Number.isSafeInteger(Number(value)), 'identity exceeds safe integer range');
   return Number(value);
 }
+// Issue 221 AC04: two holder kinds share the lock. A PR staging holder (the
+// original format, read as kind "pr" when kind is absent) and a main restage
+// holder that names the main commit it stages.
 function identity(value) {
   const run = positive(value.run),
-    attempt = positive(value.attempt),
-    pr = positive(value.pr);
+    attempt = positive(value.attempt);
+  if (value.kind === 'main') {
+    assert.match(value.main, /^[a-f0-9]{40}$/, 'main lock holder needs an exact main commit');
+    assert.equal(value.pr, undefined, 'a main lock holder names no PR');
+    return { kind: 'main', run, attempt, main: value.main };
+  }
+  assert.ok(value.kind === undefined || value.kind === 'pr', 'unknown lock holder kind');
+  const pr = positive(value.pr);
   assert.match(value.source, /^[a-f0-9]{40}$/, 'lock holder needs an exact source');
   return { run, attempt, pr, source: value.source };
 }
@@ -236,6 +245,9 @@ function gitAuth(token, env = process.env, mask = () => {}) {
 function holderOf(context, pr, source, attempt = process.env.GITHUB_RUN_ATTEMPT) {
   return identity({ run: context.runId, attempt, pr, source });
 }
+function mainHolderOf(context, main, attempt = process.env.GITHUB_RUN_ATTEMPT) {
+  return identity({ kind: 'main', run: context.runId, attempt, main });
+}
 // Stale only when the holder's exact run attempt has completed (or no longer exists).
 async function runCompleted(github, context, holder) {
   try {
@@ -254,6 +266,11 @@ async function headCurrent(github, context, pr, source) {
   const { data } = await github.rest.pulls.get({ ...context.repo, pull_number: positive(pr) });
   return data.state === 'open' && data.head.sha === source;
 }
+// A main restage is wanted only while main still points at the commit it stages.
+async function mainCurrent(github, context, main) {
+  const { data } = await github.rest.repos.getBranch({ ...context.repo, branch: 'main' });
+  return data.commit.sha === main;
+}
 
 module.exports = {
   ref,
@@ -265,6 +282,8 @@ module.exports = {
   remote,
   gitAuth,
   holderOf,
+  mainHolderOf,
   runCompleted,
   headCurrent,
+  mainCurrent,
 };

@@ -1,0 +1,848 @@
+name: Site main restage
+run-name: "Site main restage${{ inputs.main_sha && format(' {0}', inputs.main_sha) || '' }}"
+on:
+  # Issue 221 AC04: after every merge into main this workflow decides whether the
+  # merged output is already staged (staged-head or carried) or restages main.
+  # The definition and controller come from main; candidate code runs only in
+  # jobs without secrets, write tokens or signing rights. A dispatch is the
+  # owner's retry (D-7), allowed only while main is still that commit.
+  workflow_run:
+    workflows: [Accepted staging merge identity]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      main_sha:
+        description: Main commit to restage; allowed only while it is still main
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+# A unique group per run: no merge decision can replace another one. The decide
+# job's group runs one decision per main commit at a time (GitHub cancels an older
+# queued decide when a third is queued; that run ends without a record and the
+# newer one decides); deploys are serialized by the lock.
+concurrency:
+  group: site-main-restage-run-${{ github.run_id }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  resolve:
+    if: github.repository == 'oborskyivitalii/oborskyivitalii' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      # AC03: the PR timeline shows whether auto-merge was ever enabled.
+      issues: read
+    outputs:
+      proceed: ${{ steps.resolve.outputs.proceed }}
+      disabled: ${{ steps.resolve.outputs.disabled }}
+      main: ${{ steps.resolve.outputs.main }}
+      head: ${{ steps.resolve.outputs.head }}
+      pr: ${{ steps.resolve.outputs.pr }}
+      issue: ${{ steps.resolve.outputs.issue }}
+      owner_merge: ${{ steps.resolve.outputs.owner_merge }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: resolve
+        name: Resolve the merge into main by API
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ inputs.main_sha }}
+          RESTAGE_ENABLED: ${{ vars.SITE_PR_STAGING_ENABLED }}
+        with:
+          script: |
+            const restage=require('./tools/staging/main-restage.cjs');
+            const flow=require('./tools/staging/review-flow.cjs');
+            let merge=null;
+            if(context.eventName==='workflow_dispatch'){
+              const target=process.env.RESTAGE_MAIN;
+              flow.mainController(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data,target);
+              const {data}=await github.rest.repos.listPullRequestsAssociatedWithCommit({...context.repo,commit_sha:target,per_page:100});
+              const listed=data.filter((pr)=>pr.merged_at&&pr.merge_commit_sha===target);
+              if(listed.length===1)merge=await restage.resolveMerge(github,context,listed[0].head.sha);
+              if(!merge||merge.main!==target)throw Error('No single merged PR has merge commit '+target);
+            }else{
+              const source=restage.sourceRun(context);
+              if(source)merge=await restage.resolveMerge(github,context,source.head);
+              if(!merge){
+                core.setOutput('proceed','false');
+                await core.summary.addRaw('Not a merge into main: nothing to decide.').write();
+                return;
+              }
+              flow.mainController(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data,merge.main);
+            }
+            const out={proceed:'true',disabled:String(process.env.RESTAGE_ENABLED!=='true'),main:merge.main,head:merge.pr.head,pr:String(merge.pr.number),issue:String(restage.owningIssue(merge.body)||''),owner_merge:String(merge.ownerMerge)};
+            for(const [key,value] of Object.entries(out))core.setOutput(key,value);
+            core.info('main-restage-merge '+JSON.stringify(out));
+  status-open:
+    needs: resolve
+    if: needs.resolve.outputs.proceed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: write
+    outputs:
+      check: ${{ steps.open.outputs.check }}
+    steps:
+      - id: open
+        name: Open the Main staging check on the merge commit
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+        with:
+          script: |
+            const {data}=await github.rest.checks.create({...context.repo,name:'Main staging',head_sha:process.env.RESTAGE_MAIN,status:'in_progress',details_url:`https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,output:{title:'Main staging decision in progress',summary:'Site main restage is deciding whether this main commit is already staged.'}});
+            core.setOutput('check',String(data.id));
+  # Candidate code builds here: no secrets and only a read token. Its manifests
+  # are inputs to the trusted decision; on a restage the record job re-binds them
+  # to the promoted bytes, and production re-checks every record against its build.
+  output:
+    needs: resolve
+    if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.disabled != 'true'
+    runs-on: ubuntu-24.04
+    # The build (600 s) and the comparison (780 s) run in sequence.
+    timeout-minutes: 26
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.build.outputs.build }}
+      comparison: ${{ steps.build.outputs.comparison }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: 3.12.14
+      - name: Install the pinned media interpreter
+        run: |
+          python3 -m venv "$RUNNER_TEMP/media-venv"
+          "$RUNNER_TEMP/media-venv/bin/pip" install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
+      - name: Build main and compare it with the tested head
+        id: build
+        env:
+          SITE_MEDIA_PYTHON: ${{ runner.temp }}/media-venv/bin/python
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+          RESTAGE_HEAD: ${{ needs.resolve.outputs.head }}
+        run: |
+          git fetch --no-tags origin "$RESTAGE_MAIN" "$RESTAGE_HEAD"
+          cp -r tools/quality "$RUNNER_TEMP/controller"
+          build="$RUNNER_TEMP/build.json"
+          timeout 600 node "$RUNNER_TEMP/controller/output-digest.cjs" build --repo . --rev "$RESTAGE_MAIN" --timeout-seconds 540 --out "$build" || echo '{"side":{"status":"failed","reason":"build failed or timed out"}}' > "$build"
+          comparison="$RUNNER_TEMP/comparison.json"
+          timeout 780 node "$RUNNER_TEMP/controller/output-digest.cjs" compare --repo . --base "$RESTAGE_HEAD" --head "$RESTAGE_MAIN" --out "$comparison" ||
+            node "$RUNNER_TEMP/controller/output-digest.cjs" failed --base "$RESTAGE_HEAD" --head "$RESTAGE_MAIN" --reason "comparison failed or timed out" --out "$comparison"
+          echo "build=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$build")" >> "$GITHUB_OUTPUT"
+          echo "comparison=$(node -e 'process.stdout.write(JSON.stringify(require(process.argv[1])))' "$comparison")" >> "$GITHUB_OUTPUT"
+  decide:
+    needs: [resolve, output]
+    if: always() && !cancelled() && needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.disabled != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
+      issues: read
+      attestations: read
+    concurrency:
+      group: site-main-restage-${{ needs.resolve.outputs.main }}
+      cancel-in-progress: false
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
+      decision: ${{ steps.decide.outputs.decision }}
+      manifest: ${{ steps.decide.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: decide
+        name: Decide staged-head, carried or restage from attested records
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+          RESTAGE_HEAD: ${{ needs.resolve.outputs.head }}
+          RESTAGE_PR: ${{ needs.resolve.outputs.pr }}
+          RESTAGE_OWNER_MERGE: ${{ needs.resolve.outputs.owner_merge }}
+          RESTAGE_BUILD: ${{ needs.output.outputs.build }}
+          RESTAGE_COMPARISON: ${{ needs.output.outputs.comparison }}
+        with:
+          script: |
+            const cp=require('node:child_process'),fs=require('node:fs'),path=require('node:path');
+            const restage=require('./tools/staging/main-restage.cjs');
+            const digest=require('./tools/quality/output-digest.cjs');
+            const e=process.env,main=e.RESTAGE_MAIN,head=e.RESTAGE_HEAD;
+            cp.execFileSync('git',['fetch','--no-tags','origin',main,head]);
+            const git={
+              mergeBase:(a,b)=>{const all=cp.execFileSync('git',['merge-base','--all',a,b],{encoding:'utf8'}).trim().split('\n').filter(Boolean);return all.length===1?all[0]:null;},
+              firstParentRange:(from,to)=>{try{return cp.execFileSync('git',['rev-list','--first-parent',from+'..'+to],{encoding:'utf8'}).trim().split('\n').filter(Boolean);}catch{return null;}},
+              sameRendition:(a,b)=>restage.sameRendition(a,b),
+            };
+            let output={status:'failed'};
+            try{const b=JSON.parse(e.RESTAGE_BUILD||'{}').side||{};if(b.status==='built')output={status:'built',manifestSha256:b.digest,algorithm:digest.algorithm,version:digest.version};}catch{}
+            let compareEqual=false;
+            try{compareEqual=digest.validate(JSON.parse(e.RESTAGE_COMPARISON),head,main).status==='equal';}catch{}
+            let stagedHead=null;
+            try{
+              const pr=(await github.rest.pulls.get({...context.repo,pull_number:Number(e.RESTAGE_PR)})).data;
+              stagedHead=await restage.stagedHeadEvidence(github,context,pr);
+            }catch(error){core.info('no accepted PR staging for the head: '+error.message);}
+            const download=restage.downloader(github,context,process.env.RUNNER_TEMP);
+            const merge={main,pr:{number:Number(e.RESTAGE_PR),head},ownerMerge:e.RESTAGE_OWNER_MERGE==='true'};
+            const info=await restage.commitInfo(github,context,main);
+            const decision=await restage.evaluate({github,context,merge,head:info,output,compareEqual,stagedHead,git,download,force:context.eventName==='workflow_dispatch'});
+            decision.tree=info.tree;
+            core.setOutput('action',decision.action);
+            core.setOutput('decision',JSON.stringify(decision));
+            core.setOutput('manifest',output.status==='built'?output.manifestSha256:'');
+            core.info('main-restage-decision '+JSON.stringify(decision));
+            await core.summary.addRaw(restage.statusText(decision,main)).write();
+  # ---- Restage of main (decision "restage") ------------------------------------
+  candidate:
+    needs: [resolve, decide]
+    if: always() && !cancelled() && needs.decide.outputs.action == 'restage'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.candidate-upload.outputs.artifact-id }}
+      manifest: ${{ steps.candidate-record.outputs.manifest }}
+      plain: ${{ steps.plain.outputs.manifest }}
+      variant: ${{ steps.rendition.outputs.variant }}
+    env:
+      SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.main }}
+      SITE_PR_SOCIAL_ORIGIN: ''
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.resolve.outputs.main }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - name: Authenticate the exact checked-out main commit
+        run: test "$(git rev-parse HEAD)" = "$SITE_CANDIDATE_SHA"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: 3.12.14
+      - name: Install locked prepublication and publication tools
+        run: |
+          npm ci --prefix tools/quality/toolchain --ignore-scripts
+          python3 -m venv tools/quality/toolchain/venv
+          tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps -r tools/quality/toolchain/requirements.txt
+          tools/quality/toolchain/venv/bin/python tools/quality/python_toolchain.py
+          npm ci --prefix tools/publishing/toolchain --ignore-scripts
+          tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
+      - name: One plain immutable public build (no content baseline)
+        run: node tools/quality/artifact.cjs build color-artifact
+      - id: plain
+        name: Record the plain manifest before rendition and staging edition
+        run: echo "manifest=$(node tools/quality/output-digest.cjs manifest color-artifact/public | node -e 'process.stdout.write(JSON.parse(require("node:fs").readFileSync(0)).digest)')" >> "$GITHUB_OUTPUT"
+      - id: rendition
+        name: Select the supported source rendition and bind its visual identity
+        run: |
+          node tools/staging/review-flow.cjs rendition color-artifact
+          node tools/staging/edition.cjs color-artifact
+      - id: candidate-record
+        name: Bind candidate bytes
+        run: echo "manifest=$(node -e "process.stdout.write(require('./tools/quality/artifact.cjs').digest(require('node:fs').readFileSync('color-artifact/artifact.json')))")" >> "$GITHUB_OUTPUT"
+      - id: candidate-upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: site-review-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: color-artifact/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 5
+  staging-source-shard:
+    needs: [resolve, candidate]
+    if: always() && !cancelled() && needs.candidate.result == 'success'
+    name: staging-source-shard-${{ matrix.shard }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.resolve.outputs.main }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: 3.12.14
+      - name: Install exact source test toolchain
+        run: |
+          npm ci --prefix tools/quality/toolchain --ignore-scripts
+          npm ci --prefix tools/publishing/toolchain --ignore-scripts
+          python3 -m venv tools/quality/toolchain/venv
+          tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps -r tools/quality/toolchain/requirements.txt
+          tools/quality/toolchain/venv/bin/python tools/quality/python_toolchain.py
+          tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
+      - name: Execute the exact staging source shard
+        env:
+          SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.main }}
+        run: node tools/quality/source-test-shards.cjs run --profile staging --head "$SITE_CANDIDATE_SHA" --index "${{ matrix.shard }}" --output "quality-reports/shard-${{ matrix.shard }}"
+      - name: Retain original native TAP, stderr, source and shard identity even if failed
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: site-source-shard-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: quality-reports/shard-${{ matrix.shard }}/
+          if-no-files-found: error
+          retention-days: 30
+  build:
+    needs: [resolve, candidate, staging-source-shard]
+    if: always() && !cancelled() && needs.candidate.result == 'success'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      prepublication_artifact: ${{ steps.prepublication.outputs.artifact-id }}
+      prepublication_upload_digest: ${{ steps.prepublication.outputs.artifact-digest }}
+      public_artifact: ${{ steps.public.outputs.artifact-id }}
+      public_upload_digest: ${{ steps.public.outputs.artifact-digest }}
+      public_digest: ${{ steps.identity.outputs.digest }}
+      package_artifact: ${{ steps.package.outputs.artifact-id }}
+      package_upload_digest: ${{ steps.package.outputs.artifact-digest }}
+      package_digest: ${{ steps.identity.outputs.package }}
+      package_attempt: ${{ steps.identity.outputs.package_attempt }}
+      variant: ${{ needs.candidate.outputs.variant }}
+    env:
+      SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.main }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.resolve.outputs.main }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - name: Authenticate the exact checked-out main commit
+        run: test "$(git rev-parse HEAD)" = "$SITE_CANDIDATE_SHA"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          artifact-ids: ${{ needs.candidate.outputs.artifact }}
+          path: color-artifact
+      - name: Download the eight native staging source receipts
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: site-source-shard-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/staging-source-shards
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: 3.12.14
+      - name: Install locked prepublication and publication tools
+        run: |
+          npm ci --prefix tools/quality/toolchain --ignore-scripts
+          python3 -m venv tools/quality/toolchain/venv
+          tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps -r tools/quality/toolchain/requirements.txt
+          tools/quality/toolchain/venv/bin/python tools/quality/python_toolchain.py
+          npm ci --prefix tools/publishing/toolchain --ignore-scripts
+          tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
+      - name: Confirm the transferred manifest and source
+        env:
+          CANDIDATE_MANIFEST: ${{ needs.candidate.outputs.manifest }}
+        run: |
+          node - <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const artifact = require('./tools/quality/artifact.cjs');
+          const bytes = fs.readFileSync('color-artifact/artifact.json');
+          assert.equal(artifact.digest(bytes), process.env.CANDIDATE_MANIFEST);
+          const manifest = JSON.parse(bytes);
+          assert.equal(manifest.sourceCommit, process.env.SITE_CANDIDATE_SHA);
+          assert.equal(manifest.candidateCommit, manifest.sourceCommit);
+          assert.equal(manifest.sourceTree, execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim());
+          assert.equal(manifest.sourceDirty, false);
+          artifact.verify('color-artifact/public', manifest);
+          JS
+      - name: Require successful staging source jobs
+        env:
+          STAGING_SOURCE_RESULT: ${{ needs.staging-source-shard.result }}
+        run: test "$STAGING_SOURCE_RESULT" = success
+      - name: Complete host-independent staging guards before candidate upload
+        env:
+          SITE_STAGING_SOURCE_SHARDS: ${{ runner.temp }}/staging-source-shards
+        run: node tools/quality/local.cjs --prepublication staging color-artifact --report quality-reports/prepublication.json
+      - name: Retain all prepublication observations even when a guard fails
+        id: prepublication
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: site-prepublication-staging-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-reports/
+          if-no-files-found: error
+          retention-days: 90
+      - id: public
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: site-public-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: color-artifact/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Bind the build record and add hosting policy
+        env:
+          SITE_ARTIFACT_ID: ${{ steps.public.outputs.artifact-id }}
+          SITE_UPLOAD_DIGEST: ${{ steps.public.outputs.artifact-digest }}
+        run: |
+          node tools/quality/local.cjs --package-gate color-artifact
+          node tools/staging/package.cjs build color-artifact staging-package
+      - id: identity
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs'),m=require('./staging-package/staging-package.json');
+          const attempt=require('./tools/staging/review-flow.cjs').positive(process.env.GITHUB_RUN_ATTEMPT);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'digest='+m.source.artifactDigest+'\npackage='+m.packageDigest+'\npackage_attempt='+attempt+'\n');
+          JS
+      - id: package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: site-review-package-${{ github.run_id }}-${{ github.run_attempt }}
+          path: staging-package/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+  publish:
+    needs: [resolve, build]
+    if: always() && !cancelled() && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: staging
+    outputs:
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          artifact-ids: ${{ needs.build.outputs.package_artifact }}
+          path: staging-package
+      - name: Verify package and configured project
+        env:
+          REVIEW_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          REVIEW_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          REVIEW_TOKEN_READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          node -e "require('./tools/staging/review-flow.cjs').configuration(process.env.REVIEW_ACCOUNT,process.env.REVIEW_PROJECT,process.env.REVIEW_TOKEN_READY==='true')"
+          node tools/staging/review-flow.cjs verify staging-package
+      - name: Reject a moved main before deployment
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            if(!(await lock.mainCurrent(github,context,process.env.RESTAGE_MAIN)))throw Error('main moved past this commit; the newer main is decided by its own run');
+      - id: deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.147.0
+          command: pages deploy staging-package/public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=candidate-staging-${{ needs.resolve.outputs.main }} --commit-hash=${{ needs.resolve.outputs.main }} --commit-dirty=false
+  full:
+    needs: [resolve, build, publish]
+    if: always() && !cancelled() && needs.publish.result == 'success'
+    uses: ./.github/workflows/site-release-checks.yml
+    with:
+      candidate_sha: ${{ needs.resolve.outputs.main }}
+      validation_level: staging
+      prepublication_artifact_id: ${{ needs.build.outputs.prepublication_artifact }}
+      prepublication_upload_digest: ${{ needs.build.outputs.prepublication_upload_digest }}
+      full: true
+      profile: staging
+      automated_only: true
+      content_fixture: false
+      public_variant: ${{ needs.build.outputs.variant }}
+      base_url: ${{ needs.publish.outputs.url }}
+      public_artifact_id: ${{ needs.build.outputs.public_artifact }}
+      public_run_id: ${{ github.run_id }}
+      public_digest: ${{ needs.build.outputs.public_digest }}
+      public_upload_digest: ${{ needs.build.outputs.public_upload_digest }}
+  # Same compare-and-swap lock as PR staging (owner decision D-B), with a main
+  # holder that is wanted only while main still points at this commit.
+  deploy-lock:
+    needs: [resolve, full]
+    if: always() && !cancelled() && needs.full.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Acquire the staging alias lock
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+          LOCK_TOKEN: ${{ github.token }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            const holder=lock.mainHolderOf(context,process.env.RESTAGE_MAIN);
+            const result=await lock.acquire({
+              remote:lock.remote(context),
+              env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),
+              holder,
+              isStale:(other)=>lock.runCompleted(github,context,other),
+              stillWanted:()=>lock.mainCurrent(github,context,process.env.RESTAGE_MAIN),
+            });
+            core.info('staging-alias-lock '+JSON.stringify(result));
+            if(!result.acquired)throw Error(result.reason==='head moved'?'Superseded: main moved past this commit, so this run ends without deploying.':'No staging deploy: the staging alias lock was not free for 60 minutes. Retry by dispatching Site main restage while this commit is still main.');
+      - name: Re-check under the lock that no newer record exists
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+        with:
+          script: |
+            const restage=require('./tools/staging/main-restage.cjs');
+            const index=await restage.recordIndex(github,context);
+            if(index.has(process.env.RESTAGE_MAIN))core.warning('A record for this main commit already exists; this restage replaces nothing and the highest run wins.');
+  promote:
+    needs: [resolve, build, publish, full, deploy-lock]
+    if: always() && !cancelled() && needs.deploy-lock.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: author-cloudflare-staging-alias
+      cancel-in-progress: false
+    environment: staging
+    outputs:
+      recovery_artifact: ${{ steps.recovery-retained.outputs.artifact-id }}
+    env:
+      SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.main }}
+      SITE_EXPECTED_PUBLIC_DIGEST: ${{ needs.build.outputs.public_digest }}
+      SITE_ARTIFACT_ID: ${{ needs.build.outputs.public_artifact }}
+      SITE_UPLOAD_DIGEST: ${{ needs.build.outputs.public_upload_digest }}
+      SITE_TEST_BASE_URL: ${{ needs.publish.outputs.url }}
+      REVIEW_STABLE: https://staging.${{ vars.CLOUDFLARE_PAGES_PROJECT }}.pages.dev
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          artifact-ids: ${{ needs.build.outputs.package_artifact }}
+          path: staging-package
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          artifact-ids: ${{ needs.full.outputs.gate_artifact_id }}
+          path: staging-reports/gate
+      - name: Verify the bounded staging gate for these exact bytes
+        run: node tools/staging/review-flow.cjs gate staging-package staging-reports/gate/release-manifest.json
+      - id: previous
+        name: Locate the last successful CI staging recovery automatically
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const previous=await require('./tools/staging/review-flow.cjs').findRecovery(github,context);
+            if(previous){for(const [key,value]of Object.entries(previous))core.setOutput(key,value);}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: steps.previous.outputs.stateId != ''
+        with:
+          artifact-ids: ${{ steps.previous.outputs.stateId }}
+          run-id: ${{ steps.previous.outputs.runId }}
+          github-token: ${{ github.token }}
+          path: staging-reports/previous
+      - id: recovery
+        if: steps.previous.outputs.stateId != ''
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          REVIEW_PREVIOUS: ${{ toJSON(steps.previous.outputs) }}
+        with:
+          script: |
+            const fs=require('node:fs'),flow=require('./tools/staging/review-flow.cjs');
+            const previous=JSON.parse(process.env.REVIEW_PREVIOUS),state=JSON.parse(fs.readFileSync('staging-reports/previous/recovery.json'));
+            flow.recoveryState(state,previous);
+            const {data:artifact}=await github.rest.actions.getArtifact({...context.repo,artifact_id:flow.positive(state.packageArtifactId)});
+            flow.recoveryArtifact(state,previous,artifact);
+            for(const key of ['packageArtifactId','sourceCommit','publicDigest'])core.setOutput(key,state[key]);
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: steps.recovery.outputs.packageArtifactId != ''
+        with:
+          artifact-ids: ${{ steps.recovery.outputs.packageArtifactId }}
+          run-id: ${{ steps.previous.outputs.runId }}
+          github-token: ${{ github.token }}
+          path: staging-rollback
+      - name: Verify retained recovery and the currently served stable revision
+        run: |
+          if [ -f staging-reports/previous/recovery.json ]; then
+            node tools/staging/review-flow.cjs recovery staging-rollback staging-reports/previous/recovery.json
+          fi
+          node tools/staging/review-flow.cjs prior "$REVIEW_STABLE" staging-reports/previous/recovery.json
+      - name: Recheck protected main immediately before promotion
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            if(!(await lock.mainCurrent(github,context,process.env.SITE_CANDIDATE_SHA)))throw Error('Superseded: main moved past this commit before promotion.');
+      - name: Confirm this attempt holds the staging alias lock before promotion
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            lock.assertHeld({remote:lock.remote(context),holder:lock.mainHolderOf(context,process.env.SITE_CANDIDATE_SHA)});
+      - id: deploy
+        name: Promote the same tested package to the staging branch alias
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.147.0
+          command: pages deploy staging-package/public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=staging --commit-hash=${{ needs.resolve.outputs.main }} --commit-dirty=false
+      - id: stable-check
+        if: steps.deploy.outcome == 'success'
+        continue-on-error: true
+        env:
+          SITE_STAGING_STABLE: 'true'
+        run: node tools/staging/review-flow.cjs http-ready staging-package "$REVIEW_STABLE" staging-reports/stable-http.json
+      - id: rollback-lock
+        if: always() && steps.recovery.outputs.packageArtifactId != '' && (steps.deploy.outcome == 'failure' || steps.stable-check.outcome == 'failure')
+        name: Confirm this attempt still holds the staging alias lock before rollback
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            lock.assertHeld({remote:lock.remote(context),holder:lock.mainHolderOf(context,process.env.SITE_CANDIDATE_SHA)});
+      - id: rollback
+        if: always() && steps.rollback-lock.outcome == 'success' && steps.recovery.outputs.packageArtifactId != '' && (steps.deploy.outcome == 'failure' || steps.stable-check.outcome == 'failure')
+        continue-on-error: true
+        name: Restore the previous successful staging package through CI
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.147.0
+          command: pages deploy staging-rollback/public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=staging --commit-hash=${{ steps.recovery.outputs.sourceCommit }} --commit-dirty=false
+      - id: rollback-check
+        if: always() && steps.rollback.outcome == 'success'
+        env:
+          SITE_CANDIDATE_SHA: ${{ steps.recovery.outputs.sourceCommit }}
+          SITE_EXPECTED_PUBLIC_DIGEST: ${{ steps.recovery.outputs.publicDigest }}
+          SITE_ARTIFACT_ID: ''
+          SITE_UPLOAD_DIGEST: ''
+          SITE_STAGING_STABLE: 'true'
+        run: node tools/staging/review-flow.cjs http-ready staging-rollback "$REVIEW_STABLE" staging-reports/rollback-http.json
+      - id: verified
+        if: steps.deploy.outcome == 'success' && steps.stable-check.outcome == 'success'
+        env:
+          REVIEW_SOURCE: ${{ needs.resolve.outputs.main }}
+          REVIEW_PUBLIC: ${{ needs.build.outputs.public_digest }}
+          REVIEW_PACKAGE: ${{ needs.build.outputs.package_digest }}
+          REVIEW_PACKAGE_ID: ${{ needs.build.outputs.package_artifact }}
+          REVIEW_PACKAGE_UPLOAD: ${{ needs.build.outputs.package_upload_digest }}
+          REVIEW_PACKAGE_ATTEMPT: ${{ needs.build.outputs.package_attempt }}
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs'),flow=require('./tools/staging/review-flow.cjs');
+          const e=process.env,record={schema:1,kind:'ci-staging-recovery',project:flow.project,workflow:flow.mainWorkflow,runId:e.GITHUB_RUN_ID,attempt:e.GITHUB_RUN_ATTEMPT,packageAttempt:String(flow.positive(e.REVIEW_PACKAGE_ATTEMPT)),controller:e.GITHUB_SHA,sourceCommit:e.REVIEW_SOURCE,publicDigest:e.REVIEW_PUBLIC,packageDigest:e.REVIEW_PACKAGE,packageArtifactId:e.REVIEW_PACKAGE_ID,packageUploadDigest:e.REVIEW_PACKAGE_UPLOAD};
+          flow.recoveryState(record,{runId:e.GITHUB_RUN_ID,attempt:e.GITHUB_RUN_ATTEMPT,controller:e.GITHUB_SHA,workflow:flow.mainWorkflow});
+          fs.mkdirSync('staging-reports/recovery',{recursive:true});fs.writeFileSync('staging-reports/recovery/recovery.json',JSON.stringify(record,null,2)+'\n');
+          JS
+      - id: recovery-retained
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.verified.outcome == 'success'
+        with:
+          name: site-staging-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: staging-reports/recovery/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: site-staging-promotion-${{ github.run_id }}-${{ github.run_attempt }}
+          path: staging-reports/
+          retention-days: 30
+      - name: Keep failed promotion or recovery red
+        if: always() && (steps.deploy.outcome != 'success' || steps.stable-check.outcome != 'success')
+        run: exit 1
+  deploy-unlock:
+    needs: [resolve, deploy-lock, promote]
+    if: always() && needs.deploy-lock.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Release the staging alias lock if this attempt holds it
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+          LOCK_TOKEN: ${{ github.token }}
+        with:
+          script: |
+            const lock=require('./tools/staging/lock.cjs');
+            core.info('staging-alias-unlock '+JSON.stringify(lock.release({remote:lock.remote(context),env:lock.gitAuth(process.env.LOCK_TOKEN,process.env,core.setSecret),holder:lock.mainHolderOf(context,process.env.RESTAGE_MAIN)})));
+  # ---- Record --------------------------------------------------------------------
+  # The only job with signing rights. It checks out the controller only and runs
+  # no candidate-built executable; on a restage it re-binds the manifests to the staged bytes.
+  record:
+    needs: [resolve, decide, candidate, build, promote]
+    if: >-
+      always() && !cancelled() &&
+      (needs.decide.outputs.action == 'record' ||
+       (needs.decide.outputs.action == 'restage' && needs.promote.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    outputs:
+      record: ${{ steps.write.outputs.record }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: needs.decide.outputs.action == 'restage'
+        with:
+          artifact-ids: ${{ needs.build.outputs.public_artifact }}
+          path: promoted
+      - id: write
+        name: Write the eligibility record bound to the staged bytes
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+          RESTAGE_HEAD: ${{ needs.resolve.outputs.head }}
+          RESTAGE_PR: ${{ needs.resolve.outputs.pr }}
+          RESTAGE_ACTION: ${{ needs.decide.outputs.action }}
+          RESTAGE_DECISION: ${{ needs.decide.outputs.decision }}
+          RESTAGE_MANIFEST: ${{ needs.decide.outputs.manifest }}
+          RESTAGE_PLAIN: ${{ needs.candidate.outputs.plain }}
+        run: |
+          node - <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const restage=require('./tools/staging/main-restage.cjs'),digest=require('./tools/quality/output-digest.cjs');
+          const e=process.env,decision=JSON.parse(e.RESTAGE_DECISION);
+          let basis=decision.basis,from=decision.from,trust=decision.trust,manifest=e.RESTAGE_MANIFEST;
+          if(e.RESTAGE_ACTION==='restage'){
+            const promoted=JSON.parse(fs.readFileSync('promoted/artifact.json','utf8'));
+            assert.equal(promoted.sourceCommit,e.RESTAGE_MAIN,'promoted bytes come from another commit');
+            assert.equal(promoted.sourceTree,decision.tree,'promoted bytes come from another tree');
+            const staged=digest.manifest('promoted/generation/public').digest;
+            assert.equal(staged,e.RESTAGE_PLAIN,'promoted generation differs from the plain build');
+            // The secretless build may have failed or timed out (that is why it restaged);
+            // when it produced a manifest, the promoted bytes must equal it too.
+            if(e.RESTAGE_MANIFEST)assert.equal(staged,e.RESTAGE_MANIFEST,'promoted generation differs from the secretless build of main');
+            manifest=staged;basis='restaged';from=null;
+          }
+          const value=restage.record({main:e.RESTAGE_MAIN,tree:decision.tree,digest:{algorithm:digest.algorithm,version:digest.version,manifestSha256:manifest},basis,from,trust,pr:{number:e.RESTAGE_PR,head:e.RESTAGE_HEAD},run:e.GITHUB_RUN_ID,attempt:e.GITHUB_RUN_ATTEMPT,controller:e.GITHUB_SHA});
+          fs.mkdirSync('record',{recursive:true});
+          fs.writeFileSync('record/main-eligibility.json',JSON.stringify(value,null,2)+'\n');
+          fs.appendFileSync(e.GITHUB_OUTPUT,'record='+JSON.stringify(value)+'\n');
+          JS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: main-eligibility-${{ needs.resolve.outputs.main }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: record/main-eligibility.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Attest the record with this workflow's identity
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: record/main-eligibility.json
+  # ---- Status --------------------------------------------------------------------
+  status-close:
+    needs:
+      [resolve, status-open, decide, candidate, staging-source-shard, build, full, promote, record]
+    if: always() && needs.status-open.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Finish the Main staging check and report what needs attention
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          RESTAGE_MAIN: ${{ needs.resolve.outputs.main }}
+          RESTAGE_PR: ${{ needs.resolve.outputs.pr }}
+          RESTAGE_ISSUE: ${{ needs.resolve.outputs.issue }}
+          RESTAGE_DISABLED: ${{ needs.resolve.outputs.disabled }}
+          RESTAGE_CHECK: ${{ needs.status-open.outputs.check }}
+          RESTAGE_ACTION: ${{ needs.decide.outputs.action }}
+          RESTAGE_DECISION: ${{ needs.decide.outputs.decision }}
+          RESTAGE_RECORD: ${{ needs.record.result }}
+          RESTAGE_PROMOTE: ${{ needs.promote.result }}
+          RESTAGE_OWNER_MERGE: ${{ needs.resolve.outputs.owner_merge }}
+          # Jobs whose failure is never caused by main moving (publish, deploy-lock and
+          # promote refuse by design once main moved): a failure here stays red.
+          RESTAGE_GATES: ${{ format('{{"decide":"{0}","candidate":"{1}","staging-source-shard":"{2}","build":"{3}","full":"{4}","record":"{5}"}}', needs.decide.result, needs.candidate.result, needs.staging-source-shard.result, needs.build.result, needs.full.result, needs.record.result) }}
+        with:
+          script: |
+            const restage=require('./tools/staging/main-restage.cjs');
+            const e=process.env,main=e.RESTAGE_MAIN;
+            const decision=e.RESTAGE_DECISION?JSON.parse(e.RESTAGE_DECISION):{};
+            const mainMoved=!(await require('./tools/staging/lock.cjs').mainCurrent(github,context,main));
+            const {outcome,conclusion}=restage.outcome({disabled:e.RESTAGE_DISABLED==='true',action:e.RESTAGE_ACTION,decision,record:e.RESTAGE_RECORD,promote:e.RESTAGE_PROMOTE,mainMoved,gates:JSON.parse(e.RESTAGE_GATES)});
+            const violation=e.RESTAGE_OWNER_MERGE==='false';
+            const text=restage.statusText(outcome,main)+(violation&&outcome.action!=='restaged'?' Owner-merge violation (AC03): this merge is never eligible for automatic production.':'');
+            await github.rest.checks.update({...context.repo,check_run_id:Number(e.RESTAGE_CHECK),status:'completed',conclusion,output:{title:text.slice(0,250),summary:text}});
+            // Comments only when something needs attention (D-2: equal output is quiet).
+            // A supersession is quiet unless the merge itself was a violation (AC03 visible status)
+            // or a decision was cancelled while its commit is still main (notify).
+            const loud=outcome.action==='restaged'||outcome.action==='failed'||outcome.notify===true||violation;
+            if(!loud)return;
+            const body=text+'\n\nRun: https://github.com/'+context.repo.owner+'/'+context.repo.repo+'/actions/runs/'+context.runId;
+            await github.rest.issues.createComment({...context.repo,issue_number:Number(e.RESTAGE_PR),body});
+            if(e.RESTAGE_ISSUE)await github.rest.issues.createComment({...context.repo,issue_number:Number(e.RESTAGE_ISSUE),body:'PR #'+e.RESTAGE_PR+': '+body});
+            else core.notice('The merged PR names no owning issue; reported on the PR only.');

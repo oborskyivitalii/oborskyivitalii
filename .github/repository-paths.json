@@ -841,6 +841,12 @@
       "role": "workflow",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
+    ".github/workflows/site-main-restage.yml": {
+      "kind": "file",
+      "purpose": "Issue 221 AC04 main restage after each merge: staged-head, carried or restage decision and one attested main eligibility record.",
+      "role": "workflow",
+      "owner": "guides/SITE-STAGING.md"
+    },
     ".github/workflows/site-pages-migration.yml": {
       "kind": "file",
       "purpose": "Authenticated owner-main canonical-root Pages migration, frozen predecessor package and exact settings recovery; no DNS or CNAME mutation.",
@@ -9187,9 +9193,21 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-221/2026-12-01-ac04-drift-plan.md": {
+      "kind": "file",
+      "purpose": "Issue221 AC04 merge drift plan (PR B), revisions 3 to 3.4 after independent Requirements re-checks.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-221/2026-12-01-ac04-review-rounds.md": {
       "kind": "file",
       "purpose": "Issue221 AC04 part 1 review rounds on PR 239, pinned first results and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-221/2026-12-01-ac04b-review-rounds.md": {
+      "kind": "file",
+      "purpose": "Issue221 AC04 part 2 review rounds on PR 241, pinned results, plan re-checks and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
@@ -20503,6 +20521,12 @@
       "role": "test",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
+    "tests/main-restage.test.cjs": {
+      "kind": "file",
+      "purpose": "Behavioral/adversarial tests for merge drift: restage decision, attested records, record readers and merge-base binding.",
+      "role": "test",
+      "owner": "guides/SITE-STAGING.md"
+    },
     "tests/native-display.test.cjs": {
       "kind": "file",
       "purpose": "Behavioral/adversarial tests and fixtures for native display.",
@@ -22528,6 +22552,12 @@
     "tools/staging/lock.cjs": {
       "kind": "file",
       "purpose": "Issue 221 AC02 compare-and-swap staging alias lock on a tag; acquire, hold check, stale steal and release.",
+      "role": "source",
+      "owner": "guides/SITE-STAGING.md"
+    },
+    "tools/staging/main-restage.cjs": {
+      "kind": "file",
+      "purpose": "Main restage decision, trust range and Sigstore-attested eligibility records, and the record readers for production and content baseline.",
       "role": "source",
       "owner": "guides/SITE-STAGING.md"
     },

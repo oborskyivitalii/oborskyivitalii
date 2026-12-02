@@ -52,9 +52,12 @@ async function requireAdmission(github, context, pr) {
   return evidence;
 }
 
-function controller(context, pr, main, expectedSource) {
+// Issue 221 AC04: with strict status checks off main may advance during the
+// staging run, so admission accepts a controller that is protected main
+// history, as the promote job does.
+async function controller(github, context, pr, main, expectedSource) {
   const flow = require('./review-flow.cjs');
-  flow.controller(context, main);
+  await flow.controllerInHistory(github, context, main);
   assert.equal(context.actor, context.repo.owner);
   flow.lease(pr, expectedSource);
   assert.equal(pr.base.ref, 'main');
@@ -74,7 +77,7 @@ async function beginMergeAdmission(
   main,
   attempt = process.env.GITHUB_RUN_ATTEMPT
 ) {
-  const flow = controller(context, pr, main, pr.head.sha);
+  const flow = await controller(github, context, pr, main, pr.head.sha);
   const identity = executionIdentity(context, attempt);
   const { data } = await github.rest.checks.create({
     ...context.repo,
@@ -124,7 +127,7 @@ async function publishMergeAdmission(
   id,
   attempt = process.env.GITHUB_RUN_ATTEMPT
 ) {
-  controller(context, pr, main, expectedSource);
+  await controller(github, context, pr, main, expectedSource);
   const evidence = await requireAdmission(github, context, pr);
   // Issue 221: a PR behind main stays admissible; merge drift is checked postmerge.
   assert.equal(outcomes.promote, 'success', 'stable Cloudflare verification failed');
@@ -228,21 +231,64 @@ async function stagingEvidence(github, context, pr) {
 // Issue 221: the owner's own manual merge is the control trust decision.
 // Auto-merge or a merge by anyone else is a violation, reported as a failed
 // postmerge identity, and the merged tree must be reviewed and restaged.
+const ownerViolation = 'MERGE_OWNER_VIOLATION';
+// Issue 221 AC04: a typed owner-merge violation, so trust-free readers (content
+// baseline reuse) can fall back to the attested record of the restaged merge.
+function violation(message) {
+  return Object.assign(new Error(message), { code: ownerViolation });
+}
 async function verifyOwnerMerge(github, context, pr) {
-  assert.equal(pr.merged_by?.login, context.repo.owner, 'merge was not made by the owner');
+  if (pr.merged_by?.login !== context.repo.owner)
+    throw violation('merge was not made by the owner');
   const events = await github.paginate(github.rest.issues.listEventsForTimeline, {
     ...context.repo,
     issue_number: pr.number,
     per_page: 100,
   });
   assert.ok(Array.isArray(events), 'unavailable PR timeline');
-  assert.ok(
-    // GitHub records the merge method: auto_merge_enabled, auto_squash_enabled
-    // or auto_rebase_enabled. Any auto_*_enabled event is refused.
-    !events.some((event) => /^auto_[a-z]+_enabled$/.test(String(event.event))),
-    'auto-merge was enabled; the owner merge must be manual'
-  );
+  // GitHub records the merge method: auto_merge_enabled, auto_squash_enabled
+  // or auto_rebase_enabled. Any auto_*_enabled event is refused.
+  if (events.some((event) => /^auto_[a-z]+_enabled$/.test(String(event.event))))
+    throw violation('auto-merge was enabled; the owner merge must be manual');
   return { mergedBy: pr.merged_by.login, autoMerge: false };
+}
+
+const treeDiffers = 'MERGED_TREE_DIFFERS';
+const mergedUnstaged = 'MERGED_HEAD_UNSTAGED';
+
+// Issue 221 AC04: the advisory identity report for site-staging-merge.yml. It
+// never throws on drift or an owner-merge violation; the trusted main restage
+// decides. verifyMerge and verifyOwnerMerge keep throwing for every other caller.
+async function identityReport(github, context, pr) {
+  const flow = require('./review-flow.cjs');
+  assert.equal(pr.merged, true);
+  assert.equal(pr.base.ref, 'main');
+  for (const endpoint of [pr.base, pr.head]) assert.equal(endpoint.repo.full_name, flow.repository);
+  let ownerMerge = 'ok',
+    ownerReason = null;
+  try {
+    await verifyOwnerMerge(github, context, pr);
+  } catch (error) {
+    if (error.code !== ownerViolation) throw error;
+    ownerMerge = 'violation';
+    ownerReason = error.message;
+  }
+  const commits = await Promise.all(
+    [pr.head.sha, pr.merge_commit_sha].map(
+      async (ref) => (await github.rest.repos.getCommit({ ...context.repo, ref })).data
+    )
+  );
+  return {
+    schema: 1,
+    kind: 'merge-identity-report',
+    advisory: true,
+    pr: pr.number,
+    testedSource: pr.head.sha,
+    mergedSource: pr.merge_commit_sha,
+    tree: commits[0].commit.tree.sha === commits[1].commit.tree.sha ? 'equal' : 'different',
+    ownerMerge,
+    ownerReason,
+  };
 }
 
 async function verifyMerge(github, context, pr, repositoryBase = null) {
@@ -256,11 +302,13 @@ async function verifyMerge(github, context, pr, repositoryBase = null) {
       async (ref) => (await github.rest.repos.getCommit({ ...context.repo, ref })).data
     )
   );
-  assert.equal(
-    commits[0].commit.tree.sha,
-    commits[1].commit.tree.sha,
-    'merged source tree differs from the tested PR; stage the changed source'
-  );
+  // Issue 221 AC04: a typed error, so production readers fall back to an
+  // attested main eligibility record only for this reason.
+  if (commits[0].commit.tree.sha !== commits[1].commit.tree.sha)
+    throw Object.assign(
+      new Error('merged source tree differs from the tested PR; stage the changed source'),
+      { code: treeDiffers }
+    );
   let appFailure;
   if (repositoryBase) {
     try {
@@ -288,7 +336,16 @@ async function verifyMerge(github, context, pr, repositoryBase = null) {
       appFailure = error.message;
     }
   }
-  const { runId, attempt } = await stagingEvidence(github, context, pr);
+  let evidence;
+  try {
+    evidence = await stagingEvidence(github, context, pr);
+  } catch (error) {
+    // Issue 221 AC04 (D-1): a head whose staging was waived (equal output) has no
+    // staging run; production then reads the attested record of the merge commit.
+    if (error.message !== 'missing staging admission') throw error;
+    throw Object.assign(new Error('missing staging admission'), { code: mergedUnstaged });
+  }
+  const { runId, attempt } = evidence;
   return {
     schema: 1,
     kind: 'accepted-staging-merge',
@@ -492,6 +549,10 @@ async function finishChangeAdmission(github, context, number, source, id, passed
 }
 
 module.exports = {
+  ownerViolation,
+  treeDiffers,
+  mergedUnstaged,
+  identityReport,
   routes,
   validateRun,
   requireAdmission,

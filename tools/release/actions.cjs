@@ -132,6 +132,26 @@ async function canonicalPredecessor(github, context, directory, proof, fetcher =
   return { plan, observation, settings: configured };
 }
 
+// Issue 221 AC04: production owns the trust rule of a content baseline: reuse
+// never requires owner trust (content-baseline.cjs selectAccepted), so the
+// candidate's manifest cannot choose it; deepEqual refuses any other value.
+async function verifyContentBaseline(
+  github,
+  context,
+  baseline,
+  authenticate = require('./staging-policy.cjs').authenticate
+) {
+  const accepted = await authenticate(
+    github,
+    context,
+    baseline.authentication.pr,
+    baseline.authentication.sourceCommit,
+    { requireTrust: false }
+  );
+  assert.deepEqual(accepted, baseline.authentication, 'content platform admission changed');
+  return accepted;
+}
+
 async function publicInputs(github, context, core) {
   const gate = read('validation-gate/release-manifest.json');
   assert.equal(gate.kind, 'production-staging-admission');
@@ -150,15 +170,7 @@ async function publicInputs(github, context, core) {
       'production composition changed; prepare and test a new candidate'
     );
   const baseline = gate.staging.manifest.contentRelease?.admission;
-  if (baseline) {
-    const accepted = await require('./staging-policy.cjs').authenticate(
-      github,
-      context,
-      baseline.authentication.pr,
-      baseline.authentication.sourceCommit
-    );
-    assert.deepEqual(accepted, baseline.authentication, 'content platform admission changed');
-  }
+  if (baseline) await verifyContentBaseline(github, context, baseline);
   proof.validation.reports.push(staging.public, staging.gate, ...staging.reports);
   proof.validation.reportRuns = [proof.validation.run.id, staging.runId];
   save('release-control/request.json', proof);
@@ -549,6 +561,7 @@ module.exports = {
   authenticate,
   resolve,
   publicInputs,
+  verifyContentBaseline,
   previous,
   verifyPrevious,
   verifyRecovery,

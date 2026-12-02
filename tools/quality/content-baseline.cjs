@@ -311,11 +311,14 @@ async function select({
 function inspectAccepted(directory, gate, authentication, expectedCandidates, components) {
   assert.equal(authentication.kind, 'accepted-staging-source');
   assert.equal(authentication.pass, true);
+  // On the record path the staged bytes come from the chain's staging source,
+  // not from the merged PR head.
+  const fromRecord = authentication.derivation === 'eligible-main-record';
   const result = inspect(
     directory,
-    { head_sha: authentication.sourceCommit },
+    { head_sha: fromRecord ? authentication.testedSource : authentication.sourceCommit },
     { id: authentication.public.id, digest: authentication.public.digest },
-    authentication.sourceTree,
+    fromRecord ? authentication.stagingTree : authentication.sourceTree,
     expectedCandidates,
     components
   );
@@ -493,8 +496,14 @@ async function selectAccepted({
   assert.equal(git(root, ['rev-parse', 'HEAD']), candidate);
   const main = (await github.rest.repos.getBranch({ ...repo, branch: 'main' })).data;
   assert.equal(main.protected, true);
-  base ||= main.commit.sha;
-  assert.equal(base, main.commit.sha, 'content baseline protected main moved');
+  // Issue 221 AC04: base is the candidate's single merge-base with main; it must
+  // be protected main history, not necessarily the current tip.
+  base ||= require('./delivery-git.cjs').mergeBase(root, main.commit.sha, candidate);
+  assert.ok(
+    base === main.commit.sha ||
+      (await require('../staging/review-flow.cjs').inMainHistory(github, { repo }, base)),
+    'content baseline base is not protected main history'
+  );
   const current = require('./delivery-observation.cjs').selection(root, base, candidate);
   if (!current.contentOnly)
     return {
@@ -548,11 +557,14 @@ async function selectAccepted({
         prs
       );
       const classification = { mode: 'content', ...selection.content };
+      // Issue 221 AC04: a drifted or waived-head merge is accepted through its attested record;
+      // reuse does not require owner trust (it never publishes on its own).
       const authentication = await require('../release/staging-policy.cjs').authenticate(
         github,
         context,
         pr.number,
-        pr.head.sha
+        pr.head.sha,
+        { requireTrust: false }
       );
       const download = async (record, suffix) => {
         const response = await github.rest.actions.downloadArtifact({

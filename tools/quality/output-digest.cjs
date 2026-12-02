@@ -2,6 +2,9 @@
 
 // Public output identity for issue 221 routing. A digest comparison is
 // untrusted candidate evidence: it can only waive staging, never publish.
+// Issue 221 AC04: the main restage records the plain manifest of a main commit
+// computed in its own secretless job, and compares it with the promoted
+// generation; only an attested restage record carries authority.
 // Run it in a job without secrets or write tokens, because the head build
 // executes candidate code.
 const assert = require('node:assert/strict');
@@ -79,7 +82,7 @@ function failure(stderr) {
 }
 
 // Builds the staging-mode public root of one revision in a detached worktree.
-function buildAt(root, revision, directory, timeout) {
+function buildAt(root, revision, directory, timeout = 3 * 60 * 1000) {
   const started = Date.now();
   const worktree = path.join(directory, 'tree-' + revision);
   const output = path.join(directory, 'artifact-' + revision);
@@ -221,6 +224,37 @@ function main(argv = process.argv.slice(2)) {
     const report = failedReport(options.base, options.head, options.reason);
     fs.writeFileSync(options.out, JSON.stringify(report, null, 2) + '\n');
     return report;
+  }
+  // Issue 221 AC04: one plain build of a revision, and the manifest of a built
+  // public directory (for the promoted staging generation).
+  if (command === 'build') {
+    const options = {};
+    for (let i = 0; i < rest.length; i += 2) {
+      assert.ok(
+        ['--repo', '--rev', '--out', '--timeout-seconds'].includes(rest[i]),
+        'unknown argument ' + rest[i]
+      );
+      options[rest[i].slice(2)] = rest[i + 1];
+    }
+    for (const key of ['rev', 'out']) assert.ok(options[key], '--' + key + ' required');
+    // The caller's step limit bounds one build; the default stays buildAt's own.
+    let timeout;
+    if (options['timeout-seconds'] !== undefined) {
+      assert.match(options['timeout-seconds'], /^[1-9][0-9]{0,3}$/, 'bad --timeout-seconds');
+      timeout = Number(options['timeout-seconds']) * 1000;
+    }
+    const root = path.resolve(options.repo || path.join(__dirname, '../..'));
+    const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'output-digest-'));
+    const side = buildAt(root, options.rev, directory, timeout);
+    const report = { kind: 'output-digest-build', version, algorithm, side };
+    fs.writeFileSync(options.out, JSON.stringify(report, null, 2) + '\n');
+    return report;
+  }
+  if (command === 'manifest') {
+    assert.equal(rest.length, 1, 'usage: output-digest.cjs manifest PUBLIC_DIR');
+    const result = manifest(rest[0]);
+    process.stdout.write(JSON.stringify(result) + '\n');
+    return result;
   }
   if (command === 'summary') {
     assert.equal(rest.length, 1, 'usage: output-digest.cjs summary REPORT');

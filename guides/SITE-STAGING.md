@@ -273,8 +273,8 @@ is no longer required, because a check written by a main-owned run does not coun
 as a PR check. The required contexts are `checks`, `Local navigation and RI
 freshness` and `Owning issue deterministic acceptance mapping` from Actions15368
 and `Change admission` from App5453173. Strict up-to-date stays on until the issue 221 AC04
-merge-drift restage lands. The steps below are the historical
-activation record.
+main restage below is merged; the owner then turns strict off and allows merge commits
+only (RULESET gate). The steps below are the historical activation record.
 
 1. Deliver the enabling control PR through that unchanged full route and verify
    postmerge. The implemented conditional route does not itself change settings.
@@ -308,7 +308,9 @@ A refresh alone cannot synchronously revoke an old green. The `strict`
 up-to-date protected rule, which stays on until issue 221 AC04, rejects a head
 lacking current main. Since issue 221 the issuer binds only the PR head and its
 readiness before and after collection and again before success; the PR base is
-the merge-base. A moved head gets fresh checks, and admission runs again
+the merge-base. Basic checks and Navigation also measure the PR from its single
+merge-base with main, so a PR behind main is checked on its own changes;
+criss-cross history (several merge-bases) fails closed: merge main into the PR. A moved head gets fresh checks, and admission runs again
 automatically when they complete. Expected-head merge prevents
 following a changed candidate. These controls do not authorize public release.
 
@@ -422,8 +424,12 @@ the result can only waive staging, and any comparison error, or a failed,
 cancelled or empty comparison job, stages. A failed
 attempt is not retried automatically: only an owner `/stage` retries that head.
 Mark the visually approved prototype ready; skipped, failed, running or missing
-jobs never admit staging. While `strict` is on, update from current main before
-staging; a moved source/base invalidates merge admission.
+jobs never admit staging. Staging and content-baseline selection bind to the
+merge-base with the controller's main. Main may advance after the target job of
+a staging run: the begin and final Staging admission, deploy and promotion
+re-checks accept a controller that is protected main history (an ancestor of
+current main); a moved PR head still stops the run. If main moves before the
+target job, the run stops and an owner `/stage` retries the head.
 Automatic runs queue per PR (`site-auto-stage-N`); an older head's run is not
 cancelled, but every deploy step re-checks the head and stops (owner decision
 D-A). Deploys wait their turn on the staging alias lock below (owner decision
@@ -455,7 +461,12 @@ than two hours old; an object without a readable time is never taken over. The
 owner can delete the tag. A failed lock read or head check is retried, and three
 failed polls in a row end the wait. The wait re-checks
 the PR head, not main: `promote` re-checks main before it deploys. The lock is
-cooperative: any token with `contents: write` can delete it.
+cooperative: any token with `contents: write` can delete it. Since issue 221 AC04
+the main restage (`site-main-restage.yml`) takes the same lock with a main holder
+that names the main commit it stages, and waits for it the same way, re-checking
+that its commit is still main. A PR staging that waits behind a main restage
+waits within the same 60-minute bound; when that ends, the run fails and the owner
+posts `/stage` to retry.
 
 The source edition selects base or the authored Color rendition explicitly in its
 artifact. A pipeline-only PR based on main retains its unchanged source rendition. The
@@ -617,7 +628,10 @@ staging; it does not assert full production regression or release acceptance.
 Promotion retains the successful package/recovery for 90 days; subsequent runs
 locate the last real successful promotion, verify its attempt/digests and restore
 it through the official action if stable verification fails. Disabled/skipped
-runs never replace recovery. Expired recovery blocks promotion. The first stable
+runs never replace recovery. The newest promotion of either staging writer (PR
+staging or the main restage) is the live package; expired or unreconciled
+recovery of that newest promotion blocks promotion, while an older writer's
+history does not. The first stable
 promotion has no earlier accepted package to restore. Historical recovery records may include an older Pages mirror result; its
 compensation status remains validated when selecting that old Cloudflare package.
 New staging attempts publish and recover only Cloudflare.
@@ -720,10 +734,96 @@ events use distinct deferred names; a skipped job cannot impersonate admission.
 The ordinary Ready job fails closed until the exact source is actually staged.
 See [GitHub's event eligibility rule](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
 
+#### Main restage after merge (issue 221 AC04)
+
+The postmerge identity job (`Accepted staging merge identity`) reports whether the
+merged tree equals the tested head and whether the owner merged by hand; since
+issue 221 AC04 it never fails on drift and is advisory only. When it completes,
+`site-main-restage.yml` runs from protected main, resolves the merged PR and merge
+commit M by API and decides:
+
+| Decision | When | Result |
+| --- | --- | --- |
+| staged-head | Two-parent owner merge whose tested head H was staged by the owner (PR staging job table passed), whose public output and Color rendition inputs equal M's and whose PR staging evidence outlives seven more days | Record, no deploy |
+| carried | M's output equals the record of its nearest recorded first-parent ancestor L, M's Color rendition inputs equal L's, L's chain is readable, and its root staging evidence outlives seven more days | Record, no deploy |
+| restage | Output or Color rendition inputs differ, no usable record or record chain, a direct push in the range, an owner-merge violation in M or inherited from the range or source, or an owner dispatch | Plain build of M, the staging checks, the staging alias lock, promotion, then a record |
+| superseded | A newer main commit already has a record, main moved before the restage finished, or the decision was cancelled (a newer queued run for the commit, or possibly a timeout) | Nothing (neutral status; a cancelled decision on a commit that is still main comments, so the owner can dispatch) |
+
+The plain output manifest is taken before the Color rendition, so the files that
+rendition runs or reads are compared separately with `git diff`. They are the
+effect inputs (`tools/site/effects.cjs` `effectInputs`),
+`site/retained/manifest.json`, `tools/staging/review-flow.cjs`, and the modules
+the rendition runs (`tools/staging/color.cjs`, the effect modules,
+`tools/site/fallback.cjs`, `tools/site/social-image.cjs` and
+`site/engine/article-tags.cjs`) together with the modules they load at load time,
+such as `tools/quality/artifact.cjs` and `tools/quality/budgets.json`. Lazy
+requires the rendition never runs stay out, so a merge that changes only other
+tooling (for example `tools/quality/test-profiles.json` or the restage and
+admission modules) is still carried when its output is equal.
+
+A test runs a real Color rendition with coverage and file tracing. It fails when
+the rendition reads a file outside this list or runs a named function in one.
+It cannot see a value read from an already loaded module without running one of
+its functions.
+
+A staged head or carried record is reused only when the inputs are identical.
+When they differ the restage names the cause ("the Color rendition inputs differ
+from ..."). A failure to list the inputs, or a git failure, also counts as
+different; the decide log says which. The list is taken from the checkout of the
+controller that runs the decision (main at that time), not from each compared
+commit.
+
+A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
+Sigstore attestation, signed by the `record` job of this workflow on main. The
+`record` job re-hashes the promoted generation and requires it to equal the plain
+build of M and, when it finished, the secretless build of M. Owner trust uses the AC03 rule: merged by the owner and auto-merge never
+enabled on the PR timeline. An owner-merge violation always restages and its record is never
+production-eligible. An owner merge whose range or carried source holds such a
+violation restages even when its output is equal (an exception to the literal D-2
+and D-7 text, accepted by the owner on 2026-12-01, issue 221), and its own restaged
+owner record clears the taint: the violation's changes then reach production
+through that owner-staged main. Any owner-trust restage (also for drift, a direct
+push or a dispatch) clears such a violation the same way, and its comment says so
+on a best-effort basis: it walks main's first parents back to the newest owner-trust
+record (restaged, staged-head or carried), within 50 commits; a lookup error, or a
+listed record of an owner merge that cannot be verified, means no note. A staged owner PR that
+branched after the violation does not include it in its range, so it records
+staged-head without a restage. Until the first record exists, an equal-output merge
+whose head was not staged has no record to carry and restages once (bootstrap). An
+equal-output merge also restages when the staging evidence it would reuse has seven
+days or less left, when the record chain would pass its bound of 50 links, when
+its range holds a direct push, or when its Color rendition inputs differ. These
+restages, like the bootstrap one, go beyond the literal D-7 and are open for the
+owner at closure (RESIDUAL). The `Main staging` check on M is display only. A record or supersession
+is quiet (except a cancelled decision on a commit that is still main); a restage (with its cause, also when the output was equal), a failure or
+an owner-merge violation comments on the PR and its owning issue. A run overtaken by
+a newer main ends neutral unless its decide, candidate, shard, build, full or record
+job failed; that failure stays red and names the job. To retry, dispatch `Site main
+restage` with `main_sha` while that commit is still main; once main has moved, a
+dispatch is refused and the newer main's own run decides.
+
+Production first tries the identical-tree path below. Only when the merged tree
+differs, or the merged head was never staged because its output was equal (D-1),
+does it read M's attested record (an identical-tree merge whose PR staging production
+refuses, because its evidence expired or someone other than the owner triggered it,
+is not read from the record: production waits for a later merge; open limitation,
+issue 221): the release PR is the PR whose merge
+commit is the release SHA, the record chain names the staging run whose package is
+reused, and the candidate build of M must produce the same plain manifest as the
+record and the staged generation. Content-baseline reuse of a drifted or waived-head
+merge reads the same record, and so does reuse of an owner-merge violation's
+restaged record, because reuse does not require owner trust. A violation merge itself never reaches production;
+production resumes at the next owner merge that restages, or that records
+staged-head from a PR branched after the violation (open residual m-8, issue 221).
+Content-baseline history checks of intervening repository-only merges
+(`authenticateHistory`) are not adapted to records: a repository merge whose merged
+tree differs from its tested head is not reused, and the content PR takes the
+ordinary platform build (fails closed; recorded deviation, issue 221).
+
 The read-only postmerge observer authenticates the actual successful owner/main
 attempt, Cloudflare promotion and merge admission, and requires identical complete
-source trees between the tested PR and merge. Preserve the tested package without
-rebuilding main. `Staging admission` was once added to strict `protect-main`;
+source trees between the tested PR and merge for the identical-tree path. Preserve
+the tested package without rebuilding main. `Staging admission` was once added to strict `protect-main`;
 issue 221 removed it again (see the current required contexts above);
 retain the existing Basic/navigation contexts. Actual settings evidence remains
 separate. `SITE_PRODUCTION_ENABLED` stays absent/false during preparation.

@@ -942,6 +942,31 @@
       ]
     },
     {
+      "path": "tests/main-restage.test.cjs",
+      "language": "javascript",
+      "purpose": "Issue 221 AC04 merge drift: main restage decision and trust, attested eligibility records, production and content-baseline record readers, merge-base binding",
+      "owner": "guides/SITE-STAGING.md",
+      "lifecycle": "permanent",
+      "profiles": ["pr-targeted", "staging", "production"],
+      "disposition": "retain current independent contract",
+      "surviving_route": "node tools/quality/source-tests.cjs --profile production",
+      "inputs": [
+        "tests/main-restage.test.cjs",
+        "tools/staging/**",
+        "tools/release/staging-policy.cjs",
+        "tools/quality/artifact.cjs",
+        "tools/quality/budgets.json",
+        "tools/quality/html-budget.cjs",
+        "tools/quality/delivery-git.cjs",
+        "tools/quality/output-digest.cjs",
+        "tools/site/**",
+        "site/effects/**",
+        "site/engine/article-tags.cjs",
+        "site/retained/manifest.json",
+        ".github/workflows/**"
+      ]
+    },
+    {
       "path": "tests/review-flow.test.cjs",
       "language": "javascript",
       "purpose": "Current PR preview/stage owner authorization, clean source/head leases, rendition/HTTP gate identity and retained recovery",
