@@ -382,7 +382,7 @@ def legacy_folders(root=REPO, paths=None, limit=65536, suffixes=(".md", ".json")
     found = {}
     for path in review_files(root) if paths is None else paths:
         file = root / path
-        if path == REVIEW_LEGACY or not file.is_file():
+        if path == REVIEW_LEGACY or file.is_symlink() or not file.is_file():
             continue
         data = file.read_bytes()
         if is_short_text(data, path, limit, suffixes):
@@ -404,8 +404,10 @@ def review_evidence_problems(root=REPO, paths=None, pinned=None):
         problems.append(REVIEW_LEGACY + " differs from the pinned legacy record")
     legacy = json.loads(raw)
     current = legacy_folders(root, paths, legacy["limit_bytes"], tuple(legacy["text_suffixes"]))
-    for key, entry in current.items():
-        if legacy["folders"].get(key) != entry:
+    for key in sorted(set(current) | set(legacy["folders"])):
+        if key not in current:
+            problems.append(key + " lost its legacy files; update the record and its pin")
+        elif legacy["folders"].get(key) != current[key]:
             problems.append(key + " holds binary or oversized files outside the legacy record")
     return problems
 
@@ -452,6 +454,8 @@ class ReviewEvidenceTests(unittest.TestCase):
             self.assertIn("review/issue-1", check()[0])
             (root / "review/issue-1/new.png").unlink()
             self.assertIn("review/issue-1", check()[0])
+            (root / "review/issue-1/old.png").unlink()
+            self.assertIn("lost its legacy files", check()[0])
             record["folders"] = legacy_folders(root, limit=64)
             (root / REVIEW_LEGACY).write_text(json.dumps(record), encoding="utf-8")
             self.assertIn("pinned legacy record", check()[0])
