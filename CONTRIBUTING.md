@@ -31,9 +31,9 @@ Before creating an implementation PR or implementing, record:
 - **Acceptance:** stable `AC01`, `AC02`, … IDs, observable pass conditions and required decisions.
 - **Plan:** next step, linked PRs and full issue URLs for cross-repository work.
 
-Before dependent implementation, obtain the separate requirements/acceptance
-review defined in [independent quality agents](#independent-quality-agents).
-Resolve material ambiguity against the original request; continue independent
+For high-risk work that sets or changes ACs, obtain a separate requirements review
+(see [independent quality agents](#independent-quality-agents)) before dependent
+implementation. Resolve material ambiguity against the original request; continue independent
 inspection/preparation while a dependent decision remains open.
 
 Compare execution with intent before editing, during review and before closure. Correct
@@ -75,9 +75,8 @@ Guard success does not establish full architecture, formatting or performance co
    references while review/deployment/publication/sibling work remains; merging code alone
    does not justify `Closes`/`Fixes`.
 2. Follow accepted scope and existing review, synchronization, validation and source/research
-   procedures. Keep substantive PRs Draft during iteration; apply the mandatory
-   [independent quality-agent roles selected by scope and owning gates](#independent-quality-agents) and
-   [independent subagent review after every iteration](#independent-review-after-every-iteration).
+   procedures. Keep substantive PRs Draft during iteration and apply the
+   [risk-proportional independent review](#independent-quality-agents).
 3. Run the mapped checks and reconcile human/live gates through
    [ACCEPTANCE.md](.github/ACCEPTANCE.md), including session-end issue checkbox updates.
 4. Before readiness fetch current issue/PR/commits/reviews/CI and match evidence to the exact
@@ -196,20 +195,22 @@ Update actual issue checkboxes alongside evidence; tables alone are insufficient
 
 ### Independent quality agents
 
-Before advancing any coherent candidate or iteration, record the full diff and
-select the roles required by the accepted scope and explicit owning gates. Use
-distinct nonauthor executions and obtain completed independent results for
-each selected role. Use waves when capacity is limited. No role may accept
-implementation or tests it authored. Findings and proposed treatments alone do
-not make the reviewer the implementer.
+Review is proportional to risk. Classify the full base-to-head change; mixed changes
+take the highest class that applies, and an unclear classification counts as high.
+A PR cannot lower its own class by editing this policy or by calling a diff small.
 
-[agents/reviewers/README.md](agents/reviewers/README.md) owns the common launch,
-source-packet, isolation and execution-evidence contract. Every fresh reviewer
-uses explicit `fork_turns="none"` or a verified equivalent; unsupported/unknown
-isolation blocks dependent acceptance. No author conversation or current peer
-verdicts in any independent review pass. Shared instructions, permitted
-sources, tools and filesystem are not an isolated security sandbox. Preserve
-requested/accepted/provider-observed evidence separately.
+| Risk class | Affected scope | Independent review |
+| --- | --- | --- |
+| High | Trust, delivery, routing, rights, production, acceptance rules, cross-page runtime or recovery guards | Required before Ready. One fresh reviewer by default; all four roles only by explicit maintainer or issue decision |
+| Medium | Engine code, templates, styles, build or publishing tools, tests and their oracles | One fresh reviewer before Ready |
+| Low | T0 content on an existing template, guides, copy, metadata, deterministic regeneration | No reviewer subagent. Build checks and the author's approval are enough |
+
+A fresh reviewer is a separate subagent that did not author the change. Launch it with
+explicit `fork_turns="none"` or a verified equivalent, give it the issue and ACs, the
+applicable instructions, the base and candidate identities and the actual diff, and do
+not pass it the author's conversation or earlier verdicts.
+[agents/reviewers/README.md](agents/reviewers/README.md) owns the launch contract.
+Choose the role prompt that fits the risk:
 
 | Independent role | Canonical detailed prompt |
 | --- | --- |
@@ -218,173 +219,40 @@ requested/accepted/provider-observed evidence separately.
 | White-box QA | [white-box-qa.md](agents/reviewers/white-box-qa.md) |
 | Exploratory / Interaction QA | [exploratory-interaction-qa.md](agents/reviewers/exploratory-interaction-qa.md) |
 
-Each role receives original intent/ACs, applicable instructions, actual sources,
-diff and test/evidence access plus exact prompt/packet/candidate identities.
-It inspects independently; author summaries or peer conclusions cannot be its
-sole basis. Reconcile contradictions with evidence, never majority vote.
-Different agents/models alone do not guarantee uncorrelated errors.
+Use Requirements when intent, ACs or test oracles change; Code for implementation;
+White-box for tests and generators; Exploratory for visible behaviour on a real preview.
 
-Select against the accepted policy and full base-to-head scope. Union roles
-across known affected surfaces and retain all explicit owning/profile gates.
-Unknown scope holds advancement. A candidate cannot waive roles by editing its
-own policy, adding a label, or reporting a small diff. The protected-base
-classifier chooses native source and hosted checks separately.
-
-| Affected scope | Independent roles before explicit owning gates |
-| --- | --- |
-| Narrow visible page behavior | Code, White-box and Exploratory on the actual preview |
-| Material content on an existing template | Code. Add Requirements for intent, White-box for generator/test changes, Exploratory for reading behavior |
-| Research claims and evidence | Requirements and Code, plus any affected generator or user surface |
-| Factual tracked handoff | Code for the factual source and recovery point, with applicable RI/Navigation |
-| Bounded tests or generator | Code and White-box. Add Requirements for a changed test oracle |
-| Cross-page runtime, recovery guard, trust, routing, acceptance or unresolved mixed interaction | All four roles |
-| Read-only, external factual checkpoint, verified verbatim receipt or unchanged deterministic metadata | No new roles if the relevant semantics and gates are unchanged |
-
-For each role record the reason, needed scope, current disposition and source
-evidence. Affected roles require a fresh pass. Prior completed coverage may
-carry forward only after verifying unchanged scoped bytes, relevant dependencies,
-prompt contract and requirement/oracle. A new explicit review request supersedes
-prior results on the same SHA. Pending, failed, unavailable and contaminated
-attempts hold required roles. Preserve existing human, editorial, rights, device
-and explicit owning gates, including the four-role WEB pilot gate.
-
-#### Requirements and acceptance quality
-
-Run Requirements before dependent implementation when setting or changing
-intent, requirements, ACs, oracles or acceptance rules, and again on the
-completed candidate for those changes or an explicit final gate. The [role prompt](agents/reviewers/requirements-acceptance.md)
-owns requirement quality, completeness and bidirectional acceptance traceability.
-It cannot invent intent, weaken criteria or replace an owner decision.
-
-#### White-box test design
-
-The [White-box prompt](agents/reviewers/white-box-qa.md) owns structural risk/test
-design, independent oracles, bounded actual checks and uncovered scope. Structural
-inspection is not execution or measured coverage; no blanket percentage/tool mandate.
-
-#### Exploratory and interaction testing
-
-The [Exploratory prompt](agents/reviewers/exploratory-interaction-qa.md) owns
-independent charter, actual operator/UI surface, bounded actions/observations and
-regression proposals. Code reading cannot replace applicable interaction.
-
-#### Findings, CI handoff and completion
-
-Both QA roles allocate cases through the existing issue review artifact and
-[test allocation owner](guides/SITE-CHECK-PROFILES.md#qa-findings-to-github-actions):
-risk/AC → scenario and independent oracle → existing/proposed check → suite/
-profile/workflow/job → actual source/result or manual/deferred disposition.
-Requirements checks intent linkage; Code reviews implemented tests; QA checks
-failure detection. QA-authored tests need a different nonauthor reviewer.
-A new test needs an actual owner/selection route. Session agents produce review
-results; Actions runs selected tests. No CI LLM service is implied.
-
-Record separate role/execution, actual isolation launch parameters/acceptance,
-common/role prompt and packet identities, inspected source/diff, independent
-conclusion, findings/AC impact, checks, limits and dispositions in the existing
-versioned review artifact. A launch or summary is not a completed result.
-On correction perform actual affected re-review with source-bound delta inputs;
-reuse only unchanged evidence. Preserve first conclusions and disclose later
-reconciliation exposure. Follow the common contract for contaminated replacement
-or a newly fresh review. Explain the failure mechanism and protected invariant.
-
-Existing exemptions for unchanged read-only status, verbatim receipts and
-deterministic metadata/RI refreshes remain; they cannot cover changed requirements,
-implementation, test oracles or substantive claims. Missing independent execution
-is an explicit gate, never fabricated approval.
+Post the reviewer's result as a PR comment or summary: what it examined, findings with
+severity and location, and how each was resolved. Blocking findings prevent Ready; a
+fresh reviewer rechecks substantive corrections. Add a `review/issue-N/` file only for a
+decision that must outlive the merge. Self-review, green tests or a different model name
+are not independent review. If a reviewer is unavailable, say so; that gap blocks Ready
+for high and medium changes. Human, editorial, rights, device, merge and release
+decisions stay separate from agent review.
 
 ### Independent review after every iteration
 
-After **every completed work iteration**, obtain substantive independent review by a
-**separate reviewer subagent** before advancing to the next implementation iteration,
-declaring the iteration complete, marking ready or merging/promoting its result. This
-applies to all T0–T4 work, including follow-up corrections and rebases/integration that
-change the candidate. An iteration is a coherent proposed result/checkpoint, not each
-command or keystroke. Read-only inspection/status with no changed candidate needs no
-new review; retain the applicable prior review and identify its exact scope.
-
-The reviewer must not have authored or implemented the changes under review. Give it
-the original issue/ACs, applicable instructions, base/candidate identities and actual
-diff/source/check evidence. It must inspect those materials independently, challenge
-correctness, completeness, regressions and relevant architecture/evidence gaps, and
-assess the result against intent. An implementer summary, green tests, a different
-role/model name or a ceremonial approval does not establish independent review.
-
-Record the iteration, subagent identity/role, inspected commit/tree or prepared-diff
-identity, materials/checks and limits in the existing versioned review artifact. Each
-finding needs severity, source evidence/location, implication, affected AC and an
-action/disposition. A no-findings result still names the risks examined and limits.
-The implementer resolves findings with evidenced fixes or reasoned dispositions;
-unresolved blocking findings prevent advancement. A fresh reviewer rechecks corrections and materially disputed findings on the
-updated candidate, including affected integration. Reuse only demonstrably
-unaffected coverage.
-
-Record the re-review outcome and final reviewed identity before advancing. Verbatim
-review receipts and deterministic RI/metadata refreshes do not recursively require
-review of their own receipt: verify their provenance/byte identity and unchanged
-meaning. Any substantive correction or changed meaning requires renewed independent
-review. If a reviewer subagent is unavailable, record the missing gate and limits;
-read-only triage/preparation may continue, but self-review cannot satisfy it or justify
-readiness/completion. This rule adds no per-iteration maintainer approval; existing
-human, editorial, rights, device, merge and release decisions remain separate.
-
-Keep model work in the owning issue/PR; names are roles, not tasks/proof of independence.
-Use `review/issue-N/YYYY-MM-DD-kind.md` (`analysis`, `review`, `handoff`) with
-[REVIEW-TEMPLATE](review/REVIEW-TEMPLATE.md): exact inspected ref/materials, reviewer identity/role,
-evidenced findings/AC impact, decisions, ordered
-execution tasks and checks. Label draft/self/independent review and missing evidence honestly.
-Give the issue one dated anchor, synopsis and exact Files Changed/commit-pinned file/section
-link; link back from artifact/PR. Continue that route; cross-link distinct dated review passes.
-Do not create competing AGENTS/chat-memory/issue handoffs. Execution reads issue/PR/artifact,
-updates dispositions/evidence and returns outcomes to the anchor; recommendations never
-silently change maintainer intent.
+Superseded on 2 December 2026 by the risk classes in
+[independent quality agents](#independent-quality-agents) (issue 226). An iteration of a
+low-risk change needs no reviewer subagent; medium and high changes need one before
+Ready, not after every internal step. Receipts, digest bindings of review evidence and
+"rebind" commits are no longer required for low and medium changes.
 
 ## Repository navigation and session memory
 
-AGENTS is an enduring router (maximum 100 lines). MEMORY is a dated handoff with a
-maximum of 120 lines and 8,192 UTF-8 bytes, including whitespace and line endings.
-Use exactly the five literal top-level ATX section lines `## Snapshot`,
-`## Decisions`, `## Open work`, `## Next session` and `## Maintenance`, each once.
-The guard reserves level-two ATX heading syntax at zero to three leading spaces
-for these lines. It also rejects standalone runs of `-` or `=` at that
-indentation to exclude Setext headings. Use `***` for a horizontal rule.
-Use column-one fences for examples. The placement check covers indented openers
-and common list or blockquote prefixes. A fence opener after a GFM footnote
-definition marker can pass that placement check. Put literal `<!--` examples in
-column-one fences, including examples that would otherwise use inline code. Keep
-HTML comments and front matter outside the handoff prose. Put literal HTML tag
-examples in those fences or write each opening angle bracket as `&lt;` in prose.
-Use Markdown `*emphasis*` and `**strong emphasis**`. Markdown links, bare URLs
-and angle-delimited URI autolinks are supported. Write a short relative link
-destination such as `(notes)` without angle brackets if it resembles an HTML tag.
+AGENTS.md is the router (at most 100 lines). MEMORY.md is only a pointer to the active
+owning issues, kept in the five sections the RI guard expects (`## Snapshot`,
+`## Decisions`, `## Open work`, `## Next session`, `## Maintenance`), within 120 lines
+and 8,192 bytes. Update it only when the set of active issues changes. Work state,
+checkpoints and decisions live in the owning issue and PR; secrets and private
+correspondence never enter the repository.
 
-Refresh MEMORY after a completed step that changes where work can resume, at
-interruption or handoff, and after observing staging, merge, production or issue
-closure. Replace obsolete entries with the verified date and source ref, owning
-issue and active PR, completed step, stopping point, blockers or remaining
-acceptance, and the next concrete action. Link the exact issue, PR, review or
-check evidence. Keep brief pointers to relevant concurrent work. Record settled
-decisions in `Decisions` and planned actions in `Next session`. Revalidate the
-facts against live sources when resuming.
-
-During exact-head admission and conditional refresh, record each verified step
-and any interruption in the dated issue or PR checkpoint linked from MEMORY.
-Keep the tracked handoff unchanged for those checkpoint updates while exact-head
-evidence is needed. If the pointer needs correction or another source change is
-required, refresh the tracked handoff and revalidate the evidence on the new
-head. Revalidate also if protected main moves. Record verified delivery in the
-checkpoint promptly, then reconcile the tracked handoff with the observed
-outcome.
-
-Keep logs, experiments and superseded checkpoints in the owning issue, PR or
-versioned review artifact. Keep secrets and private correspondence out of MEMORY.
-
-Every file/directory needs purpose, role and owner in [the path catalog](.github/repository-paths.json);
-add/remove entries with path changes. Missing/unclassified/stale entries fail. Follow the
-[RI contract](.github/REPOSITORY-INTELLIGENCE.md): rebuild/verify map and RI after indexed
-source/memory changes; RI changes require current [RI/CI coverage](.github/ri-ci-map.json) and
-coupling checks. Fresh context with stale coverage is insufficient. Searchable history is
-evidence, not policy; canonical sources, live issues and Git/GitHub prevail.
+Every file and directory needs a purpose, role and owner in
+[the path catalog](.github/repository-paths.json); add or remove entries with path
+changes. After indexed path or source changes, rebuild and verify RI under the
+[RI contract](.github/REPOSITORY-INTELLIGENCE.md), and keep the
+[RI/CI map](.github/ri-ci-map.json) current when RI changes. Canonical sources, live
+issues and Git/GitHub prevail over searchable history.
 
 ## Publication and licensing checks
 

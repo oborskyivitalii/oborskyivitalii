@@ -257,3 +257,51 @@ class RootLayoutTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchitectureGuideTests(unittest.TestCase):
+    """ARCHITECTURE.md stays current: every path, link and role it names exists."""
+
+    def setUp(self):
+        self.text = (REPO / "ARCHITECTURE.md").read_text(encoding="utf-8")
+
+    def test_named_paths_exist(self):
+        import re
+
+        names = set(re.findall(r"`([A-Za-z0-9_.\-/]+)`", self.text))
+        names |= set(
+            re.findall(
+                r"(?<![\w./])((?:site|tools|agents|guides|docs|\.agents|\.github)/[A-Za-z0-9_.\-/]+)",
+                self.text,
+            )
+        )
+        names |= set(re.findall(r"\(([A-Za-z0-9_.\-/]+\.md)(?:#[a-z0-9-]+)?\)", self.text))
+        paths = {n.rstrip("/") for n in names if "/" in n or n.endswith(".md")}
+        paths = {
+            p for p in paths if "<" not in p and not p.startswith("prod-") and not p.endswith("-N")
+        }
+        self.assertGreater(len(paths), 15)
+        missing = sorted(p for p in paths if not (REPO / p).exists())
+        self.assertEqual(missing, [], "ARCHITECTURE.md names missing paths")
+
+    def test_named_editorial_roles_exist(self):
+        import re
+
+        roles = set(re.findall(r'\["([a-z]+(?:-[a-z]+)+)"\]', self.text))
+        self.assertGreaterEqual(len(roles), 5)
+        missing = sorted(
+            r for r in roles if not (REPO / "agents/editorial" / (r + ".md")).is_file()
+        )
+        self.assertEqual(missing, [], "ARCHITECTURE.md names missing editorial roles")
+
+    def test_missing_path_or_role_fails(self):
+        import re
+
+        broken = self.text + '\n`tools/does-not-exist.cjs` and ["imaginary-role"]\n'
+        names = set(re.findall(r"`([A-Za-z0-9_.\-/]+)`", broken))
+        self.assertTrue(any(not (REPO / n).exists() for n in names if "/" in n))
+        roles = set(re.findall(r'\["([a-z]+(?:-[a-z]+)+)"\]', broken))
+        self.assertIn(
+            "imaginary-role",
+            {r for r in roles if not (REPO / "agents/editorial" / (r + ".md")).is_file()},
+        )

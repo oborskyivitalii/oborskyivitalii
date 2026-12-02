@@ -1,100 +1,83 @@
 # Agent guide
 
-Enduring rules and task routing. Issues own intent; PRs own execution;
-[CONTRIBUTING.md](CONTRIBUTING.md) owns the protocol. Keep task history in its owner.
+How agents work in this repository. [ARCHITECTURE.md](ARCHITECTURE.md) explains what
+the parts are; [CONTRIBUTING.md](CONTRIBUTING.md) holds the full protocol. Issues own
+intent, PRs own execution.
 
 ## Start from an issue
 
-1. Verify the live repository, target tip, task ref and working tree. Read
-   [README.md](README.md), this file and every applicable nested `AGENTS.md`.
-2. Read [MEMORY.md](MEMORY.md) as a dated handoff, never live evidence, and
-   CONTRIBUTING. Revalidate relevant refs, issue/PR state, checks and deployments.
-3. Find or create the owning issue before implementation; read intent, accepted
-   scope, decisions, dependencies and stable AC IDs with observable pass conditions.
-   Reuse an existing owner. A user-provided issue stays bound across phases and
-   model handoffs; another owner requires the user's explicit request.
-4. Locate source, instructions and checks through [REPOSITORY-MAP.md](REPOSITORY-MAP.md)
-   or verified [RI](.github/REPOSITORY-INTELLIGENCE.md); prefer explicit `--scope current`
-   for routine CLI reads. Read known owners directly; the full catalog retains history.
-   Search sources for stale, missing, ambiguous or untranslated lookups. A miss
-   does not establish absence; inspect relevant inventories before creating an owner.
-5. Add the applicable routes below to the common reading above. For mixed work,
-   use their union; uncertain classification requires owner/source inspection.
-   Launch a separate Requirements & Acceptance Reviewer before dependent
-   implementation when applicable under [independent quality agents](CONTRIBUTING.md#independent-quality-agents).
+1. Check the live repository, target branch and working tree. Read [README.md](README.md),
+   this file and any nested `AGENTS.md` that applies.
+2. Find or create the owning issue before implementing. Read its intent, scope, dated
+   decisions and acceptance criteria (stable `AC` IDs). Reuse an existing owner; a
+   maintainer-provided issue stays bound across phases and handoffs.
+3. [MEMORY.md](MEMORY.md) only points at the active issues. Live state is the issue
+   checklist and the PR; revalidate it when resuming.
+4. Find sources, owners and checks through [REPOSITORY-MAP.md](REPOSITORY-MAP.md) or
+   [RI](.github/REPOSITORY-INTELLIGENCE.md) (`--scope current`). A search miss does not
+   prove absence.
+5. Add the reading for your route. Mixed work uses the union.
 
 | Type | Additional reading |
 | --- | --- |
 | T0 Content only | [site source contract](site/README.md), [acceptance](.github/ACCEPTANCE.md), [check profiles](guides/SITE-CHECK-PROFILES.md); relevant [editorial](guides/SITE-CONTENT-REVIEW.md), [provenance](guides/SITE-SOURCE-AUDIT.md) and [SEO](guides/SITE-SEO.md) owners |
 | T1 Code/template/style/config | Site source contract, acceptance, check profiles, [CODE-STYLE.md](guides/CODE-STYLE.md) and the affected component contract |
-| T2 Research input | CONTRIBUTING research-intake section, [repository ownership](guides/REPOSITORIES.md), original input and affected source/research registries |
-| T3 Release/domain/DNS | Acceptance and applicable [release gates](guides/SITE-RELEASE-GATES.md), [staging](guides/SITE-STAGING.md), check profiles, edition and domain owners |
-| T4 Repository management/harness | Acceptance, [RI contract](.github/REPOSITORY-INTELLIGENCE.md), affected protocol; CODE-STYLE before code/config changes |
+| T2 Research input | CONTRIBUTING research-intake section, [repository ownership](guides/REPOSITORIES.md), the original input and affected registries |
+| T3 Release/domain/DNS | Acceptance, [release gates](guides/SITE-RELEASE-GATES.md), [staging](guides/SITE-STAGING.md), check profiles, edition and domain owners |
+| T4 Repository management/harness | Acceptance, [RI contract](.github/REPOSITORY-INTELLIGENCE.md), the affected protocol; CODE-STYLE before code/config changes |
 
-## Implement, verify and link
+## Implement and verify
 
-6. For PR work inspect the complete diff, base/head, commits, feedback, unresolved
-   review, checks and Draft state. Continue work already authorized by the user.
-7. Edit authored owners; regenerate `docs/`, output locks and dependent previews.
-   Author articles, PDFs, talks and posts via the [editorial workflow](.agents/skills/editorial-workflow/SKILL.md).
-   Article distribution follows the [planned-link/site-first sequence](guides/ARTICLE-WORKFLOW.md#site-first-distribution).
-   Generated output is never an editing source. Preserve provenance and edition rights.
-   Follow repository ownership: site copies, recognition, RI and green CI cannot
-   establish scientific acceptance, authorship, validation or institutional endorsement.
-8. Before code/template/style/config edits follow CODE-STYLE; map applicable rule
-   IDs to the issue's style AC and PR evidence, run the bounded guard and relevant
-   checks, and review unautomated rules. Legacy debt cannot authorize new debt.
-9. Preserve issue intent; append dated scope decisions. Link PRs and every
-   implementation commit using `Refs #N`; refresh exact links after rebase/squash.
-   Keep substantive PRs Draft during iteration. After every completed work iteration,
-   require substantive independent review by a separate reviewer subagent before
-   advancing; follow [the iteration protocol](CONTRIBUTING.md#independent-review-after-every-iteration).
-   Select applicable roles and explicit owning gates. Use the [reviewer contract](agents/reviewers/README.md)
-   for a fresh execution and source-bound receipts on every required pass.
-   Preserve editorial, rights and device review; self-review is not independent review.
-10. Keep analysis/review/model tasks in the owning PR's versioned
-    `review/issue-N/YYYY-MM-DD-kind.md`, using [REVIEW-TEMPLATE](review/REVIEW-TEMPLATE.md).
-    Give the issue a dated anchor, short outcome and exact file/section link;
-    continue model changes on that same route. History never authorizes new work.
-11. Before Ready or workflow advancement, complete the [test-impact review](CONTRIBUTING.md#review-test-impact-before-advancing).
-    Run the trusted lane's Basic and applicable mapped checks. Repository-only
-    delivery omits website Basic/package work; other changes retain
-    `node tools/quality/local.cjs`. After indexed
-    path/source or memory changes run RI `build` and `verify`; RI/flow changes also
-    require `test_repository_intelligence.py`. Update and verify the [RI/CI map](.github/ri-ci-map.json)
-    when RI changes. Runtime/content edits use applicable hosted profiles and registry;
-    dated diagnostics remain targeted, not routine suites.
-    If a test/check fails, preserve exact-source logs and accounting, then follow
-    [failure diagnosis](CONTRIBUTING.md#diagnose-failures-before-changing-or-rerunning).
-    Do not rerun an unchanged failed campaign or patch by guess. Inspect what failed
-    and why, separate facts from hypotheses, and record the next bounded diagnostic
-    action or evidenced fix hypothesis before proceeding. Retain the failed result.
-12. At session end follow acceptance policy: map every AC, run current-source checks,
-    report AC → check → result → exact source/run, and update actual issue checkboxes.
-    Tick only whole criteria with all checks/gates verified; clear invalidated ticks.
-    Missing, partial, skipped, failed, unmapped, stale, wrong-source or pending stays open.
-13. Before closure compare outcome with original acceptance; record exact refs,
-    checks, deviations and remaining work in issue and PR. Reconcile test/profile
-    dispositions, duplicates, obsolete/diagnostic cases, owners and RI/CI routes.
-    Keep umbrella issues open while dependencies remain. Draft, implemented, merged,
-    reviewed, staged and published are separate observations.
-14. Use the existing CI/controller for authorized previews/staging. Preserve
-    source/tree/artifact binding, profile cases and original budgets. Merge,
-    production activation, domain/DNS and public release need the applicable
-    maintainer decision; passing checks do not supply it. Agents never merge, enable
-    auto-merge or review deployments: owner merge and Approve are trust decisions. Report conflicts.
+6. Edit authored sources, never generated output. Regenerate `docs/`, output locks and
+   previews after source changes. Articles, PDFs, talks and posts go through the
+   [editorial workflow](.agents/skills/editorial-workflow/SKILL.md); distribution follows
+   the [site-first sequence](guides/ARTICLE-WORKFLOW.md#site-first-distribution).
+   Preserve provenance and edition rights. Green CI is not scientific acceptance.
+7. For code, template, style or config changes, follow CODE-STYLE and run its guard.
+8. Cite the issue as `Refs #N` in the PR and every commit. Keep substantive PRs Draft
+   while iterating. Append dated scope decisions to the issue instead of rewriting intent.
+9. Review in proportion to risk ([details](CONTRIBUTING.md#independent-quality-agents)):
 
-## Checkpoint between sessions
+| Risk class | Examples | Independent review |
+| --- | --- | --- |
+| High | trust, delivery, rights, production, acceptance rules | Required before Ready: one fresh reviewer subagent by default, all four roles only by explicit decision |
+| Medium | engine code, templates, build tools, tests | One fresh reviewer before Ready |
+| Low | T0 content, guides, copy, metadata | None. Build checks and the author's approval are enough |
 
-15. Follow [session memory maintenance](CONTRIBUTING.md#repository-navigation-and-session-memory)
-    at meaningful progress, interruption/handoff and observed delivery or closure.
-    Replace stale entries, preserve the five sections and rebuild/verify RI after
-    changing either file. Keep this guide within 100 lines; route to existing owners.
+   Self-review is never independent review. Post the result as a PR comment or summary;
+   add a `review/issue-N/` file only for a decision that must outlive the merge.
+10. Before Ready, run the checks that cover the change: `node tools/quality/local.cjs`
+    for site changes, and RI `build` and `verify` after indexed path changes. If a check
+    fails, find out why before changing or rerunning anything
+    ([failure diagnosis](CONTRIBUTING.md#diagnose-failures-before-changing-or-rerunning)).
+11. Editorial runs keep a budget: see the
+    [editorial orchestration guide](guides/EDITORIAL-ORCHESTRATION.md#run-budget-and-summary).
+
+## Report and close
+
+12. Report in plain language: what was done, what was checked, what remains. Map each AC
+    to its check and result, and tick an issue checkbox only when the whole criterion passed.
+13. Draft, merged, staged and published are separate facts. Close an issue only when its
+    accepted work is merged, checked and every gate passed; keep umbrella issues open
+    while dependencies remain.
+14. Write issues, PRs and comments in clear English. Describe the maintainer's intent in
+    your own words; do not paste their messages.
+
+## Never
+
+- Merge, enable auto-merge, approve or review deployments, or bypass a ruleset. The owner's
+  own merge of the admitted head is the trust decision.
+- Activate production, change domains or DNS, or post on external platforms without the
+  maintainer's decision for that exact action.
+- Rewrite Git history or delete archives without a separate owner decision.
+- Add vendor-specific agent files (CLAUDE.md, `.opencode/`, `.cursor/` …); runner wiring
+  lives in `tools/dev/`.
 
 ## Code Review Rules
 
 Runners and PR review bots apply the [Code Reviewer](agents/reviewers/code-review.md) rubric:
-check issue ACs, report severity/evidence/AC impact; never approve or merge. Their findings
-are iteration inputs, not a required role execution unless admitted under its launch contract.
-Flag generated `docs/`, RI views or locks edited without their owner; flag vendor-specific
-agent files (CLAUDE.md, `.opencode/`, `.cursor/` …); runner wiring lives in `tools/dev/`.
+check the issue's ACs and report severity, evidence and AC impact; never approve or merge.
+Flag generated `docs/`, RI views or locks edited without their owner, and vendor-specific
+agent files. Supporting references: [CONTRIBUTING.md](CONTRIBUTING.md),
+[REPOSITORY-MAP.md](REPOSITORY-MAP.md), [RI](.github/REPOSITORY-INTELLIGENCE.md),
+[acceptance](.github/ACCEPTANCE.md), [MEMORY.md](MEMORY.md).

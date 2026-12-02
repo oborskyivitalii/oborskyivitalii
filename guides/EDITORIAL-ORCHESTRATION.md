@@ -44,6 +44,19 @@
    until AC07 verifies the exact outgoing package, head and author exposure and
    transfer decisions. Existing publication owners apply their normal release gates.
 
+### Run budget and summary
+
+Each article has a process budget, accepted by the author on 2 December 2026 (issue 226):
+
+- One pass per role: researcher, analyst, critic, search analyst, drafter, editor and
+  reference checker, plus the outputs actually requested. That is about ten subagent runs
+  for a new article; an edit without a thesis change needs only the editor and checker.
+- A retry repeats only the failing step, at most twice. Anything beyond that stops the
+  run and asks the author whether to continue, narrow the scope or stop.
+- Record the runs as one summary in the PR or issue, not as evidence commits: for each
+  run, the role, requested and observed model, input identity, result and any hold or
+  retry. Keep raw returns outside Git.
+
 ### Article research entry
 
 The parent uses `node tools/orchestration/editorial-research.cjs < request.json`

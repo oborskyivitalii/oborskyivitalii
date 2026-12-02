@@ -823,7 +823,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "9b6ea9d072c493aa7ec1ecae655349440c8d2e2b4ab0ab16c4430de52584cb75",
+    "digest": "a94b3ef98f97fc5ca0c35f97809c5610ae6c26eeb02939dfef416c7d22e8e0a2",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1055,11 +1055,11 @@
       },
       {
         "path": ".github/repository-layout.json",
-        "sha256": "5cd3543472e35ab237d8bfe99c87dd131d1d5bdbeb246605469e72afeecacdde"
+        "sha256": "352af5e2abbccaafbf7730f80c89a70973a0483b37343291c306bad697445f9d"
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "bcb74eb83e723c98185b1ae9d531ba748bfe13f27532abf261aded54db85631e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1139,11 +1139,11 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "46031d11a70a14d4cf358094aa37506fc4eda2d89c1d568b171bcd2fde6f58b2"
+        "sha256": "344586bce4ad0011f9b1971228ccc2086faf76c80f6a1f41012080e469f0ed71"
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
+        "sha256": "d5875c4ce8aa694b2573e3ac944a13940088e1948a6557e8246ae62ce70b9b12"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1323,7 +1323,7 @@
       },
       {
         "path": "tests/test_root_layout.py",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "2dc9cf4a1c50dee1115b3c336d1d1b855ac4abbccca70e64a95fe60ca44eabcf"
       },
       {
         "path": "tools/check_code_style.py",
@@ -1331,7 +1331,7 @@
       },
       {
         "path": "tools/check_repository_layout.py",
-        "sha256": "bb72d6bd8f5d8d2eea158023168ddd7ff99fc37513d9a51e45273caddd18c42b"
+        "sha256": "5182cbd3c9d721694a440f906486e04a85cd475b105696c8260bc75cf9eb5eb7"
       },
       {
         "path": "tools/check_ri_ci.py",

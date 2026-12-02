@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f6377a587b024dcdba19629a650cb0f7338dc8cd3385dfa2126eaf9aac62c39f",
+    "digest": "588260a57d0668f8ed4ec1e0802987ed8dc53a36749d21324918ae549738baa3",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -506,17 +506,17 @@
       {
         "path": ".github/repository-layout.json",
         "identity_mode": "content",
-        "sha256": "5cd3543472e35ab237d8bfe99c87dd131d1d5bdbeb246605469e72afeecacdde"
+        "sha256": "352af5e2abbccaafbf7730f80c89a70973a0483b37343291c306bad697445f9d"
       },
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "bcb74eb83e723c98185b1ae9d531ba748bfe13f27532abf261aded54db85631e"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "27d91d74cb83225dc971fbe0f0cb129786396f8d31d4101a6fc72a63bd6f6341"
+        "sha256": "1f16997ad33821eb73befca74988f21388407abd26be458b5b3a040e0ad259ba"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -621,12 +621,17 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "46031d11a70a14d4cf358094aa37506fc4eda2d89c1d568b171bcd2fde6f58b2"
+        "sha256": "344586bce4ad0011f9b1971228ccc2086faf76c80f6a1f41012080e469f0ed71"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "identity_mode": "content",
+        "sha256": "4e4fb81fce4918b410ea2c4cc2d4d8cccad30a9efddbfc65a92e0f4a6bd250ae"
       },
       {
         "path": "CONTRIBUTING.md",
         "identity_mode": "content",
-        "sha256": "a19f068696d0c37a3a4fb53f36b7886cfa6b15255f6d9d4e8c5260167fab289f"
+        "sha256": "d5875c4ce8aa694b2573e3ac944a13940088e1948a6557e8246ae62ce70b9b12"
       },
       {
         "path": "LICENSE-CODE.md",
@@ -646,7 +651,7 @@
       {
         "path": "MEMORY.md",
         "identity_mode": "content",
-        "sha256": "d24105ce70d69ee13875d865e94bad8779a44771e24b4e8ea6bbdc2177023019"
+        "sha256": "6a0200dfceae8375f3c7f612720430158d24a8e7c82c9af3bc75d6a623f27328"
       },
       {
         "path": "NOTICE.md",
@@ -1715,7 +1720,7 @@
       {
         "path": "guides/EDITORIAL-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "8a32c7e282b582850d23016b36efa0b9137e19b92761cbbd02e3fc09312844b8"
+        "sha256": "c65aa1fc2e54287b4392137ed78b818002a307a5db208dbfc4eba74d070ecbad"
       },
       {
         "path": "guides/README.md",
@@ -14336,7 +14341,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "8af16dcbe4310d9e67be23354346a1a6d479538723c56ecbb529294bb6b52e39"
+        "sha256": "2dc9cf4a1c50dee1115b3c336d1d1b855ac4abbccca70e64a95fe60ca44eabcf"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",
@@ -14436,7 +14441,7 @@
       {
         "path": "tools/check_repository_layout.py",
         "identity_mode": "content",
-        "sha256": "bb72d6bd8f5d8d2eea158023168ddd7ff99fc37513d9a51e45273caddd18c42b"
+        "sha256": "5182cbd3c9d721694a440f906486e04a85cd475b105696c8260bc75cf9eb5eb7"
       },
       {
         "path": "tools/check_ri_ci.py",
@@ -17359,7 +17364,7 @@
     {
       "path": "AGENTS.md",
       "kind": "file",
-      "purpose": "Compact agent bootstrap, authority routes, issue-first work and completion rules.",
+      "purpose": "Compact agent guide: issue-first routes, risk-proportional review, checks, reporting and prohibitions.",
       "role": "guide",
       "owner": "AGENTS.md",
       "instructions": [
@@ -17368,9 +17373,20 @@
       "title": "Agent guide"
     },
     {
+      "path": "ARCHITECTURE.md",
+      "kind": "file",
+      "purpose": "Short human map of the site modules, editorial agent chain and pull-request-to-production path, with mermaid diagrams.",
+      "role": "guide",
+      "owner": "ARCHITECTURE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Architecture"
+    },
+    {
       "path": "CONTRIBUTING.md",
       "kind": "file",
-      "purpose": "Canonical issue-to-PR protocol, four independently executed quality-agent roles, requirements quality, test-design handoff, source evidence and closure.",
+      "purpose": "Canonical issue-to-PR protocol, risk-proportional independent review, research intake, failure diagnosis and closure.",
       "role": "guide",
       "owner": "CONTRIBUTING.md",
       "instructions": [
@@ -17414,7 +17430,7 @@
     {
       "path": "MEMORY.md",
       "kind": "file",
-      "purpose": "Bounded dated session handoff: verified baseline, decisions, open acceptance and next step.",
+      "purpose": "Pointer to the active owning issues; live work state stays in issues and PRs.",
       "role": "memory",
       "owner": "CONTRIBUTING.md",
       "instructions": [
