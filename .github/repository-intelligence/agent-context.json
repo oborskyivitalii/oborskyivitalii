@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "339e2683e1ad22752950386d4d8bd15d0a03913e1618408337b2780f6fbc2cad",
+    "digest": "16e4d0c5302b3f8c6e006cba09d7801a2cea2a5a4773464ac31d6252d429f84a",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "4bc729f47430569eae60e8c30627046481a1094386f9cba7cd7fb1d0df129198"
+        "sha256": "23d44110628ac60c70a0ee51693faaad0d695a626fe40fbc2300fec414b35ad9"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "70f74ed0f027a7f29ba38bb7359b6fce0d51aaadc5506ffe4af46a74bd49352d"
+        "sha256": "6cabd038fcebbb029382c4599d39c5d97580ba07072898a842f1ec437dbccced"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6078,7 +6078,7 @@
       {
         "path": "review/issue-226/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "8f76f23bf45ad5808debb9c85d323a5de1f768d9e83cba6fdfcf8af59f8354fb"
+        "sha256": "30245b91beb3a0b1c8c0fe5a057fca9c6642349134cb707d51fe35e8863da6b4"
       },
       {
         "path": "review/issue-232/workflow-guide-evidence.json",
@@ -14056,7 +14056,7 @@
       {
         "path": "tests/quality-sources.test.cjs",
         "identity_mode": "content",
-        "sha256": "c53ba6a4a5e031e72c2239d91f556e5c6870033db9fc8f0702449113752a58ef"
+        "sha256": "b94a154d9661d89edb742910bb7ae75321d0baa4ebd5641809da609a8d4a6b59"
       },
       {
         "path": "tests/quality.test.cjs",
@@ -15121,7 +15121,7 @@
       {
         "path": "tools/quality/scanners.cjs",
         "identity_mode": "content",
-        "sha256": "27e0b417563c571764f324f39cada0ec3fab074170469873e69b7a39aaeb3a21"
+        "sha256": "999fa883fe327d61a3017c09e2c3d7613c88cc7f3dfa9a42af3af3be229a472a"
       },
       {
         "path": "tools/quality/scroll-browser.cjs",
@@ -15142,6 +15142,11 @@
         "path": "tools/quality/secrets-issue213.json",
         "identity_mode": "content",
         "sha256": "682ee5126cf3fef41b1db4811d35bc307f4edaf51df0d074f47e33bb177ca1f2"
+      },
+      {
+        "path": "tools/quality/secrets-issue226.json",
+        "identity_mode": "content",
+        "sha256": "26ffc208dc036d6b8764ba622d373a8bbf60bcffac128e3cf07389f07b5c0a9e"
       },
       {
         "path": "tools/quality/secrets-issue232.json",
@@ -51206,6 +51211,17 @@
         "AGENTS.md"
       ],
       "title": "secrets-issue213.json"
+    },
+    {
+      "path": "tools/quality/secrets-issue226.json",
+      "kind": "file",
+      "purpose": "Issue226 checksum-only secret-scan ledger for the workflow-guide receipt and the rebound Bandit source digest of the layout tool.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "secrets-issue226.json"
     },
     {
       "path": "tools/quality/secrets-issue232.json",

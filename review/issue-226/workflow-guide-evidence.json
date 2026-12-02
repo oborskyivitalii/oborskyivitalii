@@ -1,6 +1,6 @@
 {
   "base_sha": "173be5968dbe5fba2d0fd1b0f6d40d5a350247e1",
-  "scope_sha256": "0647695a41f737a3963caaf44dfd1b74eb25f86bbc79286d5a93d2c826465004",
+  "scope_sha256": "e938d5174cd9a29ed1f872f8ec120e3d6a92aee73d4baaaabe9dfca19574dcbf",
   "paths": [
     ".github/ACCEPTANCE.md",
     ".github/ISSUE_TEMPLATE/work-item.md",
@@ -8,14 +8,20 @@
     ".github/pull_request_template.md",
     ".github/repository-layout.json",
     ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
     "AGENTS.md",
     "CONTRIBUTING.md",
     "agents/reviewers/README.md",
     "agents/reviewers/code-review.md",
     "guides/SITE-CHECK-PROFILES.md",
     "review/REVIEW-TEMPLATE.md",
+    "tests/quality-sources.test.cjs",
     "tests/test_root_layout.py",
-    "tools/check_repository_layout.py"
+    "tools/check_repository_layout.py",
+    "tools/quality/bandit-policy.json",
+    "tools/quality/scanners.cjs",
+    "tools/quality/secrets-issue226.json"
   ],
   "disposition": "updated",
   "sections": [

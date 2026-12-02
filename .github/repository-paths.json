@@ -22051,6 +22051,12 @@
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
+    "tools/quality/secrets-issue226.json": {
+      "kind": "file",
+      "purpose": "Issue226 checksum-only secret-scan ledger for the workflow-guide receipt and the rebound Bandit source digest of the layout tool.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
     "tools/quality/secrets-publication.json": {
       "kind": "file",
       "purpose": "Exact individually recomputed public generation and reviewed-validator checksum dispositions for the publication controllers; no broad secret exclusion.",

@@ -282,6 +282,7 @@
         "tools/quality/secrets-issue172.json",
         "tools/quality/secrets-issue232.json",
         "tools/quality/secrets-issue236.json",
+        "tools/quality/secrets-issue226.json",
         "tools/quality/generated-checksums.cjs",
         "tools/quality/python_toolchain.py",
         "tools/quality/toolchain/requirements.txt",
@@ -824,7 +825,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "5fff0cb6a027f3a40dbff3eec35bcd149f5a897791779862c04937b82998a508",
+    "digest": "92d9edefb725760298b6f8fe1f7520eec662ca2621bfffe87794afab5d682654",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1064,7 +1065,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "4bc729f47430569eae60e8c30627046481a1094386f9cba7cd7fb1d0df129198"
+        "sha256": "23d44110628ac60c70a0ee51693faaad0d695a626fe40fbc2300fec414b35ad9"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
