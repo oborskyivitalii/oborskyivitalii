@@ -25,7 +25,7 @@ flowchart TD
 | [Bootstrap](../PROJECT-BOOTSTRAP.md), [AGENTS](../AGENTS.md), [CONTRIBUTING](../CONTRIBUTING.md) | Start by checking live refs and reading the root and applicable scoped instructions. The task type routes the agent to owners for content (T0), code/template/style/config (T1), research input (T2), release/domain/DNS (T3), or repository management (T4). Mixed work follows all applicable routes. |
 | [Repository Intelligence](../.github/REPOSITORY-INTELLIGENCE.md) | One path catalog supplies a short [repository map](../REPOSITORY-MAP.md) and a complete machine-readable inventory. Lookup leads to canonical owners and their checks. Use `context-for-task --scope current` for active work, `history` for prior evidence or `all` for the complete inventory. The producer verifies the full indexed input set. |
 | GitHub issue, PR, and [acceptance policy](../.github/ACCEPTANCE.md) | The issue owns intent, scope and stable `ACxx` criteria. The Draft PR and commits carry `Refs #N`. The owning policy maps criteria to checks and explicit human gates. GitHub Actions runs those checks against identifiable source. The [WEB-34 link-back](https://github.com/oborskyivitalii/oborskyivitalii/issues/199#issuecomment-6815453606) is an observed Linear tracking link. |
-| [Versioned review](../review/REVIEW-TEMPLATE.md) and [MEMORY](../MEMORY.md) | Review artifacts retain findings, evidence and model handoffs under the same issue/PR. MEMORY holds the verified ref, decisions, remaining work and next action in five sections, within 120 lines and 8,192 UTF-8 bytes. [PR #192](https://github.com/oborskyivitalii/oborskyivitalii/pull/192) delivered the refresh protocol and bounds. A new session confirms the checkpoint against live evidence. |
+| [Architecture](../ARCHITECTURE.md), PR summaries and [MEMORY](../MEMORY.md) | ARCHITECTURE.md is the short human map of the site, the editorial agents and the PR-to-production path; a root-layout test fails if it names a missing path or role. Review results go in a PR comment or summary; `review/issue-N/` keeps only decisions that must outlive the merge ([review template](../review/REVIEW-TEMPLATE.md)). Since issue 226, MEMORY only points at the active owning issues, in five sections within 120 lines and 8,192 bytes; live state is the issue checklist and PR. |
 
 This layout keeps durable rules, task-specific decisions, and working context in
 their respective owners. Green automated checks establish their mapped results.
@@ -62,21 +62,17 @@ and versioned handoff. The role name describes the work the agent is responsible
 | [White-box QA](../agents/reviewers/white-box-qa.md) | Derive structural risks, test scenarios and independent expected outcomes. Map applicable cases to their existing suite or workflow. |
 | [Exploratory / Interaction QA](../agents/reviewers/exploratory-interaction-qa.md) | Exercise the applicable reader, operator or workflow surface. Record observations, uncovered limits and regression candidates. |
 
-The plan names the applicable roles from the complete diff and owning policy.
-Unknown scope holds advancement. Trust, routing, acceptance and cross-page
-runtime changes use all four roles.
-A bounded generator change uses code and white-box review, adding Requirements
-when the test oracle changes. Exploratory review follows the affected reader
-or operator surface. Explicit owning gates still apply. A fresh launch uses `fork_turns="none"` or a verified
-equivalent. Each reviewer receives the role prompt, applicable rules, intent,
-source/diff and evidence access. Author conversation and peer verdicts stay
-outside the packet. Review records identify the launch, prompt and packet,
-reviewed source, first judgment and limits. Correction review uses a fresh
-distinct reviewer with the affected finding IDs and evidence. A same-handle
-followup can clarify an existing record. Prior coverage can carry forward
-where the source, dependencies, prompts and test oracle remain unchanged and no
-new pass is required. An explicit new review supersedes prior evidence even on
-the same SHA.
+Since issue 226 review is proportional to risk. High-risk changes (trust,
+delivery, routing, rights, production, acceptance rules, cross-page runtime)
+need one fresh reviewer before Ready, and all four roles only by explicit
+decision. Medium-risk changes (engine code, templates, build tools, tests) need
+one fresh reviewer before Ready. Low-risk changes (content on an existing
+template, guides, copy, metadata) need no reviewer subagent: build checks and
+the author's approval are enough. A fresh launch uses `fork_turns="none"` or a
+verified equivalent; the reviewer gets the role prompt, rules, intent and
+diff, never the author's conversation or other verdicts. Its result goes in
+the PR as a comment or summary, and a fresh reviewer rechecks substantive
+corrections. Explicit owning gates still apply.
 
 Session agents make review judgments. GitHub Actions runs deterministic checks.
 The [parent-mediated reviewer admission](WEB-ORCHESTRATION.md#parent-mediated-reviewer-admission)
@@ -108,6 +104,9 @@ checker workers, each without forked context. Role
 skills and model tiers are declared in `agents/editorial/` and checked by
 `tools/orchestration/editorial-roles.cjs`; runners map tiers to models in
 `tools/dev/agent-models.json`. These roles supplement the four review roles above.
+Each article keeps a [run budget](EDITORIAL-ORCHESTRATION.md#run-budget-and-summary):
+one pass per role, at most two retries of a failing step, and one run summary in
+the PR instead of evidence commits.
 Accepted material continues through the [article workflow](ARTICLE-WORKFLOW.md#authoring-and-publication-sequence)
 and its publication gates.
 
