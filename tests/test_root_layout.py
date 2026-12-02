@@ -5,6 +5,7 @@ import copy
 import importlib.util
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -332,6 +333,85 @@ class ArchitectureGuideTests(unittest.TestCase):
             self.assertNotEqual(text, self.text, expected)
             missing, _ = architecture_problems(text)
             self.assertIn(expected, missing)
+
+
+REVIEW_LEGACY = "review/legacy-evidence.json"
+
+
+def review_files(root=REPO):
+    """Committed files under review/, with a filesystem fallback for fixtures."""
+    try:
+        listed = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "review"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.split("\0")
+        paths = [item for item in listed if item]
+    except (OSError, subprocess.CalledProcessError):
+        paths = []
+    if not paths:
+        paths = [
+            path.relative_to(root).as_posix()
+            for path in (root / "review").rglob("*")
+            if path.is_file()
+        ]
+    return sorted(paths)
+
+
+def review_evidence_problems(root=REPO, paths=None):
+    """New binary or oversized review evidence; legacy counts may only fall."""
+    legacy = json.loads((root / REVIEW_LEGACY).read_text(encoding="utf-8"))
+    limit, suffixes = legacy["limit_bytes"], tuple(legacy["text_suffixes"])
+    found = {}
+    for path in review_files(root) if paths is None else paths:
+        if path == REVIEW_LEGACY:
+            continue
+        size = (root / path).stat().st_size
+        if path.lower().endswith(suffixes) and size <= limit:
+            continue
+        key = "/".join(path.split("/")[:2])
+        found.setdefault(key, []).append((path, size))
+    problems = []
+    for key, items in sorted(found.items()):
+        files, total = legacy["folders"].get(key, [0, 0])
+        if len(items) > files or sum(size for _, size in items) > total:
+            names = ", ".join(path for path, _ in items[:5])
+            problems.append(
+                key + " holds binary or oversized evidence beyond the legacy record: " + names
+            )
+    return problems
+
+
+class ReviewEvidenceTests(unittest.TestCase):
+    def test_review_holds_no_new_binary_or_oversized_evidence(self):
+        self.assertEqual(review_evidence_problems(), [])
+
+    def test_new_binary_large_file_or_grown_legacy_folder_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "review/issue-1").mkdir(parents=True)
+            (root / "review/issue-9").mkdir(parents=True)
+            legacy = {
+                "limit_bytes": 64,
+                "text_suffixes": [".md", ".json"],
+                "folders": {"review/issue-1": [1, 10]},
+            }
+            (root / REVIEW_LEGACY).write_text(json.dumps(legacy), encoding="utf-8")
+            (root / "review/issue-1/old.png").write_bytes(b"x" * 10)
+            (root / "review/issue-9/notes.md").write_text("short", encoding="utf-8")
+            self.assertEqual(review_evidence_problems(root), [])
+            (root / "review/issue-9/shot.png").write_bytes(b"x")
+            (root / "review/issue-9/log.md").write_text("y" * 65, encoding="utf-8")
+            (root / "review/issue-1/new.zip").write_bytes(b"x")
+            problems = review_evidence_problems(root)
+            self.assertEqual(len(problems), 2)
+            self.assertIn("review/issue-1", problems[0])
+            self.assertIn("shot.png", problems[1])
+            self.assertIn("log.md", problems[1])
+            (root / "review/issue-1/new.zip").unlink()
+            (root / "review/issue-1/old.png").write_bytes(b"x" * 11)
+            self.assertIn("review/issue-1", review_evidence_problems(root)[0])
 
 
 if __name__ == "__main__":
