@@ -577,6 +577,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-242.json": {
+      "kind": "file",
+      "purpose": "Issue242 acceptance policy mapping the patched minimatch/ws lock, advisory gate, picomatch re-review and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -9274,6 +9280,18 @@
     "review/issue-237/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue237 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-242": {
+      "kind": "directory",
+      "purpose": "Issue242 minimatch and ws advisory fix independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-242/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue242 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },

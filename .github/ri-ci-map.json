@@ -192,7 +192,8 @@
         ".github/acceptance/issue-224.json",
         ".github/acceptance/issue-232.json",
         ".github/acceptance/issue-236.json",
-        ".github/acceptance/issue-237.json"
+        ".github/acceptance/issue-237.json",
+        ".github/acceptance/issue-242.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -342,7 +343,6 @@
         ".github/workflows/site-production.yml",
         ".github/workflows/site-release-candidate.yml",
         ".github/workflows/site-staging-merge.yml",
-        ".github/workflows/site-main-restage.yml",
         ".github/workflows/site-pages-migration.yml",
         "guides/SITE-PRODUCTION.md",
         "guides/SITE-RIGHTS.md",
@@ -821,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "10cdd9468dfdb69500edc4b182c131c00157f450506033b3a5ec153e89b840c6",
+    "digest": "bdc6f1601352ebbccad0aaaf6c54ad722ad3f1548d23f5c3add6f12aa1f952d3",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -941,7 +941,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "6e467845536d98084bdb19b15343dc91a2b077aa394993e6f835137bed22be32"
+        "sha256": "e7d8fb69865de86f64c02996b50d1df8f54bb018eb5d201b28bf9e1d7c2bd955"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -958,6 +958,10 @@
       {
         "path": ".github/acceptance/issue-237.json",
         "sha256": "eea9c9369ae9fd8beca9435845d8a481110f3a512c1bf4c13834a1d15c30969b"
+      },
+      {
+        "path": ".github/acceptance/issue-242.json",
+        "sha256": "e8dc83e720f9f964b76da30ecd96216ea46f09f1bf9022f26a70b28b698f5a2a"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -1049,7 +1053,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "3bd0fe901618a896d83d48c77534f2b00bf529b9f956d53dc43525f21fc23450"
+        "sha256": "ad12cefc5e9125e96ce738dcc6bdb6448e358bf9a532ae7593947ecdf930e7c9"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1073,7 +1077,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "2347a04007e30a1c296d455e294617b3140eb2560b7cf4bde247bf7e5827ced8"
+        "sha256": "cdaafdd8941a180af4379412cbb4bb5bd6f763b0b477476c650c723a33d6a4f3"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1089,15 +1093,11 @@
       },
       {
         "path": ".github/workflows/site-checks.yml",
-        "sha256": "bcbc679f8ceea102ffdda53065d68f41acbfca3298154208aa17156b315c0578"
+        "sha256": "da8dc5fcdf22260314210340634ba4477450d66b6bfbad760fb529226a695f82"
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "779f688f8b283c58ae10c9f9bb9d99bb9489fb8c770d6a0a377d355b32384d08"
-      },
-      {
-        "path": ".github/workflows/site-main-restage.yml",
-        "sha256": "0398f25008599e19055ed5421a46005d7fa8801372ab90e541b4c7cc4ed431ed"
+        "sha256": "9d305b4dc8e394b38c443effab51da48b329fa53abb94f782612fd1145f93501"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1105,11 +1105,11 @@
       },
       {
         "path": ".github/workflows/site-production.yml",
-        "sha256": "a81085591429db100fa3fa88ad0dd2ef17c02d68103fa7156833845075287da7"
+        "sha256": "6428be26a7400e14bb11c74afa8911ecff883d8f35ce0ef29721aaba2b787955"
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
-        "sha256": "e33c6926d7bc62f4574360fe42065995b420c3678d393d4ce2291be066a57b1c"
+        "sha256": "cd8e609f949aeb0ee1f55e968251191812803319cc342d2db5d9e76c8f817241"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -1121,7 +1121,7 @@
       },
       {
         "path": ".github/workflows/site-staging-merge.yml",
-        "sha256": "1ed60499fa16b5ed46d408ef15f70f824168250d9c07ff22323fc00b68d7e266"
+        "sha256": "f58d73ce6945fac8a75f7c3f6117d8884a2eff25fc262f2ae38c0f313191e0c7"
       },
       {
         "path": ".github/workflows/site-writing-probe.yml",
@@ -1233,7 +1233,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "763f7927c5e8d3426ff5acca31cbcb402b3a987c9204643284de21cab160a9f9"
+        "sha256": "36755bc6babb8f4874b9aed0b57fd616e4a8a052f64569e212c16ebe6b0e4a73"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1325,7 +1325,7 @@
       },
       {
         "path": "tools/check_ri_ci.py",
-        "sha256": "f2229e706dd3719ff2fb68e3454c7bb090a53fcb87a14ee01856dbdfb1a1a104"
+        "sha256": "b1e84510b1fa6cb8243049100c055062603cb4c79a27417f68919e14370aa29c"
       },
       {
         "path": "tools/issue_acceptance.py",
@@ -1349,7 +1349,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "91072a1c17c015d6888868fefb16eaf1541b2c61e605b6fb19ff074acf26943b"
+        "sha256": "dee218791394cd1091d4eb1f9f10db655987656fc7b1c8db539662ce18208f6e"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

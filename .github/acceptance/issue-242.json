@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 242,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/242",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The quality toolchain lock pins the patched minimatch 11.0.10 and ws 7.5.14 and 8.23.1 with registry integrity, and the lock diff changes only those entries and the required minimatch helper.",
+      "automated_scope": "BASIC installs the locked toolchain with npm ci and runs the source checks; the lock diff is reviewed.",
+      "checks": ["BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "The npm advisory gate passes with no exception for GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 or GHSA-37g9-w4hg-h9qr.",
+      "automated_scope": "BASIC runs the source security and advisory scanners against the installed toolchain; the unchanged advisory exception file is reviewed.",
+      "checks": ["BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC03",
+      "intent": "The expiring picomatch advisory review is re-reviewed against the current npm advisory feed and recorded in the issue.",
+      "automated_scope": "BASIC runs the advisory gate, which consults an exception only for a matching finding; the dated re-review is reviewed.",
+      "checks": ["BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC04",
+      "intent": "Generated Repository Intelligence views and the RI/CI map stay current after the lock change.",
+      "automated_scope": "CURRENT-RI verifies catalog completeness and fresh generated views; RI-CI verifies the repository map and CI routes.",
+      "checks": ["CURRENT-RI", "RI-CI", "BASIC"],
+      "gates": ["MERGE"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the minimatch/ws lock diff, unchanged advisory exceptions and the picomatch re-review in the issue 242 PR."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 242 PR after green CI on its head."
+    }
+  }
+}
