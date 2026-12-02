@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Maintained root/guide routes and failure cases, without freezing future content."""
 
+import base64
 import copy
+import hashlib
 import importlib.util
 import json
 import os
@@ -336,10 +338,16 @@ class ArchitectureGuideTests(unittest.TestCase):
 
 
 REVIEW_LEGACY = "review/legacy-evidence.json"
+# Pinned digest of REVIEW_LEGACY. Change both only to record removed legacy files.
+REVIEW_LEGACY_DIGEST = "pngUPLgLOjOITARb"
+
+
+def short_digest(data):
+    return base64.urlsafe_b64encode(hashlib.sha256(data).digest()[:12]).decode("ascii")
 
 
 def review_files(root=REPO):
-    """Committed files under review/, with a filesystem fallback for fixtures."""
+    """Committed files under review/; fixtures without Git scan the folder instead."""
     try:
         listed = subprocess.run(
             ["git", "-C", str(root), "ls-files", "-z", "review"],
@@ -359,27 +367,46 @@ def review_files(root=REPO):
     return sorted(paths)
 
 
-def review_evidence_problems(root=REPO, paths=None):
-    """New binary or oversized review evidence; legacy counts may only fall."""
-    legacy = json.loads((root / REVIEW_LEGACY).read_text(encoding="utf-8"))
-    limit, suffixes = legacy["limit_bytes"], tuple(legacy["text_suffixes"])
+def is_short_text(data, path, limit, suffixes):
+    if not path.lower().endswith(suffixes) or len(data) > limit or b"\0" in data:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def legacy_folders(root=REPO, paths=None, limit=65536, suffixes=(".md", ".json")):
+    """Per top-level review entry: [files, bytes, digest of sorted path/content hashes]."""
     found = {}
     for path in review_files(root) if paths is None else paths:
-        if path == REVIEW_LEGACY:
+        file = root / path
+        if path == REVIEW_LEGACY or not file.is_file():
             continue
-        size = (root / path).stat().st_size
-        if path.lower().endswith(suffixes) and size <= limit:
+        data = file.read_bytes()
+        if is_short_text(data, path, limit, suffixes):
             continue
         key = "/".join(path.split("/")[:2])
-        found.setdefault(key, []).append((path, size))
-    problems = []
+        found.setdefault(key, []).append((path, hashlib.sha256(data).hexdigest(), len(data)))
+    folders = {}
     for key, items in sorted(found.items()):
-        files, total = legacy["folders"].get(key, [0, 0])
-        if len(items) > files or sum(size for _, size in items) > total:
-            names = ", ".join(path for path, _ in items[:5])
-            problems.append(
-                key + " holds binary or oversized evidence beyond the legacy record: " + names
-            )
+        lines = "".join(path + "\t" + digest + "\n" for path, digest, _ in sorted(items))
+        folders[key] = [len(items), sum(size for *_, size in items), short_digest(lines.encode())]
+    return folders
+
+
+def review_evidence_problems(root=REPO, paths=None, pinned=None):
+    """Binary or oversized review files must be unchanged legacy files."""
+    raw = (root / REVIEW_LEGACY).read_bytes()
+    problems = []
+    if short_digest(raw) != (REVIEW_LEGACY_DIGEST if pinned is None else pinned):
+        problems.append(REVIEW_LEGACY + " differs from the pinned legacy record")
+    legacy = json.loads(raw)
+    current = legacy_folders(root, paths, legacy["limit_bytes"], tuple(legacy["text_suffixes"]))
+    for key, entry in current.items():
+        if legacy["folders"].get(key) != entry:
+            problems.append(key + " holds binary or oversized files outside the legacy record")
     return problems
 
 
@@ -387,31 +414,47 @@ class ReviewEvidenceTests(unittest.TestCase):
     def test_review_holds_no_new_binary_or_oversized_evidence(self):
         self.assertEqual(review_evidence_problems(), [])
 
-    def test_new_binary_large_file_or_grown_legacy_folder_fails(self):
+    def test_added_swapped_grown_or_disguised_evidence_and_record_edits_fail(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "review/issue-1").mkdir(parents=True)
             (root / "review/issue-9").mkdir(parents=True)
-            legacy = {
-                "limit_bytes": 64,
-                "text_suffixes": [".md", ".json"],
-                "folders": {"review/issue-1": [1, 10]},
-            }
-            (root / REVIEW_LEGACY).write_text(json.dumps(legacy), encoding="utf-8")
             (root / "review/issue-1/old.png").write_bytes(b"x" * 10)
+            (root / "review/issue-1/gone.zip").write_bytes(b"z" * 20)
             (root / "review/issue-9/notes.md").write_text("short", encoding="utf-8")
-            self.assertEqual(review_evidence_problems(root), [])
-            (root / "review/issue-9/shot.png").write_bytes(b"x")
-            (root / "review/issue-9/log.md").write_text("y" * 65, encoding="utf-8")
-            (root / "review/issue-1/new.zip").write_bytes(b"x")
-            problems = review_evidence_problems(root)
-            self.assertEqual(len(problems), 2)
-            self.assertIn("review/issue-1", problems[0])
-            self.assertIn("shot.png", problems[1])
-            self.assertIn("log.md", problems[1])
-            (root / "review/issue-1/new.zip").unlink()
-            (root / "review/issue-1/old.png").write_bytes(b"x" * 11)
-            self.assertIn("review/issue-1", review_evidence_problems(root)[0])
+            folders = legacy_folders(root, limit=64)
+            record = {"limit_bytes": 64, "text_suffixes": [".md", ".json"], "folders": folders}
+            raw = json.dumps(record).encode()
+            (root / REVIEW_LEGACY).write_bytes(raw)
+            pin = short_digest(raw)
+
+            def check():
+                return review_evidence_problems(root, pinned=pin)
+
+            self.assertEqual(check(), [])
+            cases = [
+                ("review/issue-9/shot.png", b"x", "review/issue-9"),
+                ("review/issue-9/log.md", b"y" * 65, "review/issue-9"),
+                ("review/issue-9/fake.md", b"\x89PNG\0", "review/issue-9"),
+                ("review/issue-1/old.png", b"y" * 10, "review/issue-1"),
+            ]
+            for path, data, key in cases:
+                original = (root / path).read_bytes() if (root / path).exists() else None
+                (root / path).write_bytes(data)
+                self.assertTrue(any(key in item for item in check()), path)
+                if original is None:
+                    (root / path).unlink()
+                else:
+                    (root / path).write_bytes(original)
+            self.assertEqual(check(), [])
+            (root / "review/issue-1/gone.zip").unlink()
+            (root / "review/issue-1/new.png").write_bytes(b"n" * 20)
+            self.assertIn("review/issue-1", check()[0])
+            (root / "review/issue-1/new.png").unlink()
+            self.assertIn("review/issue-1", check()[0])
+            record["folders"] = legacy_folders(root, limit=64)
+            (root / REVIEW_LEGACY).write_text(json.dumps(record), encoding="utf-8")
+            self.assertIn("pinned legacy record", check()[0])
 
 
 if __name__ == "__main__":
