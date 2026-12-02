@@ -40,14 +40,12 @@ Requirements-review identity/result before dependent implementation:
 Original intent → requirement/AC → observable outcome/oracle → test or external gate:
 Requirement ambiguity, assumptions, dependencies and remaining owner decisions:
 White-box risks and existing test owners; exploratory user/operator surfaces:
-Plan four distinct role launches (requirements, code review, white-box, exploratory).
-Each role returns its own completed result, including evidenced non-applicability
-where appropriate; no unlaunched pass or shared-role reviewer. Use waves if needed.
+Expected risk class (high / medium / low) and the reviewer role that fits it.
 
 ### Review / analysis / model handoff — YYYY-MM-DD
 
-Apply [independent subagent review after every iteration](../../CONTRIBUTING.md#independent-review-after-every-iteration).
-Iteration / separate reviewer identity / inspected source / findings and re-review outcome:
+Apply [risk-proportional review](../../CONTRIBUTING.md#independent-quality-agents).
+Reviewer result link (PR comment or summary) and how findings were resolved:
 Short synopsis and decision/task status:
 Owning PR and exact versioned `review/issue-N/YYYY-MM-DD-kind.md` section link:
 Keep technical findings and tasks there; this dated heading is the issue anchor.

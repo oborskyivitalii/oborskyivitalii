@@ -12,12 +12,11 @@ the production release. The linked contracts define the active routes and the de
 
 ```mermaid
 flowchart TD
-    Start["Project bootstrap"] --> Rules["Agent rules and repository map"]
+    Start["Project bootstrap"] --> Rules["Agent guide, architecture and repository map"]
     Rules --> Issue["Owning issue and acceptance criteria"]
     Issue --> PR["Draft PR and linked commits"]
-    PR --> Evidence["Review records and check results"]
-    Evidence --> Handoff["Session handoff"]
-    Handoff --> Issue
+    PR --> Evidence["Check results and review summary in the PR"]
+    Evidence --> Issue
 ```
 
 | Where | What it controls or records |

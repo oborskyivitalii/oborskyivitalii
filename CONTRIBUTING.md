@@ -203,7 +203,7 @@ A PR cannot lower its own class by editing this policy or by calling a diff smal
 | --- | --- | --- |
 | High | Trust, delivery, routing, rights, production, acceptance rules, cross-page runtime or recovery guards | Required before Ready. One fresh reviewer by default; all four roles only by explicit maintainer or issue decision |
 | Medium | Engine code, templates, styles, build or publishing tools, tests and their oracles | One fresh reviewer before Ready |
-| Low | T0 content on an existing template, guides, copy, metadata, deterministic regeneration | No reviewer subagent. Build checks and the author's approval are enough |
+| Low | T0 content on an existing template, guide prose that changes no rule, copy, metadata, deterministic regeneration | No reviewer subagent. Build checks and the author's approval are enough |
 
 A fresh reviewer is a separate subagent that did not author the change. Launch it with
 explicit `fork_turns="none"` or a verified equivalent, give it the issue and ACs, the

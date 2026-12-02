@@ -36,13 +36,15 @@ intent, PRs own execution.
 7. For code, template, style or config changes, follow CODE-STYLE and run its guard.
 8. Cite the issue as `Refs #N` in the PR and every commit. Keep substantive PRs Draft
    while iterating. Append dated scope decisions to the issue instead of rewriting intent.
-9. Review in proportion to risk ([details](CONTRIBUTING.md#independent-quality-agents)):
+9. Review in proportion to risk ([details](CONTRIBUTING.md#independent-quality-agents)).
+   Mixed changes take the highest class; an unclear class counts as high; a PR cannot
+   lower its own class.
 
 | Risk class | Examples | Independent review |
 | --- | --- | --- |
-| High | trust, delivery, rights, production, acceptance rules | Required before Ready: one fresh reviewer subagent by default, all four roles only by explicit decision |
-| Medium | engine code, templates, build tools, tests | One fresh reviewer before Ready |
-| Low | T0 content, guides, copy, metadata | None. Build checks and the author's approval are enough |
+| High | trust, delivery, routing, rights, production, acceptance rules, cross-page runtime, recovery guards | Required before Ready: one fresh reviewer subagent by default, all four roles only by explicit decision |
+| Medium | engine code, templates, styles, build or publishing tools, tests and their oracles | One fresh reviewer before Ready |
+| Low | T0 content on an existing template, guide prose that changes no rule, copy, metadata | None. Build checks and the author's approval are enough |
 
    Self-review is never independent review. Post the result as a PR comment or summary;
    add a `review/issue-N/` file only for a decision that must outlive the merge.
@@ -50,6 +52,8 @@ intent, PRs own execution.
     for site changes, and RI `build` and `verify` after indexed path changes. If a check
     fails, find out why before changing or rerunning anything
     ([failure diagnosis](CONTRIBUTING.md#diagnose-failures-before-changing-or-rerunning)).
+    Check test impact first ([test-impact review](CONTRIBUTING.md#review-test-impact-before-advancing));
+    RI changes also run `tests/test_repository_intelligence.py`.
 11. Editorial runs keep a budget: see the
     [editorial orchestration guide](guides/EDITORIAL-ORCHESTRATION.md#run-budget-and-summary).
 

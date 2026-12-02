@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "8a40bb15c7f4087343be34d3da90802522945924ba5e4b9f7abff56b21066010",
+    "digest": "70199a564e8ee3d45a09ce42949ce85ea0cabd62b68151d0e0418d3c14bf0388",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -207,7 +207,7 @@
       {
         "path": ".github/ACCEPTANCE.md",
         "identity_mode": "content",
-        "sha256": "6b67e083df18236a8bc347a8346ef03beda426ebd2a1608896ba82359cfa5e81"
+        "sha256": "fb7eabf3c31a8f8810a11957c07e980b5757be2aa180a1ab0e2be1facc2fe82a"
       },
       {
         "path": ".github/ISSUE_TEMPLATE/research-input.md",
@@ -217,12 +217,12 @@
       {
         "path": ".github/ISSUE_TEMPLATE/work-item.md",
         "identity_mode": "content",
-        "sha256": "f77e11c6e8cc1d323ebec943df2bebe3a0a4250e3f0b922b7fa79242732b4b04"
+        "sha256": "ac49ac7e9d01a6dde2e85db0c20277a1abe99ed653bf27e1c2350ec542018781"
       },
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
         "identity_mode": "content",
-        "sha256": "a36ec4c503ca04dfa34201d482e9c734039e850eae518b161b6f4a81152a9fc2"
+        "sha256": "50d2057464ce1ac97e4e927b40b611f7dc2526366bd7919b80f8835142fead6b"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -492,7 +492,7 @@
       {
         "path": ".github/pull_request_template.md",
         "identity_mode": "content",
-        "sha256": "87a1617019e822d161e9b7b6764a08d9c9ab1fe128d8490f2439a06b34b5fba0"
+        "sha256": "9cd15e94fb5d5b616087230e10a7085c5f04ad29314edc0501f35e15acf4d9ef"
       },
       {
         "path": ".github/repository-intelligence-config.json",
@@ -516,7 +516,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "1f16997ad33821eb73befca74988f21388407abd26be458b5b3a040e0ad259ba"
+        "sha256": "76c3b084981b5c64b82727d5747a76c3ab47cb09456ba6a84cc0312668584415"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -621,17 +621,17 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "344586bce4ad0011f9b1971228ccc2086faf76c80f6a1f41012080e469f0ed71"
+        "sha256": "a7632043ad849b545948b983fc074908ad3d71c822f4dc005d6cd80dd268f4fa"
       },
       {
         "path": "ARCHITECTURE.md",
         "identity_mode": "content",
-        "sha256": "4e4fb81fce4918b410ea2c4cc2d4d8cccad30a9efddbfc65a92e0f4a6bd250ae"
+        "sha256": "e92c3b3852bd12c43ea9943bffffd8e65ad1c38553e376d77bae6e722a306bfd"
       },
       {
         "path": "CONTRIBUTING.md",
         "identity_mode": "content",
-        "sha256": "d5875c4ce8aa694b2573e3ac944a13940088e1948a6557e8246ae62ce70b9b12"
+        "sha256": "990cedc0f640d245dc84bac79c04fc4a4e1888901d33a86b241b2b824013a1a3"
       },
       {
         "path": "LICENSE-CODE.md",
@@ -710,12 +710,12 @@
       {
         "path": "agents/reviewers/README.md",
         "identity_mode": "content",
-        "sha256": "725c8432ec1f2fea9a61cdbaba01d32676778b3e83b7a73fe2faea422b4ea0a8"
+        "sha256": "96356ea4b736d74c0cd4230c049f1ed53da3992a72ae5cfa33588cddbb94d67c"
       },
       {
         "path": "agents/reviewers/code-review.md",
         "identity_mode": "content",
-        "sha256": "26b3fba125bf65126455bcd1aa7d2500d4f1766f2865bae5041378893a970697"
+        "sha256": "0db5de895c291aa699953ba04316be90030f3cb3f682c27702b1b10c1e90e9cc"
       },
       {
         "path": "agents/reviewers/exploratory-interaction-qa.md",
@@ -1735,7 +1735,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "d8ce28e6cb469b7d39d2322a36c07612bcf441a4c2222671f15ba92feacff75a"
+        "sha256": "5ba118b8af995d86a61b95233ba67f3fc83aaa4c9d5ecdd9c1224a27227468c1"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1745,7 +1745,7 @@
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
         "identity_mode": "content",
-        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
+        "sha256": "c60d94474e17793bd69bf25a6753326815e5c851d5fe7646bf00465c4dbb1df7"
       },
       {
         "path": "guides/SITE-CONTENT-RELEASE.md",
@@ -1810,7 +1810,7 @@
       {
         "path": "review/REVIEW-TEMPLATE.md",
         "identity_mode": "content",
-        "sha256": "4629677a48375fc25ef316b33e07f6265a8fb8da8e5b703965d6dbd0bb108e66"
+        "sha256": "5fbbb5860c001c32aeabad50ec050fddaab59314157423380834ffdc3c46fa24"
       },
       {
         "path": "review/assets/site-day-night-concept-20261002.png",
@@ -14341,7 +14341,7 @@
       {
         "path": "tests/test_root_layout.py",
         "identity_mode": "content",
-        "sha256": "2dc9cf4a1c50dee1115b3c336d1d1b855ac4abbccca70e64a95fe60ca44eabcf"
+        "sha256": "55f8a09fdcece17380cf8a17b5635c41f15b0cea5230bc7ca5b196eff5cfda27"
       },
       {
         "path": "tests/test_ubuntu_downloads.py",

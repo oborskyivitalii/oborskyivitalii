@@ -42,8 +42,9 @@ flowchart LR
 
 Articles, PDFs, talks and posts are prepared by role agents launched from a parent
 session. Each role is a prompt in `agents/editorial/` that declares its skills (from
-`.agents/skills/`) and a model tier. Critic and editor run on a different model from the
-author of the text. The author decides at each gate.
+`.agents/skills/`) and a model tier. Reviewing roles must run on a different model from
+the role whose work they check: the critic differs from the analyst, and the editor and
+reference checker differ from the drafter. The author decides at each gate.
 
 ```mermaid
 flowchart LR
@@ -52,11 +53,12 @@ flowchart LR
   critic --> r1{"Author: thesis and brief"}
   r1 -->|accept| search["search-analyst"]
   r1 -->|stop or narrow| stop(["Stop or return"])
-  search --> drafter["article-drafter"]
+  search --> rs{"Author: search brief"}
+  rs --> drafter["article-drafter"]
   drafter --> editor["editorial-reviewer"]
   editor --> refs["reference-checker"]
   refs --> r2{"Author: manuscript"}
-  r2 --> outputs["HTML, reading PDF, platform kits"]
+  r2 --> outputs(["HTML, reading PDF, platform kits"])
 ```
 
 - The workflow is in the [editorial-workflow skill](.agents/skills/editorial-workflow/SKILL.md)
@@ -69,16 +71,18 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  pr["Pull request"] --> checks["Site basic checks<br>site-checks.yml"]
-  pr --> preview["PR preview and staging<br>site-color-review.yml"]
-  checks --> admission["Change admission<br>change-admission.yml"]
-  preview --> admission
+  pr["Pull request"] --> checks["Site basic checks, navigation<br>and issue acceptance<br>site-checks.yml, navigation.yml,<br>issue-acceptance.yml"]
+  checks --> staging["PR preview and staging<br>site-color-review.yml"]
+  staging --> admission["Change admission<br>change-admission.yml"]
+  checks --> admission
   admission --> merge{"Owner merges"}
   merge --> candidate["Frozen production candidate<br>site-release-candidate.yml"]
   candidate --> prod["Authorized production<br>site-production.yml"]
   prod --> pages["GitHub Pages: vitaliioborskyi.ai"]
 ```
 
+- Preview and staging start automatically once the checks finish; change admission
+  waits for both before the owner can merge.
 - Agents never merge or start production; the owner does both.
 - Each production release is an immutable `prod-YYYY-MM-DD.N` GitHub release with the
   published archive and its rights inventory.

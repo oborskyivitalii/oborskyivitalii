@@ -823,11 +823,11 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "a94b3ef98f97fc5ca0c35f97809c5610ae6c26eeb02939dfef416c7d22e8e0a2",
+    "digest": "5e0ecb61f4a40109f7fbf7527b189c55345779eda04d97fa49928734cd850300",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
-        "sha256": "6b67e083df18236a8bc347a8346ef03beda426ebd2a1608896ba82359cfa5e81"
+        "sha256": "fb7eabf3c31a8f8810a11957c07e980b5757be2aa180a1ab0e2be1facc2fe82a"
       },
       {
         "path": ".github/ISSUE_TEMPLATE/research-input.md",
@@ -835,11 +835,11 @@
       },
       {
         "path": ".github/ISSUE_TEMPLATE/work-item.md",
-        "sha256": "f77e11c6e8cc1d323ebec943df2bebe3a0a4250e3f0b922b7fa79242732b4b04"
+        "sha256": "ac49ac7e9d01a6dde2e85db0c20277a1abe99ed653bf27e1c2350ec542018781"
       },
       {
         "path": ".github/REPOSITORY-INTELLIGENCE.md",
-        "sha256": "a36ec4c503ca04dfa34201d482e9c734039e850eae518b161b6f4a81152a9fc2"
+        "sha256": "50d2057464ce1ac97e4e927b40b611f7dc2526366bd7919b80f8835142fead6b"
       },
       {
         "path": ".github/acceptance/issue-102.json",
@@ -1047,7 +1047,7 @@
       },
       {
         "path": ".github/pull_request_template.md",
-        "sha256": "87a1617019e822d161e9b7b6764a08d9c9ab1fe128d8490f2439a06b34b5fba0"
+        "sha256": "9cd15e94fb5d5b616087230e10a7085c5f04ad29314edc0501f35e15acf4d9ef"
       },
       {
         "path": ".github/repository-intelligence-config.json",
@@ -1139,11 +1139,11 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "344586bce4ad0011f9b1971228ccc2086faf76c80f6a1f41012080e469f0ed71"
+        "sha256": "a7632043ad849b545948b983fc074908ad3d71c822f4dc005d6cd80dd268f4fa"
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "d5875c4ce8aa694b2573e3ac944a13940088e1948a6557e8246ae62ce70b9b12"
+        "sha256": "990cedc0f640d245dc84bac79c04fc4a4e1888901d33a86b241b2b824013a1a3"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1151,11 +1151,11 @@
       },
       {
         "path": "agents/reviewers/README.md",
-        "sha256": "725c8432ec1f2fea9a61cdbaba01d32676778b3e83b7a73fe2faea422b4ea0a8"
+        "sha256": "96356ea4b736d74c0cd4230c049f1ed53da3992a72ae5cfa33588cddbb94d67c"
       },
       {
         "path": "agents/reviewers/code-review.md",
-        "sha256": "26b3fba125bf65126455bcd1aa7d2500d4f1766f2865bae5041378893a970697"
+        "sha256": "0db5de895c291aa699953ba04316be90030f3cb3f682c27702b1b10c1e90e9cc"
       },
       {
         "path": "agents/reviewers/exploratory-interaction-qa.md",
@@ -1175,11 +1175,11 @@
       },
       {
         "path": "guides/SITE-CHECK-PROFILES.md",
-        "sha256": "a4e8ef58402e5dd7fb52347388264027a6d9121de00a16b2f364932cb9278c11"
+        "sha256": "c60d94474e17793bd69bf25a6753326815e5c851d5fe7646bf00465c4dbb1df7"
       },
       {
         "path": "review/REVIEW-TEMPLATE.md",
-        "sha256": "4629677a48375fc25ef316b33e07f6265a8fb8da8e5b703965d6dbd0bb108e66"
+        "sha256": "5fbbb5860c001c32aeabad50ec050fddaab59314157423380834ffdc3c46fa24"
       },
       {
         "path": "review/issue-5/2026-10-20-controller-bootstrap.md",
@@ -1323,7 +1323,7 @@
       },
       {
         "path": "tests/test_root_layout.py",
-        "sha256": "2dc9cf4a1c50dee1115b3c336d1d1b855ac4abbccca70e64a95fe60ca44eabcf"
+        "sha256": "55f8a09fdcece17380cf8a17b5635c41f15b0cea5230bc7ca5b196eff5cfda27"
       },
       {
         "path": "tools/check_code_style.py",
