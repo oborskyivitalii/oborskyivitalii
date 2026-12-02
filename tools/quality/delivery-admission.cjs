@@ -456,7 +456,8 @@ async function collectRoute(route, github, context, number, root, comparison) {
     );
     git.git(root, ['fetch', '--no-tags', 'origin', pr.head.sha]);
   }
-  const base = git.text(git.git(root, ['merge-base', context.sha, pr.head.sha])).trim();
+  // Issue 221 AC04: one merge-base or fail closed (criss-cross history).
+  const base = git.mergeBase(root, context.sha, pr.head.sha);
   sha(base);
   const candidate = git.resolve(root, pr.head.sha),
     controller = git.resolve(root, context.sha);
@@ -739,7 +740,12 @@ async function stageIdentity(github, context, number, expectedSource) {
   assert.equal(context.actor, owner);
   const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
   assert.equal(main.protected, true);
-  assert.equal(main.commit.sha, context.sha);
+  // Issue 221 AC04: main may advance during the run; the controller must stay
+  // protected main history.
+  assert.ok(
+    await require('../staging/review-flow.cjs').inMainHistory(github, context, context.sha),
+    'staging controller is not protected main history'
+  );
   const pr = (
     await github.rest.pulls.get({
       ...context.repo,

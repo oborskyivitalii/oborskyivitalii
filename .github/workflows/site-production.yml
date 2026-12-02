@@ -16,7 +16,7 @@ on:
         type: string
         default: ''
       release_pr:
-        description: Merged PR matching the exact source (publish only)
+        description: The PR whose merge commit is the release SHA (publish only)
         type: string
         default: ''
       release_evidence:
@@ -132,6 +132,9 @@ jobs:
       deployments: write
       pages: write
       id-token: write
+      # Issue 221 AC04: re-verify the attested main eligibility record of a drifted or
+      # waived-head (D-1) merge.
+      attestations: read
     env:
       GH_TOKEN: ${{ github.token }}
       PRODUCTION_ENABLED: ${{ vars.SITE_PRODUCTION_ENABLED }}

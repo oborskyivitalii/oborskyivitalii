@@ -27,10 +27,10 @@
     },
     {
       "id": "AC04",
-      "intent": "strict is off, merge drift is restaged, probes move out and unconsumed profile rows are dropped.",
-      "automated_scope": "RETIRE verifies the first part (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer, its site-checks caller and the five dispatch-only probes are absent; review/issue-221/retired-workflows.md has a row for each with a last-version link, and a last-run link for each probe (site-staging.yml never ran as its own workflow); no workflow names a retired file; site-color-review.yml is the only workflow that deploys to the staging alias in any literal --branch spelling (a branch set through a variable or expression is not matched); every test file keeps exactly one test-profile row with a non-empty profile list, so no row is dropped (137 rows before and after this part). BROWSER-ARCHIVES verifies the remaining browser consumers. Not yet implemented: the merge-drift restage and carried production eligibility (D-1, D-2, D-4, D-7, a later PR); strict stays on until it lands and the owner edits the ruleset (RULESET), and a real behind-main admission and drift restage are then observed (DRIFT-RUN).",
-      "checks": ["RETIRE", "BROWSER-ARCHIVES"],
-      "gates": ["REVIEW", "RULESET", "DRIFT-RUN"]
+      "intent": "strict is off; a merge whose output differs from the last staged output is restaged on main automatically, and production can use an attested main eligibility record; probes move out and no test-profile row is dropped.",
+      "automated_scope": "RETIRE verifies the first part (owner decisions D-3, D-5, D-6, 2026-12-01): the legacy site-staging.yml writer, its site-checks caller and the five dispatch-only probes are absent; review/issue-221/retired-workflows.md has a row for each with a last-version link, and a last-run link for each probe (site-staging.yml never ran as its own workflow); no workflow names a retired file; only site-color-review.yml and site-main-restage.yml deploy to the staging alias in any literal --branch spelling, each behind the staging alias lock (a branch set through a variable or expression is not matched); every test file keeps exactly one test-profile row with a non-empty profile list. BROWSER-ARCHIVES verifies the remaining browser consumers. DRIFT verifies merge drift (D-1, D-2, D-4, D-7) with fixtures, at the decision function and through evaluate: staged-head, carried, restage and superseded; an owner dispatch always restages and keeps a violation's trust; owner trust by the AC03 timeline rule (an auto-merge ever enabled is a violation); an owner-merge violation always restages and its record is never production-eligible; a violation in the range (from the merge-base of the PR head, checked with argument-sensitive git stubs, or in (L, M]) or a tainted source makes an owner merge restage, which clears the taint and says so in its status, unless a newer restaged owner-trust record already cleared it; a direct push in the range fails closed; a carry needs a record chain within the bound (tested at the bound for the writer and the reader) whose root staging evidence outlives a margin, and a staged-head decision needs the same of its PR staging evidence (every public, gate and report artifact); every chain link is read only through a mocked Sigstore verification bound to run attempt, event, ref and build config; production falls back to the record only on the typed tree-differs or waived-head errors (the waived-head path runs in a fixture; any other staging-evidence error keeps the original path), requires the release PR to be the PR of M, the restage job table and three equal plain manifests, and the build runs the record checks before using the staged generation; an overtaken run ends superseded unless its decide, candidate, shard, build, full or record job failed (gate wiring checked as text), and then names the failed job; each restage names its cause, and any owner-trust restage that clears an earlier violation says so (a best-effort walk to the newest owner-trust record); an owner dispatch restages even when every range, merge-base, range-trust, chain or record lookup of the decision fails (resolving M itself can still fail it); a cancelled decision is neutral and comments while its commit is still main; a staged-head record needs an owner-triggered PR staging that passed the production job table, and the restage job table does not include the decision-only output job; production owns the content-baseline trust rule. Content-baseline reuse of a drifted or waived-head merge reads the same record (wiring only; no fixture runs that path); its history check of intervening repository-only merges is not adapted to records, so a repository merge whose tree differs from its tested head is not reused and the content PR takes the platform build (fails closed; recorded deviation). BASE verifies merge-base binding: the delivery-git and Navigation helpers return the single merge-base and fail closed on criss-cross history (both run on real Git fixtures); Basic checks and the staging target compute it with plain git (checked as text); staging identity and later staging phases accept a controller in protected main history and refuse a diverged one; Change admission and content baseline call the same helper (not separately tested). Strict stays on until this lands and the owner edits the ruleset (RULESET); a real behind-main admission and drift restage are then observed (DRIFT-RUN).",
+      "checks": ["RETIRE", "BROWSER-ARCHIVES", "DRIFT", "BASE"],
+      "gates": ["REVIEW", "RULESET", "DRIFT-RUN", "RESIDUAL"]
     },
     {
       "id": "AC05",
@@ -82,6 +82,14 @@
     "BROWSER-ARCHIVES": {
       "kind": "unittest",
       "test": "test_browser_archives.BrowserConsumerWiringTests.test_all_existing_consumers_restore_exact_sets_without_cdn_downloads"
+    },
+    "DRIFT": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_merge_drift"
+    },
+    "BASE": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_base_binding"
     }
   },
   "gates": {
@@ -103,7 +111,7 @@
     },
     "DRIFT-RUN": {
       "kind": "human",
-      "description": "After the RULESET edit: a real PR admitted while behind main merges, and the merged output that differs from the last staged output is restaged automatically on main; an output-equal merge restages nothing. Run links recorded in the issue."
+      "description": "After the RULESET edit: a real PR admitted while behind main merges; a merged output that differs from the last staged output is restaged automatically on main and its record verifies with a real gh attestation verify; an output-equal merge restages nothing once a first record exists, unless its Color rendition inputs differ from the staged head or record (the first equal-output merge without a staged head restages once, as bootstrap); a production candidate on the record path (identical-tree waived head or drifted merge) freezes its edition within the plain-build limit; a PR staging after a main restage reads its recovery state across the two workflows; an owner-merge violation merge restages with a visible status. Run links recorded in the issue."
     },
     "TRUST": {
       "kind": "human",
@@ -136,6 +144,10 @@
     "AUTO-RESIDUAL": {
       "kind": "human",
       "description": "The owner records acceptance of the AC02 residuals: candidate code builds in main-context jobs without provider secrets and now without a per-run owner decision (the preview-secret residual); a rollback runs only after its lock holder check, so a failed lock read after a failed deploy skips the rollback, unlike AC02's 'always completes' (reads are retried; recovery evidence stays); the lock is cooperative, so any contents: write token can delete the tag; the legacy site-staging.yml writer is not locked and must stay off until AC04; an older head's run holds the per-PR queue until it ends without deploying; and admissions started by automatic runs are not serialized with PR-workflow admissions, so the newest check decides."
+    },
+    "RESIDUAL": {
+      "kind": "human",
+      "description": "At AC04 closure the owner accepts or rejects the open residual m-8: an owner-merge violation merge itself never reaches production; a staged owner PR branched after the violation records staged-head without a restage; equal-output restages beyond the literal D-7 for bootstrap (no record yet), staging evidence with seven days or less left, a record chain at its 50-link bound, a direct push in the range, and Color rendition inputs that differ from the staged head or record (any change to the effect inputs, the retained manifest, tools/staging/review-flow.cjs or a module the rendition runs or loads at load time, or a failure to list the inputs or of git); and an identical-tree merge whose PR staging production refuses (expired evidence, or a staging not triggered by the owner) is not released from its record (production waits for a later merge). (The owner accepted on 2026-12-01 that an owner merge whose range or carried source holds a violation restages even when its output is equal, an exception to the literal D-2 and D-7, and that this restage makes the violation's changes eligible for production.) (The D-2 residuals, stale generated registries on main and unrevoked old admissions, were accepted on 2026-12-01.)"
     }
   }
 }

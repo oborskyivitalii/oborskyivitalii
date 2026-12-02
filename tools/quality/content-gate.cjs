@@ -106,7 +106,13 @@ function verifyReuse(directory) {
   for (const [name, info] of Object.entries(prior.record.files))
     if (/^(?:runtime\/|media\/|assets\/)|\.(?:js|css)$/.test(name))
       assert.deepEqual(manifest.files[name], info, 'changed delivered platform byte ' + name);
-  assert.equal(prior.record.sourceCommit, proof.authentication.sourceCommit);
+  // Issue 221 AC04: on the record path the prior bytes come from the chain's staging source.
+  assert.equal(
+    prior.record.sourceCommit,
+    proof.authentication.derivation === 'eligible-main-record'
+      ? proof.authentication.testedSource
+      : proof.authentication.sourceCommit
+  );
   for (const [name, field] of [
     ['routes', 'builtRoutes'],
     ['articles', 'builtArticles'],

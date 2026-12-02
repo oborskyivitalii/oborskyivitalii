@@ -23,7 +23,7 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
       SITE_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || inputs.candidate_sha }}
-      SITE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -36,6 +36,17 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: 3.12.14
+      - name: Bind the PR to its single merge-base with main (issue 221 AC04)
+        if: github.event_name == 'pull_request'
+        run: |
+          # Plain git: this job may run the base's tools, which predate any helper.
+          git fetch --no-tags origin "$PR_BASE_SHA" "$SITE_CANDIDATE_SHA"
+          bases="$(git merge-base --all "$PR_BASE_SHA" "$SITE_CANDIDATE_SHA")"
+          if [ "$(printf '%s\n' "$bases" | grep -c .)" != 1 ]; then
+            echo "::error::The PR has several or no merge-bases with main; merge main into the PR."
+            exit 1
+          fi
+          echo "SITE_BASE_SHA=$bases" >> "$GITHUB_ENV"
       - name: Install exact source test toolchain
         run: |
           npm ci --prefix tools/quality/toolchain --ignore-scripts
@@ -77,7 +88,7 @@ jobs:
       gate_upload_digest: ${{ steps.gate.outputs.artifact-digest }}
     env:
       SITE_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || inputs.candidate_sha }}
-      SITE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
       - name: Reject incomplete, skipped, failed or cancelled source matrix
         run: test "${{ needs.source_shards.result }}" = "success"
@@ -89,6 +100,17 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24.19.0
+      - name: Bind the PR to its single merge-base with main (issue 221 AC04)
+        if: github.event_name == 'pull_request'
+        run: |
+          # Plain git: this job may run the base's tools, which predate any helper.
+          git fetch --no-tags origin "$PR_BASE_SHA" "$SITE_CANDIDATE_SHA"
+          bases="$(git merge-base --all "$PR_BASE_SHA" "$SITE_CANDIDATE_SHA")"
+          if [ "$(printf '%s\n' "$bases" | grep -c .)" != 1 ]; then
+            echo "::error::The PR has several or no merge-bases with main; merge main into the PR."
+            exit 1
+          fi
+          echo "SITE_BASE_SHA=$bases" >> "$GITHUB_ENV"
       - name: Select work with the protected-base classifier
         id: selection
         env:
