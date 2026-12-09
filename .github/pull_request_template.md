@@ -25,28 +25,13 @@ Review of applicable rules outside the automatic guard (or reason not applicable
 
 ## Review and rights
 
-Four actual separate [quality-agent executions](../CONTRIBUTING.md#independent-quality-agents):
-
-| Role | Agent/execution identity | Source, scope and independent result link | Remaining finding/limit |
-| --- | --- | --- | --- |
-| Requirements & Acceptance Reviewer | | pending | |
-| Code Reviewer | | pending | |
-| White-box QA | | pending | |
-| Exploratory / Interaction QA | | pending | |
-
-Requirements preflight/final reconciliation; affected correction rechecks:
-Risk/AC → scenario/oracle → reused/new test → suite/profile/workflow/job → actual evidence:
-Exploration charter/environment/actions/observations; automation/manual/deferred dispositions:
-Only the independently launched role can justify non-applicability after inspection.
-Pending/unavailable execution is not a pass; an agent cannot accept its own authored work.
-
-Per-iteration [independent subagent review](../CONTRIBUTING.md#independent-review-after-every-iteration):
-Iteration / separate reviewer identity / inspected source/diff / materials and limits:
-Findings with AC impact / dispositions / correction re-review and final reviewed identity:
+Risk class ([independent quality agents](../CONTRIBUTING.md#independent-quality-agents)): high / medium / low, with a one-line reason:
+Independent reviewer result (required for high and medium; link the PR comment or summary, role and reviewed head):
+Findings and how each was resolved; recheck of substantive corrections:
 Editorial/rights review if publishing:
 Source identity, upstream adapter pin/license and edition manifest:
 Unresolved decisions:
-Versioned review/analysis/handoff artifact and its section:
+`review/issue-N/` file, only for a decision that must outlive the merge:
 Owning issue's dated review/handoff anchor:
 Execution-task dispositions and acceptance effects:
 

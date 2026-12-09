@@ -1,0 +1,33 @@
+{
+  "base_sha": "173be5968dbe5fba2d0fd1b0f6d40d5a350247e1",
+  "scope_sha256": "3658cb4838a71a2a8b589313359a3a67c8ac7c88164b2f9b7a87b4aa0894e98c",
+  "paths": [
+    ".github/ACCEPTANCE.md",
+    ".github/ISSUE_TEMPLATE/work-item.md",
+    ".github/REPOSITORY-INTELLIGENCE.md",
+    ".github/pull_request_template.md",
+    ".github/repository-layout.json",
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "agents/reviewers/README.md",
+    "agents/reviewers/code-review.md",
+    "guides/SITE-CHECK-PROFILES.md",
+    "review/REVIEW-TEMPLATE.md",
+    "tests/quality-sources.test.cjs",
+    "tests/test_root_layout.py",
+    "tools/check_repository_layout.py",
+    "tools/quality/bandit-policy.json",
+    "tools/quality/scanners.cjs",
+    "tools/quality/secrets-issue226.json"
+  ],
+  "disposition": "updated",
+  "sections": [
+    "Harness and ownership",
+    "Agents and orchestration"
+  ],
+  "rationale": "The harness table and its diagram now name ARCHITECTURE.md, record review results in the PR instead of versioned review files, and describe MEMORY.md as a pointer to the active issues. The agents section replaces the four-role and per-iteration rule with the three risk classes owned by CONTRIBUTING and adds the per-article editorial run budget. Workflows, delivery controls and site architecture are unchanged, so those sections stay as they are.",
+  "reviewer_execution": "Fresh nonauthor subagents reviewed the candidate against issue 226: ab5513d7d38f2e767 at 149ad8d1 (changes required: two blocking, four major findings), then aa51966512d56b30e at 032f15dc (blocking findings fixed; one major and minor items), resolved in 29112722. Results are summarised in the PR. The later Bandit deadline renewal (reviewBy 2027-01-01, no finding or digest change) was reviewed by a fresh nonauthor subagent (a3d1a0d2), which reran pinned Bandit as CI does (58 findings, 0 untriaged) and read the whole guide; the guide names no Bandit deadline, so the guide sections stay as reviewed."
+}
