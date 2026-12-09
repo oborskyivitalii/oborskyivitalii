@@ -589,6 +589,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-226.json": {
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -903,13 +909,19 @@
     },
     "AGENTS.md": {
       "kind": "file",
-      "purpose": "Compact agent bootstrap, authority routes, issue-first work and completion rules.",
+      "purpose": "Compact agent guide: issue-first routes, risk-proportional review, checks, reporting and prohibitions.",
       "role": "guide",
       "owner": "AGENTS.md"
     },
+    "ARCHITECTURE.md": {
+      "kind": "file",
+      "purpose": "Short human map of the site modules, editorial agent chain and pull-request-to-production path, with mermaid diagrams.",
+      "role": "guide",
+      "owner": "ARCHITECTURE.md"
+    },
     "CONTRIBUTING.md": {
       "kind": "file",
-      "purpose": "Canonical issue-to-PR protocol, four independently executed quality-agent roles, requirements quality, test-design handoff, source evidence and closure.",
+      "purpose": "Canonical issue-to-PR protocol, risk-proportional independent review, research intake, failure diagnosis and closure.",
       "role": "guide",
       "owner": "CONTRIBUTING.md"
     },
@@ -933,7 +945,7 @@
     },
     "MEMORY.md": {
       "kind": "file",
-      "purpose": "Bounded dated session handoff: verified baseline, decisions, open acceptance and next step.",
+      "purpose": "Pointer to the active owning issues; live work state stays in issues and PRs.",
       "role": "memory",
       "owner": "CONTRIBUTING.md"
     },
@@ -9244,6 +9256,18 @@
     "review/issue-224/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue224 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-226": {
+      "kind": "directory",
+      "purpose": "Issue 226 workflow-guide review disposition for the process simplification.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-226/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue226 independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
@@ -22024,6 +22048,12 @@
     "tools/quality/secrets-issue236.json": {
       "kind": "file",
       "purpose": "Issue236 checksum-only secret-scan ledger for public SHA-256 identities in the numbered-reference editions, R14 PDF and regenerated article pages.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/quality/secrets-issue226.json": {
+      "kind": "file",
+      "purpose": "Issue226 checksum-only secret-scan ledger for the workflow-guide receipt and the rebound Bandit source digest of the layout tool.",
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },

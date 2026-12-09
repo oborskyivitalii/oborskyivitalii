@@ -12,7 +12,7 @@ Common and role prompt identities; explicit source packet identity:
 First independent result; later reconciliation/correction exposure:
 Shared-source/provider isolation limits; final inspected-source hash check:
 
-Apply [the mandatory per-iteration review protocol](../CONTRIBUTING.md#independent-review-after-every-iteration).
+Use this file only for a decision that must outlive the merge; ordinary review results go in the PR ([review policy](../CONTRIBUTING.md#independent-quality-agents)).
 
 ## Intent and acceptance
 

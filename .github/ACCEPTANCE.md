@@ -8,13 +8,10 @@ the issue. A test chosen after implementation must still test the original goal,
 including meaningful failure cases, rather than merely describe current code.
 
 Apply [independent quality agents](../CONTRIBUTING.md#independent-quality-agents):
-record applicable roles for each iteration using the accepted policy and the
-full diff. Keep explicit owning and profile gates. For changes to intent, ACs
-or oracles, obtain independent Requirements preflight and final review.
-Record a fresh nonauthor execution for each required pass, with exact
-scope/source, findings, dispositions and limitations. Map role obligations to
-external gates in the owning policy. Missing access/execution remains pending
-or blocked. Deterministic checks cannot establish actual reviewer execution.
+classify the full diff as high, medium or low risk. High and medium changes need
+a fresh nonauthor reviewer before Ready, with its result in the PR; low-risk
+changes need none. Keep explicit owning and profile gates. A missing required
+review stays pending; deterministic checks cannot establish that a reviewer ran.
 
 For every code/template/style/config change, apply [CODE-STYLE](../guides/CODE-STYLE.md).
 Add a code-style AC or an explicit subcondition in an existing AC before editing.
@@ -37,11 +34,9 @@ the authority for whether these IDs and check scopes reproduce its intent.
 
 At the end of implementation/session work:
 
-Apply [independent subagent review after every iteration](../CONTRIBUTING.md#independent-review-after-every-iteration)
-before advancing the candidate. Record current reviewed identity, finding dispositions
-and correction re-review in the owning review artifact. This is a mandatory external
-review gate for applicable roles and explicit owning gates. Deterministic checks
-and implementer self-review cannot supply those results.
+For high and medium changes, record the reviewer's result, finding dispositions
+and any correction recheck in the PR before Ready. Implementer self-review cannot
+supply that result.
 
 1. Complete or update the criterion mapping and deterministic checks, plus the
    applicable GitHub Actions workflow/policy. A session ending early records
