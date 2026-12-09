@@ -475,14 +475,15 @@ test('static policy: owner retries reach staging although the automatic jobs are
   const jobs = [...text.matchAll(/\n {2}([a-z][a-z0-9-]*):\n/g)].map((match) => match[1]);
   const needs = Object.fromEntries(
     jobs.map((name) => {
-      const line = jobBlock(text, name).match(/\n {4}needs: (.*)\n/);
+      // needs is one line or a flow list spread over the following deeper lines.
+      const line = jobBlock(text, name).match(/\n {4}needs:((?: .*)?\n(?: {6,}.*\n)*)/);
       return [
         name,
         line
           ? line[1]
-              .replace(/[[\]]/g, '')
+              .replace(/[[\]\s]/g, '')
               .split(',')
-              .map((x) => x.trim())
+              .filter(Boolean)
           : [],
       ];
     })
@@ -493,7 +494,8 @@ test('static policy: owner retries reach staging although the automatic jobs are
     return seen;
   };
   const below = jobs.filter((name) => name === 'target' || ancestors(name).has('target'));
-  assert.ok(below.includes('begin-admission') && below.includes('candidate'), below.join());
+  for (const name of ['begin-admission', 'candidate', 'status-comment', 'change-admission-receipt'])
+    assert.ok(below.includes(name), name + ' missing from ' + below.join());
   for (const name of below) {
     const condition = jobBlock(text, name).match(/\n {4}if: (>-\n(?: {6}.*\n)+|.*\n)/);
     assert.ok(condition, name + ' needs an explicit condition');
