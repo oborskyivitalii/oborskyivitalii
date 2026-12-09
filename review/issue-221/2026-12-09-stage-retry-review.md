@@ -3,9 +3,9 @@
 Owning issue and dated anchor: #221, AC02 defect found during the AC04 DRIFT-RUN (2026-12-09).
 Owning PR and exact artifact/section permalink: the PR from branch `work/issue-221-stage-retry` (this file).
 Reviewer/model role; independent review or self-analysis: independent role reviews (three fresh general-purpose agents without this conversation), reconciled here by the implementer.
-Iteration/checkpoint and separate reviewer subagent identity (not its implementer): iteration 1. Requirements & Acceptance `abc1516424a9a5845`, Code Reviewer `adc95aaf646b0930c`, White-box QA `a6e06f25d785a4b59`.
+Iteration/checkpoint and separate reviewer subagent identity (not its implementer): iteration 1: Requirements & Acceptance `abc1516424a9a5845`, Code Reviewer `adc95aaf646b0930c`, White-box QA `a6e06f25d785a4b59`. Iteration 2 (after the Codex P1 finding that the correction was not re-reviewed): Code Reviewer `ad0f9a63f8ee0bff3`, White-box QA `af2ec6be449c98588`.
 Inspected commit/tree or explicitly dirty prepared state: `96c4f41d` (base `173be596`).
-Base/candidate diff identity and final re-reviewed identity: `173be596..96c4f41d`. The test-parser correction after the review (finding WB-1) was not re-reviewed; it was checked by the mutations listed below.
+Base/candidate diff identity and final re-reviewed identity: `173be596..96c4f41d` (iteration 1); the WB-1 test-parser correction was re-reviewed at `737d04a3` (iteration 2).
 Materials read, checks actually executed and access limits: each reviewer read the diff, `.github/workflows/site-color-review.yml`, `tools/staging/review-flow.cjs`, `tools/quality/delivery-admission.cjs` and ran `node --test tests/auto-stage.test.cjs` against the candidate and against the base workflow in a temporary copy. No reviewer ran GitHub Actions; the scheduling behaviour is GitHub's documented implicit `success()` semantics plus the observed runs.
 Actual fork/memory mode and requested/accepted launch evidence reference: fresh launches, no fork, no memory.
 Common and role prompt identities; explicit source packet identity: role rubrics in `agents/reviewers/` at `96c4f41d`.
@@ -32,6 +32,18 @@ Fix: `begin-admission` now runs on `always() && !cancelled() && needs.target.res
 Named behaviour change (Requirements, Code, White-box): an eligible automatic run whose `auto-output` comparison job failed or was cancelled now stages instead of silently stopping. This matches the accepted rule that a failed, cancelled or empty comparison stages (`guides/SITE-STAGING.md`, Deployment flow).
 
 WB-1 correction: the test now reads multi-line `needs` lists and asserts that `begin-admission`, `candidate`, `status-comment` and `change-admission-receipt` are below `target`. Removing `always()` from `status-comment`, `change-admission-receipt` or `publish`, or restoring the old `begin-admission` condition, now fails the test.
+
+## Iteration 2: re-review of the WB-1 correction at `737d04a3`
+
+| Role | Separate agent/execution | Inspected source and scope | Completed result | Limit |
+| --- | --- | --- | --- | --- |
+| Code Reviewer | `ad0f9a63f8ee0bff3` | `96c4f41d..737d04a3` test change; whole candidate otherwise unchanged in behaviour | accept: the parser reads all 20 jobs' needs correctly, including both multi-line lists; removing `always()` from `status-comment`, `change-admission-receipt` or `deploy-unlock` now fails | did not check RI digest freshness (the local check did) |
+| White-box QA | `af2ec6be449c98588` | `737d04a3`; 14 mutations | pass: M1–M5 and M8 fail as intended; valid reformatting (M6, M7) passes | low findings below |
+
+Accepted low findings, not changed in this PR (no workflow in the repository uses these forms today):
+- A YAML comment inside or after a `needs:` value is read as part of a job name. For the four named jobs this fails loudly; for other jobs the check is skipped.
+- A block-list `needs:` (`- target`) is read as one entry, so such a job would leave the checked set silently.
+- The `always()` match is textual and would also match a comment.
 
 ## Remaining evidence
 
