@@ -21,8 +21,8 @@
     {
       "id": "AC03",
       "intent": "A new PR adds no binary files to review/, a test checks this, and the existing archive is reachable from an index.",
-      "automated_scope": "Delivered by the follow-up evidence PR, which adds its own test check; reviewed here as pending.",
-      "checks": [],
+      "automated_scope": "REVIEW-EVIDENCE fails on any committed binary, oversized or non-UTF-8 file under review/ that is not an unchanged legacy file; REVIEW-EVIDENCE-NEGATIVE proves that additions, swaps, removed folders and record edits fail. The index in review/README.md is reviewed.",
+      "checks": ["REVIEW-EVIDENCE", "REVIEW-EVIDENCE-NEGATIVE", "CURRENT-RI", "RI-CI"],
       "gates": ["REVIEW"]
     },
     {
@@ -76,6 +76,14 @@
     "ARCHITECTURE-NEGATIVE": {
       "kind": "unittest",
       "test": "test_root_layout.ArchitectureGuideTests.test_missing_path_workflow_folder_or_role_fails"
+    },
+    "REVIEW-EVIDENCE": {
+      "kind": "unittest",
+      "test": "test_root_layout.ReviewEvidenceTests.test_review_holds_no_new_binary_or_oversized_evidence"
+    },
+    "REVIEW-EVIDENCE-NEGATIVE": {
+      "kind": "unittest",
+      "test": "test_root_layout.ReviewEvidenceTests.test_added_swapped_grown_or_disguised_evidence_and_record_edits_fail"
     },
     "CURRENT-RI": {
       "kind": "unittest",
