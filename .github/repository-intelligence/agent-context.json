@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "b98cd9c100c00638707aea9fe680da18af922c24e31595d13531260aaacf4719",
+    "digest": "b370e754e8a216bbd7d46f4a02508eed97895e42ec51113001c2d7cc4a1dc5a0",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -6048,7 +6048,7 @@
       {
         "path": "review/issue-221/2026-12-09-stage-retry-review.md",
         "identity_mode": "content",
-        "sha256": "84dcfa2f79f8f36085adebc1f33bbd6e324b8f8ea4fb53f0cbf13b79ab399d82"
+        "sha256": "af9ca38a0be3bd44b45f44bc9dfc6fd64c809466b91c9bc871817aaa1e1e8018"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -6058,7 +6058,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "597c80be8f3da1c8095e0ed5b56e0e6cc02868aad2719402a8cd1cb0aebc97bb"
+        "sha256": "2ce4fd0c70078777fe14e065fb40c18f7bd23b96b89f273a313b4f5838b3a03e"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
