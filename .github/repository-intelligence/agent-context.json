@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "0a199e6ecfbbe2d28e35298ba324110c35b2847aa9258783f8b65a7f0e2c77dc",
+    "digest": "32056c715b7122692c3b1ddb05b2a13fbd312937b90295c363c2c7f73ab516ca",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -511,12 +511,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "5fc793a7065029eb29cc4dbecc67bef36b134d75e665ebc019bbadef0c29ce00"
+        "sha256": "8d36ab601098090951a5d98d9996613accd50b086522988e72698a340af583bc"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "f1b499e01bf6d0a7158b584db5183e2e4aaa5786b2a8b185b37e530c884b489e"
+        "sha256": "dbb3b671cc604c9323b4addbdb52e39c7feb8e8b8dc2315ab54d8038651cf6b7"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6044,6 +6044,11 @@
         "path": "review/issue-221/2026-12-01-ac04b-review-rounds.md",
         "identity_mode": "content",
         "sha256": "7a324dfc49c34d4b11f9f5fabc70b6f3f66b399bdb3d152f3f00fd46dbb25792"
+      },
+      {
+        "path": "review/issue-221/2026-12-09-stage-retry-review.md",
+        "identity_mode": "content",
+        "sha256": "84dcfa2f79f8f36085adebc1f33bbd6e324b8f8ea4fb53f0cbf13b79ab399d82"
       },
       {
         "path": "review/issue-221/retired-workflows.md",
@@ -13701,7 +13706,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "9c80cd1bcd5a7dde857897e79f8767ed507ce2c7efe5227abf196fbae64d60ea"
+        "sha256": "73291fcc22a62586e99c8da5952e7889238732def762620d7aad4fd444609be4"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
@@ -30346,6 +30351,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 AC04 part 2: review rounds (PR 241)"
+    },
+    {
+      "path": "review/issue-221/2026-12-09-stage-retry-review.md",
+      "kind": "file",
+      "purpose": "Issue 221 independent role review of the owner /stage retry fix (begin-admission condition).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 — 2026-12-09 review of the owner `/stage` retry fix"
     },
     {
       "path": "review/issue-221/retired-workflows.md",
