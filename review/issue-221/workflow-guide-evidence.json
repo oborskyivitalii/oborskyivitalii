@@ -1,6 +1,6 @@
 {
-  "base_sha": "173be5968dbe5fba2d0fd1b0f6d40d5a350247e1",
-  "scope_sha256": "21f29385f3bf90d0c611ffb7530a56121f0098222fe907e1402cf15d4870bd12",
+  "base_sha": "4ca4a3fc17b85a0c4c712c0e1e86e23f7ba136c3",
+  "scope_sha256": "71b5d99c14d09c711b1f5fcdb078d914dd2f68a6a092dd225570d8ad775b0fc1",
   "paths": [
     ".github/workflows/site-color-review.yml",
     "tests/auto-stage.test.cjs"
@@ -9,6 +9,6 @@
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC02 defect fix. The begin-admission job in Site PR preview and staging had no status function in its condition, so GitHub skipped it whenever auto and auto-output were skipped, which is every owner /stage or dispatch run; owner retries have not staged since AC02. The job now tests target's result behind always(), and a static test requires always() on every job below target. \"Delivery routes and controls\" already says staging starts automatically and that /stage is an owner retry, so the guide now matches the behaviour without a text change. Side effect named in the review record: an eligible automatic run whose comparison job failed now stages, as the staging guide already requires.",
+  "rationale": "Issue 221 AC02 defect fix. The begin-admission job in Site PR preview and staging had no status function in its condition, so GitHub skipped it whenever auto and auto-output were skipped, which is every owner /stage or dispatch run; owner retries have not staged since AC02. The job now tests target's result behind always(), and a static test requires always() on every job below target. \"Delivery routes and controls\" already says staging starts automatically and that /stage is an owner retry, so the guide now matches the behaviour without a text change. Side effect named in the review record: an eligible automatic run whose comparison job failed now stages, as the staging guide already requires. The base moved to 4ca4a3fc when main (#249) was merged in; the diff of the two scoped paths is byte-identical to the reviewed one, so the scope digest changed only with the base.",
   "reviewer_execution": "review/issue-221/2026-12-09-stage-retry-review.md: iteration 1 at 96c4f41d, Requirements & Acceptance Reviewer (agent abc1516424a9a5845) pass with the guide disposition unchanged under \"Delivery routes and controls\", Code Reviewer (agent adc95aaf646b0930c) accept, White-box QA (agent a6e06f25d785a4b59) pass; iteration 2 at 737d04a3 re-reviewed the test-parser correction, Code Reviewer (agent ad0f9a63f8ee0bff3) accept and White-box QA (agent af2ec6be449c98588) pass. All were fresh general-purpose launches without this conversation."
 }
