@@ -49,6 +49,7 @@ Accepted low findings, not changed in this PR (no workflow in the repository use
 
 - `7e99339a` (main `4ca4a3fc` merged in): automatic staging run 48309293627 passed; Change admission passed at 13:45 UTC.
 - `5b6e98fd` (main `7da1e2e9` merged in): automatic staging run 48348320967 passed the regression and the gate, then `promote` failed. Cloudflare reported the deployment complete at 16:57:50 UTC, but `http-ready` did not see the new `_staging/revision.json` on the stable alias within its 60-second deadline. The stable alias was rolled back and `deploy-unlock` passed. This PR does not touch the promotion path. An owner `/stage` cannot retry this head until this PR is on main, so this record is the next head.
+- `f01300e3` (record only): automatic staging run 48360053870 failed in `full / staging` on a performance budget only: `writing smoke total-blocking-time: 293 > 200` (Lighthouse, mobile). The same page bytes passed on `7e99339a`. On 2026-12-09 the owner chose a new head over a manual job rerun; this record is that head.
 
 ## Remaining evidence
 
