@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "8438f30ae794e1858f5c11f5e691087abdf3b47181f35fd23f0fc58330ed9d26",
+    "digest": "61c27a228f353ce3855ee52e72fe8278f25952a10be22dbbb3acadaeddc10cfa",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -521,7 +521,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "dac6686a4925284ba2a7becb2676bfcf5f04c7945e7a0cde6a695307e5809d86"
+        "sha256": "2261efd22444b6c8bb0b27183316e0de962255ecafd24ceadced445e560c3286"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -6083,7 +6083,7 @@
       {
         "path": "review/issue-226/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "0da799c141c9ffadffbc71ca4f6bcae262508713334aea6380d45d4db305d704"
+        "sha256": "bcd155ec0d78e668517d281f37b139a20700f8154ca4ed070cade57bf5769d50"
       },
       {
         "path": "review/issue-232/workflow-guide-evidence.json",
