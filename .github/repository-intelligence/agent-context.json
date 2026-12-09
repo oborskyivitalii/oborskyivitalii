@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "433d5827db07b741ea8bf586e68655b9ba5a649ff8d53caa8351746a83706888",
+    "digest": "cd6d364aa425fa29edb19d33298880428da2332dc55e7876f516ae2bf55ef9c1",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -6063,7 +6063,7 @@
       {
         "path": "review/issue-221/2026-12-09-stage-retry-review.md",
         "identity_mode": "content",
-        "sha256": "af9ca38a0be3bd44b45f44bc9dfc6fd64c809466b91c9bc871817aaa1e1e8018"
+        "sha256": "35a9bfc0306fa22695a8f209c3be02b3648bf8838fac597d0547b73a1f8788f0"
       },
       {
         "path": "review/issue-221/retired-workflows.md",

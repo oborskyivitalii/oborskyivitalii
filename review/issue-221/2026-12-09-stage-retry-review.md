@@ -45,6 +45,11 @@ Accepted low findings, not changed in this PR (no workflow in the repository use
 - A block-list `needs:` (`- target`) is read as one entry, so such a job would leave the checked set silently.
 - The `always()` match is textual and would also match a comment.
 
+## Staging observations on this PR
+
+- `7e99339a` (main `4ca4a3fc` merged in): automatic staging run 48309293627 passed; Change admission passed at 13:45 UTC.
+- `5b6e98fd` (main `7da1e2e9` merged in): automatic staging run 48348320967 passed the regression and the gate, then `promote` failed. Cloudflare reported the deployment complete at 16:57:50 UTC, but `http-ready` did not see the new `_staging/revision.json` on the stable alias within its 60-second deadline. The stable alias was rolled back and `deploy-unlock` passed. This PR does not touch the promotion path. An owner `/stage` cannot retry this head until this PR is on main, so this record is the next head.
+
 ## Remaining evidence
 
 After the owner merges this PR: one owner `/stage` run on a real PR, recorded in #221 with run ID, head SHA, `begin-admission`, `candidate`, `deploy-lock`, `promote` and `deploy-unlock` results, and the following Change admission result.
