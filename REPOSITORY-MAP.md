@@ -14,12 +14,13 @@ Roles describe navigation, not scientific, rights, merge or publication acceptan
 | --- | --- | --- | --- |
 | [.gitattributes](.gitattributes) | Cross-platform LF normalization and binary-file exceptions. | configuration | [site/README.md](site/README.md) |
 | [.gitignore](.gitignore) | Local dependency, build, cache and staging package exclusions. | configuration | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| [AGENTS.md](AGENTS.md) | Compact agent bootstrap, authority routes, issue-first work and completion rules. | guide | [AGENTS.md](AGENTS.md) |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Canonical issue-to-PR protocol, four independently executed quality-agent roles, requirements quality, test-design handoff, source evidence and closure. | guide | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| [AGENTS.md](AGENTS.md) | Compact agent guide: issue-first routes, risk-proportional review, checks, reporting and prohibitions. | guide | [AGENTS.md](AGENTS.md) |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Short human map of the site modules, editorial agent chain and pull-request-to-production path, with mermaid diagrams. | guide | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Canonical issue-to-PR protocol, risk-proportional independent review, research intake, failure diagnosis and closure. | guide | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | [LICENSE-CODE.md](LICENSE-CODE.md) | Apache-2.0 license for original personal-site code within the explicit LICENSING scope; upstream terms remain separate. | license | [LICENSING.md](LICENSING.md) |
 | [LICENSE-CONTENT.md](LICENSE-CONTENT.md) | CC BY 4.0 terms for original personal-site content within the explicit LICENSING scope and exclusions. | license | [LICENSING.md](LICENSING.md) |
 | [LICENSING.md](LICENSING.md) | Maintainer-approved personal-site code/content licensing boundary, media exclusions and upstream attribution policy. | guide | [LICENSING.md](LICENSING.md) |
-| [MEMORY.md](MEMORY.md) | Bounded dated session handoff: verified baseline, decisions, open acceptance and next step. | memory | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| [MEMORY.md](MEMORY.md) | Pointer to the active owning issues; live work state stays in issues and PRs. | memory | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | [NOTICE.md](NOTICE.md) | Personal-site attribution and preserved upstream/component notices without relicensing external material. | license | [LICENSING.md](LICENSING.md) |
 | [PROJECT-BOOTSTRAP.md](PROJECT-BOOTSTRAP.md) | Short Ukrainian entry router delegating purpose to README, rules to AGENTS and navigation to REPOSITORY-MAP. | guide | [PROJECT-BOOTSTRAP.md](PROJECT-BOOTSTRAP.md) |
 | [README.md](README.md) | Author/repository entry point and routes to site sources, work and ownership. | guide | [README.md](README.md) |

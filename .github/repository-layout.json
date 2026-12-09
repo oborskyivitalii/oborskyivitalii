@@ -6,6 +6,7 @@
     ".gitattributes",
     ".gitignore",
     "AGENTS.md",
+    "ARCHITECTURE.md",
     "CONTRIBUTING.md",
     "LICENSING.md",
     "LICENSE-CODE.md",
@@ -183,6 +184,7 @@
     "agents/reviewers/white-box-qa.md",
     "agents/reviewers/exploratory-interaction-qa.md",
     "guides/WEB-ORCHESTRATION.md",
-    "guides/DEV-ENVIRONMENT.md"
+    "guides/DEV-ENVIRONMENT.md",
+    "ARCHITECTURE.md"
   ]
 }

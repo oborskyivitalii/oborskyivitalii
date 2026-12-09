@@ -1,0 +1,14 @@
+{
+  "base_sha": "4ca4a3fc17b85a0c4c712c0e1e86e23f7ba136c3",
+  "scope_sha256": "d98da7b0fa58e52029196399dcc39f53051df2cf4eee7a6e5cce038304a69288",
+  "paths": [
+    "tests/test_root_layout.py"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Harness and ownership",
+    "Keeping this guide current"
+  ],
+  "rationale": "After the lighter-process change merged, the only covered path in this PR is tests/test_root_layout.py, which gains ReviewEvidenceTests next to the existing root-layout and architecture tests. The acceptance policy and generated views follow the routes that Keeping this guide current already describes; the catalog edits are path entries that guide-scope does not cover. Harness and ownership describes versioned review records without claiming that binary captures belong in review/, so the new rule in review/README.md does not make it inaccurate. No route, admission or control behavior changes.",
+  "reviewer_execution": "After the rebase onto 4ca4a3fc, a fresh nonauthor subagent (a47db6dd) read the whole guide at 33105009 against the diff, reproduced scope_sha256 d98da7b0 over the one covered path, and kept the unchanged verdict with no blocking or major findings; its rationale wording nit is applied. The earlier review of this evidence guard (af36edf5) reached the same verdict before the rebase."
+}

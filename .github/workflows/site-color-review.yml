@@ -276,7 +276,10 @@ jobs:
           retention-days: 90
   begin-admission:
     needs: target
-    if: needs.target.outputs.mode == 'staging'
+    # target needs auto and auto-output, which a /stage or dispatch run skips.
+    # Without always(), GitHub's implicit success() sees those skipped ancestors
+    # and skips this job, so an owner retry would never stage.
+    if: always() && !cancelled() && needs.target.result == 'success' && needs.target.outputs.mode == 'staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
