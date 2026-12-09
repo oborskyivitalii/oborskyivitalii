@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "f6377a587b024dcdba19629a650cb0f7338dc8cd3385dfa2126eaf9aac62c39f",
+    "digest": "0a199e6ecfbbe2d28e35298ba324110c35b2847aa9258783f8b65a7f0e2c77dc",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,7 +516,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "27d91d74cb83225dc971fbe0f0cb129786396f8d31d4101a6fc72a63bd6f6341"
+        "sha256": "f1b499e01bf6d0a7158b584db5183e2e4aaa5786b2a8b185b37e530c884b489e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -571,7 +571,7 @@
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "779f688f8b283c58ae10c9f9bb9d99bb9489fb8c770d6a0a377d355b32384d08"
+        "sha256": "5ceed8d71e5bf8fe72c454da63cf6b45b465c2334dc1b185e6b2737e4cc8611e"
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
@@ -13701,7 +13701,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "b1d8675573261850b1b7c08907e4c727499cffc6891bf3fc4b498ccfaf748164"
+        "sha256": "9c80cd1bcd5a7dde857897e79f8767ed507ce2c7efe5227abf196fbae64d60ea"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
