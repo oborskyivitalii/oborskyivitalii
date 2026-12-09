@@ -1,8 +1,8 @@
 # Independent reviewer launch contract
 
 This directory owns the common reviewer contract and the four role prompts.
-[CONTRIBUTING](../../CONTRIBUTING.md#independent-quality-agents) owns mandatory
-roles, iteration/acceptance gates and correction review. [AGENTS](../../AGENTS.md)
+[CONTRIBUTING](../../CONTRIBUTING.md#independent-quality-agents) owns the risk
+classes that decide when a reviewer is required, and correction review. [AGENTS](../../AGENTS.md)
 routes here; it must not duplicate the prompts. These are repository prompts,
 used by the parent-mediated adapter and its CLI.
 
@@ -56,9 +56,10 @@ Pass actual text or immutable references with accessible local material:
    evidence locations. Document unavailable surfaces as not observed/blocked.
 5. Scope, allowed read/check actions, case/time bounds, output destination and
    prohibition on implementation, external writes or recursive delegation.
-6. A packet manifest/digest over the actual supplied text and referenced bytes;
-   redact private identifiers in public receipts while preserving a controlled
-   evidence reference. Source hashes identify bytes, not comprehension.
+6. For high-risk changes, a packet manifest/digest over the actual supplied text
+   and referenced bytes; redact private identifiers in public receipts while
+   preserving a controlled evidence reference. Medium-risk reviews may name the
+   base and head commits instead. Source hashes identify bytes, not comprehension.
 
 Use immutable source snapshots where possible. Shared working files may change:
 compare inspected hashes to the final candidate before accepting a result.
@@ -67,7 +68,9 @@ resolve contradictory evidence or waive a missing role.
 
 ## Execution receipt and result
 
-The orchestrator records separately for each execution:
+For a high-risk change the orchestrator records separately for each execution
+the fields below. For a medium-risk change the PR summary names the role, the
+reviewed base and head, and the result with findings and their resolution.
 
 | Field | Required evidence |
 | --- | --- |

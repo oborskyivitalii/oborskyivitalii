@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Maintained root/guide routes and failure cases, without freezing future content."""
 
+import base64
 import copy
+import hashlib
 import importlib.util
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -253,6 +256,209 @@ class RootLayoutTests(unittest.TestCase):
         self.write(".github/repository-paths.json", json.dumps(catalog))
         with self.assertRaisesRegex(ValueError, "Archive is not historical"):
             layout.validate_current_owners(self.root, self.data)
+
+
+def architecture_problems(text, root=REPO):
+    """Return the paths and editorial roles named in ARCHITECTURE.md that do not exist."""
+    import re
+
+    names = set(re.findall(r"`([A-Za-z0-9_.\-/]+)`", text))
+    names |= set(
+        re.findall(
+            r"(?<![\w./])((?:site|tools|agents|guides|docs|\.agents|\.github)/[A-Za-z0-9_.\-/]+)",
+            text,
+        )
+    )
+    names |= set(re.findall(r"\(([A-Za-z0-9_.\-/]+\.md)(?:#[a-z0-9-]+)?\)", text))
+    missing = set()
+    for name in names:
+        path = name.rstrip("/")
+        if "<" in path or path.startswith("prod-") or path.endswith("-N"):
+            continue
+        if path.endswith(".yml") and "/" not in path:
+            path = ".github/workflows/" + path
+        elif "/" not in path and not path.endswith(".md"):
+            continue
+        if not (root / path).exists():
+            missing.add(path)
+    # Workflow files and site/ subfolders named inside mermaid labels.
+    for workflow in re.findall(r"([A-Za-z0-9_.\-]+\.yml)", text):
+        if not (root / ".github/workflows" / workflow).is_file():
+            missing.add(".github/workflows/" + workflow)
+    block = re.search(r'subgraph site\["site/[^\]]*\](.*?)\n\s*end', text, re.S)
+    for folder in re.findall(r'\["([A-Za-z0-9_.\-]+)/', block.group(1) if block else ""):
+        if not (root / "site" / folder).is_dir():
+            missing.add("site/" + folder)
+    for extra in re.findall(r'\["[a-z]+/ \+ ([a-z]+)/', block.group(1) if block else ""):
+        if not (root / "site" / extra).is_dir():
+            missing.add("site/" + extra)
+    # Every node in the editorial-agent diagram is a role file, except author gates and outcomes.
+    agents = re.search(r"## Editorial agents.*?```mermaid(.*?)```", text, re.S)
+    roles = set()
+    for label in re.findall(r'\w+\["([^"]+)"\]', agents.group(1) if agents else ""):
+        roles.add(label)
+    for role in roles:
+        if not (root / "agents/editorial" / (role + ".md")).is_file():
+            missing.add("agents/editorial/" + role + ".md")
+    return sorted(missing), sorted(roles)
+
+
+class ArchitectureGuideTests(unittest.TestCase):
+    """ARCHITECTURE.md stays current: every path, workflow and role it names exists."""
+
+    def setUp(self):
+        self.text = (REPO / "ARCHITECTURE.md").read_text(encoding="utf-8")
+
+    def test_named_paths_workflows_and_roles_exist(self):
+        missing, roles = architecture_problems(self.text)
+        self.assertEqual(missing, [], "ARCHITECTURE.md names missing paths or roles")
+        self.assertGreaterEqual(len(roles), 7)
+
+    def test_missing_path_workflow_folder_or_role_fails(self):
+        mutations = [
+            (self.text + "\n`tools/does-not-exist.cjs`\n", "tools/does-not-exist.cjs"),
+            (
+                self.text.replace("site-production.yml", "site-prod-missing.yml"),
+                ".github/workflows/site-prod-missing.yml",
+            ),
+            (self.text.replace('content["content/', 'content["contentX/'), "site/contentX"),
+            (
+                self.text.replace('["search-analyst"]', '["Search analyst"]'),
+                "agents/editorial/Search analyst.md",
+            ),
+            (
+                self.text.replace('["source-researcher"]', '["sourceresearcher"]'),
+                "agents/editorial/sourceresearcher.md",
+            ),
+        ]
+        for text, expected in mutations:
+            self.assertNotEqual(text, self.text, expected)
+            missing, _ = architecture_problems(text)
+            self.assertIn(expected, missing)
+
+
+REVIEW_LEGACY = "review/legacy-evidence.json"
+# Pinned digest of REVIEW_LEGACY. Change both only to record removed legacy files.
+REVIEW_LEGACY_DIGEST = "pngUPLgLOjOITARb"
+
+
+def short_digest(data):
+    return base64.urlsafe_b64encode(hashlib.sha256(data).digest()[:12]).decode("ascii")
+
+
+def review_files(root=REPO):
+    """Committed files under review/; fixtures without Git scan the folder instead."""
+    try:
+        listed = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "review"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.split("\0")
+        paths = [item for item in listed if item]
+    except (OSError, subprocess.CalledProcessError):
+        paths = []
+    if not paths:
+        paths = [
+            path.relative_to(root).as_posix()
+            for path in (root / "review").rglob("*")
+            if path.is_file()
+        ]
+    return sorted(paths)
+
+
+def is_short_text(data, path, limit, suffixes):
+    if not path.lower().endswith(suffixes) or len(data) > limit or b"\0" in data:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def legacy_folders(root=REPO, paths=None, limit=65536, suffixes=(".md", ".json")):
+    """Per top-level review entry: [files, bytes, digest of sorted path/content hashes]."""
+    found = {}
+    for path in review_files(root) if paths is None else paths:
+        file = root / path
+        if path == REVIEW_LEGACY or file.is_symlink() or not file.is_file():
+            continue
+        data = file.read_bytes()
+        if is_short_text(data, path, limit, suffixes):
+            continue
+        key = "/".join(path.split("/")[:2])
+        found.setdefault(key, []).append((path, hashlib.sha256(data).hexdigest(), len(data)))
+    folders = {}
+    for key, items in sorted(found.items()):
+        lines = "".join(path + "\t" + digest + "\n" for path, digest, _ in sorted(items))
+        folders[key] = [len(items), sum(size for *_, size in items), short_digest(lines.encode())]
+    return folders
+
+
+def review_evidence_problems(root=REPO, paths=None, pinned=None):
+    """Binary or oversized review files must be unchanged legacy files."""
+    raw = (root / REVIEW_LEGACY).read_bytes()
+    problems = []
+    if short_digest(raw) != (REVIEW_LEGACY_DIGEST if pinned is None else pinned):
+        problems.append(REVIEW_LEGACY + " differs from the pinned legacy record")
+    legacy = json.loads(raw)
+    current = legacy_folders(root, paths, legacy["limit_bytes"], tuple(legacy["text_suffixes"]))
+    for key in sorted(set(current) | set(legacy["folders"])):
+        if key not in current:
+            problems.append(key + " lost its legacy files; update the record and its pin")
+        elif legacy["folders"].get(key) != current[key]:
+            problems.append(key + " holds binary or oversized files outside the legacy record")
+    return problems
+
+
+class ReviewEvidenceTests(unittest.TestCase):
+    def test_review_holds_no_new_binary_or_oversized_evidence(self):
+        self.assertEqual(review_evidence_problems(), [])
+
+    def test_added_swapped_grown_or_disguised_evidence_and_record_edits_fail(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "review/issue-1").mkdir(parents=True)
+            (root / "review/issue-9").mkdir(parents=True)
+            (root / "review/issue-1/old.png").write_bytes(b"x" * 10)
+            (root / "review/issue-1/gone.zip").write_bytes(b"z" * 20)
+            (root / "review/issue-9/notes.md").write_text("short", encoding="utf-8")
+            folders = legacy_folders(root, limit=64)
+            record = {"limit_bytes": 64, "text_suffixes": [".md", ".json"], "folders": folders}
+            raw = json.dumps(record).encode()
+            (root / REVIEW_LEGACY).write_bytes(raw)
+            pin = short_digest(raw)
+
+            def check():
+                return review_evidence_problems(root, pinned=pin)
+
+            self.assertEqual(check(), [])
+            cases = [
+                ("review/issue-9/shot.png", b"x", "review/issue-9"),
+                ("review/issue-9/log.md", b"y" * 65, "review/issue-9"),
+                ("review/issue-9/fake.md", b"\x89PNG\0", "review/issue-9"),
+                ("review/issue-1/old.png", b"y" * 10, "review/issue-1"),
+            ]
+            for path, data, key in cases:
+                original = (root / path).read_bytes() if (root / path).exists() else None
+                (root / path).write_bytes(data)
+                self.assertTrue(any(key in item for item in check()), path)
+                if original is None:
+                    (root / path).unlink()
+                else:
+                    (root / path).write_bytes(original)
+            self.assertEqual(check(), [])
+            (root / "review/issue-1/gone.zip").unlink()
+            (root / "review/issue-1/new.png").write_bytes(b"n" * 20)
+            self.assertIn("review/issue-1", check()[0])
+            (root / "review/issue-1/new.png").unlink()
+            self.assertIn("review/issue-1", check()[0])
+            (root / "review/issue-1/old.png").unlink()
+            self.assertIn("lost its legacy files", check()[0])
+            record["folders"] = legacy_folders(root, limit=64)
+            (root / REVIEW_LEGACY).write_text(json.dumps(record), encoding="utf-8")
+            self.assertIn("pinned legacy record", check()[0])
 
 
 if __name__ == "__main__":
