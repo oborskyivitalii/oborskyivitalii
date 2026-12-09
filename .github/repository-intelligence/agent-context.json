@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "78dcec4e25c9d55e7764f11b2d457fb98708b6824583b23127a9941590195912",
+    "digest": "6e396f4977b1c66223f204f54fe40b78c079663a39bd2bc293c3cd7525e224b1",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "d78790fb105b5bd3756cc515cc5d3ddd0affd25a2e2f7eeb5088b5f7086e9c13"
+        "sha256": "2a8e01dea5fbe36c0c2be9108e3e5f9b63300ecaf82c3978064fca4921d1f3a5"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "dac6686a4925284ba2a7becb2676bfcf5f04c7945e7a0cde6a695307e5809d86"
+        "sha256": "afe92074bea6839c6a83912cf28b69b91daef78eca360d986da8ba825eeb1d8b"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -576,7 +576,7 @@
       {
         "path": ".github/workflows/site-color-review.yml",
         "identity_mode": "content",
-        "sha256": "779f688f8b283c58ae10c9f9bb9d99bb9489fb8c770d6a0a377d355b32384d08"
+        "sha256": "5ceed8d71e5bf8fe72c454da63cf6b45b465c2334dc1b185e6b2737e4cc8611e"
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
@@ -6061,6 +6061,11 @@
         "sha256": "7a324dfc49c34d4b11f9f5fabc70b6f3f66b399bdb3d152f3f00fd46dbb25792"
       },
       {
+        "path": "review/issue-221/2026-12-09-stage-retry-review.md",
+        "identity_mode": "content",
+        "sha256": "69730530cb4d6c2882f37c75923ccc2397fd6c9048cb2b7790e7c33966e92128"
+      },
+      {
         "path": "review/issue-221/retired-workflows.md",
         "identity_mode": "content",
         "sha256": "de3e14f238034a0cf2c472af73bd9ac55341847ac92ccaad6bef15020c594b71"
@@ -6068,7 +6073,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "17b0953cf414c3ead914dbe9d0293d585e624dfba2279cac312fe48772112384"
+        "sha256": "7c2a22968a0b466bc388254fcd1127afc76cee8090e91420e0c3ab18d979b165"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -13726,7 +13731,7 @@
       {
         "path": "tests/auto-stage.test.cjs",
         "identity_mode": "content",
-        "sha256": "b1d8675573261850b1b7c08907e4c727499cffc6891bf3fc4b498ccfaf748164"
+        "sha256": "73291fcc22a62586e99c8da5952e7889238732def762620d7aad4fd444609be4"
       },
       {
         "path": "tests/browser-gate-diagnostics.test.cjs",
@@ -30409,6 +30414,17 @@
         "AGENTS.md"
       ],
       "title": "Issue 221 AC04 part 2: review rounds (PR 241)"
+    },
+    {
+      "path": "review/issue-221/2026-12-09-stage-retry-review.md",
+      "kind": "file",
+      "purpose": "Issue 221 independent role review of the owner /stage retry fix (begin-admission condition).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "Issue 221 — 2026-12-09 review of the owner `/stage` retry fix"
     },
     {
       "path": "review/issue-221/retired-workflows.md",

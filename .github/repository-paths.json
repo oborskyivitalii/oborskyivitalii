@@ -9241,6 +9241,12 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
+    "review/issue-221/2026-12-09-stage-retry-review.md": {
+      "kind": "file",
+      "purpose": "Issue 221 independent role review of the owner /stage retry fix (begin-admission condition).",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-221/retired-workflows.md": {
       "kind": "file",
       "purpose": "Issue221 AC04 record of retired staging and probe workflows: purpose, last version and last run.",

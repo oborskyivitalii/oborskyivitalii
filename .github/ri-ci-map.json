@@ -825,7 +825,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "08a74517529c61287c18fbf02cedf77a37e671320a3a83b7010c47d9f93ecbb2",
+    "digest": "4a9051d8d08325f8370272f648804d10fbf0e966345f18516edc40ab74d6cf86",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1065,7 +1065,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "d78790fb105b5bd3756cc515cc5d3ddd0affd25a2e2f7eeb5088b5f7086e9c13"
+        "sha256": "2a8e01dea5fbe36c0c2be9108e3e5f9b63300ecaf82c3978064fca4921d1f3a5"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1109,7 +1109,7 @@
       },
       {
         "path": ".github/workflows/site-color-review.yml",
-        "sha256": "779f688f8b283c58ae10c9f9bb9d99bb9489fb8c770d6a0a377d355b32384d08"
+        "sha256": "5ceed8d71e5bf8fe72c454da63cf6b45b465c2334dc1b185e6b2737e4cc8611e"
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
