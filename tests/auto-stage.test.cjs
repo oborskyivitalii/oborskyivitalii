@@ -467,6 +467,44 @@ test('static policy: every staging run consumer accepts the automatic route', ()
   assert.equal(fs.existsSync(path.join(root, '.github/workflows/site-staging.yml')), false);
 });
 
+test('static policy: owner retries reach staging although the automatic jobs are skipped', () => {
+  // A /stage comment or a dispatch skips auto and auto-output. GitHub's implicit
+  // success() skips every job with a skipped ancestor, so each job below target
+  // must test its needs itself, behind always().
+  const text = fs.readFileSync(path.join(root, '.github/workflows/site-color-review.yml'), 'utf8');
+  const jobs = [...text.matchAll(/\n {2}([a-z][a-z0-9-]*):\n/g)].map((match) => match[1]);
+  const needs = Object.fromEntries(
+    jobs.map((name) => {
+      const line = jobBlock(text, name).match(/\n {4}needs: (.*)\n/);
+      return [
+        name,
+        line
+          ? line[1]
+              .replace(/[[\]]/g, '')
+              .split(',')
+              .map((x) => x.trim())
+          : [],
+      ];
+    })
+  );
+  const ancestors = (name, seen = new Set()) => {
+    for (const parent of needs[name] || [])
+      if (!seen.has(parent)) seen.add(parent) && ancestors(parent, seen);
+    return seen;
+  };
+  const below = jobs.filter((name) => name === 'target' || ancestors(name).has('target'));
+  assert.ok(below.includes('begin-admission') && below.includes('candidate'), below.join());
+  for (const name of below) {
+    const condition = jobBlock(text, name).match(/\n {4}if: (>-\n(?: {6}.*\n)+|.*\n)/);
+    assert.ok(condition, name + ' needs an explicit condition');
+    assert.match(condition[1], /always\(\)/, name + ' is skipped whenever auto is skipped');
+  }
+  assert.match(
+    jobBlock(text, 'begin-admission'),
+    /if: always\(\) && !cancelled\(\) && needs\.target\.result == 'success' && needs\.target\.outputs\.mode == 'staging'/
+  );
+});
+
 test('static policy: an automatic staging completion can never cancel a real Change admission', () => {
   const text = fs.readFileSync(path.join(root, '.github/workflows/change-admission.yml'), 'utf8');
   const group = text.match(/\n {2}group: "change-admission-\$\{\{ (.*) \}\}"\n/);
