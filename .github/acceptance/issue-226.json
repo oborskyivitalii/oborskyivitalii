@@ -9,87 +9,56 @@
       "intent": "Baseline metrics are recorded at an exact main SHA before any process change.",
       "automated_scope": "Not automated; the dated baseline comment on the issue is reviewed.",
       "checks": [],
-      "gates": [
-        "BASELINE"
-      ]
+      "gates": ["BASELINE"]
     },
     {
       "id": "AC02",
       "intent": "AGENTS and CONTRIBUTING describe three risk classes, and a content PR passes without a reviewer subagent or files in review/.",
       "automated_scope": "ROOT-LAYOUT and CURRENT-RI keep the changed entry points, catalog and generated views consistent; the risk-class wording itself is reviewed.",
-      "checks": [
-        "ROOT-LAYOUT",
-        "CURRENT-RI",
-        "RI-CI"
-      ],
-      "gates": [
-        "REVIEW"
-      ]
+      "checks": ["ROOT-LAYOUT", "CURRENT-RI", "RI-CI"],
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC03",
       "intent": "A new PR adds no binary files to review/, a test checks this, and the existing archive is reachable from an index.",
       "automated_scope": "REVIEW-EVIDENCE fails on any committed binary, oversized or non-UTF-8 file under review/ that is not an unchanged legacy file; REVIEW-EVIDENCE-NEGATIVE proves that additions, swaps, removed folders and record edits fail. The index in review/README.md is reviewed.",
-      "checks": [
-        "REVIEW-EVIDENCE",
-        "REVIEW-EVIDENCE-NEGATIVE",
-        "CURRENT-RI",
-        "RI-CI"
-      ],
-      "gates": [
-        "REVIEW"
-      ]
+      "checks": ["REVIEW-EVIDENCE", "REVIEW-EVIDENCE-NEGATIVE", "CURRENT-RI", "RI-CI"],
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC04",
       "intent": "Process documents have at least 50% fewer words than at baseline and MEMORY.md is a pointer.",
       "automated_scope": "BASIC keeps the MEMORY.md and AGENTS.md size contract; the word count is measured against the baseline in review.",
-      "checks": [
-        "BASIC"
-      ],
-      "gates": [
-        "REVIEW"
-      ]
+      "checks": ["BASIC"],
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC08",
       "intent": "Issue AC04a: ARCHITECTURE.md has mermaid diagrams of site modules, agent chains and the PR-to-production path, and CI fails on a missing path or role.",
       "automated_scope": "ARCHITECTURE checks that every named path, workflow, site folder and editorial role exists, and its negative cases fail on missing ones.",
-      "checks": [
-        "ARCHITECTURE",
-        "ARCHITECTURE-NEGATIVE"
-      ],
-      "gates": [
-        "REVIEW"
-      ]
+      "checks": ["ARCHITECTURE", "ARCHITECTURE-NEGATIVE"],
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC05",
       "intent": "Issue 217 records the lighter-orchestration proposal and the owner's decision on it.",
       "automated_scope": "Not automated; the issue 217 comment and the budget section in the editorial orchestration guide are reviewed.",
       "checks": [],
-      "gates": [
-        "REVIEW"
-      ]
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC06",
       "intent": "One documented command runs all source tests in a clean environment.",
       "automated_scope": "Deferred until the delivery work of issue 221 lands.",
       "checks": [],
-      "gates": [
-        "REVIEW"
-      ]
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC07",
       "intent": "Thirty days after merge, process commits and CI minutes per PR are below baseline and draft-to-article time has not grown.",
       "automated_scope": "Not automated; measured after merge against the baseline comment.",
       "checks": [],
-      "gates": [
-        "MERGE",
-        "REVIEW"
-      ]
+      "gates": ["MERGE", "REVIEW"]
     }
   ],
   "checks": {
@@ -108,14 +77,6 @@
       "kind": "unittest",
       "test": "test_root_layout.ArchitectureGuideTests.test_missing_path_workflow_folder_or_role_fails"
     },
-    "CURRENT-RI": {
-      "kind": "unittest",
-      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
-    },
-    "RI-CI": {
-      "kind": "unittest",
-      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
-    },
     "REVIEW-EVIDENCE": {
       "kind": "unittest",
       "test": "test_root_layout.ReviewEvidenceTests.test_review_holds_no_new_binary_or_oversized_evidence"
@@ -123,6 +84,14 @@
     "REVIEW-EVIDENCE-NEGATIVE": {
       "kind": "unittest",
       "test": "test_root_layout.ReviewEvidenceTests.test_added_swapped_grown_or_disguised_evidence_and_record_edits_fail"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
     }
   },
   "gates": {
