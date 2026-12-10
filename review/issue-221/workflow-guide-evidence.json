@@ -1,14 +1,13 @@
 {
-  "base_sha": "7da1e2e98612b68f7229f626dc1cf146fdda3fb5",
-  "scope_sha256": "71b5d99c14d09c711b1f5fcdb078d914dd2f68a6a092dd225570d8ad775b0fc1",
+  "base_sha": "5ea1c9e4f9efc20bbcad6423eb66c534359aa8f5",
+  "scope_sha256": "1114e08fc5d36df591e0480a2d46ec8bdf7a87823d41771df91b4ddd952028a5",
   "paths": [
-    ".github/workflows/site-color-review.yml",
-    "tests/auto-stage.test.cjs"
+    "tools/staging/review-flow.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC02 defect fix. The begin-admission job in Site PR preview and staging had no status function in its condition, so GitHub skipped it whenever auto and auto-output were skipped, which is every owner /stage or dispatch run; owner retries have not staged since AC02. The job now tests target's result behind always(), and a static test requires always() on every job below target. \"Delivery routes and controls\" already says staging starts automatically and that /stage is an owner retry, so the guide now matches the behaviour without a text change. Side effect named in the review record: an eligible automatic run whose comparison job failed now stages, as the staging guide already requires. The base moved to 7da1e2e9 when main (#249, #250) was merged in; the diff of the two scoped paths is byte-identical to the reviewed one, so the scope digest changed only with the base.",
-  "reviewer_execution": "review/issue-221/2026-12-09-stage-retry-review.md: iteration 1 at 96c4f41d, Requirements & Acceptance Reviewer (agent abc1516424a9a5845) pass with the guide disposition unchanged under \"Delivery routes and controls\", Code Reviewer (agent adc95aaf646b0930c) accept, White-box QA (agent a6e06f25d785a4b59) pass; iteration 2 at 737d04a3 re-reviewed the test-parser correction, Code Reviewer (agent ad0f9a63f8ee0bff3) accept and White-box QA (agent af2ec6be449c98588) pass. All were fresh general-purpose launches without this conversation."
+  "rationale": "Issue 221 AC04 DRIFT-RUN probe 1 adds one inert comment line to tools/staging/review-flow.cjs, a Color rendition input compared by Site main restage. The comment changes no code path, export, CLI usage or test logic, only the file's byte identity, which is the purpose of the probe. \"Delivery routes and controls\" already states that a merge whose output differs from the last staged output is restaged on main and points to the SITE-STAGING section that lists review-flow.cjs as a rendition input, so the guide stays accurate. A later cleanup PR removes the line and needs its own record. The base moved to 5ea1c9e4 when main (#249, #250, #252) was merged in. The probe diff is byte-identical to the reviewed one. The scope digest also changed because #249 edited the guide, but only its review-process text and diagram; \"Delivery routes and controls\" is unchanged, so the reviewed disposition still holds.",
+  "reviewer_execution": "Independent Workflow Guide reviewer (agent a9be0a4d559e21118), a fresh general-purpose launch without this conversation, checked the diff 173be596..7c2659c0 on 2026-12-02 and returned verdict unchanged, citing \"Delivery routes and controls\". It noted that the probe deliberately changes byte identity only and that the cleanup PR needs a fresh record."
 }
