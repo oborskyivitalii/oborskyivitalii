@@ -1,13 +1,13 @@
 {
-  "base_sha": "5ea1c9e4f9efc20bbcad6423eb66c534359aa8f5",
-  "scope_sha256": "1114e08fc5d36df591e0480a2d46ec8bdf7a87823d41771df91b4ddd952028a5",
+  "base_sha": "c6d20a8903ca22059782fc5c4d821ae7cdc2d35d",
+  "scope_sha256": "c569581b86ce94554d5317e72b4ee5fa266bf6cd9e6a46993b6ad56de763696c",
   "paths": [
-    "tools/staging/review-flow.cjs"
+    "tools/quality/html-budget.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC04 DRIFT-RUN probe 1 adds one inert comment line to tools/staging/review-flow.cjs, a Color rendition input compared by Site main restage. The comment changes no code path, export, CLI usage or test logic, only the file's byte identity, which is the purpose of the probe. \"Delivery routes and controls\" already states that a merge whose output differs from the last staged output is restaged on main and points to the SITE-STAGING section that lists review-flow.cjs as a rendition input, so the guide stays accurate. A later cleanup PR removes the line and needs its own record. The base moved to 5ea1c9e4 when main (#249, #250, #252) was merged in. The probe diff is byte-identical to the reviewed one. The scope digest also changed because #249 edited the guide, but only its review-process text and diagram; \"Delivery routes and controls\" is unchanged, so the reviewed disposition still holds.",
-  "reviewer_execution": "Independent Workflow Guide reviewer (agent a9be0a4d559e21118), a fresh general-purpose launch without this conversation, checked the diff 173be596..7c2659c0 on 2026-12-02 and returned verdict unchanged, citing \"Delivery routes and controls\". It noted that the probe deliberately changes byte identity only and that the cleanup PR needs a fresh record."
+  "rationale": "Issue 221 AC04 DRIFT-RUN probe 2 adds one inert comment line to tools/quality/html-budget.cjs, which the Color rendition loads through tools/quality/artifact.cjs and which tools/staging/main-restage.cjs therefore lists as a rendition input. The comment changes no executable code, budget value or consumer, only the file's byte identity, which is the purpose of the probe. \"Delivery routes and controls\" already states that a merge whose output differs from the last staged output is restaged on main and points to the SITE-STAGING section that counts Color rendition input differences, so the guide stays accurate. A later cleanup PR removes the line and needs its own record. The base moved to 5ea1c9e4 when main (#249, #250, #252) was merged in. The probe diff is byte-identical to the reviewed one. The scope digest also changed because #249 edited the guide, but only its review-process text and diagram; \"Delivery routes and controls\" is unchanged, so the reviewed disposition still holds. After #247 merged, the base moved again to c6d20a89; the scope digest is unchanged.",
+  "reviewer_execution": "Independent Workflow Guide reviewer (agent a1033a7085c497f8d), a fresh general-purpose launch without this conversation, checked the diff 173be596..1939cf6d on 2026-12-02 and returned verdict unchanged, citing \"Delivery routes and controls\". It ran renditionInputs() to confirm the file is listed, found no other pin of the old file hash, and noted that staging may stay required and that the cleanup PR needs a fresh record."
 }
