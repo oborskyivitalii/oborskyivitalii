@@ -1,5 +1,6 @@
 'use strict';
 // CI controller, identity checks and HTTP tests. Deployment is exclusively Wrangler Action.
+// drift-run probe P2, issue 221; removed after the run
 const assert = require('node:assert/strict'),
   fs = require('node:fs'),
   path = require('node:path');
