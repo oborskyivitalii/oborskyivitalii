@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "72e3e319d1e353840b2e8cafd7d1fe419904c99508714da707caf5df23bab290",
+    "digest": "97cab664c09d3586caeb1e06f22aa8a992880c64dbc981086079456c791cd282",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1740,7 +1740,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "de1a98f6a2a0abebf4ab904ee63937af81e99be15d9a96257dd07427fb841155"
+        "sha256": "64c5f47166ddca9a2a7393b248626a80916f4a12e963470152dea139ab5b2bc7"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",

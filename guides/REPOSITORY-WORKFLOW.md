@@ -268,8 +268,8 @@ The `strict` up-to-date rule stays on until the owner turns it off after that
 change is merged (issue 221 RULESET gate). The owner's own manual
 merge of the admitted head is the control trust decision; agents never merge or
 enable auto-merge, and a merge by anyone else is restaged and that merge commit
-never becomes eligible for automatic production (its changes can, through a later
-owner-staged main).
+never becomes eligible for automatic production. Automatic production then stays
+blocked until a manual release moves production past that commit.
 Agents act with the owner's GitHub token, so an agent merge would look like the
 owner's own to that check; the owner must accept that residual risk, or name
 another control, before the first merge under this rule (issue 221 TRUST gate).
@@ -280,9 +280,11 @@ Production uses GitHub Pages at the canonical `.ai` origin. The production
 candidate authenticates successful staging and the identical merged source tree,
 then freezes the production edition and rights inventory. The authorized
 publisher consumes that archive, verifies served routes and bytes, and records the
-production identity. When `SITE_PRODUCTION_AUTO_ENABLED` is on, a successful main
-restage starts the same candidate and publisher automatically. The planner and the
-owner's rights-coverage acceptance on issue 7 gate it, and the owner's Approve on
+production identity. When both `SITE_PRODUCTION_AUTO_ENABLED` and
+`SITE_PRODUCTION_ENABLED` are on, a successful main restage starts the candidate
+planner. When the output differs from an existing production release, the planner
+starts the same candidate and publisher automatically. The planner and the owner's
+rights-coverage acceptance on issue 7 gate it, and the owner's Approve on
 the production environment is the only manual step
 ([automatic production](SITE-PRODUCTION.md#automatic-production-after-an-accepted-merge)).
 The complete production diagnostic is available separately.
