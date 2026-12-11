@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "1a675f0c38267897714c4d2edc2747a386794fc9326fd752772a83fb117ada86",
+    "digest": "22a58a599bb13cf4ccfe90040570b62c7de61d3ef8db032ab764d5afc7a2cab0",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -352,7 +352,7 @@
       {
         "path": ".github/acceptance/issue-221.json",
         "identity_mode": "content",
-        "sha256": "6e467845536d98084bdb19b15343dc91a2b077aa394993e6f835137bed22be32"
+        "sha256": "915ff9b05b9821cbba6f71eaca1c4593361f3e071a0f998361b8f27480a0e7b5"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -521,7 +521,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "2fd7e06c61f83002eb2dfb29ecdc0ce93bc0269caec2dc56ad5d62238a690374"
+        "sha256": "278fe8d7528aed3a851ebb16cd867741e7b81d7e6d92508dc8610c7616bda416"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1770,7 +1770,7 @@
       {
         "path": "guides/SITE-PRODUCTION.md",
         "identity_mode": "content",
-        "sha256": "e691d41e47bdc341858b05813ec6de0a4a8450e8f3f9d2bd1eb8e08c2c543076"
+        "sha256": "6277d418e4b65430f488ff75665f9512637bc3419219e978647c9141db6b1c1d"
       },
       {
         "path": "guides/SITE-RELEASE-GATES.md",
@@ -1780,7 +1780,7 @@
       {
         "path": "guides/SITE-RIGHTS.md",
         "identity_mode": "content",
-        "sha256": "e1a0768f58af31d7e28e2cc0290553012ec46cd159b4274affe234451774b4a9"
+        "sha256": "d178146da0831307d0732d750009f79200bc430763b2c6e4a0b6dca2edb8d68b"
       },
       {
         "path": "guides/SITE-ROADMAP.md",
@@ -14271,7 +14271,7 @@
       {
         "path": "tests/test_issue221_acceptance.py",
         "identity_mode": "content",
-        "sha256": "763f7927c5e8d3426ff5acca31cbcb402b3a987c9204643284de21cab160a9f9"
+        "sha256": "d22320dfba93c400fd19e1b5384c26be3a7ee531e191c06ffafb11c9b9cd5f38"
       },
       {
         "path": "tests/test_issue31_acceptance.py",

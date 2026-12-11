@@ -177,6 +177,46 @@ HTTPS directly. The dummy address is used only to send requests through the
 Cloudflare edge; there is no .com origin server or extra Worker. A valid source
 .com certificate is required even for HTTPS redirects.
 
+## Automatic production after an accepted merge
+
+[Issue 221](https://github.com/oborskyivitalii/oborskyivitalii/issues/221) AC05 adds
+an automatic route to production. It is off unless both `SITE_PRODUCTION_AUTO_ENABLED`
+and `SITE_PRODUCTION_ENABLED` are `true`. Manual publish, rollback and recover are
+unchanged.
+
+1. **Plan.** After every successful "Site main restage", `site-release-candidate.yml`
+   starts by `workflow_run`. Its `resolve` job runs the planner
+   (`tools/release/auto.cjs`), which requires all of the following:
+   - main HEAD has an authenticated record with owner-merge trust;
+   - every first-parent commit since the active production source has owner-merge
+     trust. A violation, a direct push, or more commits than the walk bound blocks
+     the run, and a manual release is needed instead;
+   - a production release already exists. A first release stays manual;
+   - the plain output differs from production's recorded digest. If it is
+     unchanged, nothing is published.
+2. **Freeze.** The candidate is frozen by the same jobs as a manual dispatch. It
+   needs the owner's rights-coverage acceptance
+   ([SITE-RIGHTS](SITE-RIGHTS.md#rights-coverage-acceptance-for-automatic-production)).
+3. **Approve.** `site-production.yml` starts by `workflow_run`. An `auto-plan` job
+   decides before any Approve, so the owner is asked only when there is something
+   to publish. The Approve on the `production` environment is the only manual step.
+   A run that waits for it holds no lock, and a newer automatic run replaces it.
+4. **Re-check.** After the Approve, the request re-reads:
+   - the kill switch;
+   - any pending owner dispatch, in which case the run defers and does not publish;
+   - the candidate validation;
+   - the rights acceptance.
+
+   It also takes the next unused `prod-YYYY-MM-DD.N` tag (UTC).
+5. **Publish.** The publish job enters `author-pages-publication`. Immediately
+   before deploy it checks the kill switch, main HEAD and the acceptance again.
+
+**Residual risks:**
+
+- a manual run could start between the deferral check and the publish job entering
+  the group;
+- a tag could be taken outside the lock. A taken tag fails the run closed.
+
 ## Live acceptance and recovery
 
 Record DNS/TLS plus first-response and final-response results for all hosts;
