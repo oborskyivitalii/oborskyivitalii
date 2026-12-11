@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "3bfa156039b10efe275c7abfab937131daea93085d824b966a41ffa3ce98633b",
+    "digest": "f0e30e4383916e6f5d80472cd94ba52cadeee2b214382600ea9ab2b8d72120ba",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -521,7 +521,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "2ebff0cf18fb91ea3bd4d2dde7f2c00b5a41e9bd83ce7b74dafc8da49fa77045"
+        "sha256": "79d7c945251e84f56ed297db5d296b9de72e99c9851a79443712254002107cf6"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -596,7 +596,7 @@
       {
         "path": ".github/workflows/site-release-candidate.yml",
         "identity_mode": "content",
-        "sha256": "e33c6926d7bc62f4574360fe42065995b420c3678d393d4ce2291be066a57b1c"
+        "sha256": "f1eab9eb97a50a35c89142f1fdabacdb8010b3202760c4f2c4f2a9bf7217b5c7"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -15256,7 +15256,7 @@
       {
         "path": "tools/quality/test-profiles.json",
         "identity_mode": "content",
-        "sha256": "91072a1c17c015d6888868fefb16eaf1541b2c61e605b6fb19ff074acf26943b"
+        "sha256": "5e391a7566b5b5a73bae9f4687e0ef2354e5060a18b9264566c92977591ca2b9"
       },
       {
         "path": "tools/quality/toolchain/package-lock.json",
@@ -15376,7 +15376,7 @@
       {
         "path": "tools/release/auto.cjs",
         "identity_mode": "content",
-        "sha256": "f66182ee5205eb5876638570f5cc72904348995c42a1cb3f8401eebe9df44197"
+        "sha256": "dd1b73d41522b699b1c978fb19c4d658bc623e66fb0f3f374248f75017ab2b42"
       },
       {
         "path": "tools/release/controller.cjs",

@@ -142,4 +142,112 @@ async function manualPending(github, context) {
   return null;
 }
 
-module.exports = { upstreamPath, upstream, plan, range, nextTag, usedTags, manualPending };
+const candidatePath = '.github/workflows/site-release-candidate.yml';
+
+// The Pages controller check for a candidate or production job: an owner
+// dispatch keeps the manual route; a workflow_run binds its upstream.
+function controllerRoute(context, main, upstreamWorkflow) {
+  const pages = require('../pages/controller.cjs');
+  if (context.eventName === 'workflow_run')
+    return pages.controller(context, main, 'auto', upstreamWorkflow);
+  return pages.controller(context, main);
+}
+
+// The candidate workflow's resolve job. Dispatch: the owner's inputs, as before.
+// workflow_run: the planner decides from main HEAD's authenticated record.
+async function candidateResolve(github, context, core, inputs = {}) {
+  const set = (values) => {
+    for (const [key, value] of Object.entries(values)) core.setOutput(key, String(value));
+  };
+  if (context.eventName === 'workflow_dispatch') {
+    set({
+      proceed: true,
+      route: 'manual',
+      candidate_sha: inputs.candidateSha,
+      release_pr: inputs.releasePR,
+    });
+    return { action: 'publish', reason: 'owner dispatch' };
+  }
+  const restage = require('../staging/main-restage.cjs');
+  const pages = require('../pages/controller.cjs');
+  const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
+  const mainHead = main.commit.sha;
+  let decision;
+  if (context.sha !== mainHead)
+    decision = outcome('skip', 'superseded: main moved past ' + context.sha.slice(0, 12));
+  else {
+    controllerRoute(context, main, upstreamPath);
+    let record = null;
+    try {
+      record = (
+        await restage.acceptedFromRecord({
+          github,
+          context,
+          main: mainHead,
+          requireTrust: false,
+          download: restage.downloader(github, context, process.env.RUNNER_TEMP),
+        })
+      ).record;
+    } catch (error) {
+      if (!/no attested main eligibility record/.test(error.message)) throw error;
+    }
+    const production = await pages.activeProduction(github, context);
+    decision = plan({
+      enabled:
+        process.env.SITE_PRODUCTION_AUTO_ENABLED === 'true' &&
+        process.env.SITE_PRODUCTION_ENABLED === 'true',
+      record,
+      mainHead,
+      production,
+      range:
+        production && record
+          ? await range(github, context, mainHead, production.sourceCommit)
+          : null,
+    });
+  }
+  core.summary.addRaw('Automatic production: ' + decision.action + ' (' + decision.reason + ')\n');
+  await core.summary.write();
+  set({
+    proceed: decision.action === 'publish',
+    route: 'auto',
+    candidate_sha: decision.main || '',
+    release_pr: decision.releasePR || '',
+    plain_manifest: decision.plainManifest ? JSON.stringify(decision.plainManifest) : '',
+  });
+  if (decision.action === 'blocked')
+    core.setFailed('Automatic production blocked: ' + decision.reason);
+  return decision;
+}
+
+// Candidate build, automatic route only: the owner's rights-coverage acceptance
+// for the frozen report must exist, or nothing is published.
+async function candidateRights(github, context, directory) {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const coverage = require('./rights-coverage.cjs');
+  const acceptance = require('./rights-acceptance.cjs');
+  const report = JSON.parse(fs.readFileSync(path.join(directory, 'rights.json')));
+  const manifest = JSON.parse(fs.readFileSync('site/rights.json'));
+  const digest = coverage.digest(report, manifest);
+  const found = await acceptance.find(github, context, digest);
+  assert.equal(
+    found.status,
+    'accepted',
+    'blocked: ' + (found.reason || 'rights decision required')
+  );
+  return { ...found.binding, inventoryDigest: report.inventoryDigest };
+}
+
+module.exports = {
+  candidatePath,
+  controllerRoute,
+  candidateResolve,
+  candidateRights,
+  upstreamPath,
+  upstream,
+  plan,
+  range,
+  nextTag,
+  usedTags,
+  manualPending,
+};
