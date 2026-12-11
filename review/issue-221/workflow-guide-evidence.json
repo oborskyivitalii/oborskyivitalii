@@ -1,13 +1,15 @@
 {
-  "base_sha": "c6d20a8903ca22059782fc5c4d821ae7cdc2d35d",
-  "scope_sha256": "c569581b86ce94554d5317e72b4ee5fa266bf6cd9e6a46993b6ad56de763696c",
+  "base_sha": "cf8ac400a5f85d630bea29306e35c552a61a97eb",
+  "scope_sha256": "5434c39a5b4dc96d0396b5e62b05d999a5d5bf5e04d7d41b692d8c0b41332260",
   "paths": [
-    "tools/quality/html-budget.cjs"
+    "tools/quality/html-budget.cjs",
+    "tools/staging/review-flow.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
+    "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221 AC04 DRIFT-RUN probe 2 adds one inert comment line to tools/quality/html-budget.cjs, which the Color rendition loads through tools/quality/artifact.cjs and which tools/staging/main-restage.cjs therefore lists as a rendition input. The comment changes no executable code, budget value or consumer, only the file's byte identity, which is the purpose of the probe. \"Delivery routes and controls\" already states that a merge whose output differs from the last staged output is restaged on main and points to the SITE-STAGING section that counts Color rendition input differences, so the guide stays accurate. A later cleanup PR removes the line and needs its own record. The base moved to 5ea1c9e4 when main (#249, #250, #252) was merged in. The probe diff is byte-identical to the reviewed one. The scope digest also changed because #249 edited the guide, but only its review-process text and diagram; \"Delivery routes and controls\" is unchanged, so the reviewed disposition still holds. After #247 merged, the base moved again to c6d20a89; the scope digest is unchanged.",
-  "reviewer_execution": "Independent Workflow Guide reviewer (agent a1033a7085c497f8d), a fresh general-purpose launch without this conversation, checked the diff 173be596..1939cf6d on 2026-12-02 and returned verdict unchanged, citing \"Delivery routes and controls\". It ran renditionInputs() to confirm the file is listed, found no other pin of the old file hash, and noted that staging may stay required and that the cleanup PR needs a fresh record."
+  "rationale": "This cleanup removes the two inert comment lines that issue 221 DRIFT-RUN probes P1 (#248) and P2 (#247) added to tools/quality/html-budget.cjs and tools/staging/review-flow.cjs; both files return byte for byte to their content at 5ea1c9e4. The comments never affected runtime or CI, and the guide never mentioned them, so every route and control it describes is the same before and after.",
+  "reviewer_execution": "A fresh nonauthor subagent (a51a6960f7d52f1a6) read the diff cf8ac400..24041c3a and the whole guide at the head, reproduced scope_sha256 5434c39a over both covered paths, and returned unchanged under both sections with no blocking, major or minor findings; its nit (write this record) is applied here."
 }
