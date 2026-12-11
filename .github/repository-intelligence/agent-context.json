@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "b73e4a3c769fd5e694a0cf5500f6d929fb6c07a653dd8acf5cd0c1b00d00af07",
+    "digest": "570139cd0986ecf072de026477d59e221a9b5a5dec304e2dfb2150ab69b4f12a",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1740,7 +1740,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "64c5f47166ddca9a2a7393b248626a80916f4a12e963470152dea139ab5b2bc7"
+        "sha256": "277c448283327e2f5216c34dcab4b7d137647494806dc53a3b80ee7fbd8dda82"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1770,7 +1770,7 @@
       {
         "path": "guides/SITE-PRODUCTION.md",
         "identity_mode": "content",
-        "sha256": "6277d418e4b65430f488ff75665f9512637bc3419219e978647c9141db6b1c1d"
+        "sha256": "d6f6a131278a1f8dcd3e2055ce50a2b06c6f7bc02ff8ed1b2f42863a981ce696"
       },
       {
         "path": "guides/SITE-RELEASE-GATES.md",

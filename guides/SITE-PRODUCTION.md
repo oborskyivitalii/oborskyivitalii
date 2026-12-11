@@ -197,9 +197,13 @@ unchanged.
 2. **Freeze.** The candidate is frozen by the same jobs as a manual dispatch. It
    needs the owner's rights-coverage acceptance
    ([SITE-RIGHTS](SITE-RIGHTS.md#rights-coverage-acceptance-for-automatic-production)).
+   Its `publish` job uses the `preview` environment, which has a required
+   reviewer, so the owner approves it there first. It runs only after the planner
+   chose to publish.
 3. **Approve.** `site-production.yml` starts by `workflow_run`. An `auto-plan` job
    decides before any Approve, so the owner is asked only when there is something
-   to publish. The Approve on the `production` environment is the only manual step.
+   to publish. The Approve on the `production` environment is the second and last
+   manual step, after the `preview` Approve of step 2.
    A run that waits for it holds no lock, and a newer automatic run replaces it.
 4. **Re-check.** After the Approve, the request re-reads:
    - the kill switch;

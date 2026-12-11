@@ -226,7 +226,7 @@ flowchart TD
     AdmitSite --> MergeSite["Owner's manual merge"]
     MergeSite -->|Explicit release request| Release["Freeze, authorize, publish and verify"]
     MergeSite -->|"Automatic route, when switched on"| Auto["Main restage, planner and owner rights acceptance"]
-    Auto -->|"Owner's Approve"| Release
+    Auto -->|"Owner's preview and production Approves"| Release
     Repo --> AdmitRepo["Automatic repository change admission"]
     AdmitRepo --> Main["Owner's manual merge"]
 ```
@@ -284,8 +284,9 @@ production identity. When both `SITE_PRODUCTION_AUTO_ENABLED` and
 `SITE_PRODUCTION_ENABLED` are on, a successful main restage starts the candidate
 planner. When the output differs from an existing production release, the planner
 starts the same candidate and publisher automatically. The planner and the owner's
-rights-coverage acceptance on issue 7 gate it, and the owner's Approve on
-the production environment is the only manual step
+rights-coverage acceptance on issue 7 gate it. The owner's Approve on the
+`preview` environment (the candidate's publish job) and then on the
+`production` environment are the only manual steps
 ([automatic production](SITE-PRODUCTION.md#automatic-production-after-an-accepted-merge)).
 The complete production diagnostic is available separately.
 The [staging controller](SITE-STAGING.md), [check profiles](SITE-CHECK-PROFILES.md),
@@ -297,7 +298,7 @@ own these details. These are the main workflow entry points.
 | PR feedback and acceptance | [Source checks](../.github/workflows/site-checks.yml), [navigation](../.github/workflows/navigation.yml) and [owning acceptance](../.github/workflows/issue-acceptance.yml) report applicable results on the PR source. [Delivery observation](../.github/workflows/delivery-observation.yml) reports obligations and evidence state. |
 | Preview and staging | [Site PR preview and staging](../.github/workflows/site-color-review.yml) handles Cloudflare previews and staging. Since issue 221 staging starts automatically when an owner Ready PR's checks finish and the output comparison leaves staging required; `/stage` is an owner retry. Deploys wait on a staging alias lock. It calls the [site release checks](../.github/workflows/site-release-checks.yml) and verifies the matching candidate and gate before promotion. It and [Site main restage](../.github/workflows/site-main-restage.yml) (issue 221 AC04) are the only writers of the staging alias, both behind the same lock; issue 221 retired the old separate staging entry ([retired workflows](../review/issue-221/retired-workflows.md)). |
 | Repository admission and merge | [Change admission](../.github/workflows/change-admission.yml) runs from protected main for a specific PR and binds the selected obligations to its current source. [Post-merge verification](../.github/workflows/site-staging-merge.yml) records repository or website identity after merge. |
-| Production | [Release candidate](../.github/workflows/site-release-candidate.yml) freezes the authenticated edition. [Authorized production](../.github/workflows/site-production.yml) publishes or rolls back a complete admitted package. Both also start by `workflow_run` on the automatic route, where the owner's Approve is the only manual step. |
+| Production | [Release candidate](../.github/workflows/site-release-candidate.yml) freezes the authenticated edition. [Authorized production](../.github/workflows/site-production.yml) publishes or rolls back a complete admitted package. Both also start by `workflow_run` on the automatic route, where the owner's Approves on `preview` and `production` are the only manual steps. |
 
 For platform staging, the resolved source runs the complete registered source
 profile in eight parallel jobs. The controller binds those native receipts to
