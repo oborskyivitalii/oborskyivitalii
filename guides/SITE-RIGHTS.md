@@ -194,6 +194,8 @@ Rules:
 - Only the newest such comment written by the repository owner as a user
   counts. Comments by other authors are ignored.
 - An edited comment is never trusted.
+- A malformed newest comment blocks the run. Post a new valid comment to
+  replace it; older comments are not validated.
 - The run checks the acceptance at freeze, again after the Approve, and again
   immediately before deploy. The release records the comment's id, `updated_at`,
   URL and body hash.
