@@ -631,7 +631,12 @@ it through the official action if stable verification fails. Disabled/skipped
 runs never replace recovery. The newest promotion of either staging writer (PR
 staging or the main restage) is the live package; expired or unreconciled
 recovery of that newest promotion blocks promotion, while an older writer's
-history does not. The first stable
+history does not. If a run was re-run with Re-run failed jobs (for example a
+main restage whose record job failed), GitHub lists the reused `promote` under
+the new attempt; the lookup then uses the earlier attempt whose `promote` has
+the same start and end, because its recovery artifact carries that attempt.
+This is a tolerance of the recovery lookup only; it does not make Re-run failed
+jobs a supported way to stage a PR. The first stable
 promotion has no earlier accepted package to restore. Historical recovery records may include an older Pages mirror result; its
 compensation status remains validated when selecting that old Cloudflare package.
 New staging attempts publish and recover only Cloudflare.

@@ -502,6 +502,32 @@ const recoveryEvents = {
   [workflow]: ['workflow_dispatch', 'issue_comment', 'workflow_run'],
   [mainWorkflow]: ['workflow_dispatch', 'workflow_run'],
 };
+// The earliest attempt that actually ran a reused promote: walk back while the
+// previous attempt has the same successful promote (identical start and end).
+// Returns null when the promote ran in the current attempt.
+async function promoteOrigin(github, context, run, promote) {
+  let origin = null;
+  for (let attempt = positive(run.run_attempt) - 1; attempt >= 1; attempt--) {
+    const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+      ...context.repo,
+      run_id: run.id,
+      attempt_number: attempt,
+      per_page: 100,
+    });
+    const same = jobs.find(
+      (job) =>
+        job.name === 'promote' &&
+        job.conclusion === 'success' &&
+        Boolean(job.started_at) &&
+        Boolean(job.completed_at) &&
+        job.started_at === promote.started_at &&
+        job.completed_at === promote.completed_at
+    );
+    if (!same) break;
+    origin = attempt;
+  }
+  return origin;
+}
 async function latestRecovery(github, context, path) {
   const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
     ...context.repo,
@@ -541,9 +567,21 @@ async function latestRecovery(github, context, path) {
       ...context.repo,
       run_id: run.id,
     });
-    const state = artifacts.find(
-      (x) => x.name === 'site-staging-recovery-' + run.id + '-' + run.run_attempt && !x.expired
-    );
+    const named = (attempt) =>
+      artifacts.find(
+        (x) => x.name === 'site-staging-recovery-' + run.id + '-' + attempt && !x.expired
+      );
+    let attempt = positive(run.run_attempt);
+    let state = named(attempt);
+    // Issue 221: Re-run failed jobs relabels a reused successful promote with
+    // the new attempt, while its recovery artifact keeps the attempt that ran.
+    if (!state) {
+      const origin = await promoteOrigin(github, context, run, promote);
+      if (origin) {
+        attempt = origin;
+        state = named(origin);
+      }
+    }
     // Issue 221 AC04: an expired record blocks only if it is the newest promotion
     // of both writers; findRecovery decides after comparing them.
     if (!state)
@@ -554,7 +592,7 @@ async function latestRecovery(github, context, path) {
     return {
       found: {
         runId: String(run.id),
-        attempt: String(run.run_attempt),
+        attempt: String(attempt),
         controller: run.head_sha,
         stateId: String(state.id),
         workflow: path,

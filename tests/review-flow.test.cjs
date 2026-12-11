@@ -1274,6 +1274,112 @@ test('workflow publishes through the official action, excludes full tests from P
       assert.match(match[1], /@[a-f0-9]{40}$/, 'pin third-party actions');
 });
 
+// Issue 221: a reused promote keeps the attempt whose artifact it wrote.
+test('recovery: a promote reused by Re-run failed jobs keeps the attempt that actually ran it', async () => {
+  const run = {
+    id: 40,
+    run_attempt: 3,
+    path: flow.mainWorkflow,
+    head_branch: 'main',
+    event: 'workflow_dispatch',
+    conclusion: 'success',
+    head_sha: controller,
+  };
+  const at = { started_at: '2026-12-11T10:01:56Z', completed_at: '2026-12-11T10:03:09Z' };
+  const workflowRuns = () => {},
+    jobs = () => {},
+    attemptJobs = () => {},
+    artifacts = () => {};
+  // Attempt 1 ran promote; attempts 2 and 3 reused it under their own numbers.
+  let byAttempt = {
+    1: [{ name: 'promote', conclusion: 'success', run_attempt: 1, ...at }],
+    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at }],
+  };
+  let records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  const api = {
+    rest: {
+      actions: {
+        listWorkflowRuns: workflowRuns,
+        listJobsForWorkflowRun: jobs,
+        listJobsForWorkflowRunAttempt: attemptJobs,
+        listWorkflowRunArtifacts: artifacts,
+      },
+    },
+    paginate: async (method, args) => {
+      if (method === workflowRuns)
+        return args.workflow_id === flow.mainWorkflow.split('/').pop() ? [run] : [];
+      if (method === jobs)
+        return [{ name: 'promote', conclusion: 'success', run_attempt: 3, ...at }];
+      if (method === attemptJobs) {
+        assert.ok(byAttempt, 'earlier attempts must not be read');
+        return byAttempt[args.attempt_number] || [];
+      }
+      if (method === artifacts) return records;
+      throw new Error('unexpected method');
+    },
+  };
+  const find = () => flow.findRecovery(api, { ...context, runId: 99 });
+  assert.deepEqual(await find(), {
+    runId: '40',
+    attempt: '1',
+    controller,
+    stateId: '41',
+    workflow: flow.mainWorkflow,
+  });
+  // A promote that differs in an earlier attempt ran in the current attempt:
+  // without its own artifact the record is still missing.
+  byAttempt = {
+    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at, completed_at: 'x' }],
+  };
+  await assert.rejects(find, /recovery expired/);
+  // An expired original artifact still blocks.
+  byAttempt = {
+    1: [{ name: 'promote', conclusion: 'success', run_attempt: 1, ...at }],
+    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at }],
+  };
+  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: true }];
+  await assert.rejects(find, /recovery expired/);
+  // A missing timestamp never matches.
+  byAttempt = {
+    2: [
+      {
+        name: 'promote',
+        conclusion: 'success',
+        run_attempt: 2,
+        started_at: null,
+        completed_at: null,
+      },
+    ],
+  };
+  await assert.rejects(find, /recovery expired/);
+  // With the current attempt's own artifact, earlier attempts are not consulted.
+  records = [{ id: 43, name: 'site-staging-recovery-40-3', expired: false }];
+  byAttempt = null;
+  const current = await find();
+  assert.equal(current.attempt, '3');
+  // The origin attempt matches the record the original attempt wrote.
+  assert.equal(
+    flow.recoveryState(
+      {
+        schema: 1,
+        kind: 'ci-staging-recovery',
+        project: flow.project,
+        workflow: flow.mainWorkflow,
+        runId: '40',
+        attempt: '1',
+        controller,
+        sourceCommit: controller,
+        publicDigest: 'a'.repeat(64),
+        packageDigest: 'b'.repeat(64),
+        packageUploadDigest: 'sha256:' + 'c'.repeat(64),
+        packageArtifactId: '7',
+      },
+      { runId: '40', attempt: '1', controller, workflow: flow.mainWorkflow }
+    ),
+    true
+  );
+});
+
 // Issue 221 AC04 (Codex review on PR 241): the newest promotion of either
 // writer is chosen first; only its recovery evidence must be valid.
 test('recovery: an obsolete writer with expired or unreconciled history does not block the newer one', async () => {
