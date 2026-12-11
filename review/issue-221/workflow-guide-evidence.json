@@ -1,15 +1,30 @@
 {
-  "base_sha": "cf8ac400a5f85d630bea29306e35c552a61a97eb",
-  "scope_sha256": "5434c39a5b4dc96d0396b5e62b05d999a5d5bf5e04d7d41b692d8c0b41332260",
+  "base_sha": "28856f02f2370aae8536454108d6f731721504a9",
+  "scope_sha256": "9ec3ff408e3a65e778b013b61c04510b0cba90868c4ebc014e8fc565f66c06e8",
   "paths": [
-    "tools/quality/html-budget.cjs",
-    "tools/staging/review-flow.cjs"
+    ".github/repository-paths.json",
+    ".github/workflows/site-production.yml",
+    ".github/workflows/site-release-candidate.yml",
+    "AGENTS.md",
+    "guides/SITE-PRODUCTION.md",
+    "tests/content-delivery.test.cjs",
+    "tests/release-acceptance.test.cjs",
+    "tests/release-auto.test.cjs",
+    "tests/release-coverage.test.cjs",
+    "tests/test_issue221_acceptance.py",
+    "tools/pages/controller.cjs",
+    "tools/quality/test-profiles.json",
+    "tools/release/actions.cjs",
+    "tools/release/auto.cjs",
+    "tools/release/controller.cjs",
+    "tools/release/rights-acceptance.cjs",
+    "tools/release/rights-coverage.cjs"
   ],
-  "disposition": "unchanged",
+  "disposition": "updated",
   "sections": [
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "This cleanup removes the two inert comment lines that issue 221 DRIFT-RUN probes P1 (#248) and P2 (#247) added to tools/quality/html-budget.cjs and tools/staging/review-flow.cjs; both files return byte for byte to their content at 5ea1c9e4. The comments never affected runtime or CI, and the guide never mentioned them, so every route and control it describes is the same before and after.",
-  "reviewer_execution": "A fresh nonauthor subagent (a51a6960f7d52f1a6) read the diff cf8ac400..24041c3a and the whole guide at the head, reproduced scope_sha256 5434c39a over both covered paths, and returned unchanged under both sections with no blocking, major or minor findings; its nit (write this record) is applied here."
+  "rationale": "Issue 221 AC05 adds an automatic production route behind SITE_PRODUCTION_AUTO_ENABLED and SITE_PRODUCTION_ENABLED: a successful main restage starts the frozen candidate planner, the owner's rights-coverage acceptance on issue 7 gates the freeze, and site-production.yml asks for the owner's Approve only when there is something to publish. Delivery routes and controls now shows the automatic edge in the diagram, the switch, planner and acceptance in the production paragraph and table row, and states that a non-owner merge blocks automatic production until a manual release moves past it. Manual publish, rollback and recover are unchanged. Keeping this guide current is unaffected.",
+  "reviewer_execution": "Fresh nonauthor subagents reviewed this change: a code reviewer (ab19b5b2889b85158) found the guide needed the automatic route, and a workflow-guide reviewer (a91edaa38b30eaac9) re-read both sections at the updated head, found two inaccurate sentences (switch condition, non-owner merge) that were then corrected, and confirmed the mermaid diagram and Keeping this guide current."
 }
