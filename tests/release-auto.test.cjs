@@ -171,7 +171,10 @@ test('range reads trust per first-parent commit and stops at production source',
           },
         }),
         listPullRequestsAssociatedWithCommit: async ({ commit_sha }) => ({
-          data: commit_sha === h('1') ? [] : [{ merged_at: 'x', merge_commit_sha: commit_sha, number: 3 }],
+          data:
+            commit_sha === h('1')
+              ? []
+              : [{ merged_at: 'x', merge_commit_sha: commit_sha, number: 3 }],
         }),
       },
       pulls: { get: async () => ({ data: { number: 3 } }) },

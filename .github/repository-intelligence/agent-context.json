@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "3f32e536875cddc460e3997e663ba8a0054e379b1bab01d74272b9f5cd4d9a2b",
+    "digest": "34828476349cce4fe4a01cc26dbeaa5cb63cd70740833d74d934ada51874699c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "7443d43f8251e38fe2a4e45ab86b69d143482131b38919e11423b9fc6ed7bb09"
+        "sha256": "beaab494d77a2263d0221e67b972478d6e724352b743a63bd092af8980b1a766"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "a8d85a72202c7ab3eca3cd1cbe556f6bb74701af8b129a02703848c065d9647d"
+        "sha256": "2ebff0cf18fb91ea3bd4d2dde7f2c00b5a41e9bd83ce7b74dafc8da49fa77045"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -14104,6 +14104,11 @@
         "sha256": "901591a9490db51f0611673a642fad257f4ae4868ca9a3dafac587f4dfd6d190"
       },
       {
+        "path": "tests/release-auto.test.cjs",
+        "identity_mode": "content",
+        "sha256": "2b8fde706876729a01470b7993051dacbdfa20edb76133731224dc95cc7d7989"
+      },
+      {
         "path": "tests/release-controller.test.cjs",
         "identity_mode": "content",
         "sha256": "0969a4662f5295f637c29bf1ffd5c6d0e9deb0731e629942ec2dece5c82eb0d8"
@@ -15367,6 +15372,11 @@
         "path": "tools/release/archive.cjs",
         "identity_mode": "content",
         "sha256": "3c2376eb11085943f83065056ab5650bb701a126865af970ec6d938b5b2dccf6"
+      },
+      {
+        "path": "tools/release/auto.cjs",
+        "identity_mode": "content",
+        "sha256": "ed8bab74bc6b37b3dc6e516658ba71deb5557f002c6a79a70acebf447416f0ce"
       },
       {
         "path": "tools/release/controller.cjs",
@@ -48960,6 +48970,17 @@
       "title": "release-archive.test.cjs"
     },
     {
+      "path": "tests/release-auto.test.cjs",
+      "kind": "file",
+      "purpose": "Automatic production planner decisions, upstream spoofing, range trust, UTC tag derivation and manual-run deferral.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "release-auto.test.cjs"
+    },
+    {
       "path": "tests/release-controller.test.cjs",
       "kind": "file",
       "purpose": "Failure-oriented immutable archive, live identity/label/rollback, production control and passive-scan fixtures.",
@@ -51741,6 +51762,17 @@
         "AGENTS.md"
       ],
       "title": "archive.cjs"
+    },
+    {
+      "path": "tools/release/auto.cjs",
+      "kind": "file",
+      "purpose": "Automatic production planner: upstream binding, record trust, first-parent range trust, output change, tag derivation and manual-run deferral.",
+      "role": "validator",
+      "owner": "guides/SITE-RELEASE-GATES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "auto.cjs"
     },
     {
       "path": "tools/release/controller.cjs",

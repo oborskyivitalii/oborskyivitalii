@@ -22330,8 +22330,8 @@
     "tools/release/auto.cjs": {
       "kind": "file",
       "purpose": "Automatic production planner: upstream binding, record trust, first-parent range trust, output change, tag derivation and manual-run deferral.",
-      "role": "controller",
-      "owner": "guides/SITE-PRODUCTION.md"
+      "role": "validator",
+      "owner": "guides/SITE-RELEASE-GATES.md"
     },
     "tools/release/controller.cjs": {
       "kind": "file",
