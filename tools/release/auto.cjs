@@ -135,9 +135,16 @@ async function manualPending(github, context) {
       ...context.repo,
       workflow_id: 'site-production.yml',
       status,
-      per_page: 1,
+      event: 'workflow_dispatch',
+      per_page: 100,
     });
-    if (data.total_count > 0) return status;
+    // Only owner dispatches count; this automatic run itself is never one.
+    if (
+      data.workflow_runs.some(
+        (run) => run.id !== context.runId && run.event === 'workflow_dispatch'
+      )
+    )
+      return status;
   }
   return null;
 }
@@ -238,7 +245,108 @@ async function candidateRights(github, context, directory) {
   return { ...found.binding, inventoryDigest: report.inventoryDigest };
 }
 
+// Production, before the Approve (no environment): proceed only for a frozen
+// candidate started by workflow_run whose build, publish and http jobs passed.
+// A planner skip leaves those jobs skipped, so the owner is never asked to
+// approve a run that would publish nothing.
+async function productionPlan(github, context, core) {
+  const run = context.payload.workflow_run;
+  upstream(context.payload, context.repo.owner + '/' + context.repo.repo, candidatePath);
+  const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+    ...context.repo,
+    run_id: run.id,
+    attempt_number: run.run_attempt,
+    per_page: 100,
+  });
+  const passed = (name) => jobs.some((job) => job.name === name && job.conclusion === 'success');
+  const proceed = ['resolve', 'build', 'publish', 'http'].every(passed);
+  core.setOutput('proceed', String(proceed));
+  core.setOutput('candidate_run', String(run.id));
+  if (!proceed) core.notice('Automatic production: the candidate planned no publication.');
+  return proceed;
+}
+
+async function rightsBinding(github, context, runId, attempt, download) {
+  const items = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+    ...context.repo,
+    run_id: runId,
+    per_page: 100,
+  });
+  const name = 'site-production-rights-acceptance-' + runId + '-' + attempt;
+  const selected = items.filter((item) => item.name === name && !item.expired);
+  assert.equal(selected.length, 1, 'missing/ambiguous rights acceptance binding');
+  const { value } = await download(selected[0].id);
+  assert.equal(value.kind, 'rights-coverage-binding');
+  return value;
+}
+
+// Production authorization, after the Approve: the automatic request. The
+// kill switch, main HEAD, the rights acceptance and pending manual runs are all
+// re-read now; the tag is the next unused one of today (UTC).
+async function productionRequest(github, context, options = {}) {
+  const acceptance = require('./rights-acceptance.cjs');
+  const controller = require('./controller.cjs');
+  const flow = require('../staging/review-flow.cjs');
+  assert.equal(
+    process.env.SITE_PRODUCTION_AUTO_ENABLED,
+    'true',
+    'automatic production switched off'
+  );
+  const pending = await manualPending(github, context);
+  assert.equal(pending, null, 'deferred to manual operation: a production run is ' + pending);
+  const run = context.payload.workflow_run;
+  const validation = await controller.stagingValidation(github, context, run.id, 'auto');
+  assert.equal(validation.run.head_sha, context.sha, 'superseded: candidate is not main HEAD');
+  const download =
+    options.download ||
+    require('../staging/main-restage.cjs').downloader(github, context, process.env.RUNNER_TEMP);
+  const bound = await rightsBinding(github, context, run.id, run.run_attempt, download);
+  const binding = await acceptance.recheck(github, context, bound.binding);
+  const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+    ...context.repo,
+    commit_sha: context.sha,
+    per_page: 100,
+  });
+  const merged = prs.filter((pr) => pr.merged_at && pr.merge_commit_sha === context.sha);
+  assert.equal(merged.length, 1, 'automatic release needs exactly one merged PR for main');
+  const tag = nextTag(await usedTags(github, context), options.now ?? Date.now());
+  return {
+    tag,
+    validation,
+    releasePR: flow.positive(merged[0].number),
+    plainManifest: bound.plainManifest,
+    evidence: {
+      rights: {
+        pass: true,
+        reviewer: context.repo.owner,
+        record: binding.url,
+        inventoryDigest: bound.binding.inventoryDigest,
+        coverage: binding,
+      },
+    },
+  };
+}
+
+// Publish job, immediately before deploy: nothing may have moved since the
+// Approve. Reads the request saved by the authorization job.
+async function beforeDeploy(github, context, request) {
+  const acceptance = require('./rights-acceptance.cjs');
+  assert.equal(
+    process.env.SITE_PRODUCTION_AUTO_ENABLED,
+    'true',
+    'automatic production switched off'
+  );
+  assert.equal(process.env.SITE_PRODUCTION_ENABLED, 'true', 'production switched off');
+  const main = (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data;
+  assert.equal(main.commit.sha, context.sha, 'superseded: main moved after the Approve');
+  await acceptance.recheck(github, context, request.evidence.rights.coverage);
+  return true;
+}
+
 module.exports = {
+  productionPlan,
+  productionRequest,
+  beforeDeploy,
   candidatePath,
   controllerRoute,
   candidateResolve,

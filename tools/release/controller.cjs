@@ -344,6 +344,12 @@ function evidenceFiles(directory, proof) {
   return files;
 }
 
+function plainManifest(value) {
+  assert.ok(value.algorithm && value.version, 'plain manifest algorithm required');
+  assert.match(String(value.sha256), /^[a-f0-9]{64}$/, 'plain manifest digest required');
+  return { algorithm: value.algorithm, version: value.version, sha256: value.sha256 };
+}
+
 function createArchive(directory, proof, gate, evidence, options) {
   const record = archive.create(require('../pages/package.cjs').read(directory), gate, evidence, {
     ...options,
@@ -351,6 +357,9 @@ function createArchive(directory, proof, gate, evidence, options) {
   });
   record.releasePR = flow.positive(options.releasePR);
   record.origin = edition.origin;
+  // Issue 221 AC05 (N3): the plain-build digest of the released main, so the
+  // automatic planner can skip a merge whose site output did not change.
+  if (options.plainManifest) record.plainManifest = plainManifest(options.plainManifest);
   record.validation = {
     runId: proof.run.id,
     attempt: proof.run.run_attempt,
@@ -665,6 +674,9 @@ async function recoveryState(github, context, proof, transaction, tag) {
     packageDigest: transaction.desired.packageDigest,
     releasePR: transaction.desired.releasePR,
     origin: transaction.desired.origin,
+    ...(transaction.desired.plainManifest
+      ? { plainManifest: transaction.desired.plainManifest }
+      : {}),
   });
   const statuses = await github.paginate(github.rest.repos.listDeploymentStatuses, {
     ...context.repo,
@@ -781,6 +793,7 @@ async function pending(github, context, transaction) {
         packageDigest: release.packageDigest,
         releasePR: release.releasePR,
         origin: release.origin,
+        ...(release.plainManifest ? { plainManifest: release.plainManifest } : {}),
       },
     })
   ).data;

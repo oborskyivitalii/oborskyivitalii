@@ -197,15 +197,19 @@ test('a queued or waiting manual production run defers the automatic run', async
   const github = (busy) => ({
     rest: {
       actions: {
-        listWorkflowRuns: async ({ workflow_id, status }) => {
+        listWorkflowRuns: async ({ workflow_id, status, event }) => {
           assert.equal(workflow_id, 'site-production.yml');
+          assert.equal(event, 'workflow_dispatch');
           seen.push(status);
-          return { data: { total_count: status === busy ? 1 : 0 } };
+          const runs = [{ id: 42, event: 'workflow_dispatch' }];
+          if (status === busy) runs.push({ id: 7, event: 'workflow_dispatch' });
+          return { data: { workflow_runs: runs } };
         },
       },
     },
   });
-  const context = { repo: { owner: 'o', repo: 'r' } };
+  // Run 42 is this automatic run itself and never counts.
+  const context = { repo: { owner: 'o', repo: 'r' }, runId: 42 };
   assert.equal(await auto.manualPending(github('waiting'), context), 'waiting');
   assert.equal(await auto.manualPending(github(null), context), null);
   assert.ok(seen.includes('in_progress') && seen.includes('queued'));
@@ -267,4 +271,98 @@ test('the automatic route replaces the owner actor only with a bound workflow_ru
   assert.throws(() => controller.authorize(context(), main, 'false', 'auto'), /disabled/);
   assert.throws(() => pages.controller(context(), main, 'other'), /unknown publication route/);
   assert.throws(() => pages.controller(context(), main, 'auto'), /upstream workflow/);
+});
+
+test('production asks for the Approve only when the candidate planned a publication', async () => {
+  const run = {
+    id: 11,
+    run_attempt: 1,
+    path: auto.candidatePath,
+    head_branch: 'main',
+    repository: { full_name: repo },
+    head_repository: { full_name: repo },
+    event: 'workflow_run',
+    conclusion: 'success',
+    head_sha: h('a'),
+  };
+  const outputs = {};
+  const core = { setOutput: (k, v) => (outputs[k] = v), notice: () => {} };
+  const context = {
+    repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' },
+    payload: { workflow_run: run },
+  };
+  const github = (skipped) => ({
+    rest: { actions: { listJobsForWorkflowRunAttempt: Symbol('jobs') } },
+    paginate: async () =>
+      ['resolve', 'build', 'publish', 'http'].map((name) => ({
+        name,
+        conclusion: skipped.includes(name) ? 'skipped' : 'success',
+      })),
+  });
+  assert.equal(await auto.productionPlan(github([]), context, core), true);
+  assert.equal(outputs.proceed, 'true');
+  assert.equal(
+    await auto.productionPlan(github(['build', 'publish', 'http']), context, core),
+    false
+  );
+  assert.equal(outputs.proceed, 'false');
+  const spoofed = {
+    ...context,
+    payload: { workflow_run: { ...run, path: '.github/workflows/x.yml' } },
+  };
+  await assert.rejects(() => auto.productionPlan(github([]), spoofed, core), /unexpected upstream/);
+});
+
+test('immediately before deploy, the kill switch, main HEAD and the acceptance are re-read', async () => {
+  const acceptance = require('../tools/release/rights-acceptance.cjs');
+  const digest = 'd'.repeat(64);
+  const body =
+    '```json\n' +
+    JSON.stringify({ kind: 'rights-coverage-acceptance', schema: 1, coverageDigest: digest }) +
+    '\n```';
+  const comment = {
+    id: 3,
+    user: { login: 'oborskyivitalii', type: 'User' },
+    author_association: 'OWNER',
+    created_at: '2026-12-11T10:00:00Z',
+    updated_at: '2026-12-11T10:00:00Z',
+    html_url: 'u',
+    body,
+  };
+  let head = h('a');
+  let comments = [comment];
+  const github = {
+    rest: {
+      repos: { getBranch: async () => ({ data: { commit: { sha: head } } }) },
+      issues: { listComments: Symbol('list') },
+    },
+    paginate: async () => comments,
+  };
+  const context = { repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' }, sha: h('a') };
+  const binding = acceptance.select([comment], 'oborskyivitalii', digest).binding;
+  const request = { evidence: { rights: { coverage: binding } } };
+  const env = process.env;
+  try {
+    process.env = { ...env, SITE_PRODUCTION_AUTO_ENABLED: 'true', SITE_PRODUCTION_ENABLED: 'true' };
+    assert.equal(await auto.beforeDeploy(github, context, request), true);
+    head = h('f');
+    await assert.rejects(() => auto.beforeDeploy(github, context, request), /main moved/);
+    head = h('a');
+    comments = [
+      comment,
+      {
+        ...comment,
+        id: 4,
+        created_at: '2026-12-11T11:00:00Z',
+        updated_at: '2026-12-11T11:00:00Z',
+        body: '```json\n{"kind":"rights-coverage-revocation","schema":1}\n```',
+      },
+    ];
+    await assert.rejects(() => auto.beforeDeploy(github, context, request), /revoked/);
+    comments = [comment];
+    process.env.SITE_PRODUCTION_AUTO_ENABLED = 'false';
+    await assert.rejects(() => auto.beforeDeploy(github, context, request), /switched off/);
+  } finally {
+    process.env = env;
+  }
 });

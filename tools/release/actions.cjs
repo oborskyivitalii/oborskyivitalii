@@ -35,9 +35,9 @@ async function authenticate(github, context) {
 
 async function resolve(github, context, core) {
   await authenticate(github, context);
-  const operation = process.env.RELEASE_OPERATION;
+  const operation = route() === 'auto' ? 'publish' : process.env.RELEASE_OPERATION;
   assert.ok(['publish', 'rollback', 'recover'].includes(operation));
-  const tag = archive.tag(process.env.RELEASE_TAG);
+  const tag = route() === 'auto' ? null : archive.tag(process.env.RELEASE_TAG);
   const current = await pages.activeProduction(github, context);
   if (operation === 'recover') {
     assert.equal(
@@ -58,7 +58,23 @@ async function resolve(github, context, core) {
   }
   assert.equal(await controller.branch(github, context), current?.sourceCommit || null);
   const proof = { operation, tag, current };
-  if (operation === 'publish') {
+  if (route() === 'auto') {
+    // Issue 221 AC05: the automatic request derives tag, candidate, PR and the
+    // owner's rights acceptance itself; first releases never take this route.
+    assert.ok(current, 'first release: manual publication required');
+    const request = await require('./auto.cjs').productionRequest(github, context);
+    Object.assign(proof, {
+      tag: archive.tag(request.tag),
+      route: 'auto',
+      validation: request.validation,
+      releasePR: request.releasePR,
+      evidence: request.evidence,
+      plainManifest: request.plainManifest,
+    });
+    core.setOutput('gate_id', proof.validation.gate.id);
+    core.setOutput('validation_run', proof.validation.run.id);
+    core.setOutput('release_tag', proof.tag);
+  } else if (operation === 'publish') {
     proof.validation = await controller.stagingValidation(
       github,
       context,
@@ -342,6 +358,7 @@ async function prepareArchive(github, context) {
       createdAt: run.created_at,
       previousTag: proof.current?.tag || null,
       evidenceFiles,
+      plainManifest: proof.plainManifest || null,
     }
   );
   fs.copyFileSync('production-source/rights.json', 'release-assets/rights.json');

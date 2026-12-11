@@ -118,7 +118,20 @@ test('workflow selection can read accepted checks and feeds economical admission
   const buildRun = candidate.jobs.build.steps.map((step) => step.run || '').join('\n');
   assert.match(buildRun, /--accepted-generation quality-reports\/staging\/public/);
   assert.match(buildRun, /staging-policy\.cjs bind[^\n]+publication-base\.json/);
-  assert.equal(workflow('site-production.yml').concurrency.group, 'author-pages-publication');
+  // Issue 221 AC05: manual runs hold the publication group for the whole run; an
+  // automatic run takes the same group only in its publish job, after the Approve.
+  const production = workflow('site-production.yml');
+  assert.equal(
+    production.concurrency.group,
+    "${{ github.event_name == 'workflow_run' && format('site-production-auto-run-{0}', github.run_id) || 'author-pages-publication' }}"
+  );
+  assert.equal(production.concurrency['cancel-in-progress'], false);
+  assert.equal(
+    production.jobs.publish.concurrency.group,
+    "${{ github.event_name == 'workflow_run' && 'author-pages-publication' || format('site-production-publish-{0}', github.run_id) }}"
+  );
+  assert.equal(production.jobs.publish.concurrency['cancel-in-progress'], false);
+  assert.equal(production.jobs.recovery.if, "inputs.operation == 'recover'");
 });
 
 test('platform staging aggregates source failures before blocking deployable packaging', () => {
