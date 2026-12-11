@@ -825,7 +825,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "4a9051d8d08325f8370272f648804d10fbf0e966345f18516edc40ab74d6cf86",
+    "digest": "4c3bc2e6c50a0ec0f4e7b9eeaf07405d16f28aceeb73685d01e4fdbd2b44f9cf",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -1065,7 +1065,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "2a8e01dea5fbe36c0c2be9108e3e5f9b63300ecaf82c3978064fca4921d1f3a5"
+        "sha256": "6a73efbdee232bec22603af9ecd7fdec90db73fcc4159e2488f2052e17d06cde"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1145,7 +1145,7 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
+        "sha256": "7af881d1effae590207fa3dbe610e8f1b2f4d41a1068768a6054f388a1ed0f34"
       },
       {
         "path": "CONTRIBUTING.md",

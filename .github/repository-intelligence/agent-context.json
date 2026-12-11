@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "78a90c0ccf387fec436bf3b533fd402e35c523b86cf4311cdc21b4f1088376c4",
+    "digest": "14f313c9e08b623b49b366e70cb390f18eed4cfa7b0ca81d1a280f78cf6756cc",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "2a8e01dea5fbe36c0c2be9108e3e5f9b63300ecaf82c3978064fca4921d1f3a5"
+        "sha256": "6a73efbdee232bec22603af9ecd7fdec90db73fcc4159e2488f2052e17d06cde"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "afe92074bea6839c6a83912cf28b69b91daef78eca360d986da8ba825eeb1d8b"
+        "sha256": "a57fc99d819f4d0a096f51351740503986fa9d607c7665682a34d854416768fd"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -626,7 +626,7 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
+        "sha256": "7af881d1effae590207fa3dbe610e8f1b2f4d41a1068768a6054f388a1ed0f34"
       },
       {
         "path": "ARCHITECTURE.md",
@@ -14104,6 +14104,11 @@
         "sha256": "0969a4662f5295f637c29bf1ffd5c6d0e9deb0731e629942ec2dece5c82eb0d8"
       },
       {
+        "path": "tests/release-coverage.test.cjs",
+        "identity_mode": "content",
+        "sha256": "145493fad5b07c975035b3d0d7f8ef616665c4869f12cffeb63a1999484b1a4d"
+      },
+      {
         "path": "tests/release-rights.test.cjs",
         "identity_mode": "content",
         "sha256": "db2f97f829a3b73c607cc62e3248320e4f26c665522cbe94a41762f4a54cd760"
@@ -15387,6 +15392,11 @@
         "path": "tools/release/passive.cjs",
         "identity_mode": "content",
         "sha256": "eec8304910d3a013d72bc2892803c106a4cfae5010ddc3bc0b8638e30b872762"
+      },
+      {
+        "path": "tools/release/rights-coverage.cjs",
+        "identity_mode": "content",
+        "sha256": "3831b91929d8f73be09ab6749a4f1c811bfe5ff0088f6fe7fba4368873479560"
       },
       {
         "path": "tools/release/rights-record.cjs",
@@ -48940,6 +48950,17 @@
       "title": "release-controller.test.cjs"
     },
     {
+      "path": "tests/release-coverage.test.cjs",
+      "kind": "file",
+      "purpose": "Rights-coverage digest stability for rebuilds and text edits, and change for every rights-posture field.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "release-coverage.test.cjs"
+    },
+    {
       "path": "tests/release-rights.test.cjs",
       "kind": "file",
       "purpose": "Complete artifact/source rights inventory, provenance/notice integrity, frozen archived verification and unapproved-policy negatives.",
@@ -51765,6 +51786,17 @@
         "AGENTS.md"
       ],
       "title": "passive.cjs"
+    },
+    {
+      "path": "tools/release/rights-coverage.cjs",
+      "kind": "file",
+      "purpose": "Commit-independent rights-coverage digest that lets an owner rights acceptance carry forward while the rights posture is unchanged.",
+      "role": "validator",
+      "owner": "guides/SITE-RIGHTS.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "rights-coverage.cjs"
     },
     {
       "path": "tools/release/rights-record.cjs",
