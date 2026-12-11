@@ -20743,6 +20743,12 @@
       "role": "test",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
+    "tests/release-auto.test.cjs": {
+      "kind": "file",
+      "purpose": "Automatic production planner decisions, upstream spoofing, range trust, UTC tag derivation and manual-run deferral.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md"
+    },
     "tests/release-controller.test.cjs": {
       "kind": "file",
       "purpose": "Failure-oriented immutable archive, live identity/label/rollback, production control and passive-scan fixtures.",
@@ -22320,6 +22326,12 @@
       "purpose": "Immutable production archive identity and deterministic bounded extraction.",
       "role": "validator",
       "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/release/auto.cjs": {
+      "kind": "file",
+      "purpose": "Automatic production planner: upstream binding, record trust, first-parent range trust, output change, tag derivation and manual-run deferral.",
+      "role": "controller",
+      "owner": "guides/SITE-PRODUCTION.md"
     },
     "tools/release/controller.cjs": {
       "kind": "file",

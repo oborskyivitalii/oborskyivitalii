@@ -1,0 +1,145 @@
+'use strict';
+// Issue 221 AC05: the automatic production planner. After a successful "Site
+// main restage" run it decides whether main's accepted output may go to
+// production without a manual dispatch. It never deploys: publishing still
+// needs the owner's Approve on the production environment, and the rights
+// acceptance and main HEAD are checked again after that Approve.
+const assert = require('node:assert/strict');
+const restage = require('../staging/main-restage.cjs');
+
+const upstreamPath = '.github/workflows/site-main-restage.yml';
+
+// The triggering "Site main restage" run, from github.event.workflow_run.
+// Only a workflow on main of this repository can be the upstream: workflow_run
+// always runs the default-branch definition, and the head repository check
+// keeps a fork branch named main out.
+function upstream(event, repository) {
+  const run = event?.workflow_run;
+  assert.ok(run, 'workflow_run payload required');
+  assert.equal(run.path, upstreamPath, 'upstream is not Site main restage');
+  assert.equal(run.head_branch, 'main', 'upstream is not on main');
+  assert.equal(run.repository?.full_name, repository, 'upstream repository differs');
+  assert.equal(run.head_repository?.full_name, repository, 'upstream head repository differs');
+  assert.ok(['workflow_run', 'workflow_dispatch'].includes(run.event), 'unexpected upstream event');
+  assert.equal(run.conclusion, 'success', 'upstream did not succeed');
+  return {
+    id: run.id,
+    attempt: run.run_attempt,
+    path: run.path,
+    headBranch: run.head_branch,
+    headRepository: run.head_repository.full_name,
+    event: run.event,
+    headSha: run.head_sha,
+  };
+}
+
+const outcome = (action, reason, fields = {}) => ({ action, reason, ...fields });
+
+// Pure decision. Inputs:
+// - enabled: SITE_PRODUCTION_AUTO_ENABLED and SITE_PRODUCTION_ENABLED both 'true';
+// - record: the authenticated attested record for main HEAD, or null;
+// - mainHead: main HEAD read through the API;
+// - production: the active accepted-production payload, or null (first release);
+// - range: [{sha, trust}] for first-parent commits after production's source
+//   (exclusive) up to the record's main (inclusive), or null past walkLimit.
+function plan({ enabled, record, mainHead, production, range }) {
+  if (!enabled) return outcome('skip', 'automatic production is switched off');
+  if (!record) return outcome('skip', 'no record: nothing to publish');
+  restage.validateRecord(record);
+  if (record.main !== mainHead)
+    return outcome('skip', 'superseded: main moved past ' + record.main.slice(0, 12));
+  if (!restage.productionEligible(record))
+    return outcome('blocked', 'owner-merge violation record: manual release required');
+  if (!production) return outcome('blocked', 'first release: manual publication required');
+  if (production.sourceCommit === record.main)
+    return outcome('skip', 'main is already in production');
+  if (!range) return outcome('blocked', 'range exceeds the walk bound: manual release required');
+  assert.equal(range[0]?.sha, record.main, 'range must start at the record commit');
+  for (const entry of range)
+    if (entry.trust !== 'owner-merge')
+      return outcome(
+        'blocked',
+        (entry.trust === 'violation' ? 'violation' : 'direct push or unresolved commit') +
+          ' at ' +
+          entry.sha.slice(0, 12) +
+          ': manual release required'
+      );
+  const plain = production.plainManifest;
+  if (
+    plain &&
+    plain.algorithm === record.digest.algorithm &&
+    plain.version === record.digest.version &&
+    plain.sha256 === record.digest.manifestSha256
+  )
+    return outcome('skip', 'no site output change since production');
+  return outcome('publish', 'accepted merge ' + record.main.slice(0, 12), {
+    main: record.main,
+    releasePR: record.pr.number,
+    plainManifest: {
+      algorithm: record.digest.algorithm,
+      version: record.digest.version,
+      sha256: record.digest.manifestSha256,
+    },
+  });
+}
+
+// First-parent commits after `source` (exclusive) up to `main` (inclusive),
+// each with its owner-merge trust from the API (never expires). null when the
+// source is not reached within walkLimit.
+async function range(github, context, main, source) {
+  const chain = await restage.firstParents(github, context, main, restage.walkLimit + 1);
+  const index = chain.findIndex((item) => item.sha === source);
+  if (index < 0) return null;
+  const entries = [];
+  for (const item of chain.slice(0, index))
+    entries.push({ sha: item.sha, trust: await restage.mergeTrust(github, context, item.sha) });
+  return entries;
+}
+
+// The next unused prod-YYYY-MM-DD.N for the UTC date of `now`, counting tags
+// and releases (drafts included). Called while holding the publication lock.
+function nextTag(names, now) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const prefix = 'prod-' + day + '.';
+  let highest = 0;
+  for (const name of names)
+    if (name.startsWith(prefix)) {
+      const n = Number(name.slice(prefix.length));
+      if (Number.isSafeInteger(n) && n > highest) highest = n;
+    }
+  return prefix + (highest + 1);
+}
+
+async function usedTags(github, context) {
+  const refs = await github.paginate(github.rest.git.listMatchingRefs, {
+    ...context.repo,
+    ref: 'tags/prod-',
+    per_page: 100,
+  });
+  const releases = await github.paginate(github.rest.repos.listReleases, {
+    ...context.repo,
+    per_page: 100,
+  });
+  return [
+    ...refs.map((ref) => ref.ref.replace(/^refs\/tags\//, '')),
+    ...releases.map((release) => release.tag_name),
+  ];
+}
+
+// N5: a manual production run that is queued, waiting or running takes
+// precedence; the automatic run defers instead of entering the shared
+// publication group, where it could replace a pending manual run.
+async function manualPending(github, context) {
+  for (const status of ['queued', 'waiting', 'in_progress', 'requested', 'pending']) {
+    const { data } = await github.rest.actions.listWorkflowRuns({
+      ...context.repo,
+      workflow_id: 'site-production.yml',
+      status,
+      per_page: 1,
+    });
+    if (data.total_count > 0) return status;
+  }
+  return null;
+}
+
+module.exports = { upstreamPath, upstream, plan, range, nextTag, usedTags, manualPending };
