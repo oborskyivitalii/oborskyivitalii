@@ -1,6 +1,6 @@
 {
   "base_sha": "28856f02f2370aae8536454108d6f731721504a9",
-  "scope_sha256": "9ec3ff408e3a65e778b013b61c04510b0cba90868c4ebc014e8fc565f66c06e8",
+  "scope_sha256": "f3477073920da9e1831b1708339800d6d58b40b2b3caafd9b11544168088c5ed",
   "paths": [
     ".github/repository-paths.json",
     ".github/workflows/site-production.yml",
@@ -26,5 +26,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "Issue 221 AC05 adds an automatic production route behind SITE_PRODUCTION_AUTO_ENABLED and SITE_PRODUCTION_ENABLED: a successful main restage starts the frozen candidate planner, the owner's rights-coverage acceptance on issue 7 gates the freeze, and site-production.yml asks for the owner's Approve only when there is something to publish. Delivery routes and controls now shows the automatic edge in the diagram, the switch, planner and acceptance in the production paragraph and table row, and states that a non-owner merge blocks automatic production until a manual release moves past it. Manual publish, rollback and recover are unchanged. Keeping this guide current is unaffected.",
-  "reviewer_execution": "Fresh nonauthor subagents reviewed this change: a code reviewer (ab19b5b2889b85158) found the guide needed the automatic route, and a workflow-guide reviewer (a91edaa38b30eaac9) re-read both sections at the updated head, found two inaccurate sentences (switch condition, non-owner merge) that were then corrected, and confirmed the mermaid diagram and Keeping this guide current."
+  "reviewer_execution": "Fresh nonauthor subagents reviewed this change: a code reviewer (ab19b5b2889b85158) found the guide needed the automatic route, and a workflow-guide reviewer (a91edaa38b30eaac9) re-read both sections at the updated head, found two inaccurate sentences (switch condition, non-owner merge) that were then corrected, and confirmed the mermaid diagram and Keeping this guide current. After Codex review on PR 255, the authoring agent (not a fresh reviewer) added GH_TOKEN and attestations: read to the production authorization job and changed rights acceptance to validate only the newest rights-bearing owner comment; it re-read both sections and found no statement they change, because the guide describes neither job permissions nor comment parsing."
 }
