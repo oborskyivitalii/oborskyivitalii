@@ -134,6 +134,10 @@ test('workflow selection can read accepted checks and feeds economical admission
   // A skipped auto-plan must not skip the owner's publish or recover jobs.
   assert.equal(production.jobs.authorization.needs, 'auto-plan');
   assert.match(production.jobs.authorization.if, /^always\(\) && /);
+  // The automatic route re-verifies the record attestation with gh after the Approve.
+  assert.equal(production.jobs.authorization.permissions.attestations, 'read');
+  const request = production.jobs.authorization.steps.find((step) => step.id === 'request');
+  assert.equal(request.env.GH_TOKEN, '${{ github.token }}');
   for (const job of ['publish', 'recovery'])
     assert.match(
       production.jobs[job].if,

@@ -96,6 +96,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment: production
+    # The automatic route re-verifies the main restage record attestation with
+    # gh after the Approve, so this job needs the CLI token and attestation read.
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      attestations: read
     # AC05: a newer automatic run replaces one still waiting for the Approve.
     concurrency:
       group: ${{ github.event_name == 'workflow_run' && 'site-production-auto-wait' || format('site-production-authorization-{0}', github.run_id) }}
@@ -144,6 +151,7 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
         env:
           PRODUCTION_APP_TOKEN: ${{ steps.production-app.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
         with:
           script: await require('./tools/release/actions.cjs').resolve(github,context,core)
       - id: retained

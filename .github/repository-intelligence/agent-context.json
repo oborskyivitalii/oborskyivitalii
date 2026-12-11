@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "ad5618b0f16346de00e7c9e9fb232350019eccacda7d9749a973523028dbc1b3",
+    "digest": "c6c0929c6ecbfac6c0e86d4b37781eac9c9226a6ae32bb6f06119437c1f9f2d9",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -521,7 +521,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "f0bdeff332cd2eccde76e132b08c1feb1faea57994aece11009c7ee4ebbbe64d"
+        "sha256": "164ba5050c24be0093d73c18b39fa4fb614f6be4def9b421b44d58e3acf154ba"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -591,7 +591,7 @@
       {
         "path": ".github/workflows/site-production.yml",
         "identity_mode": "content",
-        "sha256": "a06d617be75dfe794c233f92b2ffadb0830e83ee7514b679daaf1e28778dad2c"
+        "sha256": "501f7c4dbcee425b6d56a6d2f5f36ed9e9abb73e7f7ef9f5f3949e642aecb5a1"
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
@@ -13791,7 +13791,7 @@
       {
         "path": "tests/content-delivery.test.cjs",
         "identity_mode": "content",
-        "sha256": "c3b7e56e7e5ff946ed570c5688ce1432e636a8d000b81a760549da8c4380b948"
+        "sha256": "fe7aae9d11c6bcdea41581b31bb0b41e44555eb4a131c10e3b837c52e43bf2a8"
       },
       {
         "path": "tests/content-fixture.test.cjs",
@@ -14096,7 +14096,7 @@
       {
         "path": "tests/release-acceptance.test.cjs",
         "identity_mode": "content",
-        "sha256": "dc5f1293c3460473eb26e173be731065087d4b66a1daf95bb675a8fdfca47bab"
+        "sha256": "affc7578aa87fd6d6e85ee22544fb8d19092f3dbf13212acc07ed032e14e6e8a"
       },
       {
         "path": "tests/release-archive.test.cjs",
@@ -15411,7 +15411,7 @@
       {
         "path": "tools/release/rights-acceptance.cjs",
         "identity_mode": "content",
-        "sha256": "631aaf54639ace1daf2954da10bfed55f307e1940f7127cd9184d214d9634ed0"
+        "sha256": "decf77f04d7ef01447e6c894848ff12b644f46edf8ad45d4f85e074c3a2d6875"
       },
       {
         "path": "tools/release/rights-coverage.cjs",

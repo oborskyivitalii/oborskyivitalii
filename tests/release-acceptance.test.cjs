@@ -105,6 +105,17 @@ test('a rights comment with a malformed shape is rejected outright', () => {
   );
 });
 
+test('a newer valid acceptance supersedes an older malformed rights comment', () => {
+  const malformed = comment({ ...accept(), extra: true }, { at: '2026-12-11T09:00:00Z' });
+  const ok = comment(accept(), { at: '2026-12-11T11:00:00Z' });
+  const result = acceptance.select([malformed, ok], owner, digest);
+  assert.equal(result.status, 'accepted');
+  assert.equal(result.binding.id, ok.id);
+  // The newest malformed comment still fails closed.
+  const newer = comment({ ...accept(), schema: 2 }, { at: '2026-12-11T12:00:00Z' });
+  assert.throws(() => acceptance.select([ok, newer], owner, digest), /schema/);
+});
+
 test('lookup reads every comment page and recheck refuses a changed binding', async () => {
   const pages = [
     Array.from({ length: 100 }, (_, i) => comment({}, { body: 'note ' + i, id: 1000 + i })),

@@ -20,10 +20,10 @@ function ownerComment(comment, owner) {
   );
 }
 
-// The rights JSON block of a comment, or null when the comment carries none.
-// A comment with a rights kind but a malformed shape is rejected outright, so
-// it can neither accept nor be skipped in favour of an older acceptance.
-function parse(body) {
+// The rights-bearing JSON blocks of a comment (blocks whose kind is a rights
+// kind) and the count of all JSON blocks. No validation here, so a malformed
+// old comment never stops a newer one from being selected.
+function extract(body) {
   // Web-editor bodies use CRLF; a revocation written there must still count.
   const normalized = String(body || '').replace(/\r\n?/g, '\n');
   const blocks = [...normalized.matchAll(block)].map((match) => match[1]);
@@ -37,6 +37,15 @@ function parse(body) {
     }
     if (value && typeof value === 'object' && kinds.has(value.kind)) parsed.push(value);
   }
+  return { blocks, parsed };
+}
+
+// The rights JSON block of a comment, or null when the comment carries none.
+// A comment with a rights kind but a malformed shape is rejected outright, so
+// when it is the newest rights-bearing comment it can neither accept nor be
+// skipped in favour of an older acceptance.
+function parse(body) {
+  const { blocks, parsed } = extract(body);
   if (!parsed.length) return null;
   assert.equal(blocks.length, 1, 'a rights-coverage comment must hold exactly one JSON block');
   const [value] = parsed;
@@ -55,21 +64,20 @@ function parse(body) {
 // Returns { status: 'accepted', binding } or { status: 'blocked', reason }.
 function select(comments, owner, coverageDigest) {
   assert.match(coverageDigest, /^[a-f0-9]{64}$/, 'coverage digest required');
+  // Select the newest rights-bearing owner comment first, then validate only
+  // that one: a newer valid acceptance supersedes an older malformed comment,
+  // while a malformed newest comment still fails closed.
   const candidates = comments
     .filter((comment) => ownerComment(comment, owner))
-    .map((comment) => ({ comment, value: parse(comment.body) }))
-    .filter((item) => item.value)
-    .sort(
-      (a, b) =>
-        Date.parse(b.comment.created_at) - Date.parse(a.comment.created_at) ||
-        b.comment.id - a.comment.id
-    );
+    .filter((comment) => extract(comment.body).parsed.length)
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.id - a.id);
   const blocked = (reason) => ({
     status: 'blocked',
     reason: 'rights decision required: ' + reason,
   });
   if (!candidates.length) return blocked('no owner rights-coverage acceptance');
-  const { comment, value } = candidates[0];
+  const comment = candidates[0];
+  const value = parse(comment.body);
   if (comment.created_at !== comment.updated_at)
     return blocked('the newest rights-coverage comment was edited');
   if (value.kind === 'rights-coverage-revocation') return blocked('acceptance revoked');
