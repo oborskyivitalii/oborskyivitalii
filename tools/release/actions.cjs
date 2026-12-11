@@ -15,11 +15,20 @@ function save(file, value) {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
 }
 
+// Issue 221 AC05: 'auto' only for a workflow_run started by a successful frozen
+// candidate; the controllers then bind that upstream instead of the owner actor.
+function route() {
+  const value = process.env.RELEASE_ROUTE || 'manual';
+  assert.ok(['manual', 'auto'].includes(value), 'unknown publication route');
+  return value;
+}
+
 async function authenticate(github, context) {
   controller.authorize(
     context,
     (await github.rest.repos.getBranch({ ...context.repo, branch: 'main' })).data,
-    process.env.PRODUCTION_ENABLED
+    process.env.PRODUCTION_ENABLED,
+    route()
   );
   await controller.protection(github, context);
 }

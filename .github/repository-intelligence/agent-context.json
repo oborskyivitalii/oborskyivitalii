@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "34828476349cce4fe4a01cc26dbeaa5cb63cd70740833d74d934ada51874699c",
+    "digest": "3bfa156039b10efe275c7abfab937131daea93085d824b966a41ffa3ce98633b",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -14106,7 +14106,7 @@
       {
         "path": "tests/release-auto.test.cjs",
         "identity_mode": "content",
-        "sha256": "2b8fde706876729a01470b7993051dacbdfa20edb76133731224dc95cc7d7989"
+        "sha256": "f18a7d8147c45b7124f31d31acdf469d5d8b80aa288cbc517bc4f76125998569"
       },
       {
         "path": "tests/release-controller.test.cjs",
@@ -14581,7 +14581,7 @@
       {
         "path": "tools/pages/controller.cjs",
         "identity_mode": "content",
-        "sha256": "83affee5091a70b95cec8ecad537c222a4037a50fe2b4d28d91089826422efbc"
+        "sha256": "572d9d08dfa5bf538c6c154502b25abae2f8969233096918e886b175f318c88b"
       },
       {
         "path": "tools/pages/http.cjs",
@@ -15366,7 +15366,7 @@
       {
         "path": "tools/release/actions.cjs",
         "identity_mode": "content",
-        "sha256": "69778451b540d3caf8cb0489f77316f49ef027542b5675eff9ea0a6b75ad3072"
+        "sha256": "5918fb6560abae74ceec437cee119e2edc12579bd74cd2bb3f480c9502d8a891"
       },
       {
         "path": "tools/release/archive.cjs",
@@ -15376,12 +15376,12 @@
       {
         "path": "tools/release/auto.cjs",
         "identity_mode": "content",
-        "sha256": "ed8bab74bc6b37b3dc6e516658ba71deb5557f002c6a79a70acebf447416f0ce"
+        "sha256": "f66182ee5205eb5876638570f5cc72904348995c42a1cb3f8401eebe9df44197"
       },
       {
         "path": "tools/release/controller.cjs",
         "identity_mode": "content",
-        "sha256": "f323e7fed6ced8a8499842fec7ab72183b9e58cba271ee1c3cfedd3bd9badbff"
+        "sha256": "5538f007a1a8b9714b2c1fe5d8f2a6888b85a0d5192175eea8386d2df7044ea9"
       },
       {
         "path": "tools/release/edition-archive.cjs",

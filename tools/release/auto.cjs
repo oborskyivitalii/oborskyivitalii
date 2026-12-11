@@ -13,10 +13,10 @@ const upstreamPath = '.github/workflows/site-main-restage.yml';
 // Only a workflow on main of this repository can be the upstream: workflow_run
 // always runs the default-branch definition, and the head repository check
 // keeps a fork branch named main out.
-function upstream(event, repository) {
+function upstream(event, repository, path = upstreamPath) {
   const run = event?.workflow_run;
   assert.ok(run, 'workflow_run payload required');
-  assert.equal(run.path, upstreamPath, 'upstream is not Site main restage');
+  assert.equal(run.path, path, 'unexpected upstream workflow');
   assert.equal(run.head_branch, 'main', 'upstream is not on main');
   assert.equal(run.repository?.full_name, repository, 'upstream repository differs');
   assert.equal(run.head_repository?.full_name, repository, 'upstream head repository differs');

@@ -137,7 +137,7 @@ test('the upstream must be a successful Site main restage on main of this reposi
   assert.equal(auto.upstream(run(), repo).attempt, 2);
   assert.equal(auto.upstream(run({ event: 'workflow_run' }), repo).event, 'workflow_run');
   for (const [fields, pattern] of [
-    [{ path: '.github/workflows/other.yml' }, /not Site main restage/],
+    [{ path: '.github/workflows/other.yml' }, /unexpected upstream workflow/],
     [{ head_branch: 'feature' }, /not on main/],
     [{ head_repository: { full_name: 'fork/oborskyivitalii' } }, /head repository/],
     [{ repository: { full_name: 'fork/oborskyivitalii' } }, /repository differs/],
@@ -209,4 +209,62 @@ test('a queued or waiting manual production run defers the automatic run', async
   assert.equal(await auto.manualPending(github('waiting'), context), 'waiting');
   assert.equal(await auto.manualPending(github(null), context), null);
   assert.ok(seen.includes('in_progress') && seen.includes('queued'));
+});
+
+test('the automatic route replaces the owner actor only with a bound workflow_run upstream', () => {
+  const pages = require('../tools/pages/controller.cjs');
+  const controller = require('../tools/release/controller.cjs');
+  const main = { commit: { sha: h('a') }, protected: true };
+  const upstreamRun = (fields = {}) => ({
+    id: 7,
+    run_attempt: 1,
+    path: '.github/workflows/site-release-candidate.yml',
+    head_branch: 'main',
+    repository: { full_name: repo },
+    head_repository: { full_name: repo },
+    event: 'workflow_run',
+    conclusion: 'success',
+    head_sha: h('a'),
+    ...fields,
+  });
+  const context = (fields = {}) => ({
+    repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' },
+    ref: 'refs/heads/main',
+    sha: h('a'),
+    actor: 'someone-else',
+    eventName: 'workflow_run',
+    payload: { workflow_run: upstreamRun() },
+    ...fields,
+  });
+  controller.authorize(context(), main, 'true', 'auto');
+  assert.throws(() => controller.authorize(context(), main, 'true'), /owner request/);
+  assert.throws(
+    () => controller.authorize(context({ eventName: 'workflow_dispatch' }), main, 'true', 'auto'),
+    /requires workflow_run/
+  );
+  assert.throws(
+    () =>
+      controller.authorize(
+        context({ payload: { workflow_run: upstreamRun({ path: '.github/workflows/x.yml' }) } }),
+        main,
+        'true',
+        'auto'
+      ),
+    /unexpected upstream workflow/
+  );
+  assert.throws(
+    () =>
+      controller.authorize(
+        context({
+          payload: { workflow_run: upstreamRun({ head_repository: { full_name: 'f/r' } }) },
+        }),
+        main,
+        'true',
+        'auto'
+      ),
+    /head repository/
+  );
+  assert.throws(() => controller.authorize(context(), main, 'false', 'auto'), /disabled/);
+  assert.throws(() => pages.controller(context(), main, 'other'), /unknown publication route/);
+  assert.throws(() => pages.controller(context(), main, 'auto'), /upstream workflow/);
 });
