@@ -20731,6 +20731,12 @@
       "role": "test",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
+    "tests/release-acceptance.test.cjs": {
+      "kind": "file",
+      "purpose": "Owner-only, unedited, newest, revocable rights-coverage acceptance with pagination and post-approval recheck.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md"
+    },
     "tests/release-archive.test.cjs": {
       "kind": "file",
       "purpose": "Meaningful admission, Pages preservation/recovery and durable archive regressions.",
@@ -22350,6 +22356,12 @@
       "purpose": "Pinned bounded passive ZAP plan and explicit origin/risk classification without external-host crawling.",
       "role": "validator",
       "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/release/rights-acceptance.cjs": {
+      "kind": "file",
+      "purpose": "Owner rights-coverage acceptance lookup on the rights issue: newest owner comment, revocation, edit rejection and the archived binding.",
+      "role": "validator",
+      "owner": "guides/SITE-RIGHTS.md"
     },
     "tools/release/rights-coverage.cjs": {
       "kind": "file",

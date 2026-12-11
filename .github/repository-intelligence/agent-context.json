@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "14f313c9e08b623b49b366e70cb390f18eed4cfa7b0ca81d1a280f78cf6756cc",
+    "digest": "3f32e536875cddc460e3997e663ba8a0054e379b1bab01d74272b9f5cd4d9a2b",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -516,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "6a73efbdee232bec22603af9ecd7fdec90db73fcc4159e2488f2052e17d06cde"
+        "sha256": "7443d43f8251e38fe2a4e45ab86b69d143482131b38919e11423b9fc6ed7bb09"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "a57fc99d819f4d0a096f51351740503986fa9d607c7665682a34d854416768fd"
+        "sha256": "a8d85a72202c7ab3eca3cd1cbe556f6bb74701af8b129a02703848c065d9647d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -14094,6 +14094,11 @@
         "sha256": "a5254266149d49de4bab02dc161a1857de498dcc92400af1791226000b99b3be"
       },
       {
+        "path": "tests/release-acceptance.test.cjs",
+        "identity_mode": "content",
+        "sha256": "0792e7ef9c75c6fcadc880295d8614f195ee0f36184fb280aa14b8510528684e"
+      },
+      {
         "path": "tests/release-archive.test.cjs",
         "identity_mode": "content",
         "sha256": "901591a9490db51f0611673a642fad257f4ae4868ca9a3dafac587f4dfd6d190"
@@ -15392,6 +15397,11 @@
         "path": "tools/release/passive.cjs",
         "identity_mode": "content",
         "sha256": "eec8304910d3a013d72bc2892803c106a4cfae5010ddc3bc0b8638e30b872762"
+      },
+      {
+        "path": "tools/release/rights-acceptance.cjs",
+        "identity_mode": "content",
+        "sha256": "1e3ad4704643a70bc3fde0fa10a4e9ce6d66f88d60fdce728d0deb9abb08b69c"
       },
       {
         "path": "tools/release/rights-coverage.cjs",
@@ -48928,6 +48938,17 @@
       "title": "refactor-metrics.test.cjs"
     },
     {
+      "path": "tests/release-acceptance.test.cjs",
+      "kind": "file",
+      "purpose": "Owner-only, unedited, newest, revocable rights-coverage acceptance with pagination and post-approval recheck.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "release-acceptance.test.cjs"
+    },
+    {
       "path": "tests/release-archive.test.cjs",
       "kind": "file",
       "purpose": "Meaningful admission, Pages preservation/recovery and durable archive regressions.",
@@ -51786,6 +51807,17 @@
         "AGENTS.md"
       ],
       "title": "passive.cjs"
+    },
+    {
+      "path": "tools/release/rights-acceptance.cjs",
+      "kind": "file",
+      "purpose": "Owner rights-coverage acceptance lookup on the rights issue: newest owner comment, revocation, edit rejection and the archived binding.",
+      "role": "validator",
+      "owner": "guides/SITE-RIGHTS.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "rights-acceptance.cjs"
     },
     {
       "path": "tools/release/rights-coverage.cjs",
