@@ -131,7 +131,14 @@ test('workflow selection can read accepted checks and feeds economical admission
     "${{ github.event_name == 'workflow_run' && 'author-pages-publication' || format('site-production-publish-{0}', github.run_id) }}"
   );
   assert.equal(production.jobs.publish.concurrency['cancel-in-progress'], false);
-  assert.equal(production.jobs.recovery.if, "inputs.operation == 'recover'");
+  // A skipped auto-plan must not skip the owner's publish or recover jobs.
+  assert.equal(production.jobs.authorization.needs, 'auto-plan');
+  assert.match(production.jobs.authorization.if, /^always\(\) && /);
+  for (const job of ['publish', 'recovery'])
+    assert.match(
+      production.jobs[job].if,
+      /^always\(\) && needs\.authorization\.result == 'success' && /
+    );
 });
 
 test('platform staging aggregates source failures before blocking deployable packaging', () => {

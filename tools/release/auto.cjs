@@ -228,7 +228,7 @@ async function candidateResolve(github, context, core, inputs = {}) {
 
 // Candidate build, automatic route only: the owner's rights-coverage acceptance
 // for the frozen report must exist, or nothing is published.
-async function candidateRights(github, context, directory) {
+async function candidateRights(github, context, directory, core = null) {
   const fs = require('node:fs');
   const path = require('node:path');
   const coverage = require('./rights-coverage.cjs');
@@ -236,13 +236,32 @@ async function candidateRights(github, context, directory) {
   const report = JSON.parse(fs.readFileSync(path.join(directory, 'rights.json')));
   const manifest = JSON.parse(fs.readFileSync('site/rights.json'));
   const digest = coverage.digest(report, manifest);
+  // The owner needs the digest to accept it: always show it, before any block.
+  if (core) {
+    core.info('rights coverageDigest ' + digest);
+    core.summary.addRaw('Rights coverageDigest: `' + digest + '`\n');
+    await core.summary.write();
+  }
   const found = await acceptance.find(github, context, digest);
   assert.equal(
     found.status,
     'accepted',
     'blocked: ' + (found.reason || 'rights decision required')
   );
-  return { ...found.binding, inventoryDigest: report.inventoryDigest };
+  // The source-bound identity that archive admission checks against the frozen
+  // public record (validate.sourceReport), as an owner's manual evidence holds.
+  const record = JSON.parse(fs.readFileSync(path.join(directory, 'artifact.json')));
+  const identity = {
+    schema: 1,
+    pass: true,
+    kind: 'automatic-release-evidence',
+    sourceCommit: record.sourceCommit,
+    sourceTree: record.sourceTree,
+    candidateCommit: record.candidateCommit,
+    artifactDigest: record.artifactDigest,
+    variant: require('../quality/common.cjs').variant(record),
+  };
+  return { binding: { ...found.binding, inventoryDigest: report.inventoryDigest }, identity };
 }
 
 // Production, before the Approve (no environment): proceed only for a frozen
@@ -295,11 +314,35 @@ async function productionRequest(github, context, options = {}) {
   const pending = await manualPending(github, context);
   assert.equal(pending, null, 'deferred to manual operation: a production run is ' + pending);
   const run = context.payload.workflow_run;
+  // Re-plan against production as it is now: a manual release or rollback
+  // during the wait changes the range and the output comparison.
+  const restage = require('../staging/main-restage.cjs');
+  const pages = require('../pages/controller.cjs');
+  const download = options.download || restage.downloader(github, context, process.env.RUNNER_TEMP);
+  const production = await pages.activeProduction(github, context);
+  const record = (
+    await restage.acceptedFromRecord({
+      github,
+      context,
+      main: context.sha,
+      requireTrust: false,
+      download,
+    })
+  ).record;
+  const decision = plan({
+    enabled: true,
+    record,
+    mainHead: context.sha,
+    production,
+    range: production ? await range(github, context, context.sha, production.sourceCommit) : null,
+  });
+  assert.equal(
+    decision.action,
+    'publish',
+    'automatic release no longer applies: ' + decision.reason
+  );
   const validation = await controller.stagingValidation(github, context, run.id, 'auto');
   assert.equal(validation.run.head_sha, context.sha, 'superseded: candidate is not main HEAD');
-  const download =
-    options.download ||
-    require('../staging/main-restage.cjs').downloader(github, context, process.env.RUNNER_TEMP);
   const bound = await rightsBinding(github, context, run.id, run.run_attempt, download);
   const binding = await acceptance.recheck(github, context, bound.binding);
   const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
@@ -316,6 +359,7 @@ async function productionRequest(github, context, options = {}) {
     releasePR: flow.positive(merged[0].number),
     plainManifest: bound.plainManifest,
     evidence: {
+      ...bound.identity,
       rights: {
         pass: true,
         reviewer: context.repo.owner,

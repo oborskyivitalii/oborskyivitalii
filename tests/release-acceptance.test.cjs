@@ -131,3 +131,18 @@ test('lookup reads every comment page and recheck refuses a changed binding', as
     /changed after freeze/
   );
 });
+
+test('web-editor CRLF bodies and a spaced or capitalised fence still parse', () => {
+  const crlf = (value) => 'Reviewed.\r\n\r\n```json\r\n' + JSON.stringify(value) + '\r\n```\r\n';
+  const ok = comment(null, { body: crlf(accept()), at: '2026-12-11T10:00:00Z' });
+  assert.equal(acceptance.select([ok], owner, digest).status, 'accepted');
+  const revoked = comment(null, { body: crlf(revoke), at: '2026-12-11T11:00:00Z' });
+  const result = acceptance.select([ok, revoked], owner, digest);
+  assert.equal(result.status, 'blocked');
+  assert.match(result.reason, /revoked/);
+  const spaced = comment(null, {
+    body: '``` JSON\n' + JSON.stringify(accept()) + '\n```',
+    at: '2026-12-11T12:00:00Z',
+  });
+  assert.equal(acceptance.select([spaced], owner, digest).status, 'accepted');
+});

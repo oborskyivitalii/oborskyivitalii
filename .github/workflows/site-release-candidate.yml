@@ -152,10 +152,10 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
         with:
           script: |
-            const binding=await require('./tools/release/auto.cjs').candidateRights(github,context,'quality-artifact');
+            const {binding,identity}=await require('./tools/release/auto.cjs').candidateRights(github,context,'quality-artifact',core);
             const fs=require('node:fs');
             fs.mkdirSync('rights-acceptance',{recursive:true});
-            fs.writeFileSync('rights-acceptance/rights-acceptance.json',JSON.stringify({schema:1,kind:'rights-coverage-binding',binding,plainManifest:JSON.parse(process.env.PLAIN_MANIFEST)},null,2)+'\n');
+            fs.writeFileSync('rights-acceptance/rights-acceptance.json',JSON.stringify({schema:1,kind:'rights-coverage-binding',binding,identity,plainManifest:JSON.parse(process.env.PLAIN_MANIFEST)},null,2)+'\n');
         env:
           PLAIN_MANIFEST: ${{ needs.resolve.outputs.plain_manifest }}
       - name: Retain the rights acceptance binding (AC05 automatic route only)

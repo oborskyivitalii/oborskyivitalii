@@ -10,7 +10,7 @@ const crypto = require('node:crypto');
 
 const rightsIssue = 7;
 const kinds = new Set(['rights-coverage-acceptance', 'rights-coverage-revocation']);
-const block = /```json\n([\s\S]*?)\n```/g;
+const block = /```[ \t]*json[ \t]*\n([\s\S]*?)\n[ \t]*```/gi;
 
 function ownerComment(comment, owner) {
   return (
@@ -24,7 +24,9 @@ function ownerComment(comment, owner) {
 // A comment with a rights kind but a malformed shape is rejected outright, so
 // it can neither accept nor be skipped in favour of an older acceptance.
 function parse(body) {
-  const blocks = [...String(body || '').matchAll(block)].map((match) => match[1]);
+  // Web-editor bodies use CRLF; a revocation written there must still count.
+  const normalized = String(body || '').replace(/\r\n?/g, '\n');
+  const blocks = [...normalized.matchAll(block)].map((match) => match[1]);
   const parsed = [];
   for (const text of blocks) {
     let value;

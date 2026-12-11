@@ -407,7 +407,7 @@ jobs:
         run: exit 1
   recovery:
     name: First-release metadata recovery
-    if: inputs.operation == 'recover'
+    if: always() && needs.authorization.result == 'success' && inputs.operation == 'recover'
     needs: authorization
     runs-on: ubuntu-24.04
     timeout-minutes: 10

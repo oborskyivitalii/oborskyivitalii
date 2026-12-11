@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "22a58a599bb13cf4ccfe90040570b62c7de61d3ef8db032ab764d5afc7a2cab0",
+    "digest": "72e3e319d1e353840b2e8cafd7d1fe419904c99508714da707caf5df23bab290",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -521,7 +521,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "278fe8d7528aed3a851ebb16cd867741e7b81d7e6d92508dc8610c7616bda416"
+        "sha256": "f0bdeff332cd2eccde76e132b08c1feb1faea57994aece11009c7ee4ebbbe64d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -591,12 +591,12 @@
       {
         "path": ".github/workflows/site-production.yml",
         "identity_mode": "content",
-        "sha256": "280b8a2ec086e304368ef1a23aa38fa90502c31e99981bb4c4a4e2583ae7ec6f"
+        "sha256": "a06d617be75dfe794c233f92b2ffadb0830e83ee7514b679daaf1e28778dad2c"
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
         "identity_mode": "content",
-        "sha256": "f1eab9eb97a50a35c89142f1fdabacdb8010b3202760c4f2c4f2a9bf7217b5c7"
+        "sha256": "f9cb1d3c9ba6e76993dd7cd2ed59bbe1b3f500804a2bd1c068468e1bbc2566c8"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -1740,7 +1740,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "5097fb543fab24b2369282aeb962b45fc7d134f1201bf337387c6e9524abe15f"
+        "sha256": "de1a98f6a2a0abebf4ab904ee63937af81e99be15d9a96257dd07427fb841155"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -13791,7 +13791,7 @@
       {
         "path": "tests/content-delivery.test.cjs",
         "identity_mode": "content",
-        "sha256": "8ebfc3058746997d4c66d5b89cb8c869457bb38c7e391e2bcc3412e94886da70"
+        "sha256": "c3b7e56e7e5ff946ed570c5688ce1432e636a8d000b81a760549da8c4380b948"
       },
       {
         "path": "tests/content-fixture.test.cjs",
@@ -14096,7 +14096,7 @@
       {
         "path": "tests/release-acceptance.test.cjs",
         "identity_mode": "content",
-        "sha256": "0792e7ef9c75c6fcadc880295d8614f195ee0f36184fb280aa14b8510528684e"
+        "sha256": "dc5f1293c3460473eb26e173be731065087d4b66a1daf95bb675a8fdfca47bab"
       },
       {
         "path": "tests/release-archive.test.cjs",
@@ -14106,7 +14106,7 @@
       {
         "path": "tests/release-auto.test.cjs",
         "identity_mode": "content",
-        "sha256": "74bc89f3fbdfa3e5186570cd159a4319be6530937a68a9f1b4be46cbc64635a4"
+        "sha256": "040f63ecf67ef9fb1f4538900bbe4081a7bfa1ae048430804d7cf862fc60ced7"
       },
       {
         "path": "tests/release-controller.test.cjs",
@@ -15376,7 +15376,7 @@
       {
         "path": "tools/release/auto.cjs",
         "identity_mode": "content",
-        "sha256": "29cc114b779504dc2889d1310fe0f2c45c44601f1c558b0ea72c7c8bd059b3d5"
+        "sha256": "d17aae9eff9de2f5d84209f41435e0ed6d1204e3e70a5c4be05ffd560a65664b"
       },
       {
         "path": "tools/release/controller.cjs",
@@ -15411,7 +15411,7 @@
       {
         "path": "tools/release/rights-acceptance.cjs",
         "identity_mode": "content",
-        "sha256": "1e3ad4704643a70bc3fde0fa10a4e9ce6d66f88d60fdce728d0deb9abb08b69c"
+        "sha256": "631aaf54639ace1daf2954da10bfed55f307e1940f7127cd9184d214d9634ed0"
       },
       {
         "path": "tools/release/rights-coverage.cjs",

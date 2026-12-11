@@ -366,3 +366,76 @@ test('immediately before deploy, the kill switch, main HEAD and the acceptance a
     process.env = env;
   }
 });
+
+test('candidate rights show the digest, then bind identity that archive admission accepts', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const coverage = require('../tools/release/rights-coverage.cjs');
+  const validate = require('../tools/quality/validate.cjs');
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/rights.json')));
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ac05-'));
+  const report = {
+    kind: 'release-rights',
+    inventoryDigest: 'e'.repeat(64),
+    policy: {},
+    bases: {},
+    upstreamBoundaries: [],
+    notices: {},
+    provenance: {},
+    legalCopies: {},
+    publicNotices: [],
+    files: {},
+    materials: { scope: 'linked-metadata-only', hostedEditions: [] },
+    linkedPublications: {},
+    linkedDiscussions: {},
+  };
+  const record = {
+    sourceCommit: h('1'),
+    sourceTree: h('2'),
+    candidateCommit: h('3'),
+    artifactDigest: 'f'.repeat(64),
+    variant: { id: 'color', contract: 1, fingerprint: 'a'.repeat(64) },
+  };
+  fs.writeFileSync(path.join(directory, 'rights.json'), JSON.stringify(report));
+  fs.writeFileSync(path.join(directory, 'artifact.json'), JSON.stringify(record));
+  const digest = coverage.digest(report, manifest);
+  const body = (value) => '```json\n' + JSON.stringify(value) + '\n```';
+  let comments = [];
+  const github = {
+    rest: { issues: { listComments: Symbol('l') } },
+    paginate: async () => comments,
+  };
+  const context = { repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' } };
+  const lines = [];
+  const core = {
+    info: (line) => lines.push(line),
+    summary: { addRaw: (line) => lines.push(line), write: async () => {} },
+  };
+  await assert.rejects(
+    () => auto.candidateRights(github, context, directory, core),
+    /blocked: rights decision required: no owner/
+  );
+  assert.ok(
+    lines.some((line) => line.includes(digest)),
+    'the digest is shown before blocking'
+  );
+  comments = [
+    {
+      id: 1,
+      user: { login: 'oborskyivitalii', type: 'User' },
+      author_association: 'OWNER',
+      created_at: '2026-12-11T10:00:00Z',
+      updated_at: '2026-12-11T10:00:00Z',
+      html_url: 'u',
+      body: body({ kind: 'rights-coverage-acceptance', schema: 1, coverageDigest: digest }),
+    },
+  ];
+  const { binding, identity } = await auto.candidateRights(github, context, directory, core);
+  assert.equal(binding.coverageDigest, digest);
+  assert.equal(binding.inventoryDigest, report.inventoryDigest);
+  validate.sourceReport(identity, record);
+  assert.throws(() =>
+    validate.sourceReport(identity, { ...record, artifactDigest: '0'.repeat(64) })
+  );
+});
