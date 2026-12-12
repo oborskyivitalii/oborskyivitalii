@@ -12,9 +12,11 @@ const rights = require('./rights.cjs');
 const workflow = '.github/workflows/site-production.yml';
 const labels = ['active-production', 'archived-production'];
 
-function authorize(context, main, enabled) {
-  pages.controller(context, main);
-  assert.equal(context.eventName, 'workflow_dispatch');
+const candidateWorkflow = '.github/workflows/site-release-candidate.yml';
+
+function authorize(context, main, enabled, route = 'manual') {
+  pages.controller(context, main, route, candidateWorkflow);
+  if (route === 'manual') assert.equal(context.eventName, 'workflow_dispatch');
   assert.equal(enabled, 'true', 'production activation is disabled');
 }
 
@@ -48,13 +50,20 @@ async function optional(operation) {
   }
 }
 
-function producer(run, context, paths) {
+// route 'auto' (issue 221 AC05): a candidate started by workflow_run. Its
+// definition is main's, and its resolve job bound the Site main restage upstream
+// and the attested owner-merge record, so no actor check applies.
+function producer(run, context, paths, route = 'manual') {
   assert.ok(paths.includes(run.path), 'untrusted evidence workflow');
-  assert.equal(run.event, 'workflow_dispatch');
+  assert.equal(run.event, route === 'auto' ? 'workflow_run' : 'workflow_dispatch');
   assert.equal(run.head_branch, 'main');
   assert.match(run.head_sha, /^[a-f0-9]{40}$/);
   assert.equal(run.head_repository.full_name, flow.repository);
-  assert.equal(run.actor.login, context.repo.owner);
+  if (route === 'manual') assert.equal(run.actor.login, context.repo.owner);
+  else {
+    assert.equal(route, 'auto', 'unknown publication route');
+    assert.equal(run.repository.full_name, flow.repository);
+  }
   assert.equal(run.status, 'completed');
   assert.equal(run.conclusion, 'success');
   return run;
@@ -118,21 +127,22 @@ async function validation(github, context, runId) {
   return { run, gate: gates[0], reports };
 }
 
-async function stagingValidation(github, context, runId) {
+async function stagingValidation(github, context, runId, route = 'manual') {
   const run = producer(
     (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: flow.positive(runId) }))
       .data,
     context,
-    ['.github/workflows/site-release-candidate.yml']
+    [candidateWorkflow],
+    route
   );
-  assert.equal(run.triggering_actor.login, context.repo.owner);
+  if (route === 'manual') assert.equal(run.triggering_actor.login, context.repo.owner);
   const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
     ...context.repo,
     run_id: run.id,
     attempt_number: run.run_attempt,
     per_page: 100,
   });
-  for (const name of ['build', 'publish', 'http']) {
+  for (const name of ['build', 'publish', 'http', ...(route === 'auto' ? ['resolve'] : [])]) {
     const selected = jobs.filter((job) => job.name === name);
     assert.equal(selected.length, 1, 'missing/ambiguous candidate job: ' + name);
     assert.equal(selected[0].status, 'completed');
@@ -334,6 +344,12 @@ function evidenceFiles(directory, proof) {
   return files;
 }
 
+function plainManifest(value) {
+  assert.ok(value.algorithm && value.version, 'plain manifest algorithm required');
+  assert.match(String(value.sha256), /^[a-f0-9]{64}$/, 'plain manifest digest required');
+  return { algorithm: value.algorithm, version: value.version, sha256: value.sha256 };
+}
+
 function createArchive(directory, proof, gate, evidence, options) {
   const record = archive.create(require('../pages/package.cjs').read(directory), gate, evidence, {
     ...options,
@@ -341,6 +357,9 @@ function createArchive(directory, proof, gate, evidence, options) {
   });
   record.releasePR = flow.positive(options.releasePR);
   record.origin = edition.origin;
+  // Issue 221 AC05 (N3): the plain-build digest of the released main, so the
+  // automatic planner can skip a merge whose site output did not change.
+  if (options.plainManifest) record.plainManifest = plainManifest(options.plainManifest);
   record.validation = {
     runId: proof.run.id,
     attempt: proof.run.run_attempt,
@@ -655,6 +674,9 @@ async function recoveryState(github, context, proof, transaction, tag) {
     packageDigest: transaction.desired.packageDigest,
     releasePR: transaction.desired.releasePR,
     origin: transaction.desired.origin,
+    ...(transaction.desired.plainManifest
+      ? { plainManifest: transaction.desired.plainManifest }
+      : {}),
   });
   const statuses = await github.paginate(github.rest.repos.listDeploymentStatuses, {
     ...context.repo,
@@ -771,6 +793,7 @@ async function pending(github, context, transaction) {
         packageDigest: release.packageDigest,
         releasePR: release.releasePR,
         origin: release.origin,
+        ...(release.plainManifest ? { plainManifest: release.plainManifest } : {}),
       },
     })
   ).data;

@@ -35,8 +35,8 @@
     {
       "id": "AC05",
       "intent": "Production publishes automatically after an accepted merge or AC04 restage and waits for one owner Approve click on a required reviewer of a GitHub environment; nothing else is manual (maintainer decision 2026-11-28: automatic plus an Approve button).",
-      "automated_scope": "Not implemented in this iteration. Open questions for the implementation: which environment carries the required reviewer (the existing production environment also gates recovery), how the Approve click binds the rights acceptance, whether SITE_PRODUCTION_AUTO_ENABLED stays as a kill switch, and how a newer accepted merge supersedes a run still waiting for approval.",
-      "checks": [],
+      "automated_scope": "AUTOPROD proves the deterministic part: the commit-independent rights-coverage digest (owner decision 2026-12-11, option (b)), the owner-only rights-coverage acceptance on issue 7, the planner (owner-merge record and range trust, unchanged output, first release, kill switch), the automatic candidate and production routes and the AGENTS.md rule. The first automatic run, the production environment protection and the owner's Approve remain human gates.",
+      "checks": ["AUTOPROD"],
       "gates": ["ENV-PROTECTION", "FIRST-RELEASE", "REVIEW", "TRUST"]
     },
     {
@@ -90,6 +90,10 @@
     "BASE": {
       "kind": "unittest",
       "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_base_binding"
+    },
+    "AUTOPROD": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_production"
     }
   },
   "gates": {

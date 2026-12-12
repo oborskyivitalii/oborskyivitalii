@@ -825,7 +825,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "4a9051d8d08325f8370272f648804d10fbf0e966345f18516edc40ab74d6cf86",
+    "digest": "b0307f452dd9085f3735f0f57ef556d93b1eb1763cecb22b05e95d2e72c0951e",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -945,7 +945,7 @@
       },
       {
         "path": ".github/acceptance/issue-221.json",
-        "sha256": "6e467845536d98084bdb19b15343dc91a2b077aa394993e6f835137bed22be32"
+        "sha256": "915ff9b05b9821cbba6f71eaca1c4593361f3e071a0f998361b8f27480a0e7b5"
       },
       {
         "path": ".github/acceptance/issue-224.json",
@@ -1065,7 +1065,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "2a8e01dea5fbe36c0c2be9108e3e5f9b63300ecaf82c3978064fca4921d1f3a5"
+        "sha256": "beaab494d77a2263d0221e67b972478d6e724352b743a63bd092af8980b1a766"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1121,11 +1121,11 @@
       },
       {
         "path": ".github/workflows/site-production.yml",
-        "sha256": "a81085591429db100fa3fa88ad0dd2ef17c02d68103fa7156833845075287da7"
+        "sha256": "501f7c4dbcee425b6d56a6d2f5f36ed9e9abb73e7f7ef9f5f3949e642aecb5a1"
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
-        "sha256": "e33c6926d7bc62f4574360fe42065995b420c3678d393d4ce2291be066a57b1c"
+        "sha256": "f9cb1d3c9ba6e76993dd7cd2ed59bbe1b3f500804a2bd1c068468e1bbc2566c8"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -1145,7 +1145,7 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "f020f2eedd377f44f8ea01fe5a9cf6378e95c43fcd27f9cea1bf3cbcc0546a50"
+        "sha256": "7af881d1effae590207fa3dbe610e8f1b2f4d41a1068768a6054f388a1ed0f34"
       },
       {
         "path": "CONTRIBUTING.md",
@@ -1249,7 +1249,7 @@
       },
       {
         "path": "tests/test_issue221_acceptance.py",
-        "sha256": "763f7927c5e8d3426ff5acca31cbcb402b3a987c9204643284de21cab160a9f9"
+        "sha256": "d22320dfba93c400fd19e1b5384c26be3a7ee531e191c06ffafb11c9b9cd5f38"
       },
       {
         "path": "tests/test_issue31_acceptance.py",
@@ -1365,7 +1365,7 @@
       },
       {
         "path": "tools/quality/test-profiles.json",
-        "sha256": "91072a1c17c015d6888868fefb16eaf1541b2c61e605b6fb19ff074acf26943b"
+        "sha256": "5e391a7566b5b5a73bae9f4687e0ef2354e5060a18b9264566c92977591ca2b9"
       },
       {
         "path": "tools/quality/workflow-guide-markdown.mjs",

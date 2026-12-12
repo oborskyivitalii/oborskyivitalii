@@ -559,6 +559,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-226.json": {
+      "kind": "file",
+      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer, evidence outside Git) to checks and owner gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-232.json": {
       "kind": "file",
       "purpose": "Issue232 acceptance policy mapping the numbered reference-style contract and editorial rule criteria to checks and gates.",
@@ -586,12 +592,6 @@
     ".github/acceptance/issue-244.json": {
       "kind": "file",
       "purpose": "Issue244 acceptance policy mapping the corrected advisory scope wording and fresh RI criteria to checks and gates.",
-      "role": "configuration",
-      "owner": ".github/ACCEPTANCE.md"
-    },
-    ".github/acceptance/issue-226.json": {
-      "kind": "file",
-      "purpose": "Issue226 acceptance policy mapping the lighter-process criteria (risk classes, architecture guide, memory pointer, evidence outside Git) to checks and owner gates.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
@@ -3211,23 +3211,17 @@
       "role": "history",
       "owner": "CONTRIBUTING.md"
     },
-    "review/REVIEW-TEMPLATE.md": {
-      "kind": "file",
-      "purpose": "Single versioned review format for independent role executions, requirements quality, QA scenarios/oracles, findings and acceptance evidence.",
-      "role": "guide",
-      "owner": "CONTRIBUTING.md"
-    },
     "review/README.md": {
       "kind": "file",
       "purpose": "Index of review records: what may be added, where evidence outside Git goes, and the frozen legacy groups.",
       "role": "guide",
       "owner": "CONTRIBUTING.md"
     },
-    "review/legacy-evidence.json": {
+    "review/REVIEW-TEMPLATE.md": {
       "kind": "file",
-      "purpose": "Frozen per-folder counts and bytes of legacy binary or oversized review evidence; counts may fall but not rise.",
-      "role": "configuration",
-      "owner": "tests/test_root_layout.py"
+      "purpose": "Single versioned review format for independent role executions, requirements quality, QA scenarios/oracles, findings and acceptance evidence.",
+      "role": "guide",
+      "owner": "CONTRIBUTING.md"
     },
     "review/assets": {
       "kind": "directory",
@@ -11124,6 +11118,12 @@
       "purpose": "Issue76 independently reviewed exact Color runtime admission and controller-only staging integration prerequisite.",
       "role": "history",
       "owner": "CONTRIBUTING.md"
+    },
+    "review/legacy-evidence.json": {
+      "kind": "file",
+      "purpose": "Frozen per-folder counts and bytes of legacy binary or oversized review evidence; counts may fall but not rise.",
+      "role": "configuration",
+      "owner": "tests/test_root_layout.py"
     },
     "review/public-responses-20261006": {
       "kind": "directory",
@@ -20731,15 +20731,33 @@
       "role": "test",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
+    "tests/release-acceptance.test.cjs": {
+      "kind": "file",
+      "purpose": "Owner-only, unedited, newest, revocable rights-coverage acceptance with pagination and post-approval recheck.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md"
+    },
     "tests/release-archive.test.cjs": {
       "kind": "file",
       "purpose": "Meaningful admission, Pages preservation/recovery and durable archive regressions.",
       "role": "test",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
+    "tests/release-auto.test.cjs": {
+      "kind": "file",
+      "purpose": "Automatic production planner decisions, upstream spoofing, range trust, UTC tag derivation and manual-run deferral.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md"
+    },
     "tests/release-controller.test.cjs": {
       "kind": "file",
       "purpose": "Failure-oriented immutable archive, live identity/label/rollback, production control and passive-scan fixtures.",
+      "role": "test",
+      "owner": "guides/SITE-CHECK-PROFILES.md"
+    },
+    "tests/release-coverage.test.cjs": {
+      "kind": "file",
+      "purpose": "Rights-coverage digest stability for rebuilds and text edits, and change for every rights-posture field.",
       "role": "test",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
@@ -22057,6 +22075,12 @@
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
+    "tools/quality/secrets-issue226.json": {
+      "kind": "file",
+      "purpose": "Issue226 checksum-only secret-scan ledger for the workflow-guide receipt and the rebound Bandit source digest of the layout tool.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
     "tools/quality/secrets-issue232.json": {
       "kind": "file",
       "purpose": "Issue232 checksum-only secret-scan ledger for public SHA-256 identities that moved with regenerated native article snapshots.",
@@ -22066,12 +22090,6 @@
     "tools/quality/secrets-issue236.json": {
       "kind": "file",
       "purpose": "Issue236 checksum-only secret-scan ledger for public SHA-256 identities in the numbered-reference editions, R14 PDF and regenerated article pages.",
-      "role": "configuration",
-      "owner": "guides/SITE-RELEASE-GATES.md"
-    },
-    "tools/quality/secrets-issue226.json": {
-      "kind": "file",
-      "purpose": "Issue226 checksum-only secret-scan ledger for the workflow-guide receipt and the rebound Bandit source digest of the layout tool.",
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
@@ -22309,6 +22327,12 @@
       "role": "validator",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
+    "tools/release/auto.cjs": {
+      "kind": "file",
+      "purpose": "Automatic production planner: upstream binding, record trust, first-parent range trust, output change, tag derivation and manual-run deferral.",
+      "role": "validator",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
     "tools/release/controller.cjs": {
       "kind": "file",
       "purpose": "Trusted staged-source admission, durable immutable assets, protected source, active/archive labels and verified failure compensation.",
@@ -22344,6 +22368,18 @@
       "purpose": "Pinned bounded passive ZAP plan and explicit origin/risk classification without external-host crawling.",
       "role": "validator",
       "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/release/rights-acceptance.cjs": {
+      "kind": "file",
+      "purpose": "Owner rights-coverage acceptance lookup on the rights issue: newest owner comment, revocation, edit rejection and the archived binding.",
+      "role": "validator",
+      "owner": "guides/SITE-RIGHTS.md"
+    },
+    "tools/release/rights-coverage.cjs": {
+      "kind": "file",
+      "purpose": "Commit-independent rights-coverage digest that lets an owner rights acceptance carry forward while the rights posture is unchanged.",
+      "role": "validator",
+      "owner": "guides/SITE-RIGHTS.md"
     },
     "tools/release/rights-record.cjs": {
       "kind": "file",

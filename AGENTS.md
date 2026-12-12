@@ -71,6 +71,9 @@ intent, PRs own execution.
 
 - Merge, enable auto-merge, approve or review deployments, or bypass a ruleset. The owner's
   own merge of the admitted head is the trust decision.
+- Post, edit or delete a rights-coverage acceptance or revocation comment on the rights
+  issue. Only the maintainer accepts rights; the comment is checked by author, and an
+  agent working with the maintainer's token is a recorded residual risk (issue 221 AC05).
 - Activate production, change domains or DNS, or post on external platforms without the
   maintainer's decision for that exact action.
 - Rewrite Git history or delete archives without a separate owner decision.

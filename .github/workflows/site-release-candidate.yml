@@ -10,6 +10,12 @@ on:
         description: The PR whose merge commit is the release SHA
         required: true
         type: string
+  # Issue 221 AC05: after every successful Site main restage the planner decides
+  # whether main's accepted output goes to production automatically. Only when
+  # SITE_PRODUCTION_AUTO_ENABLED and SITE_PRODUCTION_ENABLED are 'true'.
+  workflow_run:
+    workflows: [Site main restage]
+    types: [completed]
 permissions:
   contents: read
   actions: read
@@ -19,10 +25,50 @@ permissions:
   # or of an equal-output merge whose head staging was waived (D-1).
   attestations: read
 concurrency:
-  group: author-production-candidate
+  # AC05 F4: automatic candidates never replace a pending owner dispatch.
+  group: author-production-candidate${{ github.event_name == 'workflow_run' && '-auto' || '' }}
   cancel-in-progress: false
 jobs:
+  resolve:
+    if: >-
+      github.repository == 'oborskyivitalii/oborskyivitalii' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && vars.SITE_PRODUCTION_AUTO_ENABLED == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      attestations: read
+    outputs:
+      proceed: ${{ steps.plan.outputs.proceed }}
+      route: ${{ steps.plan.outputs.route }}
+      candidate_sha: ${{ steps.plan.outputs.candidate_sha }}
+      release_pr: ${{ steps.plan.outputs.release_pr }}
+      plain_manifest: ${{ steps.plan.outputs.plain_manifest }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.19.0
+      - name: Plan the candidate (owner dispatch, or AC05 automatic production)
+        id: plan
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_PRODUCTION_AUTO_ENABLED: ${{ vars.SITE_PRODUCTION_AUTO_ENABLED }}
+          SITE_PRODUCTION_ENABLED: ${{ vars.SITE_PRODUCTION_ENABLED }}
+          INPUT_CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          INPUT_RELEASE_PR: ${{ inputs.release_pr }}
+        with:
+          script: |
+            await require('./tools/release/auto.cjs').candidateResolve(github,context,core,{candidateSha:process.env.INPUT_CANDIDATE_SHA,releasePR:process.env.INPUT_RELEASE_PR});
   build:
+    needs: resolve
+    if: needs.resolve.outputs.proceed == 'true'
     runs-on: ubuntu-24.04
     # Issue 221 AC04: the record path adds one plain build of main (7-minute build
     # limit inside an 8-minute step).
@@ -35,8 +81,8 @@ jobs:
       rights_policy_status: ${{ steps.rights.outputs.policy_status }}
       package_id: ${{ steps.package.outputs.artifact-id }}
     env:
-      SITE_CANDIDATE_SHA: ${{ inputs.candidate_sha }}
-      RELEASE_PR: ${{ inputs.release_pr }}
+      SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.candidate_sha }}
+      RELEASE_PR: ${{ needs.resolve.outputs.release_pr }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -53,7 +99,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         with:
           script: |
-            require('./tools/pages/controller.cjs').controller(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
+            require('./tools/release/auto.cjs').controllerRoute(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data,require('./tools/release/auto.cjs').upstreamPath);
             const fs=require('node:fs');
             require('node:assert/strict').equal(process.env.SITE_CANDIDATE_SHA,context.sha);
             const proof=await require('./tools/release/staging-policy.cjs').authenticate(github,context,process.env.RELEASE_PR,context.sha);
@@ -101,6 +147,25 @@ jobs:
           node tools/release/rights.cjs build quality-artifact
           node tools/release/rights.cjs verify quality-artifact quality-artifact/rights.json
           node -e "const r=require('./quality-artifact/rights.json');require('node:fs').appendFileSync(process.env.GITHUB_OUTPUT,'digest='+r.inventoryDigest+'\npolicy_status='+r.policy.status+'\n')"
+      - name: Require the owner rights-coverage acceptance (AC05 automatic route only)
+        if: needs.resolve.outputs.route == 'auto'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const {binding,identity}=await require('./tools/release/auto.cjs').candidateRights(github,context,'quality-artifact',core);
+            const fs=require('node:fs');
+            fs.mkdirSync('rights-acceptance',{recursive:true});
+            fs.writeFileSync('rights-acceptance/rights-acceptance.json',JSON.stringify({schema:1,kind:'rights-coverage-binding',binding,identity,plainManifest:JSON.parse(process.env.PLAIN_MANIFEST)},null,2)+'\n');
+        env:
+          PLAIN_MANIFEST: ${{ needs.resolve.outputs.plain_manifest }}
+      - name: Retain the rights acceptance binding (AC05 automatic route only)
+        if: needs.resolve.outputs.route == 'auto'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: site-production-rights-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rights-acceptance/
+          if-no-files-found: error
+          retention-days: 90
       - name: Bind production derivation to the original successful staging
         run: node tools/release/staging-policy.cjs bind quality-artifact quality-reports/staging-authentication.json quality-reports/staging/public quality-reports/staging/gate/release-manifest.json quality-reports/publication-base.json $( [ -f quality-reports/main-plain.json ] && echo quality-reports/main-plain.json )
       - id: public
@@ -129,14 +194,14 @@ jobs:
           if-no-files-found: error
           retention-days: 90
   publish:
-    needs: build
+    needs: [resolve, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: preview
     outputs:
       url: ${{ steps.deploy.outputs.deployment-url }}
     env:
-      SITE_CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.candidate_sha }}
       SITE_EXPECTED_PUBLIC_DIGEST: ${{ needs.build.outputs.digest }}
       SITE_ARTIFACT_ID: ${{ needs.build.outputs.public_id }}
       SITE_UPLOAD_DIGEST: ${{ needs.build.outputs.upload_digest }}
@@ -165,7 +230,7 @@ jobs:
         with:
           script: |
             const flow=require('./tools/staging/review-flow.cjs');
-            require('./tools/pages/controller.cjs').controller(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data);
+            require('./tools/release/auto.cjs').controllerRoute(context,(await github.rest.repos.getBranch({...context.repo,branch:'main'})).data,require('./tools/release/auto.cjs').upstreamPath);
             flow.configuration(process.env.REVIEW_ACCOUNT,process.env.REVIEW_PROJECT,process.env.REVIEW_TOKEN_READY==='true');
             const record=JSON.parse(require('node:fs').readFileSync('staging-package/staging-package.json'));
             require('./tools/staging/package.cjs').verify('staging-package',record,require('./tools/staging/package.cjs').expectedEnvironment());
@@ -176,13 +241,13 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: 4.147.0
-          command: pages deploy staging-package/public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=production-candidate-${{ github.run_id }} --commit-hash=${{ inputs.candidate_sha }} --commit-dirty=false
+          command: pages deploy staging-package/public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=production-candidate-${{ github.run_id }} --commit-hash=${{ needs.resolve.outputs.candidate_sha }} --commit-dirty=false
   http:
-    needs: [build, publish]
+    needs: [resolve, build, publish]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      SITE_CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      SITE_CANDIDATE_SHA: ${{ needs.resolve.outputs.candidate_sha }}
       SITE_EXPECTED_PUBLIC_DIGEST: ${{ needs.build.outputs.digest }}
       SITE_ARTIFACT_ID: ${{ needs.build.outputs.public_id }}
       SITE_UPLOAD_DIGEST: ${{ needs.build.outputs.upload_digest }}

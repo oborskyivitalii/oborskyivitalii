@@ -39,16 +39,48 @@ on:
         description: Exact failed first-publication attempt (recover only)
         type: string
         default: ''
+  # Issue 221 AC05: automatic production after a successful frozen candidate
+  # that the planner started from a Site main restage. The owner's Approve on the
+  # production environment remains the only manual step.
+  workflow_run:
+    workflows: [Frozen production candidate]
+    types: [completed]
 permissions:
   contents: read
   actions: read
   checks: read
+# Manual runs keep the shared publication group for the whole run. An automatic
+# run waits for the Approve without any lock (its own job group, replaced by a
+# newer automatic run) and takes the publication group only in the publish job.
 concurrency:
-  group: author-pages-publication
+  group: ${{ github.event_name == 'workflow_run' && format('site-production-auto-run-{0}', github.run_id) || 'author-pages-publication' }}
   cancel-in-progress: false
+env:
+  RELEASE_ROUTE: ${{ github.event_name == 'workflow_run' && 'auto' || 'manual' }}
+  SITE_PRODUCTION_AUTO_ENABLED: ${{ vars.SITE_PRODUCTION_AUTO_ENABLED }}
+  SITE_PRODUCTION_ENABLED: ${{ vars.SITE_PRODUCTION_ENABLED }}
 jobs:
+  auto-plan:
+    # Before any Approve: publish only a candidate whose planner chose to publish.
+    if: >-
+      github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'workflow_run' && vars.SITE_PRODUCTION_AUTO_ENABLED == 'true' &&
+      vars.SITE_PRODUCTION_ENABLED == 'true' && github.repository == 'oborskyivitalii/oborskyivitalii'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.plan.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: plan
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: await require('./tools/release/auto.cjs').productionPlan(github,context,core)
   disabled:
-    if: vars.SITE_PRODUCTION_ENABLED != 'true'
+    if: vars.SITE_PRODUCTION_ENABLED != 'true' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 1
     steps:
@@ -56,15 +88,29 @@ jobs:
           echo 'Production is disabled. An owner release decision and configured controls are required.'
           exit 1
   authorization:
+    needs: auto-plan
     if: >-
-      vars.SITE_PRODUCTION_ENABLED == 'true' && github.repository == 'oborskyivitalii/oborskyivitalii' &&
-      github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+      always() && vars.SITE_PRODUCTION_ENABLED == 'true' && github.repository == 'oborskyivitalii/oborskyivitalii' &&
+      github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+      (github.event_name == 'workflow_run' && needs.auto-plan.outputs.proceed == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment: production
+    # The automatic route re-verifies the main restage record attestation with
+    # gh after the Approve, so this job needs the CLI token and attestation read.
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      attestations: read
+    # AC05: a newer automatic run replaces one still waiting for the Approve.
+    concurrency:
+      group: ${{ github.event_name == 'workflow_run' && 'site-production-auto-wait' || format('site-production-authorization-{0}', github.run_id) }}
+      cancel-in-progress: ${{ github.event_name == 'workflow_run' }}
     outputs:
       gate_id: ${{ steps.request.outputs.gate_id }}
       validation_run: ${{ steps.request.outputs.validation_run }}
+      release_tag: ${{ steps.request.outputs.release_tag }}
       request_id: ${{ steps.retained.outputs.artifact-id }}
       preparation_id: ${{ steps.request.outputs.preparation_id }}
       preparation_digest: ${{ steps.request.outputs.preparation_digest }}
@@ -105,6 +151,7 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
         env:
           PRODUCTION_APP_TOKEN: ${{ steps.production-app.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
         with:
           script: await require('./tools/release/actions.cjs').resolve(github,context,core)
       - id: retained
@@ -116,8 +163,13 @@ jobs:
           retention-days: 90
   publish:
     name: Pages publication
-    if: inputs.operation != 'recover'
+    if: always() && needs.authorization.result == 'success' && inputs.operation != 'recover'
     needs: authorization
+    # AC05: an automatic run enters the shared publication group only here,
+    # after the Approve and after it deferred to any pending manual run.
+    concurrency:
+      group: ${{ github.event_name == 'workflow_run' && 'author-pages-publication' || format('site-production-publish-{0}', github.run_id) }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
@@ -182,20 +234,20 @@ jobs:
         run: |
           node -e "require('./tools/release/actions.cjs').verifyPrevious().catch(error=>{console.error(error);process.exitCode=1})"
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        if: inputs.operation == 'publish'
+        if: inputs.operation == 'publish' || github.event_name == 'workflow_run'
         with:
           artifact-ids: ${{ needs.authorization.outputs.gate_id }}
           run-id: ${{ needs.authorization.outputs.validation_run }}
           github-token: ${{ github.token }}
           path: validation-gate
       - id: public
-        if: inputs.operation == 'publish'
+        if: inputs.operation == 'publish' || github.event_name == 'workflow_run'
         name: Authenticate the exact staging-bound production artifact and producer
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
         with:
           script: await require('./tools/release/actions.cjs').publicInputs(github,context,core)
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        if: inputs.operation == 'publish'
+        if: inputs.operation == 'publish' || github.event_name == 'workflow_run'
         with:
           artifact-ids: ${{ steps.public.outputs.id }}
           run-id: ${{ steps.public.outputs.run }}
@@ -266,6 +318,13 @@ jobs:
           path: release-control/
           if-no-files-found: error
           retention-days: 90
+      - name: Re-check the automatic release immediately before deploy (AC05)
+        if: github.event_name == 'workflow_run'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const request=JSON.parse(require('node:fs').readFileSync('release-control/request.json'));
+            await require('./tools/release/auto.cjs').beforeDeploy(github,context,request);
       - id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
@@ -356,7 +415,7 @@ jobs:
         run: exit 1
   recovery:
     name: First-release metadata recovery
-    if: inputs.operation == 'recover'
+    if: always() && needs.authorization.result == 'success' && inputs.operation == 'recover'
     needs: authorization
     runs-on: ubuntu-24.04
     timeout-minutes: 10

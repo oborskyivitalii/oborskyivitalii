@@ -156,3 +156,51 @@ with the served source identity. Keep noindex/badges and disabled analytics.
 After the owner's content review, continue the existing full candidate,
 rights/device/independent and release gates. Policy selection or staging success
 does not authorize production/domain/DNS activation.
+
+## Rights-coverage acceptance for automatic production
+
+Automatic production ([issue 221](https://github.com/oborskyivitalii/oborskyivitalii/issues/221)
+AC05) needs the owner's rights acceptance, and that acceptance must carry forward
+between releases. `inventoryDigest` binds the commit, so it cannot carry forward.
+Instead, `tools/release/rights-coverage.cjs` computes a commit-independent
+`coverageDigest` from the frozen report and `site/rights.json`. The digest covers:
+
+- policy, bases and upstream boundaries;
+- notices, provenance, legal copies and public notices;
+- source-group bases;
+- authored asset bytes and their bases;
+- each public file class with its bases. A retained file is listed by its full
+  name;
+- hosted editions: their rights status, notice, presentation and resources;
+- linked works.
+
+The digest ignores content-addressed directory names and edits to existing page or
+article text. Provenance covers the catalog and the source and content-review
+guides, so editing those files does change the digest.
+
+The owner accepts a digest with a new comment on
+[Rights #7](https://github.com/oborskyivitalii/oborskyivitalii/issues/7). The
+comment holds exactly one fenced `json` block:
+
+```json
+{"kind":"rights-coverage-acceptance","schema":1,"coverageDigest":"<64 hex>"}
+```
+
+`{"kind":"rights-coverage-revocation","schema":1}` withdraws every earlier
+acceptance.
+
+Rules:
+
+- Only the newest such comment written by the repository owner as a user
+  counts. Comments by other authors are ignored.
+- An edited comment is never trusted.
+- A malformed newest comment blocks the run. Post a new valid comment to
+  replace it; older comments are not validated.
+- The run checks the acceptance at freeze, again after the Approve, and again
+  immediately before deploy. The release records the comment's id, `updated_at`,
+  URL and body hash.
+- If the digest changed, the run stops with `blocked: rights decision required`
+  and publishes nothing. The candidate's job summary shows the new digest.
+- Agents never post, edit or delete these comments (AGENTS.md). The owner has
+  accepted the residual risk that an agent holding the owner's token could
+  technically post one. The Approve is still required after the check.

@@ -4,11 +4,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 const flow = require('../staging/review-flow.cjs');
 
-function controller(context, main) {
+// route 'manual' (default): an owner request. route 'auto' (issue 221 AC05): a
+// workflow_run whose upstream is the named workflow on main of this repository;
+// the attested owner-merge record, checked by the caller, replaces the actor.
+function controller(context, main, route = 'manual', upstreamPath = null) {
   assert.equal(context.repo.owner + '/' + context.repo.repo, flow.repository);
   assert.equal(context.ref, 'refs/heads/main', 'Pages publisher must use protected main');
   assert.equal(context.sha, main.commit.sha, 'Pages controller moved');
   assert.equal(main.protected, true);
+  if (route === 'auto') {
+    assert.equal(context.eventName, 'workflow_run', 'automatic route requires workflow_run');
+    assert.ok(upstreamPath, 'automatic route requires its upstream workflow');
+    require('../release/auto.cjs').upstream(context.payload, flow.repository, upstreamPath);
+    return;
+  }
+  assert.equal(route, 'manual', 'unknown publication route');
   assert.equal(context.actor, context.repo.owner, 'Pages publication requires the owner request');
 }
 
