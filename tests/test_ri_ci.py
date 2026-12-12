@@ -250,14 +250,20 @@ process.stdout.write(JSON.stringify(observations));
         self.refresh()
         self.assertEqual(ci.verify(self.root), first)
 
-    def test_source_edits_require_mapping_refresh(self):
+    def test_control_content_edits_keep_mapping_fresh_but_removed_paths_do_not(self):
+        # Issue 226: the reviewed identity binds control paths, not their bytes.
         for path in ["AGENTS.md", "tools/repository_intelligence.py", ci.CATALOG, self.workflow]:
             original = (self.root / path).read_text()
             with self.subTest(path=path):
                 self.write(path, original + "\n")
-                with self.assertRaisesRegex(ValueError, "Stale RI/CI mapping"):
-                    ci.verify(self.root)
+                self.assertTrue(ci.verify(self.root)["pass"])
                 self.write(path, original)
+        identity = ci.source_identity(self.root, self.data)
+        self.assertEqual(identity["algorithm"], "sha256-path-map-v2")
+        self.assertTrue(all(set(row) == {"path"} for row in identity["inputs"]))
+        (self.root / "AGENTS.md").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing mapped path|Stale RI/CI mapping"):
+            ci.verify(self.root)
 
     def test_definition_edits_invalidate_mapping_digest(self):
         self.data["layers"][0]["purpose"] = "Changed layer interpretation"
@@ -314,8 +320,7 @@ process.stdout.write(JSON.stringify(observations));
         self.refresh()
         self.assertTrue(ci.verify(self.root)["pass"])
         self.write(path, "// Changed profile-selection behavior\n")
-        with self.assertRaisesRegex(ValueError, "Stale RI/CI mapping"):
-            ci.verify(self.root)
+        self.assertTrue(ci.verify(self.root)["pass"])
 
     def test_reviewer_prompt_edits_and_unmapped_additions_require_review(self):
         existing = "agents/reviewers/README.md"
@@ -324,9 +329,6 @@ process.stdout.write(JSON.stringify(observations));
         self.refresh()
         self.assertTrue(ci.verify(self.root)["pass"])
         self.write(existing, "# Changed reviewer launch contract\n")
-        with self.assertRaisesRegex(ValueError, "Stale RI/CI mapping"):
-            ci.verify(self.root)
-        self.refresh()
         self.assertTrue(ci.verify(self.root)["pass"])
 
         added = "agents/reviewers/new-role.md"

@@ -193,11 +193,11 @@
     },
     "RI-28": {
       "kind": "unittest",
-      "test": "test_repository_intelligence.NavigationSafetyTests.test_binary_byte_changes_invalidate_freshness"
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_content_changes_keep_freshness_and_publish_no_hashes"
     },
     "RI-29": {
       "kind": "unittest",
-      "test": "test_repository_intelligence.NavigationSafetyTests.test_code_css_html_and_assets_are_all_indexed_and_hashed"
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_code_css_html_and_assets_are_all_indexed_and_edits_stay_fresh"
     },
     "RI-30": {
       "kind": "unittest",

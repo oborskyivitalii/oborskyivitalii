@@ -153,7 +153,7 @@
     },
     "RI-BINARY-IDENTITY": {
       "kind": "unittest",
-      "test": "test_repository_intelligence.NavigationSafetyTests.test_binary_byte_changes_invalidate_freshness"
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_content_changes_keep_freshness_and_publish_no_hashes"
     },
     "RI-MAP-TAMPER": {
       "kind": "unittest",
@@ -306,7 +306,7 @@
     },
     "RI-CI-SOURCE": {
       "kind": "unittest",
-      "test": "test_ri_ci.RICICouplingTests.test_source_edits_require_mapping_refresh"
+      "test": "test_ri_ci.RICICouplingTests.test_control_content_edits_keep_mapping_fresh_but_removed_paths_do_not"
     },
     "RI-CI-UNMAPPED": {
       "kind": "unittest",

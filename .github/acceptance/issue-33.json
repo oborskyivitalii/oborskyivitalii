@@ -193,7 +193,7 @@
     },
     "RI-CI-SOURCE": {
       "kind": "unittest",
-      "test": "test_ri_ci.RICICouplingTests.test_source_edits_require_mapping_refresh"
+      "test": "test_ri_ci.RICICouplingTests.test_control_content_edits_keep_mapping_fresh_but_removed_paths_do_not"
     },
     "RI-CI-GUARDS": {
       "kind": "unittest",

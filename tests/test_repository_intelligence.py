@@ -684,17 +684,19 @@ class NavigationSafetyTests(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 ri.build(self.root, self.cfg)
 
-    def test_binary_byte_changes_invalidate_freshness(self):
+    def test_content_changes_keep_freshness_and_publish_no_hashes(self):
+        # Issue 226: the context binds paths, not bytes, so editing a file needs no rebuild.
         (self.root / "deck.pdf").write_bytes(b"version one")
         first = self.materialize()
         (self.root / "deck.pdf").write_bytes(b"version two")
-        with self.assertRaisesRegex(ValueError, "Stale or altered"):
-            ri.verify(self.root, self.cfg)
+        ri.verify(self.root, self.cfg)
         record = next(x for x in first["source_identity"]["inputs"] if x["path"] == "deck.pdf")
-        self.assertEqual(
-            record,
-            {"path": "deck.pdf", "identity_mode": "content", "sha256": ri.digest(b"version one")},
-        )
+        self.assertEqual(record, {"path": "deck.pdf", "identity_mode": "tracked"})
+        self.assertEqual(first["source_identity"]["algorithm"], "sha256-path-inventory-v1")
+        # Removing a path still invalidates the views.
+        (self.root / "deck.pdf").unlink()
+        with self.assertRaises(ValueError):
+            ri.verify(self.root, self.cfg)
 
     def test_tracked_review_binaries_use_git_blob_identity(self):
         git = ["git", "-C", str(self.root)]
@@ -728,10 +730,10 @@ class NavigationSafetyTests(unittest.TestCase):
 
         first = self.materialize()
         records = {x["path"]: x for x in first["source_identity"]["inputs"]}
-        # The published view names the mode only; the blob ID binds the digest.
+        # The published view names the path only; neither blob nor content binds it.
         self.assertEqual(
             records["review/capture.png"],
-            {"path": "review/capture.png", "identity_mode": "git-blob"},
+            {"path": "review/capture.png", "identity_mode": "tracked"},
         )
         scanned = {
             x["path"]: x
@@ -740,23 +742,24 @@ class NavigationSafetyTests(unittest.TestCase):
         self.assertEqual(scanned["review/capture.png"]["blob"], blob("review/capture.png"))
         self.assertEqual(
             first["source_identity"]["digest"],
-            ri.digest(ri.canonical(sorted(scanned.values(), key=lambda x: x["path"])).encode()),
+            ri.path_identity(sorted(scanned.values(), key=lambda x: x["path"]))["digest"],
         )
-        self.assertEqual(records["review/notes.md"]["identity_mode"], "content")
-        self.assertEqual(records["review/auto.bin"]["identity_mode"], "git-blob")
+        self.assertEqual({x["identity_mode"] for x in records.values()}, {"tracked", "derived"})
+        # Internally, scanning still identifies committed binaries by blob for its byte bounds.
+        self.assertEqual(scanned["review/notes.md"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/auto.bin"]["identity_mode"], "git-blob")
         # A text-converted file keeps content hashing even with a non-text suffix.
-        self.assertEqual(records["review/table.csv"]["identity_mode"], "content")
-        self.assertEqual(records["deck.pdf"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/table.csv"]["identity_mode"], "content")
+        self.assertEqual(scanned["deck.pdf"]["identity_mode"], "content")
         # Filter attributes and an explicit `text` attribute keep content hashing.
-        self.assertEqual(records["review/filtered.flt"]["identity_mode"], "content")
-        self.assertEqual(records["review/forced.x"]["identity_mode"], "content")
-        self.assertEqual(records["review/stamp.id"]["identity_mode"], "content")
-        self.assertEqual(records["review/wide.w"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/filtered.flt"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/forced.x"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/stamp.id"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/wide.w"]["identity_mode"], "content")
         # An empty attribute value does not shift the attribute parsing.
-        self.assertEqual(records["review/blank.png"]["identity_mode"], "content")
-        self.assertEqual(records["review/filtered.flt"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/blank.png"]["identity_mode"], "content")
         # A binary file with an RI text suffix keeps content hashing.
-        self.assertEqual(records["review/raw.json"]["identity_mode"], "content")
+        self.assertEqual(scanned["review/raw.json"]["identity_mode"], "content")
         outputs = [self.config["output"], self.config["map_output"]]
         report = ri.capacity(self.root, outputs)
         self.assertEqual(report["blob_identified_files"], 3)
@@ -773,11 +776,9 @@ class NavigationSafetyTests(unittest.TestCase):
         )
         self.assertEqual(report["metrics"]["hash_total_bytes"]["used"], hashed)
 
-        # A worktree change falls back to content hashing and invalidates the views.
+        # A worktree change falls back to content hashing; the views stay fresh.
         (self.root / "review/capture.png").write_bytes(b"\x89PNG\x00image two")
-        with self.assertRaisesRegex(ValueError, "Stale or altered") as stale:
-            ri.verify(self.root, self.cfg)
-        self.assertNotIn("Git unavailable", str(stale.exception))
+        ri.verify(self.root, self.cfg)
         changed = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
         self.assertEqual(changed["review/capture.png"]["identity_mode"], "content")
         # Staging the new bytes changes the blob identity.
@@ -787,13 +788,10 @@ class NavigationSafetyTests(unittest.TestCase):
         self.assertNotEqual(
             staged["review/capture.png"]["blob"], scanned["review/capture.png"]["blob"]
         )
-        # A new committed blob changes the source digest, so views go stale,
-        # although the published record of that file is unchanged.
+        # A new committed blob leaves the path inventory and its digest unchanged.
         rebuilt = ri.build(self.root, self.cfg)["source_identity"]
-        self.assertIn(
-            {"path": "review/capture.png", "identity_mode": "git-blob"}, rebuilt["inputs"]
-        )
-        self.assertNotEqual(rebuilt["digest"], first["source_identity"]["digest"])
+        self.assertIn({"path": "review/capture.png", "identity_mode": "tracked"}, rebuilt["inputs"])
+        self.assertEqual(rebuilt["digest"], first["source_identity"]["digest"])
         # Index flags that hide worktree changes keep content hashing.
         for flag in ["--assume-unchanged", "--skip-worktree"]:
             subprocess.run(git + ["update-index", flag, "review/flagged.png"], check=True)
@@ -811,8 +809,8 @@ class NavigationSafetyTests(unittest.TestCase):
             self.assertIsNone(ri.blob_identities(self.root))
             plain = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
             self.assertEqual(plain["review/auto.bin"]["identity_mode"], "content")
-            with self.assertRaisesRegex(ValueError, "Git unavailable"):
-                ri.verify(self.root, self.cfg)
+            # The published inventory does not depend on Git, so verify still passes.
+            ri.verify(self.root, self.cfg)
         # A filter driver named like check-attr's "unset" marker is ambiguous.
         for driver in ["unset", "unspecified"]:
             subprocess.run(git + ["config", f"filter.{driver}.clean", "cat"], check=True)
@@ -834,7 +832,7 @@ class NavigationSafetyTests(unittest.TestCase):
         untracked = {x["path"]: x for x in ri.scan(self.root, outputs)[0]}
         self.assertEqual(untracked["review/new.png"]["identity_mode"], "content")
 
-    def test_code_css_html_and_assets_are_all_indexed_and_hashed(self):
+    def test_code_css_html_and_assets_are_all_indexed_and_edits_stay_fresh(self):
         for path in ["engine.js", "helper.cjs", "style.css", "block.html", "portrait.webp"]:
             self.write(path, "version one")
         first = self.materialize()
@@ -842,8 +840,7 @@ class NavigationSafetyTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn(path, {a["path"] for a in first["artifacts"]})
                 self.write(path, "version two")
-                with self.assertRaisesRegex(ValueError, "Stale or altered"):
-                    ri.verify(self.root, self.cfg)
+                ri.verify(self.root, self.cfg)
                 self.write(path, "version one")
 
     def test_new_root_and_nested_files_fail_without_purpose_entries(self):
@@ -962,7 +959,7 @@ class NavigationSafetyTests(unittest.TestCase):
                     if row["path"] == "MEMORY.md"
                 )
                 self.assertEqual(artifact["title"], "Memory")
-                self.assertEqual(record["sha256"], ri.digest(body.encode("utf-8")))
+                self.assertEqual(record, {"path": "MEMORY.md", "identity_mode": "tracked"})
 
         byte_overage = byte_boundary[:-1] + "a\n"
         self.assertEqual(len(byte_overage.encode("utf-8")), 8193)

@@ -379,16 +379,22 @@ def resolve_tests(root, check):
 
 
 def source_identity(root, data):
-    inputs = [
-        {"path": p, "sha256": hashlib.sha256(safe_path(root, p).read_bytes()).hexdigest()}
-        for p in control_paths(root)
-    ]
+    """Bind the reviewed mapping to its definition and the watched control paths.
+
+    Contents are not hashed (issue 226): editing a watched control no longer forces
+    a digest refresh. Adding or removing a control path, or changing the mapping
+    itself, still does; validate_definition checks the mapping against the
+    current workflows and tests on every run.
+    """
+    inputs = [{"path": p} for p in control_paths(root)]
+    for p in inputs:
+        safe_path(root, p["path"])
     definition = {key: value for key, value in data.items() if key != "reviewed_source_identity"}
     payload = json.dumps(
         {"definition": definition, "inputs": inputs}, sort_keys=True, separators=(",", ":")
     ).encode()
     return {
-        "algorithm": "sha256-path-content-map-v1",
+        "algorithm": "sha256-path-map-v2",
         "digest": hashlib.sha256(payload).hexdigest(),
         "inputs": inputs,
     }

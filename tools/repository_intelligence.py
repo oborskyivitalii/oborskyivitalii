@@ -584,6 +584,26 @@ def render_map(surface):
     return rendered
 
 
+def path_identity(records):
+    """Bind the context to the path inventory, not to file contents (issue 226).
+
+    Editing a file no longer makes the committed context stale; adding, removing or
+    re-cataloguing a path does. Contents are read from the owning source.
+    """
+    inputs = [
+        {
+            "path": x["path"],
+            "identity_mode": "derived" if x["identity_mode"] == "derived" else "tracked",
+        }
+        for x in records
+    ]
+    return {
+        "algorithm": "sha256-path-inventory-v1",
+        "digest": digest(canonical(inputs).encode()),
+        "inputs": inputs,
+    }
+
+
 def build(root, config_path):
     config = load_config(root, config_path)
     records, texts = scan(root, [config["output"], config["map_output"]])
@@ -679,22 +699,16 @@ def build(root, config_path):
             "complete-file-and-directory-inventory",
             "path-purpose-and-role",
             "validation-routes",
-            "content-freshness",
+            "path-freshness",
         ],
         "limitations": [
             "Navigation only; read owning sources and current GitHub state.",
             "No semantic graph, impact traversal or trusted tested-merge comparison.",
             "Ignored local build/cache directories are excluded; tracked exclusions fail.",
-            "Content hashes attest bytes, not publication rights or scientific acceptance.",
+            "Paths and catalog metadata only; file contents are not hashed, so read the owning source for current bytes.",
             "Lexical miss or untranslated query does not establish absence.",
         ],
-        "source_identity": {
-            "algorithm": "sha256-path-content-blob-v3",
-            # Blob IDs bind into the digest only; the published inputs carry no
-            # bare 40-hex object names (issue 224).
-            "digest": digest(canonical(records).encode()),
-            "inputs": [{k: v for k, v in x.items() if k != "blob"} for x in records],
-        },
+        "source_identity": path_identity(records),
         "producer": {
             "path": SCRIPT,
             "sha256": digest(safe_path(root, SCRIPT).read_bytes()),
@@ -720,12 +734,7 @@ def verify(root, config_path):
     if not path.is_file():
         raise ValueError("Missing RI context; build it or use direct repository reading")
     if path.read_bytes() != serialize_json(expected).encode("utf-8"):
-        hint = ""
-        if blob_identities(root) is None:
-            hint = " (Git unavailable or root is not the repository top: binary review evidence is identified by Git blob, so verify needs the Git checkout)"
-        raise ValueError(
-            f"Stale or altered RI context; rebuild or use direct repository reading{hint}"
-        )
+        raise ValueError("Stale or altered RI context; rebuild or use direct repository reading")
     readable = safe_path(root, config["map_output"])
     if not readable.is_file() or readable.read_bytes() != render_map(expected).encode("utf-8"):
         raise ValueError("Missing, stale or altered repository map; rebuild")
