@@ -790,7 +790,19 @@ jobs:
           path: record/main-eligibility.json
           if-no-files-found: error
           retention-days: 90
-      - name: Attest the record with this workflow's identity
+      # Issue 257: a transient Sigstore transparency-log (Rekor) failure gets one
+      # retry after a pause instead of a manual re-run; a second failure fails the job.
+      - id: attest
+        name: Attest the record with this workflow's identity
+        continue-on-error: true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: record/main-eligibility.json
+      - name: Wait before retrying a failed record attestation
+        if: steps.attest.outcome == 'failure'
+        run: sleep 60
+      - name: Retry the record attestation once
+        if: steps.attest.outcome == 'failure'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: record/main-eligibility.json

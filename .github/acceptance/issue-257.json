@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 257,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/257",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The main restage record attestation retries a failed attempt once after a pause, and a persistent failure still fails the job.",
+      "automated_scope": "MERGE-DRIFT runs tests/main-restage.test.cjs, whose workflow-shape test asserts the continue-on-error first attestation, the conditional pause, the single conditional retry with the same pinned action and inputs, and that the retry has no continue-on-error. A real Rekor failure is not reproduced.",
+      "checks": ["MERGE-DRIFT", "BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "SITE-STAGING describes an owner-only emergency route for a staging-controller fix that staging cannot admit: when it applies, the evidence required first, who acts, and how protection is restored and read back.",
+      "automated_scope": "BASIC runs the fixed local check; the route text is reviewed and the workflow guide record covers the changed paths. The route takes effect only after the owner approves it in issue 257.",
+      "checks": ["BASIC"],
+      "gates": ["ROUTE", "REVIEW"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Changed workflow and test code follows CODE-STYLE, and the generated Repository Intelligence views and RI/CI map stay current.",
+      "automated_scope": "BASIC runs the source checks; CURRENT-RI verifies catalog completeness and fresh generated views; RI-CI verifies the repository map and CI routes.",
+      "checks": ["BASIC", "CURRENT-RI", "RI-CI"],
+      "gates": ["MERGE"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "MERGE-DRIFT": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_merge_drift"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    }
+  },
+  "gates": {
+    "ROUTE": {
+      "kind": "human",
+      "description": "The owner approves or rejects the emergency route wording in issue 257, in their own words, before the PR merges."
+    },
+    "REVIEW": {
+      "kind": "human",
+      "description": "A fresh nonauthor review of the workflow retry, the test and the SITE-STAGING route before Ready, with findings and dispositions recorded in the PR."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 257 PR after green CI on its head."
+    }
+  }
+}

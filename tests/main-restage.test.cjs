@@ -2798,3 +2798,32 @@ test('ownerMerge: a typed violation is false; an untyped error is rethrown whate
   timeline = async () => [];
   assert.equal(await restage.ownerMerge(github, context, { ...pr, auto_merge: {} }), false);
 });
+
+// Issue 257 AC01: a transient Rekor failure in the record attestation is retried
+// once after a pause; a second failure still fails the record job.
+test('static: the record attestation is retried once after a pause and then fails closed', () => {
+  const yaml = require('../tools/quality/toolchain/node_modules/yaml');
+  const workflow = yaml.parse(
+    fs.readFileSync(path.join(__dirname, '../.github/workflows/site-main-restage.yml'), 'utf8')
+  );
+  const steps = workflow.jobs.record.steps;
+  const attest = steps.filter((step) =>
+    String(step.uses).startsWith('actions/attest-build-provenance@')
+  );
+  assert.equal(attest.length, 2, 'one attestation and exactly one retry');
+  const [first, retry] = attest;
+  assert.equal(first.id, 'attest');
+  assert.equal(first['continue-on-error'], true);
+  assert.equal(first.uses, retry.uses, 'the retry uses the same pinned action');
+  assert.deepEqual(first.with, { 'subject-path': 'record/main-eligibility.json' });
+  assert.deepEqual(retry.with, first.with);
+  assert.equal(retry.if, "steps.attest.outcome == 'failure'");
+  assert.equal(retry['continue-on-error'], undefined, 'a second failure fails the job');
+  const firstIndex = steps.indexOf(first),
+    retryIndex = steps.indexOf(retry);
+  const pause = steps.slice(firstIndex + 1, retryIndex);
+  assert.equal(pause.length, 1);
+  assert.equal(pause[0].if, "steps.attest.outcome == 'failure'");
+  assert.match(pause[0].run, /^sleep [1-9][0-9]+$/);
+  assert.equal(retryIndex, steps.length - 1, 'nothing runs after the attestation');
+});

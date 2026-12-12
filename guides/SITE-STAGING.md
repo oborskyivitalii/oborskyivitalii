@@ -654,6 +654,36 @@ promotion has no earlier accepted package to restore. Historical recovery record
 compensation status remains validated when selecting that old Cloudflare package.
 New staging attempts publish and recover only Cloudflare.
 
+### Emergency route for a broken staging controller
+
+Staging runs main's controller, so a defect in it can stop every staging
+promotion, including the promotion of the PR that fixes it. This route is a
+proposal of issue 257 and applies only after the owner approves it there.
+It is the only exception to the no-bypass rule of this guide, and only for that
+case:
+
+1. **When.** The PR changes only the staging controller (`tools/staging/`, the
+   staging and recovery steps of `site-color-review.yml` or `site-main-restage.yml`)
+   and its tests or records, and its own staging run fails because of the defect
+   it fixes.
+2. **Evidence first.** The owning issue records the failing staging run, the
+   root cause and why staging cannot admit the fix. The PR has green source
+   checks (`checks`, `Local navigation and RI freshness`, `Owning issue
+   deterministic acceptance mapping`), a fresh independent review before Ready,
+   and a body that says the staging gate is bypassed and why.
+3. **Owner only.** The owner adds Repository admin to the bypass list of
+   `protect-main` in the mode For pull requests only, merges the PR with a merge
+   commit, and removes the entry at once. Agents never edit rulesets and never
+   merge.
+4. **Read back.** The bypass list is read through the API, confirmed empty, and
+   recorded in the owning issue with the time.
+
+No other change uses this route, and no bypass entry stays. It was first used,
+before this procedure existed, for PRs 256 and 258 on 12 December 2026 (issue 221).
+Do not use Re-run all jobs on a run whose `promote` succeeded (see above). A
+transient Rekor failure in the main restage `record` job is retried once by the
+workflow.
+
 Production GitHub Pages follows issue #39's staging-then-smoke policy. Rights,
 protected owner dispatch, archive identity and recovery remain required; optional
 full/device diagnostics are not publication dependencies. Staging and full-production failures are recorded
