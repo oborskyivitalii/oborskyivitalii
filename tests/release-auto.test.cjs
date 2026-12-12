@@ -439,3 +439,36 @@ test('candidate rights show the digest, then bind identity that archive admissio
     validate.sourceReport(identity, { ...record, artifactDigest: '0'.repeat(64) })
   );
 });
+
+// The first accepted automatic run (candidate 49014985260) failed because the
+// rights binding was written into the checkout and the package gate requires
+// clean source. Every directory the build job uploads before that gate must
+// lie outside the checkout or be ignored by git.
+test('the candidate build writes nothing tracked before its clean-source package gate', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const cp = require('node:child_process');
+  const yaml = require('../tools/quality/toolchain/node_modules/yaml');
+  const root = path.join(__dirname, '..');
+  const workflow = yaml.parse(
+    fs.readFileSync(path.join(root, '.github/workflows/site-release-candidate.yml'), 'utf8')
+  );
+  const steps = workflow.jobs.build.steps;
+  const gate = steps.findIndex((step) => String(step.run).includes('--package-gate'));
+  assert.ok(gate > 0, 'the build job runs the package gate');
+  const uploads = steps
+    .slice(0, gate)
+    .filter((step) => String(step.uses).startsWith('actions/upload-artifact@'))
+    .map((step) => step.with.path);
+  assert.ok(uploads.length >= 2, 'the rights binding and the candidate are uploaded first');
+  const ignored = (relative) =>
+    cp.spawnSync('git', ['check-ignore', '-q', relative], { cwd: root }).status === 0;
+  for (const upload of uploads) {
+    if (upload.startsWith('${{ runner.temp }}/')) continue;
+    assert.ok(ignored(upload), upload + ' is inside the checkout and not ignored');
+  }
+  const rights = steps.find((step) => /rights-coverage acceptance/.test(step.name));
+  assert.match(rights.with.script, /process\.env\.RUNNER_TEMP/);
+  assert.doesNotMatch(rights.with.script, /mkdirSync\('rights-acceptance'/);
+  assert.equal(ignored('rights-acceptance/'), false, 'the old location would dirty the checkout');
+});
