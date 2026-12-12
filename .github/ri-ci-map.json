@@ -826,7 +826,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "29c513870f65e6bad5704377a88f07c72783181dabedfcab5a167cc3dab01994",
+    "digest": "6c93ffe90467342fc8df1503a85138364b2e29f160cf379d19b90eefe69dbab6",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -954,7 +954,7 @@
       },
       {
         "path": ".github/acceptance/issue-226.json",
-        "sha256": "f4b2c54075b1880d76ff620764ac9dac534873489ebce6e109005665e0dfba80"
+        "sha256": "eeed7f7b644d0da29dfde7f57f2d503d3359182ec7182591dc63651ceb4940aa"
       },
       {
         "path": ".github/acceptance/issue-232.json",
@@ -1070,7 +1070,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "7399ea26216b28c32976a46951aa75fb0b675e2609f803294e19601940bbf37b"
+        "sha256": "09f11d42ea07aee04e2a50a0351a5b7512ac176bf7dd1a3f1f7b9affbf0fb5c2"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1150,11 +1150,11 @@
       },
       {
         "path": "AGENTS.md",
-        "sha256": "7af881d1effae590207fa3dbe610e8f1b2f4d41a1068768a6054f388a1ed0f34"
+        "sha256": "fef95722ccb93e9c41e72f6d9fac07e0ee83ea75096a8ee6fd44b2cdc4cc53f6"
       },
       {
         "path": "CONTRIBUTING.md",
-        "sha256": "76bd2be10c0d2a80f6dcdfdfe44c8c19702a391e857789c9a5e54b9577408ec3"
+        "sha256": "d0647ec719470a76fafaa9ce5312f79636fab7eef2bdc8b110d202cef61e4d54"
       },
       {
         "path": "PROJECT-BOOTSTRAP.md",
@@ -1326,7 +1326,7 @@
       },
       {
         "path": "tests/test_repository_test_selection.py",
-        "sha256": "6ecf4e89609e0bb2d40983c8b871a4eb8cd3fd72181c3dc583951ba03d3aff75"
+        "sha256": "5ad1dc6795d05992fdad174cb35e3bc793aff9e830ff8c5fe888d103264784a8"
       },
       {
         "path": "tests/test_ri_ci.py",

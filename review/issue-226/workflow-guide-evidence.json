@@ -1,14 +1,20 @@
 {
-  "base_sha": "4ca4a3fc17b85a0c4c712c0e1e86e23f7ba136c3",
-  "scope_sha256": "d98da7b0fa58e52029196399dcc39f53051df2cf4eee7a6e5cce038304a69288",
+  "base_sha": "79bbac28219c01c5516a36b3edc57136fb4c247e",
+  "scope_sha256": "d603a8389d206ccafad56aa5c11292f7f5c5e6602c849c5cd8b05b337de7c265",
   "paths": [
-    "tests/test_root_layout.py"
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "guides/WEB-ORCHESTRATION.md",
+    "tests/reviewer-admission.test.cjs",
+    "tests/test_repository_test_selection.py",
+    "tools/orchestration/reviewer-admission.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
+    "Agents and orchestration",
     "Harness and ownership",
     "Keeping this guide current"
   ],
-  "rationale": "After the lighter-process change merged, the only covered path in this PR is tests/test_root_layout.py, which gains ReviewEvidenceTests next to the existing root-layout and architecture tests. The acceptance policy and generated views follow the routes that Keeping this guide current already describes; the catalog edits are path entries that guide-scope does not cover. Harness and ownership describes versioned review records without claiming that binary captures belong in review/, so the new rule in review/README.md does not make it inaccurate. No route, admission or control behavior changes.",
-  "reviewer_execution": "After the rebase onto 4ca4a3fc, a fresh nonauthor subagent (a47db6dd) read the whole guide at 33105009 against the diff, reproduced scope_sha256 d98da7b0 over the one covered path, and kept the unchanged verdict with no blocking or major findings; its rationale wording nit is applied. The earlier review of this evidence guard (af36edf5) reached the same verdict before the rebase."
+  "rationale": "The covered diff makes the reviewer adapter follow the risk classes the guide already states in Agents and orchestration: one fitting role per medium- or high-risk surface, none for a low-risk one, all four only when the owning issue names them, with the Requirements preflight kept for high-risk surfaces. It documents the one source-test command node tools/test.cjs in AGENTS and CONTRIBUTING and adds its tests to an existing module. Harness and ownership and Keeping this guide current name no test command or role selection that this diff makes wrong, and no route, admission or delivery control changes.",
+  "reviewer_execution": "A fresh nonauthor subagent (acb25c17) reviewed 67e29af3 against 79bbac28, read the whole guide, reproduced scope 5a31fcf5 and kept the unchanged verdict; it reported one major finding (high-risk surfaces lost the Requirements preflight) and minor items. They were fixed in 4f20f60a, and a second fresh subagent (ad0949e0) confirmed all five resolved, reran the adapter and selection tests, read the whole guide again, kept the unchanged verdict and reproduced scope d603a838; its comment nit in tools/test.cjs, outside the guide scope, is applied."
 }

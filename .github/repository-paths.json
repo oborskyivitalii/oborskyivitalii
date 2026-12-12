@@ -22710,6 +22710,12 @@
       "purpose": "Protected source/artifact/controller/PR lease validation before hosted action.",
       "role": "source",
       "owner": "guides/SITE-STAGING.md"
+    },
+    "tools/test.cjs": {
+      "kind": "file",
+      "purpose": "One command for all permanent source tests: installs the locked toolchains, then runs the baseline suites, the other permanent JavaScript modules in eight shards and the enduring Python suites.",
+      "role": "validator",
+      "owner": "CONTRIBUTING.md"
     }
   }
 }
