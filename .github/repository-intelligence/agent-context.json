@@ -12,7 +12,7 @@
     "Navigation only; read owning sources and current GitHub state.",
     "No semantic graph, impact traversal or trusted tested-merge comparison.",
     "Ignored local build/cache directories are excluded; tracked exclusions fail.",
-    "Paths, catalog metadata and Markdown titles only; file contents are not hashed, so read the owning source for current bytes.",
+    "Paths, catalog metadata, Markdown titles and configured glossary/registry entries only; file contents are not hashed, so read the owning source for current bytes.",
     "Lexical miss or untranslated query does not establish absence."
   ],
   "source_identity": {
@@ -13231,7 +13231,7 @@
   },
   "producer": {
     "path": "tools/repository_intelligence.py",
-    "sha256": "60824b8572d26eafa4c3df8dcfc493e5570e3586019002019c220b4e8ff36e71",
+    "sha256": "89a32b0e4c9004512fad22815a3555d9443adce52aa63d349a08e0800291a0a8",
     "config_path": ".github/repository-intelligence-config.json",
     "config_sha256": "66adb348ba24a7f5fa4851ddba10f102e6f81cbff8824679e800204068db9468"
   },

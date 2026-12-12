@@ -209,7 +209,8 @@ Since issue 226 the committed views bind the path inventory and catalog
 metadata, not file contents: `source_identity` lists each path with a `tracked`
 or `derived` mode and digests that list (`sha256-path-inventory-v1`). Editing a
 file's bytes keeps both views fresh, except a change to a Markdown file's first
-`#` title, which the views project; adding, removing or renaming a path, or a
+`#` title or to a configured glossary heading or registry row, which the views
+project; adding, removing or renaming a path, or a
 catalog, config or producer change, makes them stale. Read the owning source for
 current bytes. The scan still reads every input to enforce the bounds, and a
 tracked `review/` file that Git stores without text conversion (issue 224) is
@@ -223,7 +224,7 @@ The two RI outputs use `derived` identity records to avoid recursive hashing;
 `verify` compares exact regenerated UTF-8 bytes (including final LF) of JSON/map,
 rejecting whitespace-only edits and CRLF changes as well as semantic mutation. Config, catalog,
 producer and path changes invalidate freshness; other content edits do not,
-except Markdown `#` titles. Root AGENTS is bounded to 100 lines and
+except Markdown `#` titles and configured glossary/registry entries. Root AGENTS is bounded to 100 lines and
 MEMORY to 120 with required sections. Ordinary reviewed local/CI execution is
 implementation evidence, not a target-owned candidate security comparison.
 

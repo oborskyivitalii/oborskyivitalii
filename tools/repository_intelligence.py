@@ -709,7 +709,7 @@ def build(root, config_path):
             "Navigation only; read owning sources and current GitHub state.",
             "No semantic graph, impact traversal or trusted tested-merge comparison.",
             "Ignored local build/cache directories are excluded; tracked exclusions fail.",
-            "Paths, catalog metadata and Markdown titles only; file contents are not hashed, so read the owning source for current bytes.",
+            "Paths, catalog metadata, Markdown titles and configured glossary/registry entries only; file contents are not hashed, so read the owning source for current bytes.",
             "Lexical miss or untranslated query does not establish absence.",
         ],
         "source_identity": path_identity(records),
