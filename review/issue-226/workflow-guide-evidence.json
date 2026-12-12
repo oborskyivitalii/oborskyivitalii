@@ -1,20 +1,24 @@
 {
-  "base_sha": "79bbac28219c01c5516a36b3edc57136fb4c247e",
-  "scope_sha256": "d603a8389d206ccafad56aa5c11292f7f5c5e6602c849c5cd8b05b337de7c265",
+  "base_sha": "9b13e9db1950dc2fe4d6497a3dc6662ce86e4366",
+  "scope_sha256": "b7326b79d9b7bb352975828c89efa4325bf79d810a83bd7df4d9651b4dc8876f",
   "paths": [
+    ".github/REPOSITORY-INTELLIGENCE.md",
     "AGENTS.md",
     "CONTRIBUTING.md",
-    "guides/WEB-ORCHESTRATION.md",
-    "tests/reviewer-admission.test.cjs",
-    "tests/test_repository_test_selection.py",
-    "tools/orchestration/reviewer-admission.cjs"
+    "tests/test-profile-selection.test.cjs",
+    "tests/test_repository_intelligence.py",
+    "tests/test_ri_ci.py",
+    "tools/check_ri_ci.py",
+    "tools/quality/delivery-routing.cjs",
+    "tools/quality/scanners.cjs",
+    "tools/repository_intelligence.py"
   ],
   "disposition": "unchanged",
   "sections": [
-    "Agents and orchestration",
     "Harness and ownership",
-    "Keeping this guide current"
+    "Keeping this guide current",
+    "Delivery routes and controls"
   ],
-  "rationale": "The covered diff makes the reviewer adapter follow the risk classes the guide already states in Agents and orchestration: one fitting role per medium- or high-risk surface, none for a low-risk one, all four only when the owning issue names them, with the Requirements preflight kept for high-risk surfaces. It documents the one source-test command node tools/test.cjs in AGENTS and CONTRIBUTING and adds its tests to an existing module. Harness and ownership and Keeping this guide current name no test command or role selection that this diff makes wrong, and no route, admission or delivery control changes.",
-  "reviewer_execution": "A fresh nonauthor subagent (acb25c17) reviewed 67e29af3 against 79bbac28, read the whole guide, reproduced scope 5a31fcf5 and kept the unchanged verdict; it reported one major finding (high-risk surfaces lost the Requirements preflight) and minor items. They were fixed in 4f20f60a, and a second fresh subagent (ad0949e0) confirmed all five resolved, reran the adapter and selection tests, read the whole guide again, kept the unchanged verdict and reproduced scope d603a838; its comment nit in tools/test.cjs, outside the guide scope, is applied."
+  "rationale": "The covered diff makes the committed Repository Intelligence views and the RI/CI map bind paths, catalog metadata and projected Markdown titles instead of per-file content digests, so ordinary content edits no longer need an RI rebuild or map refresh. The guide never claims RI binds file contents: Harness and ownership still holds that the producer verifies the full indexed input set, Keeping this guide current already treats generated RI refreshes as routine, and the Delivery routes row for RI tool edits and the RI/CI map is unaffected because routing reads Git diffs, not RI digests. Delivery routing now accepts the path-only map identity, and the map's own algorithm change takes the conservative control route.",
+  "reviewer_execution": "A fresh nonauthor subagent (ac66f748) reviewed e7f9bd71 against 9b13e9db, read the whole guide, kept the unchanged verdict and reproduced scope 5f47c088; it reported one major finding (Markdown title edits still stale the views, contrary to the docs) and five minor items or nits. They were fixed in 6c1bb401, and a second fresh subagent (a542ffdb) confirmed all six resolved, reran the RI, RI/CI and profile-selection tests, read the whole guide again, kept the unchanged verdict and reproduced scope 653caadf. Its two documentation notes (configured glossary and registry entries, and the AGENTS rebuild trigger) were applied in 9e3b96cb, which changes wording only; the author reproduced the final scope b7326b79."
 }
