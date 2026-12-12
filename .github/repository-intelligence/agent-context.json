@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "bd2654f6ad5fc9becb591e07f38a2c47399b730d23ab74088d57d6fced831365",
+    "digest": "dc477ff28549d9a5fc7af4d7c3fdbee53527d263e549fff59d49ade3f3267e0f",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -14116,7 +14116,7 @@
       {
         "path": "tests/release-auto.test.cjs",
         "identity_mode": "content",
-        "sha256": "d9f4424ca31491ab94a419789d69c083b2b7842de71fa3821c6fbac396f8dae1"
+        "sha256": "76c59219ee2b696120e64d03ca2d27aa84bd964deeb9e1ee1755a8394a4076b8"
       },
       {
         "path": "tests/release-controller.test.cjs",
