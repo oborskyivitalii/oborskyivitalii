@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "78a90c0ccf387fec436bf3b533fd402e35c523b86cf4311cdc21b4f1088376c4",
+    "digest": "d670fab0b67e86d8e7c628e16b81bcac3cd3c3eed889f8e5af6eea805d5268ba",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1800,7 +1800,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "1696a22544627ebd1e1053d35cf17dac2b5f44cab99182876516785f76f3d356"
+        "sha256": "e984374eb4d1d5857e0275505898ace0cd36813f4fe31113cfbd018c36e01d16"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6073,7 +6073,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "0fcee7a4a33de866ff60ff93672a6e412ca3a98f6aac9f168fd1a8de4d8b7fc7"
+        "sha256": "f4de0887d90266bed30b379cdcdd0eb70abe490288d540c39782e64bd5b36b4b"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -14116,7 +14116,7 @@
       {
         "path": "tests/review-flow.test.cjs",
         "identity_mode": "content",
-        "sha256": "b41f27e698fd5bb77b605fc75c4c3e642b32c340617002f5bfcaf566aa24c32e"
+        "sha256": "45900cf63615205ea50209597c58361285bb69ef3a6c8f3be1c792af2387d666"
       },
       {
         "path": "tests/reviewer-admission.test.cjs",
@@ -15621,7 +15621,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "92e48b2298ee0e84e6a497bc7fe624eb24bc0ee7418e52d6df5ce2cf3d17aacc"
+        "sha256": "3403939885b9484ca065b09477c82d5905b4674984a5b4f31e5e6dac5ff34fd7"
       },
       {
         "path": "tools/staging/selftest.cjs",

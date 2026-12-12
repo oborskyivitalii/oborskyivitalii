@@ -1001,6 +1001,7 @@ test('recovery uses only actual successful main promotions from dispatch or owne
   };
   const workflowRuns = () => {},
     jobs = () => {},
+    earlierJobs = () => {},
     artifacts = () => {};
   let runs = [run],
     records = [{ id: 11, name: 'site-staging-recovery-10-2', expired: false }];
@@ -1011,22 +1012,25 @@ test('recovery uses only actual successful main promotions from dispatch or owne
       actions: {
         listWorkflowRuns: workflowRuns,
         listJobsForWorkflowRun: jobs,
+        listJobsForWorkflowRunAttempt: earlierJobs,
         listWorkflowRunArtifacts: artifacts,
       },
     },
     paginate: async (method, args) =>
-      method === workflowRuns
-        ? runs.filter((x) => x.path.endsWith('/' + args.workflow_id))
-        : method === jobs
-          ? [
-              {
-                name: 'promote',
-                conclusion: args.run_id === 12 ? 'skipped' : 'success',
-                run_attempt: jobAttempt,
-              },
-              { name: 'mirror-recovery', conclusion: mirrorStatus },
-            ]
-          : records,
+      method === earlierJobs
+        ? []
+        : method === workflowRuns
+          ? runs.filter((x) => x.path.endsWith('/' + args.workflow_id))
+          : method === jobs
+            ? [
+                {
+                  name: 'promote',
+                  conclusion: args.run_id === 12 ? 'skipped' : 'success',
+                  run_attempt: jobAttempt,
+                },
+                { name: 'mirror-recovery', conclusion: mirrorStatus },
+              ]
+            : records,
   };
   const previous = await flow.findRecovery(api, { ...context, runId: 20 });
   assert.deepEqual(previous, {
@@ -1272,6 +1276,118 @@ test('workflow publishes through the official action, excludes full tests from P
   for (const match of text.matchAll(/uses: ([^\s]+)/g))
     if (!match[1].startsWith('./'))
       assert.match(match[1], /@[a-f0-9]{40}$/, 'pin third-party actions');
+});
+
+// Issue 221: main restage 48755058427 promoted in attempt 1, the owner re-ran its
+// failed record job (attempt 2 reuses promote under its own number), and a
+// Re-run all jobs attempt 3 failed before deploying. Stable still serves the
+// attempt-1 package, so that record is the live recovery.
+test('recovery: the newest successful promote of any attempt is found, with the attempt that wrote its record', async () => {
+  const at = { started_at: '2026-12-11T10:01:56Z', completed_at: '2026-12-11T10:03:09Z' };
+  const run = {
+    id: 40,
+    run_attempt: 3,
+    path: flow.mainWorkflow,
+    head_branch: 'main',
+    event: 'workflow_dispatch',
+    conclusion: 'failure',
+    head_sha: controller,
+  };
+  const workflowRuns = () => {},
+    jobs = () => {},
+    earlierJobs = () => {},
+    artifacts = () => {};
+  let byAttempt = {
+    1: [{ name: 'promote', conclusion: 'success', run_attempt: 1, ...at }],
+    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at }],
+    3: [{ name: 'promote', conclusion: 'failure', run_attempt: 3 }],
+  };
+  let records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  const reads = [];
+  const api = {
+    rest: {
+      actions: {
+        listWorkflowRuns: workflowRuns,
+        listJobsForWorkflowRun: jobs,
+        listJobsForWorkflowRunAttempt: earlierJobs,
+        listWorkflowRunArtifacts: artifacts,
+      },
+    },
+    paginate: async (method, args) => {
+      if (method === workflowRuns)
+        return args.workflow_id === flow.mainWorkflow.split('/').pop() ? [run] : [];
+      if (method === jobs) return byAttempt[run.run_attempt];
+      if (method === earlierJobs) {
+        reads.push(args.attempt_number);
+        return byAttempt[args.attempt_number] || [];
+      }
+      if (method === artifacts) return records;
+      throw new Error('unexpected method');
+    },
+  };
+  const live = {
+    runId: '40',
+    attempt: '1',
+    controller,
+    stateId: '41',
+    workflow: flow.mainWorkflow,
+  };
+  // Another writer's run looks it up.
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 99 }), live);
+  // An artifact a re-run job uploaded under the reusing attempt's name is ignored.
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 49, name: 'site-staging-recovery-40-2', expired: false },
+  ];
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 99 }), live);
+  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  // The same run's next attempt (4) also finds its own earlier live package.
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 40, runAttempt: 4 }), live);
+  // Attempt 1 of the run never reads its own promote.
+  reads.length = 0;
+  assert.equal(await flow.findRecovery(api, { ...context, runId: 40, runAttempt: 1 }), null);
+  assert.deepEqual(reads, []);
+  // Re-run all jobs: attempt 2 promoted on its own (other times) with its record.
+  byAttempt[2] = [
+    { name: 'promote', conclusion: 'success', run_attempt: 2, started_at: 'b', completed_at: 'c' },
+  ];
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 42, name: 'site-staging-recovery-40-2', expired: false },
+  ];
+  assert.equal((await flow.findRecovery(api, { ...context, runId: 99 })).attempt, '2');
+  // Its record expired: the older attempt's record is not a substitute.
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 42, name: 'site-staging-recovery-40-2', expired: true },
+  ];
+  await assert.rejects(flow.findRecovery(api, { ...context, runId: 99 }), /recovery expired/);
+  // A missing timestamp never links attempts.
+  byAttempt[1] = [{ name: 'promote', conclusion: 'success', run_attempt: 1, started_at: null }];
+  byAttempt[2] = [{ name: 'promote', conclusion: 'success', run_attempt: 2, started_at: null }];
+  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  await assert.rejects(flow.findRecovery(api, { ...context, runId: 99 }), /recovery expired/);
+  // The origin attempt matches the record that attempt wrote.
+  assert.equal(
+    flow.recoveryState(
+      {
+        schema: 1,
+        kind: 'ci-staging-recovery',
+        project: flow.project,
+        workflow: flow.mainWorkflow,
+        runId: '40',
+        attempt: '1',
+        controller,
+        sourceCommit: controller,
+        publicDigest: 'a'.repeat(64),
+        packageDigest: 'b'.repeat(64),
+        packageUploadDigest: 'sha256:' + 'c'.repeat(64),
+        packageArtifactId: '7',
+      },
+      { runId: '40', attempt: '1', controller, workflow: flow.mainWorkflow }
+    ),
+    true
+  );
 });
 
 // Issue 221 AC04 (Codex review on PR 241): the newest promotion of either
