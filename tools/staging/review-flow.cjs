@@ -497,6 +497,31 @@ async function readyHttp(base, record, fetcher = fetch, options = {}) {
 // still in progress counts once its promote job succeeded, because the alias
 // lock is released before the run ends.
 const mainWorkflow = '.github/workflows/site-main-restage.yml';
+// Issue 221: recovery records GitHub deleted while their package was still the
+// live staging package (Re-run all jobs deletes the artifacts of a run's earlier
+// attempts). Only an owner-merged change adds an entry. While an entry is the
+// newest promotion, the next promotion has no automatic rollback, and
+// priorStable binds the served revision to the entry's source and public digest.
+const lostRecoveries = Object.freeze([
+  Object.freeze({
+    workflow: mainWorkflow,
+    runId: '48755058427',
+    attempt: '1',
+    sourceCommit: '28856f02f2370aae8536454108d6f731721504a9',
+    publicDigest: '0a0237bc8e7045b1fbd30583674a819781150b77fa2b993205f5321a4df4316d',
+  }),
+]);
+function missingRecovery(workflowPath, run, attempt, finished, lost) {
+  const entry = lost.find(
+    (x) =>
+      x.workflow === workflowPath && x.runId === String(run.id) && x.attempt === String(attempt)
+  );
+  if (entry) return { finished, lost: entry };
+  return {
+    finished,
+    error: 'previous successful staging recovery expired; reconcile before promotion',
+  };
+}
 const recoveryWorkflows = [workflow, mainWorkflow];
 const recoveryEvents = {
   [workflow]: ['workflow_dispatch', 'issue_comment', 'workflow_run'],
@@ -559,7 +584,7 @@ async function newestPromote(github, context, run, top, latestListed) {
   }
   return null;
 }
-async function latestRecovery(github, context, path) {
+async function latestRecovery(github, context, path, lost) {
   const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
     ...context.repo,
     workflow_id: path.split('/').pop(),
@@ -605,12 +630,9 @@ async function latestRecovery(github, context, path) {
     attempt = await promoteOrigin(github, context, run, promote, attempt);
     const state = named(attempt);
     // Issue 221 AC04: an expired record blocks only if it is the newest promotion
-    // of both writers; findRecovery decides after comparing them.
-    if (!state)
-      return {
-        finished,
-        error: 'previous successful staging recovery expired; reconcile before promotion',
-      };
+    // of both writers; findRecovery decides after comparing them. An owner-listed
+    // lost record is reported as such instead.
+    if (!state) return missingRecovery(path, run, attempt, finished, lost);
     return {
       found: {
         runId: String(run.id),
@@ -624,15 +646,18 @@ async function latestRecovery(github, context, path) {
   }
   return null;
 }
-async function findRecovery(github, context) {
+async function findRecovery(github, context, lost = lostRecoveries) {
   let best = null;
   for (const path of recoveryWorkflows) {
-    const candidate = await latestRecovery(github, context, path);
+    const candidate = await latestRecovery(github, context, path, lost);
     if (candidate && (!best || candidate.finished > best.finished)) best = candidate;
   }
   // Only the newest promotion across both writers is the live package; an
   // obsolete writer's expired or unreconciled history does not block staging.
   assert.ok(!best?.error, best?.error);
+  // A lost record has nothing to restore: no stateId, so the workflow skips the
+  // rollback steps, and priorStable checks the served revision against the entry.
+  if (best?.lost) return { lostRecovery: best.lost.runId + '-' + best.lost.attempt };
   return best ? best.found : null;
 }
 function recoveryState(state, previous) {
@@ -674,7 +699,20 @@ function recoveryArtifact(state, previous, artifact) {
   );
   return true;
 }
-async function priorStable(base, state, fetcher = fetch) {
+// The served revision equals an owner-listed lost record exactly.
+function servedLost(result, lost) {
+  if (result.response.status !== 200) return false;
+  let current;
+  try {
+    current = JSON.parse(result.bytes);
+  } catch {
+    return false;
+  }
+  return lost.some(
+    (x) => x.sourceCommit === current?.sourceCommit && x.publicDigest === current?.publicDigest
+  );
+}
+async function priorStable(base, state, fetcher = fetch, lost = lostRecoveries) {
   let result;
   try {
     result = await hosted.request(base + '/_staging/revision.json', base, fetcher);
@@ -693,6 +731,9 @@ async function priorStable(base, state, fetcher = fetch) {
     );
     return { firstPromotion: false };
   }
+  // Without a record, the alias may serve only the exact revision of a lost record
+  // (findRecovery reported it as the newest promotion) or nothing at all.
+  if (servedLost(result, lost)) return { firstPromotion: false, lostRecovery: true };
   assert.equal(result.response.status, 404, 'untracked staging alias; reconcile before promotion');
   const root = await hosted.request(base + '/', base, fetcher);
   assert.equal(root.response.status, 404, 'untracked site already serves the staging alias');
@@ -840,6 +881,7 @@ module.exports = {
   quickHttp,
   readyHttp,
   findRecovery,
+  lostRecoveries,
   recoveryState,
   packageAttempt,
   recoveryArtifact,
