@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 // One command for all permanent source tests: `node tools/test.cjs`.
-// It installs the locked toolchains when they are missing, then runs the baseline
-// suites, every permanent JavaScript module and every enduring Python module.
+// It reinstalls the locked Node toolchains, creates the Python venv when it is missing,
+// then runs the baseline suites, every permanent JavaScript module and every enduring
+// Python module.
 // JavaScript runs in the eight CI shards so that no run hits the source-test deadline;
 // the baseline files run once, in local.cjs.
 const fs = require('node:fs'),
@@ -31,7 +32,7 @@ function pinnedNode(directory = root) {
 
 function installSteps() {
   const steps = [];
-  // npm ci is cheap and always matches the lockfile, so a stale install cannot pass.
+  // npm ci reinstalls from the lockfile each run (seconds), so a stale install cannot pass.
   for (const prefix of [quality, publishing])
     steps.push(['Install ' + prefix, 'npm', ['ci', '--prefix', prefix, '--ignore-scripts']]);
   if (!exists(venvPython)) {
