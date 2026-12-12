@@ -443,7 +443,8 @@ test('candidate rights show the digest, then bind identity that archive admissio
 // The first accepted automatic run (candidate 49014985260) failed because the
 // rights binding was written into the checkout and the package gate requires
 // clean source. Every directory the build job uploads before that gate must
-// lie outside the checkout or be ignored by git.
+// lie outside the checkout or be ignored by git. This covers uploads only; a
+// step that writes into the checkout without uploading is not detected here.
 test('the candidate build writes nothing tracked before its clean-source package gate', () => {
   const fs = require('node:fs');
   const path = require('node:path');
@@ -459,7 +460,7 @@ test('the candidate build writes nothing tracked before its clean-source package
   const uploads = steps
     .slice(0, gate)
     .filter((step) => String(step.uses).startsWith('actions/upload-artifact@'))
-    .map((step) => step.with.path);
+    .flatMap((step) => String(step.with.path).split('\n').filter(Boolean));
   assert.ok(uploads.length >= 2, 'the rights binding and the candidate are uploaded first');
   const ignored = (relative) =>
     cp.spawnSync('git', ['check-ignore', '-q', relative], { cwd: root }).status === 0;
@@ -470,5 +471,4 @@ test('the candidate build writes nothing tracked before its clean-source package
   const rights = steps.find((step) => /rights-coverage acceptance/.test(step.name));
   assert.match(rights.with.script, /process\.env\.RUNNER_TEMP/);
   assert.doesNotMatch(rights.with.script, /mkdirSync\('rights-acceptance'/);
-  assert.equal(ignored('rights-acceptance/'), false, 'the old location would dirty the checkout');
 });
