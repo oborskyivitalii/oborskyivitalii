@@ -1334,6 +1334,13 @@ test('recovery: the newest successful promote of any attempt is found, with the 
   };
   // Another writer's run looks it up.
   assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 99 }), live);
+  // An artifact a re-run job uploaded under the reusing attempt's name is ignored.
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 49, name: 'site-staging-recovery-40-2', expired: false },
+  ];
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 99 }), live);
+  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
   // The same run's next attempt (4) also finds its own earlier live package.
   assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 40, runAttempt: 4 }), live);
   // Attempt 1 of the run never reads its own promote.

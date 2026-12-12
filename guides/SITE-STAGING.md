@@ -638,7 +638,9 @@ Re-run failed jobs reused that `promote` (GitHub lists it under the new attempt
 with the same start and end), the record is the one the original attempt wrote.
 This is a tolerance of the recovery lookup only; it does not make Re-run failed
 jobs a supported way to stage. The prior-stable check still requires the
-stable revision to equal the record found. The first stable
+stable revision to equal the record found. Runs are read newest first, so an
+older run that is re-run and promotes after a newer run still blocks until the
+owner reconciles staging. The first stable
 promotion has no earlier accepted package to restore. Historical recovery records may include an older Pages mirror result; its
 compensation status remains validated when selecting that old Cloudflare package.
 New staging attempts publish and recover only Cloudflare.

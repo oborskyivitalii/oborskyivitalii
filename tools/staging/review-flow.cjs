@@ -599,11 +599,10 @@ async function latestRecovery(github, context, path) {
       artifacts.find(
         (x) => x.name === 'site-staging-recovery-' + run.id + '-' + value && !x.expired
       );
-    let state = named(attempt);
-    if (!state) {
-      attempt = await promoteOrigin(github, context, run, promote, attempt);
-      state = named(attempt);
-    }
+    // Resolve the attempt that actually ran promote first, so an artifact a
+    // re-run job uploaded under the reusing attempt's name cannot shadow it.
+    attempt = await promoteOrigin(github, context, run, promote, attempt);
+    const state = named(attempt);
     // Issue 221 AC04: an expired record blocks only if it is the newest promotion
     // of both writers; findRecovery decides after comparing them.
     if (!state)
