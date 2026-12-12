@@ -648,7 +648,8 @@ a change the owner merges; the first entry is main restage 48755058427 attempt 1
 lost on 12 December 2026. While an entry is the newest promotion, the next
 promotion has no automatic rollback, and the prior-stable check requires the
 served revision to equal the entry's source and public digest. If that promotion
-fails, staging stays blocked until the owner reconciles it. The first stable
+fails after changing the served revision, nothing restores it, and staging stays
+blocked until the owner reconciles it. The first stable
 promotion has no earlier accepted package to restore. Historical recovery records may include an older Pages mirror result; its
 compensation status remains validated when selecting that old Cloudflare package.
 New staging attempts publish and recover only Cloudflare.

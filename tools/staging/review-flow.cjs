@@ -731,8 +731,11 @@ async function priorStable(base, state, fetcher = fetch, lost = lostRecoveries) 
     );
     return { firstPromotion: false };
   }
-  // Without a record, the alias may serve only the exact revision of a lost record
-  // (findRecovery reported it as the newest promotion) or nothing at all.
+  // Without a record, the alias may serve only the exact revision of a listed lost
+  // record or nothing at all. The prior command sees only whether a record file
+  // exists, not which entry findRecovery reported; with one entry, and its run
+  // still listed by GitHub, a missing file with that revision served means that
+  // entry was the newest promotion.
   if (servedLost(result, lost)) return { firstPromotion: false, lostRecovery: true };
   assert.equal(result.response.status, 404, 'untracked staging alias; reconcile before promotion');
   const root = await hosted.request(base + '/', base, fetcher);
@@ -817,7 +820,11 @@ async function main() {
   }
   if (mode === 'prior') {
     const state = url && fs.existsSync(url) ? JSON.parse(fs.readFileSync(url)) : null;
-    await priorStable(hosted.origin(dir, project, true), state);
+    const prior = await priorStable(hosted.origin(dir, project, true), state);
+    if (prior.lostRecovery)
+      console.log(
+        '::warning::Staging serves a lost recovery record; this promotion has no automatic rollback.'
+      );
     return;
   }
   assert.ok(
