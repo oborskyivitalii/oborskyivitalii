@@ -326,8 +326,7 @@ original full staging proof; postmerge follows the same protected full fallback.
 Complete all original checks and merge normally. Restore the App alongside the full requirements after repair,
 verify its exact producer/result, retaining the conditional aggregate and owning requirement. No admin
 merge bypass, disabled ruleset, persistent exemption or candidate issuer is used; the
-only proposed exception is the [emergency route](#emergency-route-for-a-broken-staging-controller),
-once the owner adopts it.
+only exception is the owner-approved [emergency route](#emergency-route-for-a-broken-staging-controller).
 Settings access/recovery availability and control route verification are activation
 conditions; keep old requirements if a concrete condition is unavailable.
 
@@ -393,8 +392,8 @@ repeat the single-PR dispatch from current main. Inspect the named controller ru
 blocking diagnostics. The adapter uses a repository-scoped short-lived token,
 revokes it after use and never falls back to the Actions identity. Missing or
 failed setup is not an authoritative pass. This preparation does not authorize
-changing protection as a recovery shortcut (see the [emergency route](#emergency-route-for-a-broken-staging-controller),
-which applies only once the owner adopts it).
+changing protection as a recovery shortcut; the only exception is the owner-approved
+[emergency route](#emergency-route-for-a-broken-staging-controller).
 
 ## Deployment flow
 
@@ -667,15 +666,14 @@ RI/CI routes as required by SITE-CHECK-PROFILES.
 
 ### Emergency route for a broken staging controller
 
-This is a proposal of issue 257. It takes effect only if the owner approves it
-there. Until then, or if the owner rejects it, every no-bypass statement in this
-guide applies without exception. Once approved, this route is their only
-exception.
+The owner approved this route on 12 December 2026 (issue 257). It is the only
+exception to the no-bypass statements in this guide, and only for the case
+below. Any other protection change still needs its own owner decision.
 
 Staging runs main's controller, so a defect in it can stop every staging
 promotion, including the promotion of the PR that fixes it. Two one-time owner
 exceptions of this kind, for PRs 256 and 258 on 12 December 2026 (issue 221),
-preceded this proposal.
+preceded this route.
 
 1. **When.** Every staging promotion fails because of a defect in the staging
    promotion or recovery code: `tools/staging/review-flow.cjs`,

@@ -270,6 +270,11 @@ merge of the admitted head is the control trust decision; agents never merge or
 enable auto-merge, and a merge by anyone else is restaged and that merge commit
 never becomes eligible for automatic production. Automatic production then stays
 blocked until a manual release moves production past that commit.
+When a defect in the staging controller blocks the staging of its own fix, the
+owner-approved [emergency route](SITE-STAGING.md#emergency-route-for-a-broken-staging-controller)
+(issue 257) is the only way to merge without `Change admission`: the owner adds a
+temporary pull-request bypass, merges the reviewed head and removes the bypass,
+and the ruleset is read back.
 Agents act with the owner's GitHub token, so an agent merge would look like the
 owner's own to that check; the owner must accept that residual risk, or name
 another control, before the first merge under this rule (issue 221 TRUST gate).

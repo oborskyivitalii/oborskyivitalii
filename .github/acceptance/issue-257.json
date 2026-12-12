@@ -14,7 +14,7 @@
     {
       "id": "AC02",
       "intent": "SITE-STAGING describes an owner-only emergency route for a staging-controller fix that staging cannot admit: when it applies, the evidence required first, who acts, and how protection is restored and read back.",
-      "automated_scope": "BASIC runs the fixed local check; the route text is reviewed and the workflow guide record covers the changed paths. No automated test checks the route's preconditions, because the route is a human procedure. The route takes effect only after the owner approves it in issue 257.",
+      "automated_scope": "BASIC runs the fixed local check; the route text is reviewed and the workflow guide record covers the changed paths. No automated test checks the route's preconditions, because the route is a human procedure. The owner approved the route on 12 December 2026; the decision is recorded in issue 257.",
       "checks": ["BASIC"],
       "gates": ["ROUTE", "REVIEW"]
     },
@@ -50,7 +50,7 @@
   "gates": {
     "ROUTE": {
       "kind": "human",
-      "description": "The owner approves or rejects the emergency route wording in issue 257, in their own words, before the PR merges."
+      "description": "The owner approves or rejects the emergency route wording before the PR merges, and the decision is recorded in issue 257."
     },
     "REVIEW": {
       "kind": "human",
