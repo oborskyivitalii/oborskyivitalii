@@ -2803,11 +2803,7 @@ test('ownerMerge: a typed violation is false; an untyped error is rethrown whate
 // once after a pause; a second failure still fails the record job.
 function assertRecordRetry(workflow) {
   const job = workflow.jobs.record;
-  assert.equal(
-    job['continue-on-error'],
-    undefined,
-    'the record job itself never tolerates failure'
-  );
+  assert.equal(job['continue-on-error'], undefined, 'the record job tolerates no failure');
   const steps = job.steps;
   const attest = steps.filter((step) =>
     String(step.uses).startsWith('actions/attest-build-provenance@')
@@ -2815,7 +2811,7 @@ function assertRecordRetry(workflow) {
   assert.equal(attest.length, 2, 'one attestation and exactly one retry');
   const [first, retry] = attest;
   assert.equal(first.id, 'attest');
-  assert.equal(first.if, undefined, 'the first attestation always runs');
+  assert.equal(first.if, undefined, 'the first attestation has no condition');
   assert.equal(first['continue-on-error'], true);
   assert.equal(first.uses, retry.uses, 'the retry uses the same pinned action');
   assert.deepEqual(first.with, { 'subject-path': 'record/main-eligibility.json' });
@@ -2839,22 +2835,34 @@ test('static: the record attestation is retried once after a pause and then fail
   );
   assertRecordRetry(yaml.parse(source));
   const mutations = [
-    (workflow) => {
-      workflow.jobs.record['continue-on-error'] = true;
-    },
-    (workflow) => {
-      workflow.jobs.record.steps.at(-1)['continue-on-error'] = true;
-    },
-    (workflow) => {
-      workflow.jobs.record.steps.splice(-2, 2);
-    },
-    (workflow) => {
-      workflow.jobs.record.steps.find((step) => step.id === 'attest').if = 'always()';
-    },
+    [
+      (workflow) => {
+        workflow.jobs.record['continue-on-error'] = true;
+      },
+      /tolerates no failure/,
+    ],
+    [
+      (workflow) => {
+        workflow.jobs.record.steps.at(-1)['continue-on-error'] = true;
+      },
+      /a second failure fails the job/,
+    ],
+    [
+      (workflow) => {
+        workflow.jobs.record.steps.splice(-2, 2);
+      },
+      /exactly one retry/,
+    ],
+    [
+      (workflow) => {
+        workflow.jobs.record.steps.find((step) => step.id === 'attest').if = 'success()';
+      },
+      /has no condition/,
+    ],
   ];
-  for (const mutate of mutations) {
+  for (const [mutate, message] of mutations) {
     const workflow = yaml.parse(source);
     mutate(workflow);
-    assert.throws(() => assertRecordRetry(workflow), assert.AssertionError);
+    assert.throws(() => assertRecordRetry(workflow), { name: 'AssertionError', message });
   }
 });

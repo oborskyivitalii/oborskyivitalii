@@ -7,7 +7,7 @@
     {
       "id": "AC01",
       "intent": "The main restage record attestation retries a failed attempt once after a pause, and a persistent failure still fails the job.",
-      "automated_scope": "MERGE-DRIFT runs tests/main-restage.test.cjs, whose workflow-shape test asserts the continue-on-error first attestation, the conditional pause, the single conditional retry with the same pinned action and inputs, and that the retry has no continue-on-error. A real Rekor failure is not reproduced.",
+      "automated_scope": "MERGE-DRIFT runs tests/main-restage.test.cjs, whose workflow-shape test asserts that the record job has no job-level continue-on-error, that the first attestation is unconditional with continue-on-error, that a conditional pause and a single conditional retry with the same pinned action and inputs follow, that the retry has no continue-on-error and that nothing runs after it; four mutated workflows must be rejected for their specific assertion. A real Rekor failure is not reproduced.",
       "checks": ["MERGE-DRIFT", "BASIC"],
       "gates": ["REVIEW"]
     },
