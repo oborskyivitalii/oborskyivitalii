@@ -233,6 +233,19 @@ test('scope selection picks one fitting role per risk surface, preserves owning 
     f.control.impact = f.impact(surfaces);
     assert.deepEqual(f.execute('select', {}).selection.roles, roles, surfaces.join(','));
   }
+  // High-risk surfaces keep the Requirements preflight; a medium one does not add it.
+  for (const [surface, preflight] of [
+    ['trust', true],
+    ['routing', true],
+    ['navigationRuntime', true],
+    ['memoryRecovery', true],
+    ['mixedInteraction', true],
+    ['tests', false],
+    ['artifact', false],
+  ]) {
+    f.control.impact = f.impact([surface]);
+    assert.equal(f.execute('select', {}).selection.preflight, preflight, surface);
+  }
   f.control.impact = f.impact(['readOnly'], { owningRoles: [exploratory] });
   assert.deepEqual(f.execute('select', {}).selection.roles, [exploratory]);
   // All four roles run only when the owning issue names them.

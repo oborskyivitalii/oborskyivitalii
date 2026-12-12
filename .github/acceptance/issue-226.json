@@ -49,7 +49,7 @@
     {
       "id": "AC06",
       "intent": "One documented command runs all source tests in a clean environment.",
-      "automated_scope": "ONE-COMMAND proves that node tools/test.cjs covers every production JavaScript module exactly once in the eight CI shards on the pinned Node, and ONE-COMMAND-NEGATIVE that an ambiguous pin fails. The full run in a fresh clone is reviewed in the PR.",
+      "automated_scope": "ONE-COMMAND proves that node tools/test.cjs covers every permanent JavaScript module exactly once, the three baseline files through local.cjs and the rest in the eight CI shards, and ONE-COMMAND-NEGATIVE that an ambiguous pin fails. The full run in a fresh clone is reviewed in the PR.",
       "checks": ["ONE-COMMAND", "ONE-COMMAND-NEGATIVE"],
       "gates": ["REVIEW"]
     },
@@ -87,7 +87,7 @@
     },
     "ONE-COMMAND": {
       "kind": "unittest",
-      "test": "test_repository_test_selection.OneTestCommandTests.test_shards_cover_every_production_module_once_on_the_pinned_node"
+      "test": "test_repository_test_selection.OneTestCommandTests.test_baseline_and_shards_cover_every_permanent_module_once"
     },
     "ONE-COMMAND-NEGATIVE": {
       "kind": "unittest",

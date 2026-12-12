@@ -109,6 +109,15 @@ const surfaceRoles = {
   acceptance: [requirements],
   mixedInteraction: [exploratory],
 };
+// High-risk surfaces keep the Requirements preflight even with a single review role.
+const highRisk = new Set([
+  'navigationRuntime',
+  'memoryRecovery',
+  'trust',
+  'routing',
+  'acceptance',
+  'mixedInteraction',
+]);
 
 function roleList(value) {
   if (
@@ -144,7 +153,9 @@ function select(impact, owner) {
     preflight:
       impact.preflight ||
       [167, 198].includes(owner) ||
-      impact.surfaces.some((surface) => surfaceRoles[surface].includes(requirements)),
+      impact.surfaces.some(
+        (surface) => highRisk.has(surface) || surfaceRoles[surface].includes(requirements)
+      ),
   };
 }
 

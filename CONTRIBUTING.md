@@ -152,9 +152,9 @@ four-role protocol, not another pipeline or a mandatory new test for every edit.
 ### Run all source tests with one command
 
 `node tools/test.cjs` runs every permanent source test on Node 24.19.0, the version
-`site-checks.yml` pins. In a clean checkout it first installs the locked Node and
-Python toolchains, so it needs no manual setup. It then runs the baseline suites, all
-production JavaScript modules in the eight CI shards and the enduring Python suites,
+`site-checks.yml` pins. It first installs the locked Node toolchains and, when it is
+missing, the locked Python venv, so a clean checkout needs no manual setup. It then runs the baseline suites, all
+other permanent JavaScript modules in the eight CI shards and the enduring Python suites,
 and prints which step failed. It does not replace hosted, staging or acceptance checks.
 
 ### Diagnose failures before changing or rerunning

@@ -197,15 +197,20 @@ def one_command(script, cwd=REPO):
 class OneTestCommandTests(unittest.TestCase):
     """issue 226 AC06: one command covers every permanent source module once."""
 
-    def test_shards_cover_every_production_module_once_on_the_pinned_node(self):
+    def test_baseline_and_shards_cover_every_permanent_module_once(self):
         result = one_command(
-            "const s = t.productionShards();"
-            "return {pin: t.pinnedNode(), groups: s.groups, modules: s.plan.modules};"
+            "const s = t.sourceShards();"
+            "const all = s.source.select(require('node:path').resolve('.'), 'production');"
+            "const baseline = require('./tools/quality/test-profiles.json')"
+            "  .source_profiles.pr.baseline_files;"
+            "return {pin: t.pinnedNode(), groups: s.groups, modules: all.modules, baseline};"
         )
         self.assertRegex(result["pin"], r"^[0-9]+\.[0-9]+\.[0-9]+$")
         self.assertEqual(len(result["groups"]), 8)
         flattened = [module for group in result["groups"] for module in group]
-        self.assertEqual(sorted(flattened), sorted(result["modules"]))
+        self.assertEqual(len(result["baseline"]), 3)
+        self.assertFalse(set(flattened) & set(result["baseline"]))
+        self.assertEqual(sorted(flattened + result["baseline"]), sorted(result["modules"]))
         self.assertEqual(len(flattened), len(set(flattened)))
         self.assertGreater(len(flattened), 50)
 

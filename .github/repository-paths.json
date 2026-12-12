@@ -22695,7 +22695,7 @@
     },
     "tools/test.cjs": {
       "kind": "file",
-      "purpose": "One command for all permanent source tests: installs the locked toolchains when missing, then runs the baseline suites, the eight production JavaScript shards and the enduring Python suites.",
+      "purpose": "One command for all permanent source tests: installs the locked toolchains, then runs the baseline suites, the other permanent JavaScript modules in eight shards and the enduring Python suites.",
       "role": "validator",
       "owner": "CONTRIBUTING.md"
     }

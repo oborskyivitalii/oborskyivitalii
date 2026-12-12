@@ -3,7 +3,8 @@
 // One command for all permanent source tests: `node tools/test.cjs`.
 // It installs the locked toolchains when they are missing, then runs the baseline
 // suites, every permanent JavaScript module and every enduring Python module.
-// JavaScript runs in the eight CI shards so that no run hits the source-test deadline.
+// JavaScript runs in the eight CI shards so that no run hits the source-test deadline;
+// the baseline files run once, in local.cjs.
 const fs = require('node:fs'),
   os = require('node:os'),
   path = require('node:path'),
@@ -30,9 +31,9 @@ function pinnedNode(directory = root) {
 
 function installSteps() {
   const steps = [];
+  // npm ci is cheap and always matches the lockfile, so a stale install cannot pass.
   for (const prefix of [quality, publishing])
-    if (!exists(path.join(prefix, 'node_modules')))
-      steps.push(['Install ' + prefix, 'npm', ['ci', '--prefix', prefix, '--ignore-scripts']]);
+    steps.push(['Install ' + prefix, 'npm', ['ci', '--prefix', prefix, '--ignore-scripts']]);
   if (!exists(venvPython)) {
     const pip = ['-m', 'pip', 'install', '--disable-pip-version-check', '--no-deps'];
     const media = cp
@@ -55,22 +56,29 @@ function installSteps() {
   return steps;
 }
 
-function productionShards() {
+function sourceShards() {
   const source = require('./quality/source-tests.cjs'),
     shards = require('./quality/source-test-shards.cjs');
-  const plan = source.select(root, 'production');
+  // The staging profile is every permanent module except the baseline files local.cjs runs.
+  const plan = source.select(root, 'staging');
   return { source, plan, groups: shards.split(plan.modules) };
 }
 
 // Child mode: run one shard and write its report outside the checkout.
 function runShard(index) {
-  const { source, plan, groups } = productionShards();
-  const report = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'source-tests-')), 'report.json');
+  const { source, plan, groups } = sourceShards();
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'source-tests-'));
   try {
-    source.run(root, { ...plan, modules: groups[index] }, { report });
-  } finally {
-    process.stdout.write('Report: ' + report + '\n');
+    source.run(
+      root,
+      { ...plan, modules: groups[index] },
+      { report: path.join(directory, 'report.json') }
+    );
+  } catch (error) {
+    process.stdout.write('Report kept for diagnosis: ' + directory + '\n');
+    throw error;
   }
+  fs.rmSync(directory, { recursive: true, force: true });
 }
 
 function step(title, command, args) {
@@ -101,7 +109,7 @@ function main(argv) {
       process.exitCode = 1;
       return;
     }
-  const { groups } = productionShards();
+  const { groups } = sourceShards();
   const tests = [
     ['Baseline suites', process.execPath, ['tools/quality/local.cjs']],
     ...groups.map((modules, index) => [
@@ -128,6 +136,6 @@ function main(argv) {
   process.exitCode = failed.length ? 1 : 0;
 }
 
-module.exports = { pinnedNode, installSteps, productionShards };
+module.exports = { pinnedNode, installSteps, sourceShards };
 
 if (require.main === module) main(process.argv.slice(2));
