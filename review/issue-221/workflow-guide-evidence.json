@@ -1,17 +1,30 @@
 {
-  "base_sha": "0fc80b49967db7b4da3ab45b0c1854bf5cc6deaf",
-  "scope_sha256": "808d092b9ae0f8972f842cdf685234e8fa2db2346554895f5d45a6deae4bdfab",
+  "base_sha": "2f7f4c51c3ea6f7b8c4b40fe812ecac17cfbac4f",
+  "scope_sha256": "e35f31c8c0ab80ba52db176936db6f03b2b15dbaf73865e6168e0c1a7bdc4b0c",
   "paths": [
-    "guides/SITE-STAGING.md",
-    "tests/review-flow.test.cjs",
-    "tools/quality/secrets-publication.json",
-    "tools/staging/review-flow.cjs"
+    ".github/repository-paths.json",
+    ".github/workflows/site-production.yml",
+    ".github/workflows/site-release-candidate.yml",
+    "AGENTS.md",
+    "guides/SITE-PRODUCTION.md",
+    "tests/content-delivery.test.cjs",
+    "tests/release-acceptance.test.cjs",
+    "tests/release-auto.test.cjs",
+    "tests/release-coverage.test.cjs",
+    "tests/test_issue221_acceptance.py",
+    "tools/pages/controller.cjs",
+    "tools/quality/test-profiles.json",
+    "tools/release/actions.cjs",
+    "tools/release/auto.cjs",
+    "tools/release/controller.cjs",
+    "tools/release/rights-acceptance.cjs",
+    "tools/release/rights-coverage.cjs"
   ],
-  "disposition": "unchanged",
+  "disposition": "updated",
   "sections": [
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221: Re-run all jobs on main restage 48755058427 deleted the artifacts of its earlier attempts, including the recovery record of the live staging package, so every promotion stopped. tools/staging/review-flow.cjs gains a frozen lostRecoveries ledger: only while a listed record is the newest promotion does the next promotion proceed without automatic rollback, and the prior-stable check binds the served revision to the entry's source and public digest. Adding an entry needs an owner-merged change, which the existing owner-merge and TRUST text already covers. Routes, triggers, gates and owner controls are unchanged, and these sections do not describe recovery lookup or rollback; SITE-STAGING states the ledger.",
-  "reviewer_execution": "A fresh nonauthor subagent (a9830c6c1b2b69f03) reviewed the code, tests, both promote workflows and the SITE-STAGING change, ran findRecovery read-only against the live API, and judged that these two sections need no change. Its blocking item was this record's refresh. Its should-fix items are applied: the guide now limits the blocked case to a failed promotion that changed the served revision, and the code states that the prior command sees only whether a record file exists. Binding prior to the exact reported entry needs a workflow change and is deferred. Its minor items (a warning for a promotion without rollback, more tests) are applied. The follow-up commit with these fixes was not re-read by a fresh reviewer. A later commit only appends the entry's two public identifiers to tools/quality/secrets-publication.json, after the CI secrets scan flagged them; it changes no routes, gates or controls and was not re-read by a fresh reviewer."
+  "rationale": "Issue 221 AC05 adds an automatic production route behind SITE_PRODUCTION_AUTO_ENABLED and SITE_PRODUCTION_ENABLED: a successful main restage starts the frozen candidate planner, the owner's rights-coverage acceptance on issue 7 gates the freeze, and site-production.yml asks for the owner's Approve only when there is something to publish. Delivery routes and controls now shows the automatic edge in the diagram, the switch, planner and acceptance in the production paragraph and table row, and states that a non-owner merge blocks automatic production until a manual release moves past it. Manual publish, rollback and recover are unchanged. Keeping this guide current is unaffected.",
+  "reviewer_execution": "Fresh nonauthor subagents reviewed this change: a code reviewer (ab19b5b2889b85158) found the guide needed the automatic route, and a workflow-guide reviewer (a91edaa38b30eaac9) re-read both sections at the updated head, found two inaccurate sentences (switch condition, non-owner merge) that were then corrected, and confirmed the mermaid diagram and Keeping this guide current. After Codex review on PR 255, the authoring agent (not a fresh reviewer) added GH_TOKEN and attestations: read to the production authorization job and changed rights acceptance to validate only the newest rights-bearing owner comment; it re-read both sections and found no statement they change, because the guide describes neither job permissions nor comment parsing. The owner then confirmed that the preview environment has a required reviewer; the authoring agent corrected Delivery routes and controls (diagram edge label, production paragraph and table row) to state both the preview and production Approves. This correction was not re-read by a fresh reviewer. The staging recovery lookup fix first drafted here moved to #256 (merged to main as 0fc80b49) and was dropped from this branch when main was merged in; main was merged again after #258 (lost staging recovery ledger, outside this record's paths), and the base is now that main commit."
 }

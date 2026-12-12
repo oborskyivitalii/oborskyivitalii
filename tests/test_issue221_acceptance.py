@@ -178,6 +178,36 @@ class Issue221AcceptanceTests(unittest.TestCase):
         self.assertIn("--accepted-record quality-reports/staging-authentication.json", candidate)
         self.assertIn("attestations: read", candidate)
 
+    def test_automatic_production(self):
+        # Issue 221 AC05 (rights option (b), design v3.1): commit-independent rights
+        # coverage, the owner acceptance on the rights issue, the planner and the
+        # automatic candidate and production routes behind their kill switch.
+        self.assert_passed(
+            run_node_modules(
+                "issue221",
+                [
+                    "tests/release-coverage.test.cjs",
+                    "tests/release-acceptance.test.cjs",
+                    "tests/release-auto.test.cjs",
+                    "tests/content-delivery.test.cjs",
+                ],
+            )
+        )
+        candidate = (ROOT / ".github/workflows/site-release-candidate.yml").read_text()
+        self.assertIn("workflows: [Site main restage]", candidate)
+        self.assertIn("vars.SITE_PRODUCTION_AUTO_ENABLED == 'true'", candidate)
+        self.assertIn("candidateRights(", candidate)
+        production = (ROOT / ".github/workflows/site-production.yml").read_text()
+        self.assertIn("workflows: [Frozen production candidate]", production)
+        self.assertIn("productionPlan(", production)
+        self.assertIn("beforeDeploy(", production)
+        self.assertIn(
+            "group: ${{ github.event_name == 'workflow_run' && 'site-production-auto-wait'",
+            production,
+        )
+        agents = (ROOT / "AGENTS.md").read_text()
+        self.assertIn("rights-coverage acceptance or revocation comment", agents)
+
     def test_base_binding(self):
         # Issue 221 AC04: PR and main-owned jobs bind to the single merge-base with
         # main; criss-cross history fails closed; later staging phases accept a

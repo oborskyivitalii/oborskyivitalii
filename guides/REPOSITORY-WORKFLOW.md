@@ -225,6 +225,8 @@ flowchart TD
     Stable --> AdmitSite["Automatic website change admission"]
     AdmitSite --> MergeSite["Owner's manual merge"]
     MergeSite -->|Explicit release request| Release["Freeze, authorize, publish and verify"]
+    MergeSite -->|"Automatic route, when switched on"| Auto["Main restage, planner and owner rights acceptance"]
+    Auto -->|"Owner's preview and production Approves"| Release
     Repo --> AdmitRepo["Automatic repository change admission"]
     AdmitRepo --> Main["Owner's manual merge"]
 ```
@@ -266,8 +268,8 @@ The `strict` up-to-date rule stays on until the owner turns it off after that
 change is merged (issue 221 RULESET gate). The owner's own manual
 merge of the admitted head is the control trust decision; agents never merge or
 enable auto-merge, and a merge by anyone else is restaged and that merge commit
-never becomes eligible for automatic production (its changes can, through a later
-owner-staged main).
+never becomes eligible for automatic production. Automatic production then stays
+blocked until a manual release moves production past that commit.
 Agents act with the owner's GitHub token, so an agent merge would look like the
 owner's own to that check; the owner must accept that residual risk, or name
 another control, before the first merge under this rule (issue 221 TRUST gate).
@@ -278,7 +280,15 @@ Production uses GitHub Pages at the canonical `.ai` origin. The production
 candidate authenticates successful staging and the identical merged source tree,
 then freezes the production edition and rights inventory. The authorized
 publisher consumes that archive, verifies served routes and bytes, and records the
-production identity. The complete production diagnostic is available separately.
+production identity. When both `SITE_PRODUCTION_AUTO_ENABLED` and
+`SITE_PRODUCTION_ENABLED` are on, a successful main restage starts the candidate
+planner. When the output differs from an existing production release, the planner
+starts the same candidate and publisher automatically. The planner and the owner's
+rights-coverage acceptance on issue 7 gate it. The owner's Approve on the
+`preview` environment (the candidate's publish job) and then on the
+`production` environment are the only manual steps
+([automatic production](SITE-PRODUCTION.md#automatic-production-after-an-accepted-merge)).
+The complete production diagnostic is available separately.
 The [staging controller](SITE-STAGING.md), [check profiles](SITE-CHECK-PROFILES.md),
 [content release contract](SITE-CONTENT-RELEASE.md), and [release gates](SITE-RELEASE-GATES.md)
 own these details. These are the main workflow entry points.
@@ -288,7 +298,7 @@ own these details. These are the main workflow entry points.
 | PR feedback and acceptance | [Source checks](../.github/workflows/site-checks.yml), [navigation](../.github/workflows/navigation.yml) and [owning acceptance](../.github/workflows/issue-acceptance.yml) report applicable results on the PR source. [Delivery observation](../.github/workflows/delivery-observation.yml) reports obligations and evidence state. |
 | Preview and staging | [Site PR preview and staging](../.github/workflows/site-color-review.yml) handles Cloudflare previews and staging. Since issue 221 staging starts automatically when an owner Ready PR's checks finish and the output comparison leaves staging required; `/stage` is an owner retry. Deploys wait on a staging alias lock. It calls the [site release checks](../.github/workflows/site-release-checks.yml) and verifies the matching candidate and gate before promotion. It and [Site main restage](../.github/workflows/site-main-restage.yml) (issue 221 AC04) are the only writers of the staging alias, both behind the same lock; issue 221 retired the old separate staging entry ([retired workflows](../review/issue-221/retired-workflows.md)). |
 | Repository admission and merge | [Change admission](../.github/workflows/change-admission.yml) runs from protected main for a specific PR and binds the selected obligations to its current source. [Post-merge verification](../.github/workflows/site-staging-merge.yml) records repository or website identity after merge. |
-| Production | [Release candidate](../.github/workflows/site-release-candidate.yml) freezes the authenticated edition. [Authorized production](../.github/workflows/site-production.yml) publishes or rolls back a complete admitted package. |
+| Production | [Release candidate](../.github/workflows/site-release-candidate.yml) freezes the authenticated edition. [Authorized production](../.github/workflows/site-production.yml) publishes or rolls back a complete admitted package. Both also start by `workflow_run` on the automatic route, where the owner's Approves on `preview` and `production` are the only manual steps. |
 
 For platform staging, the resolved source runs the complete registered source
 profile in eight parallel jobs. The controller binds those native receipts to
