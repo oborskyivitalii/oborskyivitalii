@@ -49,7 +49,8 @@ intent, PRs own execution.
    Self-review is never independent review. Post the result as a PR comment or summary;
    add a `review/issue-N/` file only for a decision that must outlive the merge.
 10. Before Ready, run the checks that cover the change: `node tools/quality/local.cjs`
-    for site changes, and RI `build` and `verify` after indexed path changes. If a check
+    for site changes, `node tools/test.cjs` for all source tests, and RI `build` and
+    `verify` after indexed path changes. If a check
     fails, find out why before changing or rerunning anything
     ([failure diagnosis](CONTRIBUTING.md#diagnose-failures-before-changing-or-rerunning)).
     Check test impact first ([test-impact review](CONTRIBUTING.md#review-test-impact-before-advancing));

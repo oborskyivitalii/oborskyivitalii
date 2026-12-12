@@ -209,19 +209,21 @@ function fixture({ owner = 31, surface = 'artifact' } = {}) {
   };
 }
 
-test('scope selection unions affected roles, preserves owning gates and holds unknown scope', () => {
+test('scope selection picks one fitting role per risk surface, preserves owning gates and holds unknown scope', () => {
   const f = fixture();
   const cases = [
-    [['pageInteraction'], [code, whitebox, exploratory]],
+    [['pageInteraction'], [exploratory]],
     [['factualMemory'], [code]],
     [['factualCheckpoint'], []],
-    [['memoryRecovery'], [requirements, code, whitebox, exploratory]],
-    [['oracle'], [requirements, code, whitebox]],
-    [['tests'], [code, whitebox]],
-    [['routing'], [requirements, code, whitebox, exploratory]],
+    [['memoryRecovery'], [code]],
+    [['oracle'], [requirements]],
+    [['tests'], [whitebox]],
+    [['routing'], [code]],
+    [['trust'], [code]],
+    [['acceptance'], [requirements]],
     [
       ['research', 'readerExperience'],
-      [requirements, code, exploratory],
+      [requirements, exploratory],
     ],
     [['verbatimReceipt'], []],
     [['unchangedMetadata'], []],
@@ -233,6 +235,16 @@ test('scope selection unions affected roles, preserves owning gates and holds un
   }
   f.control.impact = f.impact(['readOnly'], { owningRoles: [exploratory] });
   assert.deepEqual(f.execute('select', {}).selection.roles, [exploratory]);
+  // All four roles run only when the owning issue names them.
+  f.control.impact = f.impact(['trust'], {
+    owningRoles: [requirements, code, whitebox, exploratory],
+  });
+  assert.deepEqual(f.execute('select', {}).selection.roles, [
+    requirements,
+    code,
+    whitebox,
+    exploratory,
+  ]);
   f.control.impact = f.impact(['unknown']);
   refused(() => f.execute('select', {}), 'UNKNOWN_SCOPE');
   const web = fixture({ owner: 167, surface: 'readOnly' });
@@ -542,7 +554,8 @@ test('open nonblocking material facts reach a correction without holding complet
 });
 
 test('prepare keeps evidence inputs and earlier output reservations intact', () => {
-  const f = fixture({ surface: 'pageInteraction' });
+  const f = fixture();
+  f.control.impact = f.impact(['artifact'], { owningRoles: [code, whitebox] });
   const packet = f.control.packets[code];
   for (const name of ['oracle.txt', 'mixed.txt']) {
     packet.output = packet.evidenceRoot + '/' + name;
@@ -577,7 +590,8 @@ test('prepare keeps evidence inputs and earlier output reservations intact', () 
 });
 
 test('prepare excludes prior reserved outputs from all evidence grants', () => {
-  const f = fixture({ surface: 'pageInteraction' });
+  const f = fixture();
+  f.control.impact = f.impact(['artifact'], { owningRoles: [code, whitebox] });
   const first = f.prepare();
   const other = f.control.packets[whitebox];
   const reserved = f.ref(first.outputPath, 'fact', 'PEER-OUTPUT');
@@ -600,7 +614,8 @@ test('prepare excludes prior reserved outputs from all evidence grants', () => {
 });
 
 test('a rootless journal with prior attempts cannot pin a new evidence root', () => {
-  const f = fixture({ surface: 'pageInteraction' });
+  const f = fixture();
+  f.control.impact = f.impact(['artifact'], { owningRoles: [code, whitebox] });
   f.prepare();
   const journal = structuredClone(f.journal());
   delete journal.evidenceRoot;

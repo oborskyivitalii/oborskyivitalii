@@ -149,6 +149,14 @@ identities instead of repeating an unaffected audit. Keep failed results and
 actual execution separate from plans and review. This is part of the existing
 four-role protocol, not another pipeline or a mandatory new test for every edit.
 
+### Run all source tests with one command
+
+`node tools/test.cjs` runs every permanent source test on Node 24.19.0, the version
+`site-checks.yml` pins. In a clean checkout it first installs the locked Node and
+Python toolchains, so it needs no manual setup. It then runs the baseline suites, all
+production JavaScript modules in the eight CI shards and the enduring Python suites,
+and prints which step failed. It does not replace hosted, staging or acceptance checks.
+
 ### Diagnose failures before changing or rerunning
 
 Apply this flow after any failed test, check or campaign, including infrastructure
@@ -210,9 +218,9 @@ explicit `fork_turns="none"` or a verified equivalent, give it the issue and ACs
 applicable instructions, the base and candidate identities and the actual diff, and do
 not pass it the author's conversation or earlier verdicts.
 [agents/reviewers/README.md](agents/reviewers/README.md) owns the launch contract.
-The parent-mediated adapter in `tools/orchestration/reviewer-admission.cjs` still
-selects roles by surface, up to all four for trust, routing and acceptance. Until
-issue #226 updates it, a change routed through that adapter runs every role it selects.
+The parent-mediated adapter in `tools/orchestration/reviewer-admission.cjs` follows
+these classes: one fitting role per medium- or high-risk surface, none for a low-risk
+one, and all four only when the owning issue names them.
 Choose the role prompt that fits the risk:
 
 | Independent role | Canonical detailed prompt |

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "d9e5f3a11c9c91734c7aff7a2a8e453fd08ce8ec498a37b8690eea69738af084",
+    "digest": "e64ca447f1de76987cb410044eb45c3440577ba8faf6329deae192a0202b60f3",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -362,7 +362,7 @@
       {
         "path": ".github/acceptance/issue-226.json",
         "identity_mode": "content",
-        "sha256": "f4b2c54075b1880d76ff620764ac9dac534873489ebce6e109005665e0dfba80"
+        "sha256": "a9e621811f131c82fddd4671cbdbc689aa3b4ae353e3fbbf1064863308878f8d"
       },
       {
         "path": ".github/acceptance/issue-232.json",
@@ -516,12 +516,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "beaab494d77a2263d0221e67b972478d6e724352b743a63bd092af8980b1a766"
+        "sha256": "8c2ca7ed11a8c35320f1fc36d112f100a738a87b6247eba075f228f241098567"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "164ba5050c24be0093d73c18b39fa4fb614f6be4def9b421b44d58e3acf154ba"
+        "sha256": "666315e8884b43e3155516fc328725e291ff1f5d1a2b50e57154ab9ad071fa6d"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -626,7 +626,7 @@
       {
         "path": "AGENTS.md",
         "identity_mode": "content",
-        "sha256": "7af881d1effae590207fa3dbe610e8f1b2f4d41a1068768a6054f388a1ed0f34"
+        "sha256": "fef95722ccb93e9c41e72f6d9fac07e0ee83ea75096a8ee6fd44b2cdc4cc53f6"
       },
       {
         "path": "ARCHITECTURE.md",
@@ -636,7 +636,7 @@
       {
         "path": "CONTRIBUTING.md",
         "identity_mode": "content",
-        "sha256": "76bd2be10c0d2a80f6dcdfdfe44c8c19702a391e857789c9a5e54b9577408ec3"
+        "sha256": "c2686fe3bdcd4c3fee77287283d6f69e8c2f400fc65f23df077e5d76f710c460"
       },
       {
         "path": "LICENSE-CODE.md",
@@ -1805,7 +1805,7 @@
       {
         "path": "guides/WEB-ORCHESTRATION.md",
         "identity_mode": "content",
-        "sha256": "692b7f29147b6fc9622483873c5b9101b20cd247eb43af558250c9b24d23a647"
+        "sha256": "71adeaf562fd07e8a2ba53ffcb560f6a2d1a9b3b206caeac1e865c0c5ec18d38"
       },
       {
         "path": "guides/github-pages-domains.json",
@@ -14136,7 +14136,7 @@
       {
         "path": "tests/reviewer-admission.test.cjs",
         "identity_mode": "content",
-        "sha256": "1ed25c26e865f2e9262361dbdde91e803cdc1549db705943a7823dbeeddaca42"
+        "sha256": "204730642d2fe6d932f0188b306a2beec06890ca20c2786e20bc5971a8f03fc1"
       },
       {
         "path": "tests/ribbons.test.cjs",
@@ -14371,7 +14371,7 @@
       {
         "path": "tests/test_repository_test_selection.py",
         "identity_mode": "content",
-        "sha256": "6ecf4e89609e0bb2d40983c8b871a4eb8cd3fd72181c3dc583951ba03d3aff75"
+        "sha256": "da049dca3dd00fdb9a896fd1623edd44d3e0294b1bb90a92ba23a29558a0a05c"
       },
       {
         "path": "tests/test_ri_ci.py",
@@ -14576,7 +14576,7 @@
       {
         "path": "tools/orchestration/reviewer-admission.cjs",
         "identity_mode": "content",
-        "sha256": "96e214848d3fefa1320b3e7147f385384030e89c253b8c83d6470d7b7d7f25a1"
+        "sha256": "a6e63bed8c1b6940a4400167718bd60315a6a0ef0c343497f8d4c7c17f18092b"
       },
       {
         "path": "tools/pages/controller.cjs",
@@ -15667,6 +15667,11 @@
         "path": "tools/staging/trust.cjs",
         "identity_mode": "content",
         "sha256": "0aaa9a777369c076bd083178102ef2733e82185b5c33dd1106f7f0bfa16815fc"
+      },
+      {
+        "path": "tools/test.cjs",
+        "identity_mode": "content",
+        "sha256": "0c4623191a649dbcf45572bcd67f7dc0535e982760a32c74c19feda88c8bf745"
       }
     ]
   },
@@ -52411,6 +52416,17 @@
         "AGENTS.md"
       ],
       "title": "trust.cjs"
+    },
+    {
+      "path": "tools/test.cjs",
+      "kind": "file",
+      "purpose": "One command for all permanent source tests: installs the locked toolchains when missing, then runs the baseline suites, the eight production JavaScript shards and the enduring Python suites.",
+      "role": "validator",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "test.cjs"
     }
   ],
   "directories": [

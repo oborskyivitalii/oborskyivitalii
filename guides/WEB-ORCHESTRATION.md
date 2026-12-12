@@ -166,8 +166,9 @@ and assess contract. The parent does the following for each owner/scope.
    request with `select`, using its observed occurrence ID and sequence, and
    retain the returned checkpoint before dispatch or assessment. Later control
    packets cannot drop a registered request.
-   Select all roles for trust/routing/acceptance or cross-page runtime.
-   Hold an unknown scope. Record why narrow or absent roles are applicable.
+   Select one fitting role for each medium- or high-risk surface and none for a
+   low-risk one, as the risk classes in CONTRIBUTING require. All four roles run
+   only when the owning issue names them. Hold an unknown scope.
 2. Prepare a role-specific read manifest with common/role prompts, candidate
    sources, instructions and an independent oracle. Bound the initial message
    to pinned UTF-8 evidence slices with offsets and SHA-256. Use an owning

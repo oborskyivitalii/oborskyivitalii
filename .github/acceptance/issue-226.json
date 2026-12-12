@@ -49,8 +49,8 @@
     {
       "id": "AC06",
       "intent": "One documented command runs all source tests in a clean environment.",
-      "automated_scope": "Deferred until the delivery work of issue 221 lands.",
-      "checks": [],
+      "automated_scope": "ONE-COMMAND proves that node tools/test.cjs covers every production JavaScript module exactly once in the eight CI shards on the pinned Node, and ONE-COMMAND-NEGATIVE that an ambiguous pin fails. The full run in a fresh clone is reviewed in the PR.",
+      "checks": ["ONE-COMMAND", "ONE-COMMAND-NEGATIVE"],
       "gates": ["REVIEW"]
     },
     {
@@ -84,6 +84,14 @@
     "REVIEW-EVIDENCE-NEGATIVE": {
       "kind": "unittest",
       "test": "test_root_layout.ReviewEvidenceTests.test_added_swapped_grown_or_disguised_evidence_and_record_edits_fail"
+    },
+    "ONE-COMMAND": {
+      "kind": "unittest",
+      "test": "test_repository_test_selection.OneTestCommandTests.test_shards_cover_every_production_module_once_on_the_pinned_node"
+    },
+    "ONE-COMMAND-NEGATIVE": {
+      "kind": "unittest",
+      "test": "test_repository_test_selection.OneTestCommandTests.test_ambiguous_node_pin_fails"
     },
     "CURRENT-RI": {
       "kind": "unittest",

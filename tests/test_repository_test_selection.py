@@ -177,5 +177,46 @@ class RepositoryTestSelectionTests(unittest.TestCase):
             self.assertIn("controlled import failure", cli.stderr)
 
 
+ONE_COMMAND = REPO / "tools/test.cjs"
+
+
+def one_command(script, cwd=REPO):
+    """Evaluate a Node expression against tools/test.cjs and return its JSON result."""
+    code = "const t = require(%s);\nprocess.stdout.write(JSON.stringify((() => {%s})()));" % (
+        json.dumps(str(ONE_COMMAND)),
+        script,
+    )
+    done = subprocess.run(
+        ["node", "-e", code], cwd=cwd, capture_output=True, text=True, timeout=120
+    )
+    if done.returncode:
+        raise AssertionError(done.stderr or done.stdout)
+    return json.loads(done.stdout)
+
+
+class OneTestCommandTests(unittest.TestCase):
+    """issue 226 AC06: one command covers every permanent source module once."""
+
+    def test_shards_cover_every_production_module_once_on_the_pinned_node(self):
+        result = one_command(
+            "const s = t.productionShards();"
+            "return {pin: t.pinnedNode(), groups: s.groups, modules: s.plan.modules};"
+        )
+        self.assertRegex(result["pin"], r"^[0-9]+\.[0-9]+\.[0-9]+$")
+        self.assertEqual(len(result["groups"]), 8)
+        flattened = [module for group in result["groups"] for module in group]
+        self.assertEqual(sorted(flattened), sorted(result["modules"]))
+        self.assertEqual(len(flattened), len(set(flattened)))
+        self.assertGreater(len(flattened), 50)
+
+    def test_ambiguous_node_pin_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workflow = Path(directory) / ".github/workflows/site-checks.yml"
+            workflow.parent.mkdir(parents=True)
+            workflow.write_text("node-version: 24.19.0\nnode-version: 22.1.0\n")
+            with self.assertRaisesRegex(AssertionError, "exactly one Node version"):
+                one_command("return t.pinnedNode(%s);" % json.dumps(directory))
+
+
 if __name__ == "__main__":
     unittest.main()
