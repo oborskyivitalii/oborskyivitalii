@@ -14,16 +14,16 @@
     {
       "id": "AC02",
       "intent": "SITE-STAGING describes an owner-only emergency route for a staging-controller fix that staging cannot admit: when it applies, the evidence required first, who acts, and how protection is restored and read back.",
-      "automated_scope": "BASIC runs the fixed local check; the route text is reviewed and the workflow guide record covers the changed paths. The route takes effect only after the owner approves it in issue 257.",
+      "automated_scope": "BASIC runs the fixed local check; the route text is reviewed and the workflow guide record covers the changed paths. No automated test checks the route's preconditions, because the route is a human procedure. The route takes effect only after the owner approves it in issue 257.",
       "checks": ["BASIC"],
       "gates": ["ROUTE", "REVIEW"]
     },
     {
       "id": "AC03",
       "intent": "Changed workflow and test code follows CODE-STYLE, and the generated Repository Intelligence views and RI/CI map stay current.",
-      "automated_scope": "BASIC runs the source checks; CURRENT-RI verifies catalog completeness and fresh generated views; RI-CI verifies the repository map and CI routes.",
-      "checks": ["BASIC", "CURRENT-RI", "RI-CI"],
-      "gates": ["MERGE"]
+      "automated_scope": "BASIC runs the source checks; STYLE runs the current repository code-style guard; CURRENT-RI verifies catalog completeness and fresh generated views; RI-CI verifies the repository map and CI routes.",
+      "checks": ["BASIC", "STYLE", "CURRENT-RI", "RI-CI"],
+      "gates": ["REVIEW", "MERGE"]
     }
   ],
   "checks": {
@@ -41,6 +41,10 @@
     "RI-CI": {
       "kind": "unittest",
       "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    },
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
     }
   },
   "gates": {

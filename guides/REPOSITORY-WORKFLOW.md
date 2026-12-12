@@ -264,8 +264,8 @@ controller lies between the merge-base and current main. Since issue 221 AC04 a
 merge whose output differs from the last staged output is restaged on main
 automatically by [Site main restage](../.github/workflows/site-main-restage.yml),
 which writes an attested eligibility record ([staging guide](SITE-STAGING.md#main-restage-after-merge-issue-221-ac04)).
-The `strict` up-to-date rule stays on until the owner turns it off after that
-change is merged (issue 221 RULESET gate). The owner's own manual
+After that change merged, the owner turned the `strict` up-to-date rule off and
+allowed merge commits only (issue 221 RULESET gate, read back on 12 December 2026). The owner's own manual
 merge of the admitted head is the control trust decision; agents never merge or
 enable auto-merge, and a merge by anyone else is restaged and that merge commit
 never becomes eligible for automatic production. Automatic production then stays
