@@ -1,6 +1,6 @@
 {
   "base_sha": "28856f02f2370aae8536454108d6f731721504a9",
-  "scope_sha256": "885ca06e41c7aab194c0a50b5e1f059367d64f3e83627c7de3efc1884ae57886",
+  "scope_sha256": "9205e0c7bcb94db27ea0808ccaf805355135de9568634c7445b7c4010e8318e0",
   "paths": [
     "guides/SITE-STAGING.md",
     "tests/review-flow.test.cjs",
@@ -12,5 +12,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "Issue 221: the staging recovery lookup in tools/staging/review-flow.cjs now finds the newest successful promote across all attempts of a run and the attempt that actually wrote its record, after a Re-run failed jobs and a failed Re-run all jobs on main restage 48755058427 blocked every staging promotion. Routes, triggers, gates and owner controls are unchanged; the guide does not describe the recovery lookup, and SITE-STAGING states the tolerance.",
-  "reviewer_execution": "A fresh nonauthor subagent (afbaeb5c2af53af8d) reviewed the code, tests and SITE-STAGING change with nothing blocking; its minor findings (resolve the origin attempt first, guide note on older re-run runs) are applied. The disposition for this guide's two sections was assessed by the authoring agent, not by a fresh reviewer."
+  "reviewer_execution": "A fresh nonauthor subagent (afbaeb5c2af53af8d) reviewed the code, tests and SITE-STAGING change with nothing blocking; its minor findings (resolve the origin attempt first, guide note on older re-run runs) are applied. The disposition for this guide's two sections was assessed by the authoring agent, not by a fresh reviewer. A later commit only moved the attempt search into a helper to meet the complexity limit, without changing behaviour; that refactor was not re-read by a fresh reviewer."
 }
