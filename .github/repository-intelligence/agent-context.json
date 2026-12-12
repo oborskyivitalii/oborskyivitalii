@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "2731dcd5904d440b22fa9b2ac72a33e7371fc513196d081aabcd679e24771a15",
+    "digest": "330388c8a2b9e23c14876db4083544424273b8a19b2c5710d24038b26dca8da7",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -390,6 +390,11 @@
         "sha256": "a868dc309f2f9698669681a4736ae1d7a92a8274ee4a38c6d99b4d5a6c530e9b"
       },
       {
+        "path": ".github/acceptance/issue-257.json",
+        "identity_mode": "content",
+        "sha256": "36d42504eef85df9b9d36b2739d06f0ad639cede71512fdf66e23963c959ec0b"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -516,12 +521,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "7c2d9d14f9f69e86ec74785813ad349ed1beb917912869954998a836093b3f02"
+        "sha256": "09f11d42ea07aee04e2a50a0351a5b7512ac176bf7dd1a3f1f7b9affbf0fb5c2"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "dc463d5a04592a436cf4e0a327dd1d1baa21c009eb822432fd4284f70384bea6"
+        "sha256": "18eb0312666dc16f52503b149fae5a2e6c91ba5ce694956ea6ba674e36376dbb"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -551,7 +556,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
+        "sha256": "2b4a820cfa2d2bd20ede5489d1a760c6e9f102bd43604b7854022d5a194a0e7c"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -581,7 +586,7 @@
       {
         "path": ".github/workflows/site-main-restage.yml",
         "identity_mode": "content",
-        "sha256": "0398f25008599e19055ed5421a46005d7fa8801372ab90e541b4c7cc4ed431ed"
+        "sha256": "89d359508051bf25debe95dbe66f3ee2a423184034a8fcf4a88803964eec483e"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1740,7 +1745,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "277c448283327e2f5216c34dcab4b7d137647494806dc53a3b80ee7fbd8dda82"
+        "sha256": "95e03f5ed53b2ee8af7e8b54215ac7eb22783e475f47fd39b60bb9aa42c4987f"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1800,7 +1805,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "54aedfb000a8acdfb94157c50ecd5453481fd02906a8a056d90adb2c48018a81"
+        "sha256": "618b4e27894896f5aee5266df2cbdc4d788c07c6c975b91842f5c1add175f702"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6119,6 +6124,11 @@
         "path": "review/issue-244/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "5a1d427945bf0ea6428f13358589cff3c0631ebf81342d60c2cf7e14251e8f70"
+      },
+      {
+        "path": "review/issue-257/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "b273494504363e148246d960ecac4c56019c689e50e6f41f933cda35b16b077b"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -13971,7 +13981,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "7205f2e49da64c441a57dea73dd5776231cc151c2b80918f3351886b845b08d1"
+        "sha256": "4dd6dbb26b2a3e4fb31fa4f5bb595cb0f46b1d65648096f668879593bca44741"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -16919,6 +16929,17 @@
         "AGENTS.md"
       ],
       "title": "issue-244.json"
+    },
+    {
+      "path": ".github/acceptance/issue-257.json",
+      "kind": "file",
+      "purpose": "Issue257 acceptance policy mapping the record attestation retry, the owner-only staging-controller emergency route and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-257.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -30575,6 +30596,17 @@
       "path": "review/issue-244/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue244 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-257/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue257 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -54844,6 +54876,16 @@
       "path": "review/issue-244",
       "kind": "directory",
       "purpose": "Issue244 advisory acceptance scope wording correction independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-257",
+      "kind": "directory",
+      "purpose": "Issue257 staging deadlock prevention independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

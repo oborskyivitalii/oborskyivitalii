@@ -272,9 +272,9 @@ Current state since issue 221 (owner change, 29 November 2026): `Staging admissi
 is no longer required, because a check written by a main-owned run does not count
 as a PR check. The required contexts are `checks`, `Local navigation and RI
 freshness` and `Owning issue deterministic acceptance mapping` from Actions15368
-and `Change admission` from App5453173. Strict up-to-date stays on until the issue 221 AC04
-main restage below is merged; the owner then turns strict off and allows merge commits
-only (RULESET gate). The steps below are the historical activation record.
+and `Change admission` from App5453173. After the issue 221 AC04 main restage below
+was merged, the owner turned strict up-to-date off and allowed merge commits only
+(RULESET gate, read back on 12 December 2026 in issue 221). The steps below are the historical activation record.
 
 1. Deliver the enabling control PR through that unchanged full route and verify
    postmerge. The implemented conditional route does not itself change settings.
@@ -304,9 +304,10 @@ non-success; another request's or stage's checkpoint is never completed by this 
 The eligible PR consumer authenticates the completed issuer workflow and current
 source/owning evidence. These existing contexts add no website work for repository PRs.
 
-A refresh alone cannot synchronously revoke an old green. The `strict`
-up-to-date protected rule, which stays on until issue 221 AC04, rejects a head
-lacking current main. Since issue 221 the issuer binds only the PR head and its
+A refresh alone cannot synchronously revoke an old green. Until issue 221 AC04,
+the `strict` up-to-date protected rule rejected a head lacking current main; the
+owner turned it off on 12 December 2026, and main restage now covers a merge
+whose output differs. Since issue 221 the issuer binds only the PR head and its
 readiness before and after collection and again before success; the PR base is
 the merge-base. Basic checks and Navigation also measure the PR from its single
 merge-base with main, so a PR behind main is checked on its own changes;
@@ -315,7 +316,8 @@ automatically when they complete. Expected-head merge prevents
 following a changed candidate. These controls do not authorize public release.
 
 **App outage / control repair:** first restore the original three Actions15368
-requirements **alongside** the App; verify strict/current-base and no bypass.
+requirements **alongside** the App; verify the current ruleset (strict off, merge
+commits only) and no bypass.
 Then remove the unavailable App requirement. Do not remove old protection first.
 For a repository repair PR, explicit owner `/stage` still forces the full existing
 build/staging route even though automatic preview is inapplicable. The completed
@@ -325,7 +327,8 @@ starts Change admission; the PR-event job only observes since issue 221 AC02. Th
 original full staging proof; postmerge follows the same protected full fallback.
 Complete all original checks and merge normally. Restore the App alongside the full requirements after repair,
 verify its exact producer/result, retaining the conditional aggregate and owning requirement. No admin
-merge bypass, disabled ruleset, persistent exemption or candidate issuer is used.
+merge bypass, disabled ruleset, persistent exemption or candidate issuer is used; the
+only exception is the owner-approved [emergency route](#emergency-route-for-a-broken-staging-controller).
 Settings access/recovery availability and control route verification are activation
 conditions; keep old requirements if a concrete condition is unavailable.
 
@@ -391,7 +394,8 @@ repeat the single-PR dispatch from current main. Inspect the named controller ru
 blocking diagnostics. The adapter uses a repository-scoped short-lived token,
 revokes it after use and never falls back to the Actions identity. Missing or
 failed setup is not an authoritative pass. This preparation does not authorize
-changing protection as a recovery shortcut.
+changing protection as a recovery shortcut; the only exception is the owner-approved
+[emergency route](#emergency-route-for-a-broken-staging-controller).
 
 ## Deployment flow
 
@@ -662,6 +666,60 @@ served files. At owning-issue completion review added/changed tests against PR,
 staging, production and diagnostic coverage; update the profile registry and
 RI/CI routes as required by SITE-CHECK-PROFILES.
 
+### Emergency route for a broken staging controller
+
+The owner approved this route on 12 December 2026 (issue 257). It is the only
+exception to the no-bypass statements in this guide, and only for the case
+below. Any other protection change still needs its own owner decision.
+
+Staging runs main's controller, so a defect in it can stop every staging
+promotion, including the promotion of the PR that fixes it. Two one-time owner
+exceptions of this kind, for PRs 256 and 258 on 12 December 2026 (issue 221),
+preceded this route.
+
+1. **When.** Every staging promotion fails because of a defect in the staging
+   promotion or recovery code: `tools/staging/review-flow.cjs`,
+   `tools/staging/lock.cjs`, `tools/staging/hosted.cjs`, or the steps of the
+   `promote` jobs in `site-color-review.yml` and `site-main-restage.yml`. The PR's
+   own staging run fails for the same defect. The PR changes only that code, its
+   tests and these companion files:
+   - this guide;
+   - the workflow guide record;
+   - generated Repository Intelligence;
+   - the acceptance policy;
+   - secrets-ledger rows for public identifiers.
+
+   A change to admission (`admission.cjs`, `trust.cjs`), to the main restage
+   decision or signing, or to a production reader is outside this route unless
+   the owner's decision for that PR names it explicitly.
+2. **Evidence first.** Before any protection change, the owning issue records:
+   - the failing staging run, the root cause, and why staging cannot admit the fix;
+   - a regression test that fails on main and passes on the PR head;
+   - green source checks on the exact head: `checks`, `Local navigation and RI
+     freshness` and `Owning issue deterministic acceptance mapping`. `Change
+     admission` is the only unmet required context, and its report names staging
+     as the only reason;
+   - a fresh independent review before Ready;
+   - the owner's decision for this PR, in their own words.
+
+   The PR body says that the staging gate is bypassed and why.
+3. **Owner only.** The owner adds Repository admin (`RepositoryRole` 5) to the
+   bypass list of `protect-main` in the mode For pull requests only
+   (`bypass_mode: pull_request`). The owner confirms that the PR head is still the
+   reviewed head, then merges it manually with a merge commit, never with
+   auto-merge, and removes the entry at once, even if the merge fails. Agents never edit rulesets and never merge.
+4. **Read back.** The owner or an agent reads the ruleset before the change and
+   again after the removal, and records the result in the owning issue with the
+   time. The read-back must show:
+   - `bypass_actors: []` and `enforcement: active`;
+   - the same rules and required contexts as before;
+   - merge method `merge` only, with strict off;
+   - `current_user_can_bypass: never`;
+   - the merged PR's `head.sha` equal to the reviewed head.
+5. **After the merge.** The next staging promotion (PR staging, or a main
+   restage that restages) must succeed. If it fails again, using the route again
+   needs a new owner decision.
+
 ## One pre-upload preflight and Cloudflare admission
 
 PR79 includes a finite build-CLI bridge for the exact82b57b89 main controller,
@@ -794,7 +852,13 @@ commit.
 A record (`main-eligibility-<M>-<run>-<attempt>`) is trusted only through its
 Sigstore attestation, signed by the `record` job of this workflow on main. The
 `record` job re-hashes the promoted generation and requires it to equal the plain
-build of M and, when it finished, the secretless build of M. Owner trust uses the AC03 rule: merged by the owner and auto-merge never
+build of M and, when it finished, the secretless build of M. The attestation is
+retried once after a 60-second pause, because a transient Sigstore transparency-log
+(Rekor) error must not need a manual re-run (issue 257). If both attempts fail, the
+job fails, and the owner retries by dispatching Site main restage with this SHA
+while it is still main, as the run's status says. Do not use Re-run failed jobs: a
+re-run `record` signs a later attempt whose staging evidence production cannot
+find. Never use Re-run all jobs, which deletes the recovery record (see above). Owner trust uses the AC03 rule: merged by the owner and auto-merge never
 enabled on the PR timeline. An owner-merge violation always restages and its record is never
 production-eligible. An owner merge whose range or carried source holds such a
 violation restages even when its output is equal (an exception to the literal D-2

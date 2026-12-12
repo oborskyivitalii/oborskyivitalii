@@ -195,6 +195,7 @@
         ".github/acceptance/issue-237.json",
         ".github/acceptance/issue-242.json",
         ".github/acceptance/issue-244.json",
+        ".github/acceptance/issue-257.json",
         ".github/acceptance/issue-226.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
@@ -825,7 +826,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "25791f9de30ae2d2dd02adc2c58affdad591b196e4b04dcecab222ed4ce0e3b8",
+    "digest": "6c93ffe90467342fc8df1503a85138364b2e29f160cf379d19b90eefe69dbab6",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -976,6 +977,10 @@
         "sha256": "a868dc309f2f9698669681a4736ae1d7a92a8274ee4a38c6d99b4d5a6c530e9b"
       },
       {
+        "path": ".github/acceptance/issue-257.json",
+        "sha256": "36d42504eef85df9b9d36b2739d06f0ad639cede71512fdf66e23963c959ec0b"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
       },
@@ -1065,7 +1070,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "7c2d9d14f9f69e86ec74785813ad349ed1beb917912869954998a836093b3f02"
+        "sha256": "09f11d42ea07aee04e2a50a0351a5b7512ac176bf7dd1a3f1f7b9affbf0fb5c2"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1089,7 +1094,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "d7d77500e71f35c9cc99a121fae09f11f9057b99836eeb8c5a906e6bafefb950"
+        "sha256": "2b4a820cfa2d2bd20ede5489d1a760c6e9f102bd43604b7854022d5a194a0e7c"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1113,7 +1118,7 @@
       },
       {
         "path": ".github/workflows/site-main-restage.yml",
-        "sha256": "0398f25008599e19055ed5421a46005d7fa8801372ab90e541b4c7cc4ed431ed"
+        "sha256": "89d359508051bf25debe95dbe66f3ee2a423184034a8fcf4a88803964eec483e"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
