@@ -1,18 +1,16 @@
 {
-  "base_sha": "28856f02f2370aae8536454108d6f731721504a9",
-  "scope_sha256": "79b7f332d48b65b0e849cf0cc871b710d1b7d5a8284e63536c0166b9e9400721",
+  "base_sha": "0fc80b49967db7b4da3ab45b0c1854bf5cc6deaf",
+  "scope_sha256": "e35f31c8c0ab80ba52db176936db6f03b2b15dbaf73865e6168e0c1a7bdc4b0c",
   "paths": [
     ".github/repository-paths.json",
     ".github/workflows/site-production.yml",
     ".github/workflows/site-release-candidate.yml",
     "AGENTS.md",
     "guides/SITE-PRODUCTION.md",
-    "guides/SITE-STAGING.md",
     "tests/content-delivery.test.cjs",
     "tests/release-acceptance.test.cjs",
     "tests/release-auto.test.cjs",
     "tests/release-coverage.test.cjs",
-    "tests/review-flow.test.cjs",
     "tests/test_issue221_acceptance.py",
     "tools/pages/controller.cjs",
     "tools/quality/test-profiles.json",
@@ -20,8 +18,7 @@
     "tools/release/auto.cjs",
     "tools/release/controller.cjs",
     "tools/release/rights-acceptance.cjs",
-    "tools/release/rights-coverage.cjs",
-    "tools/staging/review-flow.cjs"
+    "tools/release/rights-coverage.cjs"
   ],
   "disposition": "updated",
   "sections": [
@@ -29,5 +26,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "Issue 221 AC05 adds an automatic production route behind SITE_PRODUCTION_AUTO_ENABLED and SITE_PRODUCTION_ENABLED: a successful main restage starts the frozen candidate planner, the owner's rights-coverage acceptance on issue 7 gates the freeze, and site-production.yml asks for the owner's Approve only when there is something to publish. Delivery routes and controls now shows the automatic edge in the diagram, the switch, planner and acceptance in the production paragraph and table row, and states that a non-owner merge blocks automatic production until a manual release moves past it. Manual publish, rollback and recover are unchanged. Keeping this guide current is unaffected.",
-  "reviewer_execution": "Fresh nonauthor subagents reviewed this change: a code reviewer (ab19b5b2889b85158) found the guide needed the automatic route, and a workflow-guide reviewer (a91edaa38b30eaac9) re-read both sections at the updated head, found two inaccurate sentences (switch condition, non-owner merge) that were then corrected, and confirmed the mermaid diagram and Keeping this guide current. After Codex review on PR 255, the authoring agent (not a fresh reviewer) added GH_TOKEN and attestations: read to the production authorization job and changed rights acceptance to validate only the newest rights-bearing owner comment; it re-read both sections and found no statement they change, because the guide describes neither job permissions nor comment parsing. The owner then confirmed that the preview environment has a required reviewer; the authoring agent corrected Delivery routes and controls (diagram edge label, production paragraph and table row) to state both the preview and production Approves. This correction was not re-read by a fresh reviewer. Staging then blocked on a recovery lookup that missed a promote reused by Re-run failed jobs; tools/staging/review-flow.cjs was fixed and a fresh nonauthor subagent (a49a8df3caef22ad4) reviewed that fix with nothing blocking. The fix changes the staging recovery lookup only, so neither section of this guide needed a change; SITE-STAGING states the tolerance."
+  "reviewer_execution": "Fresh nonauthor subagents reviewed this change: a code reviewer (ab19b5b2889b85158) found the guide needed the automatic route, and a workflow-guide reviewer (a91edaa38b30eaac9) re-read both sections at the updated head, found two inaccurate sentences (switch condition, non-owner merge) that were then corrected, and confirmed the mermaid diagram and Keeping this guide current. After Codex review on PR 255, the authoring agent (not a fresh reviewer) added GH_TOKEN and attestations: read to the production authorization job and changed rights acceptance to validate only the newest rights-bearing owner comment; it re-read both sections and found no statement they change, because the guide describes neither job permissions nor comment parsing. The owner then confirmed that the preview environment has a required reviewer; the authoring agent corrected Delivery routes and controls (diagram edge label, production paragraph and table row) to state both the preview and production Approves. This correction was not re-read by a fresh reviewer. The staging recovery lookup fix first drafted here moved to #256 (merged to main as 0fc80b49) and was dropped from this branch when main was merged in; the base is now that main commit."
 }
