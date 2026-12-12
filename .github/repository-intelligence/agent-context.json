@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "a8010ba673af30658cfdd3b003bdf4702d6d813a368fc01e41c891cbece1375a",
+    "digest": "1c51dde9f3de8cfd6d35bcdbc704c0b4391f6378ff2022928f57a4a52581d3a2",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -392,7 +392,7 @@
       {
         "path": ".github/acceptance/issue-257.json",
         "identity_mode": "content",
-        "sha256": "401f81e19d065cdde641f73e12bcaca5684d707b5176f210ef21b544f71fe922"
+        "sha256": "36d42504eef85df9b9d36b2739d06f0ad639cede71512fdf66e23963c959ec0b"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -526,7 +526,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "e0a9ebe87acaffb6df7ec41a6ef68f50eac9de76e3944171ed4c1177681f842e"
+        "sha256": "066abdb24a8a19c2b9d6997c15f50d1713ef4c3ec6d72ab53fc6a554d4f0c91c"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1745,7 +1745,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "1ff0e39affc9eafc421c4cce79fe01ad04bc4868f06751a71171cdc58885a1c3"
+        "sha256": "95e03f5ed53b2ee8af7e8b54215ac7eb22783e475f47fd39b60bb9aa42c4987f"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1805,7 +1805,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "b84062676ddd2534fd94e5ca2afb2b3f62952495ba54b0ab209584f9dac1fa11"
+        "sha256": "618b4e27894896f5aee5266df2cbdc4d788c07c6c975b91842f5c1add175f702"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -13981,7 +13981,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "8184e183b6e0f45df376cebcb602eb5baf29ce1f5acb42f060ee143b233eb115"
+        "sha256": "4dd6dbb26b2a3e4fb31fa4f5bb595cb0f46b1d65648096f668879593bca44741"
       },
       {
         "path": "tests/native-display.test.cjs",
