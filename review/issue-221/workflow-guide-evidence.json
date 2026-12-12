@@ -1,9 +1,10 @@
 {
   "base_sha": "0fc80b49967db7b4da3ab45b0c1854bf5cc6deaf",
-  "scope_sha256": "8f640fb5bab72d17f7047ec71a1969a287a4c6e06093c4b392a83fda77c9141b",
+  "scope_sha256": "808d092b9ae0f8972f842cdf685234e8fa2db2346554895f5d45a6deae4bdfab",
   "paths": [
     "guides/SITE-STAGING.md",
     "tests/review-flow.test.cjs",
+    "tools/quality/secrets-publication.json",
     "tools/staging/review-flow.cjs"
   ],
   "disposition": "unchanged",
@@ -12,5 +13,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "Issue 221: Re-run all jobs on main restage 48755058427 deleted the artifacts of its earlier attempts, including the recovery record of the live staging package, so every promotion stopped. tools/staging/review-flow.cjs gains a frozen lostRecoveries ledger: only while a listed record is the newest promotion does the next promotion proceed without automatic rollback, and the prior-stable check binds the served revision to the entry's source and public digest. Adding an entry needs an owner-merged change, which the existing owner-merge and TRUST text already covers. Routes, triggers, gates and owner controls are unchanged, and these sections do not describe recovery lookup or rollback; SITE-STAGING states the ledger.",
-  "reviewer_execution": "A fresh nonauthor subagent (a9830c6c1b2b69f03) reviewed the code, tests, both promote workflows and the SITE-STAGING change, ran findRecovery read-only against the live API, and judged that these two sections need no change. Its blocking item was this record's refresh. Its should-fix items are applied: the guide now limits the blocked case to a failed promotion that changed the served revision, and the code states that the prior command sees only whether a record file exists. Binding prior to the exact reported entry needs a workflow change and is deferred. Its minor items (a warning for a promotion without rollback, more tests) are applied. The follow-up commit with these fixes was not re-read by a fresh reviewer."
+  "reviewer_execution": "A fresh nonauthor subagent (a9830c6c1b2b69f03) reviewed the code, tests, both promote workflows and the SITE-STAGING change, ran findRecovery read-only against the live API, and judged that these two sections need no change. Its blocking item was this record's refresh. Its should-fix items are applied: the guide now limits the blocked case to a failed promotion that changed the served revision, and the code states that the prior command sees only whether a record file exists. Binding prior to the exact reported entry needs a workflow change and is deferred. Its minor items (a warning for a promotion without rollback, more tests) are applied. The follow-up commit with these fixes was not re-read by a fresh reviewer. A later commit only appends the entry's two public identifiers to tools/quality/secrets-publication.json, after the CI secrets scan flagged them; it changes no routes, gates or controls and was not re-read by a fresh reviewer."
 }
