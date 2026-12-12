@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "d9e5f3a11c9c91734c7aff7a2a8e453fd08ce8ec498a37b8690eea69738af084",
+    "digest": "00e32e3cb3eb81592fcfc40cb0616846b69db279ba16f08119c331ee6672365c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -390,6 +390,11 @@
         "sha256": "a868dc309f2f9698669681a4736ae1d7a92a8274ee4a38c6d99b4d5a6c530e9b"
       },
       {
+        "path": ".github/acceptance/issue-257.json",
+        "identity_mode": "content",
+        "sha256": "0ff46d17b67e159c9968dfa7ada8e8862a4af71388c2e4150207929ba3cdf2b2"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -516,12 +521,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "beaab494d77a2263d0221e67b972478d6e724352b743a63bd092af8980b1a766"
+        "sha256": "7399ea26216b28c32976a46951aa75fb0b675e2609f803294e19601940bbf37b"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "164ba5050c24be0093d73c18b39fa4fb614f6be4def9b421b44d58e3acf154ba"
+        "sha256": "f5365e6a849b85b3608ead35d8df0dbe5ee1f6bf9774172a0e7796951e100e83"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -581,7 +586,7 @@
       {
         "path": ".github/workflows/site-main-restage.yml",
         "identity_mode": "content",
-        "sha256": "0398f25008599e19055ed5421a46005d7fa8801372ab90e541b4c7cc4ed431ed"
+        "sha256": "89d359508051bf25debe95dbe66f3ee2a423184034a8fcf4a88803964eec483e"
       },
       {
         "path": ".github/workflows/site-pages-migration.yml",
@@ -1800,7 +1805,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "54aedfb000a8acdfb94157c50ecd5453481fd02906a8a056d90adb2c48018a81"
+        "sha256": "b6b4282443e5ce42a6f46cb553ae4300d9a3e231dcab284a8dcedee2003c38ea"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6119,6 +6124,11 @@
         "path": "review/issue-244/workflow-guide-evidence.json",
         "identity_mode": "content",
         "sha256": "5a1d427945bf0ea6428f13358589cff3c0631ebf81342d60c2cf7e14251e8f70"
+      },
+      {
+        "path": "review/issue-257/workflow-guide-evidence.json",
+        "identity_mode": "content",
+        "sha256": "3affac6803960bc41575edfe8e6c65cc5f9d31411f11e82e0728264f7163e54f"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -13971,7 +13981,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "7205f2e49da64c441a57dea73dd5776231cc151c2b80918f3351886b845b08d1"
+        "sha256": "ef3f60a45d6eb43f05e63e5c8e991cdabc606370ea939fe69f6c4ac8e97f85d3"
       },
       {
         "path": "tests/native-display.test.cjs",
@@ -16914,6 +16924,17 @@
         "AGENTS.md"
       ],
       "title": "issue-244.json"
+    },
+    {
+      "path": ".github/acceptance/issue-257.json",
+      "kind": "file",
+      "purpose": "Issue257 acceptance policy mapping the record attestation retry, the owner-only staging-controller emergency route and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-257.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -30570,6 +30591,17 @@
       "path": "review/issue-244/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue244 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-257/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue257 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -54828,6 +54860,16 @@
       "path": "review/issue-244",
       "kind": "directory",
       "purpose": "Issue244 advisory acceptance scope wording correction independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-257",
+      "kind": "directory",
+      "purpose": "Issue257 staging deadlock prevention independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
