@@ -541,6 +541,24 @@ async function promoteOrigin(github, context, run, promote, attempt) {
   }
   return origin;
 }
+// The newest attempt at or below top whose promote succeeded, with its jobs.
+// The latest attempt of another run reads the latest job list.
+async function newestPromote(github, context, run, top, latestListed) {
+  for (let attempt = top; attempt >= 1; attempt--) {
+    const jobs =
+      latestListed && attempt === positive(run.run_attempt)
+        ? await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+            ...context.repo,
+            run_id: run.id,
+            filter: 'latest',
+            per_page: 100,
+          })
+        : await attemptJobs(github, context, run, attempt);
+    const promote = successfulPromote(jobs, attempt);
+    if (promote) return { jobs, promote, attempt };
+  }
+  return null;
+}
 async function latestRecovery(github, context, path) {
   const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
     ...context.repo,
@@ -563,27 +581,10 @@ async function latestRecovery(github, context, path) {
     sha(run.head_sha);
     // Ordinary PR comments and disabled staging requests can finish successfully
     // without promotion; they never replace the last accepted recovery record.
-    let jobs = null,
-      promote = null,
-      attempt = null;
-    for (let candidate = top; candidate >= 1 && !promote; candidate--) {
-      const listed =
-        candidate === latestAttempt && !self
-          ? await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
-              ...context.repo,
-              run_id: run.id,
-              filter: 'latest',
-              per_page: 100,
-            })
-          : await attemptJobs(github, context, run, candidate);
-      const found = successfulPromote(listed, candidate);
-      if (found) {
-        jobs = listed;
-        promote = found;
-        attempt = candidate;
-      }
-    }
-    if (!promote) continue;
+    const newest = await newestPromote(github, context, run, top, !self);
+    if (!newest) continue;
+    const { jobs, promote } = newest;
+    let { attempt } = newest;
     const finished = Date.parse(promote.completed_at || '') || 0;
     const mirrorRecovery = jobs.find((job) => job.name === 'mirror-recovery');
     if (mirrorRecovery && mirrorRecovery.conclusion !== 'skipped') {
