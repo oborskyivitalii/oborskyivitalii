@@ -84,6 +84,9 @@ function files(refs, read) {
 
 const [requirements, code, whitebox, exploratory] = Object.keys(contract.roles);
 const allRoles = Object.keys(contract.roles);
+// Risk-proportional selection (CONTRIBUTING, issue 226): a low-risk surface needs no
+// reviewer, and a medium- or high-risk surface needs one fresh role that fits it. All
+// four roles run only when the issue or maintainer names them in explicitRoles.
 const surfaceRoles = {
   readOnly: [],
   verbatimReceipt: [],
@@ -91,21 +94,30 @@ const surfaceRoles = {
   factualCheckpoint: [],
   factualMemory: [code],
   artifact: [code],
-  research: [requirements, code],
-  pageInteraction: [code, whitebox, exploratory],
+  research: [requirements],
+  pageInteraction: [exploratory],
   readerExperience: [exploratory],
   operatorExperience: [exploratory],
-  generator: [code, whitebox],
-  tests: [code, whitebox],
-  oracle: [requirements, code, whitebox],
-  intent: [requirements, code],
-  navigationRuntime: allRoles,
-  memoryRecovery: allRoles,
-  trust: allRoles,
-  routing: allRoles,
-  acceptance: allRoles,
-  mixedInteraction: allRoles,
+  generator: [whitebox],
+  tests: [whitebox],
+  oracle: [requirements],
+  intent: [requirements],
+  navigationRuntime: [code],
+  memoryRecovery: [code],
+  trust: [code],
+  routing: [code],
+  acceptance: [requirements],
+  mixedInteraction: [exploratory],
 };
+// High-risk surfaces keep the Requirements preflight even with a single review role.
+const highRisk = new Set([
+  'navigationRuntime',
+  'memoryRecovery',
+  'trust',
+  'routing',
+  'acceptance',
+  'mixedInteraction',
+]);
 
 function roleList(value) {
   if (
@@ -141,7 +153,9 @@ function select(impact, owner) {
     preflight:
       impact.preflight ||
       [167, 198].includes(owner) ||
-      impact.surfaces.some((surface) => surfaceRoles[surface].includes(requirements)),
+      impact.surfaces.some(
+        (surface) => highRisk.has(surface) || surfaceRoles[surface].includes(requirements)
+      ),
   };
 }
 
