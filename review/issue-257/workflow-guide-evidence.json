@@ -1,6 +1,6 @@
 {
   "base_sha": "79bbac28219c01c5516a36b3edc57136fb4c247e",
-  "scope_sha256": "5f485e302ca921dc6325a190e428556dfb9e53abec18d9d59dc7088126a481dc",
+  "scope_sha256": "5b0230c42f29850bd309aa5dc57f3d7a6a6c88468ee6daa427b4a0ca89c6858a",
   "paths": [
     ".github/ri-ci-map.json",
     ".github/workflows/site-main-restage.yml",
