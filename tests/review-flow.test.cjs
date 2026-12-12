@@ -1469,3 +1469,129 @@ test('recovery: an obsolete writer with expired or unreconciled history does not
     'an older expired main restage record does not block a newer PR staging'
   );
 });
+
+// Issue 221: Re-run all jobs on main restage 48755058427 deleted the artifacts of
+// its earlier attempts, including the recovery record of the live package.
+test('recovery: an owner-listed lost record lets one promotion proceed without rollback', async () => {
+  const [entry] = flow.lostRecoveries;
+  assert.equal(entry.workflow, flow.mainWorkflow);
+  assert.match(entry.sourceCommit, /^[a-f0-9]{40}$/);
+  assert.match(entry.publicDigest, /^[a-f0-9]{64}$/);
+  assert.throws(() => flow.lostRecoveries.push({}), TypeError, 'the ledger is frozen');
+  const at = { started_at: '2026-12-11T10:01:56Z', completed_at: '2026-12-11T10:03:09Z' };
+  const main = {
+    id: Number(entry.runId),
+    run_attempt: 3,
+    path: flow.mainWorkflow,
+    head_branch: 'main',
+    event: 'workflow_dispatch',
+    conclusion: 'failure',
+    head_sha: controller,
+  };
+  const staging = {
+    id: 60,
+    run_attempt: 1,
+    path: flow.workflow,
+    head_branch: 'main',
+    event: 'workflow_run',
+    conclusion: 'success',
+    head_sha: controller,
+  };
+  const byAttempt = {
+    1: [{ name: 'promote', conclusion: 'success', run_attempt: 1, ...at }],
+    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at }],
+    3: [{ name: 'promote', conclusion: 'failure', run_attempt: 3 }],
+  };
+  let stagingJobs = [{ name: 'promote', conclusion: 'failure', run_attempt: 1 }],
+    stagingRecords = [{ id: 61, name: 'site-staging-recovery-60-1', expired: false }];
+  const workflowRuns = () => {},
+    jobs = () => {},
+    earlierJobs = () => {},
+    artifacts = () => {};
+  const api = {
+    rest: {
+      actions: {
+        listWorkflowRuns: workflowRuns,
+        listJobsForWorkflowRun: jobs,
+        listJobsForWorkflowRunAttempt: earlierJobs,
+        listWorkflowRunArtifacts: artifacts,
+      },
+    },
+    paginate: async (method, args) => {
+      if (method === workflowRuns)
+        return args.workflow_id === flow.mainWorkflow.split('/').pop() ? [main] : [staging];
+      if (method === jobs) return args.run_id === staging.id ? stagingJobs : byAttempt[3];
+      if (method === earlierJobs) return byAttempt[args.attempt_number] || [];
+      // Only the later attempt's artifacts remain; the record of attempt 1 is gone.
+      if (method === artifacts)
+        return args.run_id === staging.id
+          ? stagingRecords
+          : [{ id: 70, name: 'site-staging-promotion-' + entry.runId + '-3', expired: false }];
+      throw new Error('unexpected method');
+    },
+  };
+  const find = (lost) => flow.findRecovery(api, { ...context, runId: 99 }, lost);
+  assert.deepEqual(await find(), { lostRecovery: entry.runId + '-1' });
+  // Without the owner's entry, or for another attempt or workflow, it still blocks.
+  await assert.rejects(find([]), /recovery expired/);
+  await assert.rejects(find([{ ...entry, attempt: '2' }]), /recovery expired/);
+  await assert.rejects(find([{ ...entry, workflow: flow.workflow }]), /recovery expired/);
+  await assert.rejects(find([{ ...entry, runId: '48755058428' }]), /recovery expired/);
+  // An older PR staging promotion whose record expired does not hide the entry.
+  stagingJobs = [
+    {
+      name: 'promote',
+      conclusion: 'success',
+      run_attempt: 1,
+      completed_at: '2026-12-10T16:57:53Z',
+    },
+  ];
+  stagingRecords = [{ id: 61, name: 'site-staging-recovery-60-1', expired: true }];
+  assert.deepEqual(await find(), { lostRecovery: entry.runId + '-1' });
+  // A newer promotion without its record still blocks; the entry does not cover it.
+  stagingJobs[0].completed_at = '2026-12-12T12:00:00Z';
+  await assert.rejects(find(), /recovery expired/);
+  stagingRecords = [{ id: 61, name: 'site-staging-recovery-60-1', expired: false }];
+  // Once a newer promotion wrote its own record, the entry no longer applies.
+  assert.deepEqual(await find(), {
+    runId: '60',
+    attempt: '1',
+    controller,
+    stateId: '61',
+    workflow: flow.workflow,
+  });
+});
+test('a lost record binds the served stable revision to its exact source and digest', async () => {
+  const base = 'https://staging.' + flow.project + '.pages.dev',
+    [entry] = flow.lostRecoveries;
+  const serve =
+    (body, status = 200) =>
+    async () =>
+      new Response(body, { status });
+  const revision = { sourceCommit: entry.sourceCommit, publicDigest: entry.publicDigest };
+  assert.deepEqual(await flow.priorStable(base, null, serve(JSON.stringify(revision))), {
+    firstPromotion: false,
+    lostRecovery: true,
+  });
+  for (const changed of [
+    { ...revision, publicDigest: 'd'.repeat(64) },
+    { ...revision, sourceCommit: source },
+    {},
+  ])
+    await assert.rejects(flow.priorStable(base, null, serve(JSON.stringify(changed))), /untracked/);
+  await assert.rejects(flow.priorStable(base, null, serve('not json')), /untracked/);
+  await assert.rejects(
+    flow.priorStable(base, null, serve(JSON.stringify(revision)), []),
+    /untracked/,
+    'without the entry the served revision is untracked'
+  );
+  // A found record is checked as before; the ledger does not override it.
+  await assert.rejects(
+    flow.priorStable(
+      base,
+      { sourceCommit: source, publicDigest: 'd'.repeat(64) },
+      serve(JSON.stringify(revision))
+    ),
+    assert.AssertionError
+  );
+});

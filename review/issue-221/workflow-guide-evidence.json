@@ -1,9 +1,10 @@
 {
-  "base_sha": "28856f02f2370aae8536454108d6f731721504a9",
-  "scope_sha256": "9205e0c7bcb94db27ea0808ccaf805355135de9568634c7445b7c4010e8318e0",
+  "base_sha": "0fc80b49967db7b4da3ab45b0c1854bf5cc6deaf",
+  "scope_sha256": "808d092b9ae0f8972f842cdf685234e8fa2db2346554895f5d45a6deae4bdfab",
   "paths": [
     "guides/SITE-STAGING.md",
     "tests/review-flow.test.cjs",
+    "tools/quality/secrets-publication.json",
     "tools/staging/review-flow.cjs"
   ],
   "disposition": "unchanged",
@@ -11,6 +12,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "Issue 221: the staging recovery lookup in tools/staging/review-flow.cjs now finds the newest successful promote across all attempts of a run and the attempt that actually wrote its record, after a Re-run failed jobs and a failed Re-run all jobs on main restage 48755058427 blocked every staging promotion. Routes, triggers, gates and owner controls are unchanged; the guide does not describe the recovery lookup, and SITE-STAGING states the tolerance.",
-  "reviewer_execution": "A fresh nonauthor subagent (afbaeb5c2af53af8d) reviewed the code, tests and SITE-STAGING change with nothing blocking; its minor findings (resolve the origin attempt first, guide note on older re-run runs) are applied. The disposition for this guide's two sections was assessed by the authoring agent, not by a fresh reviewer. A later commit only moved the attempt search into a helper to meet the complexity limit, without changing behaviour; that refactor was not re-read by a fresh reviewer."
+  "rationale": "Issue 221: Re-run all jobs on main restage 48755058427 deleted the artifacts of its earlier attempts, including the recovery record of the live staging package, so every promotion stopped. tools/staging/review-flow.cjs gains a frozen lostRecoveries ledger: only while a listed record is the newest promotion does the next promotion proceed without automatic rollback, and the prior-stable check binds the served revision to the entry's source and public digest. Adding an entry needs an owner-merged change, which the existing owner-merge and TRUST text already covers. Routes, triggers, gates and owner controls are unchanged, and these sections do not describe recovery lookup or rollback; SITE-STAGING states the ledger.",
+  "reviewer_execution": "A fresh nonauthor subagent (a9830c6c1b2b69f03) reviewed the code, tests, both promote workflows and the SITE-STAGING change, ran findRecovery read-only against the live API, and judged that these two sections need no change. Its blocking item was this record's refresh. Its should-fix items are applied: the guide now limits the blocked case to a failed promotion that changed the served revision, and the code states that the prior command sees only whether a record file exists. Binding prior to the exact reported entry needs a workflow change and is deferred. Its minor items (a warning for a promotion without rollback, more tests) are applied. The follow-up commit with these fixes was not re-read by a fresh reviewer. A later commit only appends the entry's two public identifiers to tools/quality/secrets-publication.json, after the CI secrets scan flagged them; it changes no routes, gates or controls and was not re-read by a fresh reviewer."
 }
