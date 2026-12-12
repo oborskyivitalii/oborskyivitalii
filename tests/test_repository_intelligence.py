@@ -698,6 +698,16 @@ class NavigationSafetyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ri.verify(self.root, self.cfg)
 
+    def test_markdown_title_is_the_only_projected_content(self):
+        # Issue 226: body edits stay fresh, but the map projects each Markdown title.
+        self.write("notes/plan.md", "# Plan\n\nFirst body.\n")
+        self.materialize()
+        self.write("notes/plan.md", "# Plan\n\nRewritten body.\n")
+        ri.verify(self.root, self.cfg)
+        self.write("notes/plan.md", "# Renamed plan\n\nRewritten body.\n")
+        with self.assertRaisesRegex(ValueError, "Stale or altered RI context"):
+            ri.verify(self.root, self.cfg)
+
     def test_tracked_review_binaries_use_git_blob_identity(self):
         git = ["git", "-C", str(self.root)]
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)

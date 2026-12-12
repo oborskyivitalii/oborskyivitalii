@@ -571,14 +571,13 @@ test('RI coupling permits only derived identity recalculation while retaining al
     layers: ['unchanged'],
     checks: ['unchanged'],
     reviewed_source_identity: {
-      algorithm: 'sha256-path-content-map-v1',
+      algorithm: 'sha256-path-map-v2',
       digest: 'a'.repeat(64),
-      inputs: [{ path: '.github/repository-paths.json', sha256: 'b'.repeat(64) }],
+      inputs: [{ path: '.github/repository-paths.json' }],
     },
   };
   const after = structuredClone(before);
   after.reviewed_source_identity.digest = 'c'.repeat(64);
-  after.reviewed_source_identity.inputs[0].sha256 = 'd'.repeat(64);
   assert.equal(runner.riIdentityCompatible(before, after), true);
   for (const mutate of [
     (value) => {
@@ -591,10 +590,13 @@ test('RI coupling permits only derived identity recalculation while retaining al
       value.review.issue = 'another owner';
     },
     (value) => {
-      value.reviewed_source_identity.inputs.push({
-        path: 'tools/new-policy.cjs',
-        sha256: 'e'.repeat(64),
-      });
+      value.reviewed_source_identity.inputs.push({ path: 'tools/new-policy.cjs' });
+    },
+    (value) => {
+      value.reviewed_source_identity.inputs[0].sha256 = 'e'.repeat(64);
+    },
+    (value) => {
+      value.reviewed_source_identity.algorithm = 'sha256-path-content-map-v1';
     },
     (value) => {
       value.reviewed_source_identity.digest = 'malformed';

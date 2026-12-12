@@ -322,7 +322,7 @@ process.stdout.write(JSON.stringify(observations));
         self.write(path, "// Changed profile-selection behavior\n")
         self.assertTrue(ci.verify(self.root)["pass"])
 
-    def test_reviewer_prompt_edits_and_unmapped_additions_require_review(self):
+    def test_reviewer_prompt_edits_stay_fresh_but_unmapped_additions_need_review(self):
         existing = "agents/reviewers/README.md"
         self.write(existing, "# Common reviewer contract\n")
         self.data["layers"][0]["paths"].append(existing)

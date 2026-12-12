@@ -260,7 +260,7 @@ correspondence never enter the repository.
 
 Every file and directory needs a purpose, role and owner in
 [the path catalog](.github/repository-paths.json); add or remove entries with path
-changes. After path, catalog or RI config changes, rebuild and verify RI under the
+changes. After path, catalog, RI config or Markdown title changes, rebuild and verify RI under the
 [RI contract](.github/REPOSITORY-INTELLIGENCE.md), and keep the
 [RI/CI map](.github/ri-ci-map.json) current when RI changes. Canonical sources, live
 issues and Git/GitHub prevail over searchable history.

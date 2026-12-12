@@ -137,7 +137,7 @@ path changes. Missing, stale, blank-purpose and dangling-owner entries fail.
 The derived [REPOSITORY-MAP](../REPOSITORY-MAP.md) is a current entry bounded to
 32,768 UTF-8 bytes: root routes, current areas, configured concern owners, live
 instructions, check entrypoints and retrieval recipes. It omits exhaustive history.
-[agent-context.json](repository-intelligence/agent-context.json) adds exact source
+[agent-context.json](repository-intelligence/agent-context.json) adds the path
 identity, discovered instructions, configured owner aliases and validation routes.
 Both are generated from the same projection; do not edit either by hand.
 
@@ -208,7 +208,8 @@ producer. Empty/untracked directories do not become repository artifacts.
 Since issue 226 the committed views bind the path inventory and catalog
 metadata, not file contents: `source_identity` lists each path with a `tracked`
 or `derived` mode and digests that list (`sha256-path-inventory-v1`). Editing a
-file's bytes keeps both views fresh; adding, removing or renaming a path, or a
+file's bytes keeps both views fresh, except a change to a Markdown file's first
+`#` title, which the views project; adding, removing or renaming a path, or a
 catalog, config or producer change, makes them stale. Read the owning source for
 current bytes. The scan still reads every input to enforce the bounds, and a
 tracked `review/` file that Git stores without text conversion (issue 224) is
@@ -221,7 +222,8 @@ Unsafe paths, symlinks, unsupported source tables or bounds fail visibly.
 The two RI outputs use `derived` identity records to avoid recursive hashing;
 `verify` compares exact regenerated UTF-8 bytes (including final LF) of JSON/map,
 rejecting whitespace-only edits and CRLF changes as well as semantic mutation. Config, catalog,
-producer and path changes invalidate freshness; content edits do not. Root AGENTS is bounded to 100 lines and
+producer and path changes invalidate freshness; other content edits do not,
+except Markdown `#` titles. Root AGENTS is bounded to 100 lines and
 MEMORY to 120 with required sections. Ordinary reviewed local/CI execution is
 implementation evidence, not a target-owned candidate security comparison.
 

@@ -293,7 +293,11 @@ def blob_identities(root):
 
 
 def scan(root, outputs):
-    """Hash every input, decode bounded navigation text, then admit tracked paths."""
+    """Read every input within bounds, decode navigation text, then admit tracked paths.
+
+    Digests computed here enforce bounds and decode consistency only; since issue
+    226 they are not published in the committed views.
+    """
     records, texts, size_total, hash_total = [], {}, 0, 0
     blobs = blob_identities(root) or {}
     for relative, path in repository_files(root, outputs):
@@ -705,7 +709,7 @@ def build(root, config_path):
             "Navigation only; read owning sources and current GitHub state.",
             "No semantic graph, impact traversal or trusted tested-merge comparison.",
             "Ignored local build/cache directories are excluded; tracked exclusions fail.",
-            "Paths and catalog metadata only; file contents are not hashed, so read the owning source for current bytes.",
+            "Paths, catalog metadata and Markdown titles only; file contents are not hashed, so read the owning source for current bytes.",
             "Lexical miss or untranslated query does not establish absence.",
         ],
         "source_identity": path_identity(records),

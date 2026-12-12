@@ -98,7 +98,8 @@ def control_paths(root):
     """Fixed input families plus catalog-owned RI/acceptance controls.
 
     MEMORY content is deliberately outside coupling identity: its bounded format
-    is a producer contract; changing a dated handoff still invalidates RI itself.
+    is a producer contract; RI lists the handoff as an inventory path and enforces
+    its format bounds.
     All reviewer prompts and workflow definitions are watched, including new files
     absent from the catalog or assigned another owner. Test
     profile selection and stage-gate control families are explicitly watched;
