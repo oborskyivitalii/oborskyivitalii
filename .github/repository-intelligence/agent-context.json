@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "00e32e3cb3eb81592fcfc40cb0616846b69db279ba16f08119c331ee6672365c",
+    "digest": "d10ad30a47cb955ae7294ce2be7f33bafc8d2e37f2b1744b999209667931d6dc",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -392,7 +392,7 @@
       {
         "path": ".github/acceptance/issue-257.json",
         "identity_mode": "content",
-        "sha256": "0ff46d17b67e159c9968dfa7ada8e8862a4af71388c2e4150207929ba3cdf2b2"
+        "sha256": "401f81e19d065cdde641f73e12bcaca5684d707b5176f210ef21b544f71fe922"
       },
       {
         "path": ".github/acceptance/issue-31.json",
@@ -526,7 +526,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "f5365e6a849b85b3608ead35d8df0dbe5ee1f6bf9774172a0e7796951e100e83"
+        "sha256": "e0a9ebe87acaffb6df7ec41a6ef68f50eac9de76e3944171ed4c1177681f842e"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1745,7 +1745,7 @@
       {
         "path": "guides/REPOSITORY-WORKFLOW.md",
         "identity_mode": "content",
-        "sha256": "277c448283327e2f5216c34dcab4b7d137647494806dc53a3b80ee7fbd8dda82"
+        "sha256": "1ff0e39affc9eafc421c4cce79fe01ad04bc4868f06751a71171cdc58885a1c3"
       },
       {
         "path": "guides/SITE-ANALYTICS.md",
@@ -1805,7 +1805,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "b6b4282443e5ce42a6f46cb553ae4300d9a3e231dcab284a8dcedee2003c38ea"
+        "sha256": "b84062676ddd2534fd94e5ca2afb2b3f62952495ba54b0ab209584f9dac1fa11"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -6128,7 +6128,7 @@
       {
         "path": "review/issue-257/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "3affac6803960bc41575edfe8e6c65cc5f9d31411f11e82e0728264f7163e54f"
+        "sha256": "f33a21eae48522cd1a929cd746f7cf183002aa620e273930ba0a912e433b4a41"
       },
       {
         "path": "review/issue-31/2026-10-07-analysis.md",
@@ -13981,7 +13981,7 @@
       {
         "path": "tests/main-restage.test.cjs",
         "identity_mode": "content",
-        "sha256": "ef3f60a45d6eb43f05e63e5c8e991cdabc606370ea939fe69f6c4ac8e97f85d3"
+        "sha256": "8184e183b6e0f45df376cebcb602eb5baf29ce1f5acb42f060ee143b233eb115"
       },
       {
         "path": "tests/native-display.test.cjs",

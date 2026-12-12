@@ -1,12 +1,17 @@
 {
   "base_sha": "79bbac28219c01c5516a36b3edc57136fb4c247e",
-  "scope_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "paths": [],
-  "disposition": "unchanged",
+  "scope_sha256": "5f485e302ca921dc6325a190e428556dfb9e53abec18d9d59dc7088126a481dc",
+  "paths": [
+    ".github/ri-ci-map.json",
+    ".github/workflows/site-main-restage.yml",
+    "guides/SITE-STAGING.md",
+    "tests/main-restage.test.cjs"
+  ],
+  "disposition": "updated",
   "sections": [
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "placeholder",
-  "reviewer_execution": "placeholder"
+  "rationale": "Issue 257 makes the main restage record job retry a failed Sigstore attestation once after a 60-second pause, and drafts an owner-only emergency route in SITE-STAGING for a staging-controller fix that staging cannot admit. Delivery routes and controls described the strict up-to-date rule as still on; the owner has since turned it off and allowed merge commits only (issue 221 RULESET gate, read back on 12 December 2026), so that sentence is updated. The record attestation retry does not change any route, control or trust decision that the section describes, and the emergency route is only a proposal in SITE-STAGING until the owner approves it in issue 257; if the owner approves it, Delivery routes and controls gets a pointer to it before merge. Keeping this guide current is unaffected.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a26be78b21442da92) reviewed the workflow retry, its test, the SITE-STAGING route and both sections of this guide at commit 714ba6eb. It found no blocking defect in the workflow or the test. Its should-fix items were applied by the authoring agent: the route was narrowed to named controller files, moved out of the recovery paragraph, given the evidence list, the owner-only steps with manual merge at the reviewed head, and a fuller read-back; pointers were added from the no-bypass statements; the stale strict wording in both guides was corrected; the acceptance policy gained the STYLE check and a REVIEW gate on AC03; and the test was hardened with a negative case. It also suggested binding the lost-recovery prior to the exact ledger entry, which is deferred and recorded in issue 257 because the only entry is no longer selected. These follow-up edits were not re-read by a fresh reviewer."
 }
