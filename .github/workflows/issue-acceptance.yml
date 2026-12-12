@@ -131,7 +131,8 @@ jobs:
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-237.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-242.json' ||
           env.ACCEPTANCE_POLICY == '.github/acceptance/issue-244.json' ||
-          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-226.json'
+          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-226.json' ||
+          env.ACCEPTANCE_POLICY == '.github/acceptance/issue-257.json'
         run: |
           npm ci --prefix tools/publishing/toolchain --ignore-scripts
           tools/quality/toolchain/venv/bin/pip install --disable-pip-version-check --no-deps "$(python3 tools/publishing/web-media.py --requirement)"
