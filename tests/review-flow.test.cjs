@@ -1001,6 +1001,7 @@ test('recovery uses only actual successful main promotions from dispatch or owne
   };
   const workflowRuns = () => {},
     jobs = () => {},
+    earlierJobs = () => {},
     artifacts = () => {};
   let runs = [run],
     records = [{ id: 11, name: 'site-staging-recovery-10-2', expired: false }];
@@ -1011,22 +1012,25 @@ test('recovery uses only actual successful main promotions from dispatch or owne
       actions: {
         listWorkflowRuns: workflowRuns,
         listJobsForWorkflowRun: jobs,
+        listJobsForWorkflowRunAttempt: earlierJobs,
         listWorkflowRunArtifacts: artifacts,
       },
     },
     paginate: async (method, args) =>
-      method === workflowRuns
-        ? runs.filter((x) => x.path.endsWith('/' + args.workflow_id))
-        : method === jobs
-          ? [
-              {
-                name: 'promote',
-                conclusion: args.run_id === 12 ? 'skipped' : 'success',
-                run_attempt: jobAttempt,
-              },
-              { name: 'mirror-recovery', conclusion: mirrorStatus },
-            ]
-          : records,
+      method === earlierJobs
+        ? []
+        : method === workflowRuns
+          ? runs.filter((x) => x.path.endsWith('/' + args.workflow_id))
+          : method === jobs
+            ? [
+                {
+                  name: 'promote',
+                  conclusion: args.run_id === 12 ? 'skipped' : 'success',
+                  run_attempt: jobAttempt,
+                },
+                { name: 'mirror-recovery', conclusion: mirrorStatus },
+              ]
+            : records,
   };
   const previous = await flow.findRecovery(api, { ...context, runId: 20 });
   assert.deepEqual(previous, {
@@ -1274,90 +1278,96 @@ test('workflow publishes through the official action, excludes full tests from P
       assert.match(match[1], /@[a-f0-9]{40}$/, 'pin third-party actions');
 });
 
-// Issue 221: a reused promote keeps the attempt whose artifact it wrote.
-test('recovery: a promote reused by Re-run failed jobs keeps the attempt that actually ran it', async () => {
+// Issue 221: main restage 48755058427 promoted in attempt 1, the owner re-ran its
+// failed record job (attempt 2 reuses promote under its own number), and a
+// Re-run all jobs attempt 3 failed before deploying. Stable still serves the
+// attempt-1 package, so that record is the live recovery.
+test('recovery: the newest successful promote of any attempt is found, with the attempt that wrote its record', async () => {
+  const at = { started_at: '2026-12-11T10:01:56Z', completed_at: '2026-12-11T10:03:09Z' };
   const run = {
     id: 40,
     run_attempt: 3,
     path: flow.mainWorkflow,
     head_branch: 'main',
     event: 'workflow_dispatch',
-    conclusion: 'success',
+    conclusion: 'failure',
     head_sha: controller,
   };
-  const at = { started_at: '2026-12-11T10:01:56Z', completed_at: '2026-12-11T10:03:09Z' };
   const workflowRuns = () => {},
     jobs = () => {},
-    attemptJobs = () => {},
+    earlierJobs = () => {},
     artifacts = () => {};
-  // Attempt 1 ran promote; attempts 2 and 3 reused it under their own numbers.
   let byAttempt = {
     1: [{ name: 'promote', conclusion: 'success', run_attempt: 1, ...at }],
     2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at }],
+    3: [{ name: 'promote', conclusion: 'failure', run_attempt: 3 }],
   };
   let records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  const reads = [];
   const api = {
     rest: {
       actions: {
         listWorkflowRuns: workflowRuns,
         listJobsForWorkflowRun: jobs,
-        listJobsForWorkflowRunAttempt: attemptJobs,
+        listJobsForWorkflowRunAttempt: earlierJobs,
         listWorkflowRunArtifacts: artifacts,
       },
     },
     paginate: async (method, args) => {
       if (method === workflowRuns)
         return args.workflow_id === flow.mainWorkflow.split('/').pop() ? [run] : [];
-      if (method === jobs)
-        return [{ name: 'promote', conclusion: 'success', run_attempt: 3, ...at }];
-      if (method === attemptJobs) {
-        assert.ok(byAttempt, 'earlier attempts must not be read');
+      if (method === jobs) return byAttempt[run.run_attempt];
+      if (method === earlierJobs) {
+        reads.push(args.attempt_number);
         return byAttempt[args.attempt_number] || [];
       }
       if (method === artifacts) return records;
       throw new Error('unexpected method');
     },
   };
-  const find = () => flow.findRecovery(api, { ...context, runId: 99 });
-  assert.deepEqual(await find(), {
+  const live = {
     runId: '40',
     attempt: '1',
     controller,
     stateId: '41',
     workflow: flow.mainWorkflow,
-  });
-  // A promote that differs in an earlier attempt ran in the current attempt:
-  // without its own artifact the record is still missing.
-  byAttempt = {
-    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at, completed_at: 'x' }],
   };
-  await assert.rejects(find, /recovery expired/);
-  // An expired original artifact still blocks.
-  byAttempt = {
-    1: [{ name: 'promote', conclusion: 'success', run_attempt: 1, ...at }],
-    2: [{ name: 'promote', conclusion: 'success', run_attempt: 2, ...at }],
-  };
-  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: true }];
-  await assert.rejects(find, /recovery expired/);
-  // A missing timestamp never matches.
-  byAttempt = {
-    2: [
-      {
-        name: 'promote',
-        conclusion: 'success',
-        run_attempt: 2,
-        started_at: null,
-        completed_at: null,
-      },
-    ],
-  };
-  await assert.rejects(find, /recovery expired/);
-  // With the current attempt's own artifact, earlier attempts are not consulted.
-  records = [{ id: 43, name: 'site-staging-recovery-40-3', expired: false }];
-  byAttempt = null;
-  const current = await find();
-  assert.equal(current.attempt, '3');
-  // The origin attempt matches the record the original attempt wrote.
+  // Another writer's run looks it up.
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 99 }), live);
+  // An artifact a re-run job uploaded under the reusing attempt's name is ignored.
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 49, name: 'site-staging-recovery-40-2', expired: false },
+  ];
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 99 }), live);
+  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  // The same run's next attempt (4) also finds its own earlier live package.
+  assert.deepEqual(await flow.findRecovery(api, { ...context, runId: 40, runAttempt: 4 }), live);
+  // Attempt 1 of the run never reads its own promote.
+  reads.length = 0;
+  assert.equal(await flow.findRecovery(api, { ...context, runId: 40, runAttempt: 1 }), null);
+  assert.deepEqual(reads, []);
+  // Re-run all jobs: attempt 2 promoted on its own (other times) with its record.
+  byAttempt[2] = [
+    { name: 'promote', conclusion: 'success', run_attempt: 2, started_at: 'b', completed_at: 'c' },
+  ];
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 42, name: 'site-staging-recovery-40-2', expired: false },
+  ];
+  assert.equal((await flow.findRecovery(api, { ...context, runId: 99 })).attempt, '2');
+  // Its record expired: the older attempt's record is not a substitute.
+  records = [
+    { id: 41, name: 'site-staging-recovery-40-1', expired: false },
+    { id: 42, name: 'site-staging-recovery-40-2', expired: true },
+  ];
+  await assert.rejects(flow.findRecovery(api, { ...context, runId: 99 }), /recovery expired/);
+  // A missing timestamp never links attempts.
+  byAttempt[1] = [{ name: 'promote', conclusion: 'success', run_attempt: 1, started_at: null }];
+  byAttempt[2] = [{ name: 'promote', conclusion: 'success', run_attempt: 2, started_at: null }];
+  records = [{ id: 41, name: 'site-staging-recovery-40-1', expired: false }];
+  await assert.rejects(flow.findRecovery(api, { ...context, runId: 99 }), /recovery expired/);
+  // The origin attempt matches the record that attempt wrote.
   assert.equal(
     flow.recoveryState(
       {

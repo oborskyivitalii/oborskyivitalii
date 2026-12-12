@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "49ba1e47dd06e96708cfbc6f7ee8ae36c4199169f6564d010420ad849deb9b9d",
+    "digest": "8819eb0d14ebcd6ace81e8860fd9ba8ca3f8cd99d806b942ec90620d7edb187a",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1800,7 +1800,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "a9daeb5aef7bb4be7d861b847e73ea3486c765d697aaf2e4c90b6eb7aa1076ce"
+        "sha256": "e984374eb4d1d5857e0275505898ace0cd36813f4fe31113cfbd018c36e01d16"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -14131,7 +14131,7 @@
       {
         "path": "tests/review-flow.test.cjs",
         "identity_mode": "content",
-        "sha256": "6b830eba322fd7b06daac3736a883a2c163c5d6e5550465b23699c727a3c2683"
+        "sha256": "45900cf63615205ea50209597c58361285bb69ef3a6c8f3be1c792af2387d666"
       },
       {
         "path": "tests/reviewer-admission.test.cjs",
@@ -15651,7 +15651,7 @@
       {
         "path": "tools/staging/review-flow.cjs",
         "identity_mode": "content",
-        "sha256": "98d0bfb67cabaad4a6ecfff1a2f536cd00a299cb64001de6de69a423fab3c50a"
+        "sha256": "3403939885b9484ca065b09477c82d5905b4674984a5b4f31e5e6dac5ff34fd7"
       },
       {
         "path": "tools/staging/selftest.cjs",
