@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "8acb7e1f4ae9de4f674e519b9f37cede1c79383f3fa29b97fab9c70a9d4d58a8",
+    "digest": "e7d0ec963698fd49ff3895b7e150d124c1d0f895d0297cb25c3ae149c29b07d7",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -313,6 +313,10 @@
       },
       {
         "path": ".github/acceptance/issue-244.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-257.json",
         "identity_mode": "tracked"
       },
       {
@@ -5281,6 +5285,10 @@
       },
       {
         "path": "review/issue-244/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-257/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -14473,6 +14481,17 @@
         "AGENTS.md"
       ],
       "title": "issue-244.json"
+    },
+    {
+      "path": ".github/acceptance/issue-257.json",
+      "kind": "file",
+      "purpose": "Issue257 acceptance policy mapping the record attestation retry, the owner-only staging-controller emergency route and fresh RI criteria to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-257.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -28129,6 +28148,17 @@
       "path": "review/issue-244/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue244 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-257/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue257 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -52398,6 +52428,16 @@
       "path": "review/issue-244",
       "kind": "directory",
       "purpose": "Issue244 advisory acceptance scope wording correction independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-257",
+      "kind": "directory",
+      "purpose": "Issue257 staging deadlock prevention independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
