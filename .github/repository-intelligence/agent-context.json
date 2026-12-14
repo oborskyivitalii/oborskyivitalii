@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "330388c8a2b9e23c14876db4083544424273b8a19b2c5710d24038b26dca8da7",
+    "digest": "ed20b6b9a618ce9ca234b933595f8125f5b52d3eb2947425366f531a8cd110a3",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -526,7 +526,7 @@
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "18eb0312666dc16f52503b149fae5a2e6c91ba5ce694956ea6ba674e36376dbb"
+        "sha256": "5082cd72ef801ce4d2c6e90aaf5ebf6d264419cad635568c3dac993bc08fb2d3"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -601,7 +601,7 @@
       {
         "path": ".github/workflows/site-release-candidate.yml",
         "identity_mode": "content",
-        "sha256": "f9cb1d3c9ba6e76993dd7cd2ed59bbe1b3f500804a2bd1c068468e1bbc2566c8"
+        "sha256": "9dc3d5f41cc5613d6323d93b7f2b4a83956a946fdef4dc98ecce160a0c00b92f"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -6078,7 +6078,7 @@
       {
         "path": "review/issue-221/workflow-guide-evidence.json",
         "identity_mode": "content",
-        "sha256": "dafa6aa3fa1a246806cfc88b985fb46910edd6086af60ff7f668bc0450254371"
+        "sha256": "18896380c3183fae89ad039d8a0ee5ef05d561136a8b59953f65c2f7df5218c6"
       },
       {
         "path": "review/issue-224/2026-11-28-ri-blob-identity-review.md",
@@ -14116,7 +14116,7 @@
       {
         "path": "tests/release-auto.test.cjs",
         "identity_mode": "content",
-        "sha256": "040f63ecf67ef9fb1f4538900bbe4081a7bfa1ae048430804d7cf862fc60ced7"
+        "sha256": "76c59219ee2b696120e64d03ca2d27aa84bd964deeb9e1ee1755a8394a4076b8"
       },
       {
         "path": "tests/release-controller.test.cjs",
