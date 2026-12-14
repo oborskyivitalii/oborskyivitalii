@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "ed20b6b9a618ce9ca234b933595f8125f5b52d3eb2947425366f531a8cd110a3",
+    "digest": "e049bcee7859718d9ac1cea8deb2deecf310953cac7b3680a9e1c9504432b6a7",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -14116,7 +14116,7 @@
       {
         "path": "tests/release-auto.test.cjs",
         "identity_mode": "content",
-        "sha256": "76c59219ee2b696120e64d03ca2d27aa84bd964deeb9e1ee1755a8394a4076b8"
+        "sha256": "c881f18ad756ef683cf36ebb7ad86f7d4a648acecae7a581bcc2ca9a6ba53903"
       },
       {
         "path": "tests/release-controller.test.cjs",
@@ -15376,7 +15376,7 @@
       {
         "path": "tools/release/actions.cjs",
         "identity_mode": "content",
-        "sha256": "b1ae90007cae1c576bd8bf4ffbc37f424de325aef9e559309a77c34f575107f2"
+        "sha256": "1879dad04c1c5aecb1593d67011cef88d4330109a7a8d4ff86be6ce225467038"
       },
       {
         "path": "tools/release/archive.cjs",
@@ -15391,7 +15391,7 @@
       {
         "path": "tools/release/controller.cjs",
         "identity_mode": "content",
-        "sha256": "0954006e61a2921396fb7c74c86e0eaaf0a4e284f21a76bbf2a77e1bdcdb9a37"
+        "sha256": "f9f3d280e0d99fc58eb1095db6aa1322017f593d5a6ad6766ac387062bbeafc8"
       },
       {
         "path": "tools/release/edition-archive.cjs",
