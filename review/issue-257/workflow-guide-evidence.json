@@ -1,0 +1,18 @@
+{
+  "base_sha": "9b13e9db1950dc2fe4d6497a3dc6662ce86e4366",
+  "scope_sha256": "be7a68fe4294eaa60d2290dbfca501a3c2df5096b0b21593d191efa5dcb18c41",
+  "paths": [
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    ".github/workflows/site-main-restage.yml",
+    "guides/SITE-STAGING.md",
+    "tests/main-restage.test.cjs"
+  ],
+  "disposition": "updated",
+  "sections": [
+    "Keeping this guide current",
+    "Delivery routes and controls"
+  ],
+  "rationale": "Issue 257 makes the main restage record job retry a failed Sigstore attestation once after a 60-second pause, and adds an owner-only emergency route to SITE-STAGING for a staging-controller fix that staging cannot admit. The owner approved the route on 12 December 2026 (issue 257 ROUTE gate). Delivery routes and controls changes in two places. Its strict sentence described the up-to-date rule as still on; the owner has since turned it off and allowed merge commits only (issue 221 RULESET gate, read back on 12 December 2026), so the sentence now says so. It also gains a pointer to the emergency route as the only route when a staging-controller defect blocks the staging of its own fix. The record attestation retry changes no route, control or trust decision that the section describes, and neither does adding the issue 257 policy to the acceptance job's tool-install lists (quality, Python and publisher toolchains), which only lets its existing checks run in CI. Keeping this guide current is unaffected.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a26be78b21442da92) reviewed the workflow retry, its test, the route draft and both sections of this guide at commit 714ba6eb and found no blocking defect. Its should-fix items were applied: route scope, placement, evidence list, owner-only steps and read-back; pointers from the no-bypass statements; strict wording; the STYLE check and REVIEW gate on AC03; a negative test case. Binding the lost-recovery prior to the exact ledger entry is deferred and recorded in issue 257. After the owner approved the route, a second fresh nonauthor reviewer subagent (a76696e871f59b5d3) re-read the follow-up edits at commit cf4fb9d7, including both sections of this guide. Its only blocking item was stale generated files, fixed here. It also found that advising Re-run failed jobs after a double record failure would sign a later attempt whose staging evidence production cannot find, so SITE-STAGING now says the owner dispatches Site main restage with the SHA instead; that two strict sentences in SITE-STAGING were still in the present tense; and smaller wording and test-precision items, all applied. One applied item changes the approved route wording: the owner now confirms the reviewed head immediately before the emergency merge. The edits after commit cf4fb9d7, including the acceptance workflow install-list entries added after the CI acceptance job failed without the pinned tools, were made by the authoring agent and were not re-read by a fresh reviewer. Main was then merged in after PR 259 (one test command and reviewer selection, outside this record's paths), and the base is now that main commit."
+}

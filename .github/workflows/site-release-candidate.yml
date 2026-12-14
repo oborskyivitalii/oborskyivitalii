@@ -153,9 +153,11 @@ jobs:
         with:
           script: |
             const {binding,identity}=await require('./tools/release/auto.cjs').candidateRights(github,context,'quality-artifact',core);
-            const fs=require('node:fs');
-            fs.mkdirSync('rights-acceptance',{recursive:true});
-            fs.writeFileSync('rights-acceptance/rights-acceptance.json',JSON.stringify({schema:1,kind:'rights-coverage-binding',binding,identity,plainManifest:JSON.parse(process.env.PLAIN_MANIFEST)},null,2)+'\n');
+            // Outside the checkout: the package gate below requires clean source.
+            const fs=require('node:fs'),path=require('node:path');
+            const dir=path.join(process.env.RUNNER_TEMP,'rights-acceptance');
+            fs.mkdirSync(dir,{recursive:true});
+            fs.writeFileSync(path.join(dir,'rights-acceptance.json'),JSON.stringify({schema:1,kind:'rights-coverage-binding',binding,identity,plainManifest:JSON.parse(process.env.PLAIN_MANIFEST)},null,2)+'\n');
         env:
           PLAIN_MANIFEST: ${{ needs.resolve.outputs.plain_manifest }}
       - name: Retain the rights acceptance binding (AC05 automatic route only)
@@ -163,7 +165,7 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: site-production-rights-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
-          path: rights-acceptance/
+          path: ${{ runner.temp }}/rights-acceptance/
           if-no-files-found: error
           retention-days: 90
       - name: Bind production derivation to the original successful staging
