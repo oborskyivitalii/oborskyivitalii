@@ -1,15 +1,16 @@
 {
-  "base_sha": "329705b21a6d677bd7bed4c26584c4e67cf34d41",
-  "scope_sha256": "8de2da28a3f386fe74692fbccf95beca4c257339f0ac07e1bca9895b004c8e7b",
+  "base_sha": "4d684bd0333c2dc29b11457af2edfdc83ceb4ebb",
+  "scope_sha256": "d55946efed339d6100eed98c9ccf1c6ffa0171b4050314699f16b6cb210da4a5",
   "paths": [
-    ".github/workflows/site-release-candidate.yml",
-    "tests/release-auto.test.cjs"
+    "tests/release-auto.test.cjs",
+    "tools/release/actions.cjs",
+    "tools/release/controller.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "The first accepted automatic production candidate (run 49014985260) failed at the clean-source package gate because the AC05 rights acceptance binding was written into the checkout. This change writes the binding under RUNNER_TEMP and uploads it from there, with the same artifact name and file, and adds a test that every upload before the package gate lies outside the checkout or is ignored by git. Delivery routes and controls describes the automatic route, its switches, the owner's rights acceptance on issue 7 and the two Approves, not where the candidate keeps the binding file, so no statement changes. Keeping this guide current is unaffected.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (a724625ac040bb1d9) reviewed the workflow change and the test against base 329705b2, read the failed run's log, and checked the production reader (auto.cjs rightsBinding and the restage downloader), the RUNNER_TEMP precedent in change-admission.yml, and the rest of the automatic route for other writes before a clean-source check. It found no blocking issue and no other such write. Its three minor test items were applied by the authoring agent (split multi-line upload paths, drop the assertion tied to .gitignore, state that the test covers uploads only); that edit was not re-read by a fresh reviewer. Both sections of this guide were re-read for the disposition by the authoring agent."
+  "rationale": "The second automatic production run (49363512508) stopped in its publish job before any deploy: publicArtifact checked the candidate artifact's producer as a manual workflow_dispatch, while an automatic candidate is a workflow_run. publicInputs now passes the run's route to publicArtifact and then to producer, as stagingValidation already does, and requires the artifact to come from the validated candidate run. Two tests cover the controller and the adapter. Delivery routes and controls describes the automatic route, its switches, the owner's rights acceptance on issue 7 and the two Approves, not which producer checks the publish job runs, so no statement changes. Keeping this guide current is unaffected.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a2f6734345fa016ff) reviewed the first version of this change against base 4d684bd0, read the failed job's log, and walked every later step of the automatic publish job and the functions it calls, plus the next release's receipt check and a manual rollback to an automatic archive. It found no other check that assumes a manual dispatch and no code issue. Its blocking item was configuration: runs 49362629278 and 49363512508 show no Approve on preview or production, which the owner was asked to set before this merge. The authoring agent applied two of its minor items (require the artifact to come from the validated run; test that the automatic route accepts a non-owner actor) and corrected the commit message; that edit was not re-read by a fresh reviewer. Both sections of this guide were re-read for the disposition by the authoring agent."
 }
