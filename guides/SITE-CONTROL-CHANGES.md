@@ -161,8 +161,9 @@ It retains original per-case reports and hashes; designed cases are not passes.
 Permanent `tests/control-runner.test.cjs` covers immutable extraction, actual
 configuration rejection and parent-oracle/fail-closed behavior through existing
 selected PR/staging/production source profiles. The separate, nonrequired
-`control-runner-probe.yml` runs the native experiment for relevant ready-PR
+`control-runner-probe.yml` ran the native experiment for relevant ready-PR
 changes with read-only repository permission, no secrets or deployment environment.
+Issue 226 removed the workflow on 15 December 2026 because it had not run since October; Git history keeps it and its tools remain for local runs.
 It is ordinary candidate CI, not an authenticated protected-main issuer. A
 successful native result is required for completion of this bounded task, but
 does not waive any existing full delivery check or make the App accept controls.

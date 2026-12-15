@@ -750,7 +750,6 @@
       "inputs": [
         "tests/cause-probe.test.cjs",
         "tools/quality/cause-probe.cjs",
-        ".github/workflows/site-cause-probe.yml",
         "tools/quality/analytics-live.cjs",
         "tools/quality/analytics-live-actions.cjs"
       ]
@@ -1028,11 +1027,10 @@
         "tools/quality/control-runner-driver.cjs",
         "tools/quality/control-runner-proof.cjs",
         "tests/control-runner.test.cjs",
-        ".github/workflows/control-runner-probe.yml",
         "guides/SITE-CONTROL-CHANGES.md"
       ],
       "disposition": "Retain permanent source guards; real native containment and full delivery remain separate external evidence, with no App authority.",
-      "surviving_route": "Existing Basic changed-source selection and permanent staging/production source profiles; native control-runner-probe separately exercises actual Docker containment."
+      "surviving_route": "Existing Basic changed-source selection and permanent staging/production source profiles. Actual Docker containment was exercised by the removed native probe (issue 226) and is not rerun routinely."
     },
     {
       "path": "tests/delivery-admission.test.cjs",
@@ -2488,12 +2486,10 @@
         "tools/quality/browser-archives.json",
         ".github/actions/browser-archive/action.yml",
         ".github/workflows/browser-archives.yml",
-        ".github/workflows/site-cause-probe.yml",
         ".github/workflows/site-color-review.yml",
         ".github/workflows/site-pages-migration.yml",
         ".github/workflows/site-production.yml",
-        ".github/workflows/site-release-checks.yml",
-        ".github/workflows/site-writing-probe.yml"
+        ".github/workflows/site-release-checks.yml"
       ]
     },
     {
@@ -3193,17 +3189,6 @@
         "tools/quality/writing-paradigm-browser.cjs",
         "tools/quality/writing-paradigm-validate.cjs"
       ]
-    },
-    {
-      "path": "tests/writing-paradigm-ci.test.cjs",
-      "language": "javascript",
-      "purpose": "Scoped #36 opt-in CI event/source/pin/raw-retention contract, deliberate same-repository PR label selection and unchanged historical manual diagnostic jobs.",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "lifecycle": "diagnostic",
-      "profiles": ["diagnostic", "pr-targeted"],
-      "disposition": "retain bounded exact-baseline PR #38 diagnostic control; never launch browser/performance matrix on ordinary PR updates",
-      "surviving_route": "node tools/quality/source-tests.cjs --profile diagnostic",
-      "inputs": ["tests/writing-paradigm-ci.test.cjs", ".github/workflows/site-writing-probe.yml"]
     },
     {
       "path": "tests/writing-paradigm-quality.test.cjs",

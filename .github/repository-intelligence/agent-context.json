@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "e7d0ec963698fd49ff3895b7e150d124c1d0f895d0297cb25c3ae149c29b07d7",
+    "digest": "b87f3a835f9c61c33c1593a4395400ed99b28108cb94757359ab683e486bbc66",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -436,10 +436,6 @@
         "identity_mode": "tracked"
       },
       {
-        "path": ".github/workflows/control-runner-probe.yml",
-        "identity_mode": "tracked"
-      },
-      {
         "path": ".github/workflows/delivery-observation.yml",
         "identity_mode": "tracked"
       },
@@ -457,10 +453,6 @@
       },
       {
         "path": ".github/workflows/site-candidate-evidence.yml",
-        "identity_mode": "tracked"
-      },
-      {
-        "path": ".github/workflows/site-cause-probe.yml",
         "identity_mode": "tracked"
       },
       {
@@ -492,15 +484,7 @@
         "identity_mode": "tracked"
       },
       {
-        "path": ".github/workflows/site-runtime-checks.yml",
-        "identity_mode": "tracked"
-      },
-      {
         "path": ".github/workflows/site-staging-merge.yml",
-        "identity_mode": "tracked"
-      },
-      {
-        "path": ".github/workflows/site-writing-probe.yml",
         "identity_mode": "tracked"
       },
       {
@@ -12236,10 +12220,6 @@
         "identity_mode": "tracked"
       },
       {
-        "path": "tests/writing-paradigm-ci.test.cjs",
-        "identity_mode": "tracked"
-      },
-      {
         "path": "tests/writing-paradigm-quality.test.cjs",
         "identity_mode": "tracked"
       },
@@ -14813,17 +14793,6 @@
       "title": "change-admission.yml"
     },
     {
-      "path": ".github/workflows/control-runner-probe.yml",
-      "kind": "file",
-      "purpose": "Read-only nonrequired native containment experiment for relevant ready PR changes; no secrets or admission consumption.",
-      "role": "source",
-      "owner": "guides/SITE-CONTROL-CHANGES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "control-runner-probe.yml"
-    },
-    {
       "path": ".github/workflows/delivery-observation.yml",
       "kind": "file",
       "purpose": "Read-only candidate-policy routing observations alongside existing required CI; grants no admission authority.",
@@ -14877,17 +14846,6 @@
         "AGENTS.md"
       ],
       "title": "site-candidate-evidence.yml"
-    },
-    {
-      "path": ".github/workflows/site-cause-probe.yml",
-      "kind": "file",
-      "purpose": "Explicit historical cause replay plus issue45 same-repository PR47 Writing label attribution; four source-bound private inputs, never stage or release admission. Issue39 PR40 current-runtime evidence: five ordinary trials plus one separate CPU sample; no admission. Issue122 T03-D adds owner-controlled exact PR128 opt-in routing with actual-expression event-boundary tests; protocol and admission remain unchanged. Issue159 adds explicit owner-only analytics-live dispatch against accepted immutable production with separate unprofiled Forward and real-SDK cost phases; no release admission.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-cause-probe.yml"
     },
     {
       "path": ".github/workflows/site-checks.yml",
@@ -14967,17 +14925,6 @@
       "title": "site-release-checks.yml"
     },
     {
-      "path": ".github/workflows/site-runtime-checks.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Site local diagnostics; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-runtime-checks.yml"
-    },
-    {
       "path": ".github/workflows/site-staging-merge.yml",
       "kind": "file",
       "purpose": "Read-only actual merge/source-tree and authenticated Cloudflare-only staging admission observation.",
@@ -14987,17 +14934,6 @@
         "AGENTS.md"
       ],
       "title": "site-staging-merge.yml"
-    },
-    {
-      "path": ".github/workflows/site-writing-probe.yml",
-      "kind": "file",
-      "purpose": "GitHub Actions: Writing cold comparison; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "site-writing-probe.yml"
     },
     {
       "path": ".gitignore",
@@ -47261,17 +47197,6 @@
         "AGENTS.md"
       ],
       "title": "writing-paradigm-browser.test.cjs"
-    },
-    {
-      "path": "tests/writing-paradigm-ci.test.cjs",
-      "kind": "file",
-      "purpose": "Behavioral and adversarial Writing formula browser/performance or opt-in CI fixtures; validates missing, misbound, clipped and failed evidence.",
-      "role": "test",
-      "owner": "guides/SITE-CHECK-PROFILES.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "writing-paradigm-ci.test.cjs"
     },
     {
       "path": "tests/writing-paradigm-quality.test.cjs",

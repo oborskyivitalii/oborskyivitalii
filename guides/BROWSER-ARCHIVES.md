@@ -74,11 +74,10 @@ retain their own evidence.
 | site-release-checks | Linux C/F/W; Windows C/F and macOS W; performance C; captures C; staging C/F |
 | site-production; site-pages-migration | publication navigation C |
 | site-color-review | conditional hosted smoke C |
-| site-cause-probe | three Chromium jobs; three-engine diagnosis |
-| site-writing-probe | four Chromium jobs; Chromium/Firefox paradigm |
 
-C/F/W mean Chromium, Firefox and WebKit. These are 17 existing download-step
-declarations across 6 workflows; matrix declarations retain their original
+C/F/W mean Chromium, Firefox and WebKit. These are the existing download-step
+declarations across 4 workflows (issue 226 removed the idle cause and writing
+probes); matrix declarations retain their original
 platform expansion. The permanent archive suite guards the complete mapping,
 selection, read permissions and failure propagation with negative cases.
 

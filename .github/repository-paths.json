@@ -805,12 +805,6 @@
       "role": "workflow",
       "owner": "guides/SITE-STAGING.md"
     },
-    ".github/workflows/control-runner-probe.yml": {
-      "kind": "file",
-      "purpose": "Read-only nonrequired native containment experiment for relevant ready PR changes; no secrets or admission consumption.",
-      "role": "source",
-      "owner": "guides/SITE-CONTROL-CHANGES.md"
-    },
     ".github/workflows/delivery-observation.yml": {
       "kind": "file",
       "purpose": "Read-only candidate-policy routing observations alongside existing required CI; grants no admission authority.",
@@ -838,12 +832,6 @@
     ".github/workflows/site-candidate-evidence.yml": {
       "kind": "file",
       "purpose": "Optional manual full production diagnostics retaining native/browser/performance/captures and bounded passive ZAP without a publisher dependency.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
-    ".github/workflows/site-cause-probe.yml": {
-      "kind": "file",
-      "purpose": "Explicit historical cause replay plus issue45 same-repository PR47 Writing label attribution; four source-bound private inputs, never stage or release admission. Issue39 PR40 current-runtime evidence: five ordinary trials plus one separate CPU sample; no admission. Issue122 T03-D adds owner-controlled exact PR128 opt-in routing with actual-expression event-boundary tests; protocol and admission remain unchanged. Issue159 adds explicit owner-only analytics-live dispatch against accepted immutable production with separate unprofiled Forward and real-SDK cost phases; no release admission.",
       "role": "workflow",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
@@ -889,23 +877,11 @@
       "role": "workflow",
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
-    ".github/workflows/site-runtime-checks.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Site local diagnostics; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
     ".github/workflows/site-staging-merge.yml": {
       "kind": "file",
       "purpose": "Read-only actual merge/source-tree and authenticated Cloudflare-only staging admission observation.",
       "role": "workflow",
       "owner": "guides/SITE-STAGING.md"
-    },
-    ".github/workflows/site-writing-probe.yml": {
-      "kind": "file",
-      "purpose": "GitHub Actions: Writing cold comparison; inspect trigger/profile before running.",
-      "role": "workflow",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
     },
     ".gitignore": {
       "kind": "file",
@@ -21140,12 +21116,6 @@
       "owner": "guides/SITE-CHECK-PROFILES.md"
     },
     "tests/writing-paradigm-browser.test.cjs": {
-      "kind": "file",
-      "purpose": "Behavioral and adversarial Writing formula browser/performance or opt-in CI fixtures; validates missing, misbound, clipped and failed evidence.",
-      "role": "test",
-      "owner": "guides/SITE-CHECK-PROFILES.md"
-    },
-    "tests/writing-paradigm-ci.test.cjs": {
       "kind": "file",
       "purpose": "Behavioral and adversarial Writing formula browser/performance or opt-in CI fixtures; validates missing, misbound, clipped and failed evidence.",
       "role": "test",

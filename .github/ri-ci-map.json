@@ -252,7 +252,6 @@
         "tools/quality/staging-regression.cjs",
         "tools/quality/test-profiles.json",
         "tools/quality/reading-clarity.cjs",
-        ".github/workflows/site-writing-probe.yml",
         "tools/quality/exceptions.json",
         "tools/quality/stylelint.cjs",
         "tools/quality/security-rules.yml",
@@ -338,12 +337,9 @@
       "paths": [
         ".github/workflows/issue-acceptance.yml",
         ".github/workflows/site-candidate-evidence.yml",
-        ".github/workflows/site-cause-probe.yml",
         ".github/workflows/site-checks.yml",
         ".github/workflows/site-color-review.yml",
         ".github/workflows/site-release-checks.yml",
-        ".github/workflows/site-runtime-checks.yml",
-        ".github/workflows/site-writing-probe.yml",
         ".github/workflows/site-production.yml",
         ".github/workflows/site-release-candidate.yml",
         ".github/workflows/site-staging-merge.yml",
@@ -514,8 +510,7 @@
         "tools/quality/control-runner-docker.cjs",
         "tools/quality/control-runner-driver.cjs",
         "tools/quality/control-runner-proof.cjs",
-        "tests/control-runner.test.cjs",
-        ".github/workflows/control-runner-probe.yml"
+        "tests/control-runner.test.cjs"
       ],
       "checks": ["site-basic", "test-profile-regressions", "acceptance-policy"]
     },
@@ -826,7 +821,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-map-v2",
-    "digest": "290a9719d8385769995352f2abb505007cae7ccedca1b30a6c72d4ec38bcbbd4",
+    "digest": "b1d182edaca567c05c46574c8dcb1391b06ad065e52c047ba2b7152a5870b021",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md"
@@ -1018,9 +1013,6 @@
         "path": ".github/workflows/change-admission.yml"
       },
       {
-        "path": ".github/workflows/control-runner-probe.yml"
-      },
-      {
         "path": ".github/workflows/delivery-observation.yml"
       },
       {
@@ -1034,9 +1026,6 @@
       },
       {
         "path": ".github/workflows/site-candidate-evidence.yml"
-      },
-      {
-        "path": ".github/workflows/site-cause-probe.yml"
       },
       {
         "path": ".github/workflows/site-checks.yml"
@@ -1060,13 +1049,7 @@
         "path": ".github/workflows/site-release-checks.yml"
       },
       {
-        "path": ".github/workflows/site-runtime-checks.yml"
-      },
-      {
         "path": ".github/workflows/site-staging-merge.yml"
-      },
-      {
-        "path": ".github/workflows/site-writing-probe.yml"
       },
       {
         "path": "AGENTS.md"
