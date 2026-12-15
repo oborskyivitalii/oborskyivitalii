@@ -199,7 +199,11 @@ jobs:
     needs: [resolve, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment: preview
+    # Issue 264: the page URL on the deployment, for the run page and the
+    # production Approve summary.
+    environment:
+      name: preview
+      url: ${{ steps.deploy.outputs.deployment-url }}
     outputs:
       url: ${{ steps.deploy.outputs.deployment-url }}
     env:

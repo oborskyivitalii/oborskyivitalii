@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "e7d0ec963698fd49ff3895b7e150d124c1d0f895d0297cb25c3ae149c29b07d7",
+    "digest": "26ab34a4a91e4b003aae88da7535757cdb20bbb73debc29d1d7bb28d376312ee",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -317,6 +317,10 @@
       },
       {
         "path": ".github/acceptance/issue-257.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-264.json",
         "identity_mode": "tracked"
       },
       {
@@ -5289,6 +5293,10 @@
       },
       {
         "path": "review/issue-257/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-264/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -12992,6 +13000,10 @@
         "identity_mode": "tracked"
       },
       {
+        "path": "tools/release/approval-summary.cjs",
+        "identity_mode": "tracked"
+      },
+      {
         "path": "tools/release/archive.cjs",
         "identity_mode": "tracked"
       },
@@ -14492,6 +14504,17 @@
         "AGENTS.md"
       ],
       "title": "issue-257.json"
+    },
+    {
+      "path": ".github/acceptance/issue-264.json",
+      "kind": "file",
+      "purpose": "Issue264 acceptance policy mapping the Approve summaries of the automatic production route, their read-only guard and the guide updates to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-264.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -28159,6 +28182,17 @@
       "path": "review/issue-257/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue257 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-264/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue264 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -49342,6 +49376,17 @@
       "title": "actions.cjs"
     },
     {
+      "path": "tools/release/approval-summary.cjs",
+      "kind": "file",
+      "purpose": "Read-only run summary for each Approve of the automatic production route: current production, merged PRs and site paths since then, the candidate page and a review checklist.",
+      "role": "source",
+      "owner": "guides/SITE-PRODUCTION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "approval-summary.cjs"
+    },
+    {
       "path": "tools/release/archive.cjs",
       "kind": "file",
       "purpose": "Immutable production archive identity and deterministic bounded extraction.",
@@ -52438,6 +52483,16 @@
       "path": "review/issue-257",
       "kind": "directory",
       "purpose": "Issue257 staging deadlock prevention independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-264",
+      "kind": "directory",
+      "purpose": "Issue264 automatic release Approve summary independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

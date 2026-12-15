@@ -215,6 +215,27 @@ unchanged.
 5. **Publish.** The publish job enters `author-pages-publication`. Immediately
    before deploy it checks the kill switch, main HEAD and the acceptance again.
 
+**What each Approve shows** (issue 264). Before each wait, the run summary on the
+run page says what the Approve publishes:
+
+- `preview`: the `resolve` job of the candidate run lists the current production
+  tag and source, the main commit to release, main's first-parent commits since
+  the production source (PR merges by number and title, other commits marked as
+  such), the changed `site/` paths, and a link to the staging site. The staging
+  site showed that main commit after its restage, but a later PR staging may have
+  replaced it. This Approve publishes only to a separate preview address (not
+  indexed; its link appears on the run page), never to production.
+- `production`: the `auto-plan` job lists the exact candidate page that the
+  `preview` Approve published (also on the candidate run's `publish` job as its
+  deployment URL), the candidate run and the same changes.
+
+Both end with a short checklist: the main routes open and the 3D scene loads,
+texts and articles are present, menu and footer links work, compared with the live
+site. The lists stop at the planner's walk bound and at GitHub's 300-file
+comparison limit, and then say they may be incomplete. The summary is information
+only: it gives up after one minute, a read that fails is named in it, and neither
+ever changes the planner's decision.
+
 **Residual risks:**
 
 - a manual run could start between the deferral check and the publish job entering
