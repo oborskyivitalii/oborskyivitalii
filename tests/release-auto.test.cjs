@@ -472,3 +472,156 @@ test('the candidate build writes nothing tracked before its clean-source package
   assert.match(rights.with.script, /process\.env\.RUNNER_TEMP/);
   assert.doesNotMatch(rights.with.script, /mkdirSync\('rights-acceptance'/);
 });
+
+// The second automatic run (production 49363512508) stopped after the candidate
+// passed: the publish job checked the candidate artifact's producer as a manual
+// dispatch, so a workflow_run candidate could never be published.
+const ownerContext = { repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' } };
+function candidateArtifact(event, fields = {}) {
+  const run = {
+    id: 700,
+    run_attempt: 1,
+    path: '.github/workflows/site-release-candidate.yml',
+    event,
+    head_branch: 'main',
+    head_sha: h('a'),
+    repository: { full_name: repo },
+    head_repository: { full_name: repo },
+    actor: { login: 'oborskyivitalii' },
+    status: 'completed',
+    conclusion: 'success',
+    ...fields,
+  };
+  const item = {
+    id: 41,
+    name: 'site-production-candidate-700-1',
+    expired: false,
+    digest: 'sha256:' + 'f'.repeat(64),
+    workflow_run: { id: 700 },
+  };
+  const github = {
+    rest: {
+      actions: {
+        getArtifact: async ({ artifact_id }) => {
+          assert.equal(artifact_id, 41);
+          return { data: item };
+        },
+        getWorkflowRun: async ({ run_id }) => {
+          assert.equal(run_id, 700);
+          return { data: run };
+        },
+      },
+    },
+  };
+  const gate = {
+    kind: 'production-staging-admission',
+    githubArtifact: { id: '41', uploadDigest: 'f'.repeat(64) },
+  };
+  return { github, gate, item };
+}
+
+test('the publish job checks a candidate artifact against the producer of its route', async () => {
+  const controller = require('../tools/release/controller.cjs');
+  const check = (route, event, fields) => {
+    const fixture = candidateArtifact(event, fields);
+    return controller.publicArtifact(fixture.github, ownerContext, fixture.gate, route);
+  };
+  assert.equal((await check('auto', 'workflow_run')).id, 41);
+  // The automatic route binds its upstream instead of the owner actor.
+  assert.equal((await check('auto', 'workflow_run', { actor: { login: 'someone-else' } })).id, 41);
+  assert.equal((await check('manual', 'workflow_dispatch')).id, 41);
+  assert.equal((await check(undefined, 'workflow_dispatch')).id, 41);
+  await assert.rejects(check(undefined, 'workflow_run'), {
+    actual: 'workflow_run',
+    expected: 'workflow_dispatch',
+  });
+  await assert.rejects(check('auto', 'workflow_dispatch'), {
+    actual: 'workflow_dispatch',
+    expected: 'workflow_run',
+  });
+  for (const fields of [
+    { path: '.github/workflows/site-candidate-evidence.yml' },
+    { head_branch: 'feature' },
+    { head_repository: { full_name: 'fork/oborskyivitalii' } },
+    { repository: { full_name: 'fork/oborskyivitalii' } },
+    { conclusion: 'failure' },
+    { status: 'in_progress' },
+    { run_attempt: 2 },
+  ])
+    await assert.rejects(check('auto', 'workflow_run', fields), assert.AssertionError);
+  await assert.rejects(
+    check('manual', 'workflow_dispatch', { actor: { login: 'someone-else' } }),
+    assert.AssertionError
+  );
+});
+
+test('publicInputs passes the run route to the candidate artifact check', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const actions = require('../tools/release/actions.cjs');
+  const policy = require('../tools/release/staging-policy.cjs');
+  const authentication = { runId: 600, public: { id: 1 }, gate: { id: 2 }, reports: [{ id: 3 }] };
+  const publicInputs = async (route, event, validationRun = 700) => {
+    const fixture = candidateArtifact(event);
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'public-inputs-'));
+    const write = (file, value) => {
+      fs.mkdirSync(path.join(directory, path.dirname(file)), { recursive: true });
+      fs.writeFileSync(path.join(directory, file), JSON.stringify(value));
+    };
+    write('validation-gate/release-manifest.json', {
+      ...fixture.gate,
+      sourceCommit: h('a'),
+      staging: { authentication, manifest: {} },
+    });
+    write('release-control/request.json', {
+      releasePR: 262,
+      validation: { run: { id: validationRun }, reports: [] },
+    });
+    const outputs = {};
+    const saved = {
+      cwd: process.cwd(),
+      route: process.env.RELEASE_ROUTE,
+      authenticate: policy.authenticate,
+    };
+    // publicInputs reads and writes paths relative to the job's checkout.
+    process.chdir(directory);
+    if (route === undefined) delete process.env.RELEASE_ROUTE;
+    else process.env.RELEASE_ROUTE = route;
+    policy.authenticate = async (github, context, pr, source) => {
+      assert.equal(pr, 262);
+      assert.equal(source, h('a'));
+      return authentication;
+    };
+    try {
+      await actions.publicInputs(fixture.github, ownerContext, {
+        setOutput: (key, value) => (outputs[key] = value),
+      });
+      const retained = JSON.parse(fs.readFileSync('release-control/public.json'));
+      assert.equal(retained.name, 'site-production-candidate-700-1');
+      return outputs;
+    } finally {
+      policy.authenticate = saved.authenticate;
+      if (saved.route === undefined) delete process.env.RELEASE_ROUTE;
+      else process.env.RELEASE_ROUTE = saved.route;
+      process.chdir(saved.cwd);
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  };
+  assert.deepEqual(await publicInputs('auto', 'workflow_run'), { id: 41, run: 700 });
+  assert.deepEqual(await publicInputs('manual', 'workflow_dispatch'), { id: 41, run: 700 });
+  assert.deepEqual(await publicInputs(undefined, 'workflow_dispatch'), { id: 41, run: 700 });
+  await assert.rejects(publicInputs('manual', 'workflow_run'), {
+    actual: 'workflow_run',
+    expected: 'workflow_dispatch',
+  });
+  await assert.rejects(publicInputs('auto', 'workflow_dispatch'), {
+    actual: 'workflow_dispatch',
+    expected: 'workflow_run',
+  });
+  for (const route of ['auto', 'manual'])
+    await assert.rejects(
+      publicInputs(route, route === 'auto' ? 'workflow_run' : 'workflow_dispatch', 701),
+      /candidate artifact is not from the validated run/
+    );
+});
