@@ -995,7 +995,10 @@ function security() {
           [navigationFile, verifiedChecksumIds(publicHashes)],
           [
             '.github/ri-ci-map.json',
-            verifiedChecksumIds([coupling.digest, ...coupling.inputs.map((x) => x.sha256)]),
+            verifiedChecksumIds([
+              coupling.digest,
+              ...coupling.inputs.map((x) => x.sha256).filter(Boolean),
+            ]),
           ],
         ]);
         const generatedChecksums = require('./generated-checksums.cjs');

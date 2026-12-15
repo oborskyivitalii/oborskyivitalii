@@ -764,15 +764,12 @@ function riIdentityCompatible(before, after) {
   const { reviewed_source_identity: currentIdentity, ...currentPolicy } = after;
   if (!isDeepStrictEqual(previousPolicy, currentPolicy)) return false;
   const validIdentity = (identity) =>
-    identity?.algorithm === 'sha256-path-content-map-v1' &&
+    identity?.algorithm === 'sha256-path-map-v2' &&
     isDeepStrictEqual(Object.keys(identity).sort(), ['algorithm', 'digest', 'inputs']) &&
     /^[a-f0-9]{64}$/.test(identity.digest || '') &&
     Array.isArray(identity.inputs) &&
     identity.inputs.every(
-      (row) =>
-        isDeepStrictEqual(Object.keys(row).sort(), ['path', 'sha256']) &&
-        typeof row.path === 'string' &&
-        /^[a-f0-9]{64}$/.test(row.sha256 || '')
+      (row) => isDeepStrictEqual(Object.keys(row), ['path']) && typeof row.path === 'string'
     );
   if (!validIdentity(previousIdentity) || !validIdentity(currentIdentity)) return false;
   const identityPath = (row) => {
