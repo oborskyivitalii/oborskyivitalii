@@ -196,6 +196,7 @@
         ".github/acceptance/issue-242.json",
         ".github/acceptance/issue-244.json",
         ".github/acceptance/issue-257.json",
+        ".github/acceptance/issue-264.json",
         ".github/acceptance/issue-226.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
@@ -821,7 +822,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-map-v2",
-    "digest": "b1d182edaca567c05c46574c8dcb1391b06ad065e52c047ba2b7152a5870b021",
+    "digest": "cce0853b7d9b4858cf6de2957ebad3ead4a90cf17d5f5dffe717c074ef982b32",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md"
@@ -936,6 +937,9 @@
       },
       {
         "path": ".github/acceptance/issue-257.json"
+      },
+      {
+        "path": ".github/acceptance/issue-264.json"
       },
       {
         "path": ".github/acceptance/issue-31.json"

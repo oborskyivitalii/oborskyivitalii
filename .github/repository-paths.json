@@ -601,6 +601,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-264.json": {
+      "kind": "file",
+      "purpose": "Issue264 acceptance policy mapping the Approve summaries of the automatic production route, their read-only guard and the guide updates to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -9340,6 +9346,18 @@
     "review/issue-257/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue257 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-264": {
+      "kind": "directory",
+      "purpose": "Issue264 automatic release Approve summary independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-264/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue264 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
@@ -22308,6 +22326,12 @@
       "purpose": "Production workflow adapters preserving exact packages, raw reports, transition leases and recovery observations.",
       "role": "source",
       "owner": "guides/SITE-RELEASE-GATES.md"
+    },
+    "tools/release/approval-summary.cjs": {
+      "kind": "file",
+      "purpose": "Read-only run summary for each Approve of the automatic production route: current production, merged PRs and site paths since then, the candidate page and a review checklist.",
+      "role": "source",
+      "owner": "guides/SITE-PRODUCTION.md"
     },
     "tools/release/archive.cjs": {
       "kind": "file",

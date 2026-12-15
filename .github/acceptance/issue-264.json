@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 264,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/264",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Before the candidate's publish job waits for the preview Approve, the resolve job summary shows the current production, the main commit to release, the merged PRs and changed site paths since production, a staging link, what the Approve does and the review checklist.",
+      "automated_scope": "AUTOPROD runs tests/release-auto.test.cjs: the change list is built from a paged comparison fixture (merge-commit PRs only, deduplicated, renamed site paths on both sides, an incomplete comparison marked); the preview summary text is asserted; a source-shape test asserts that candidateResolve writes the preview summary only for a publish decision and after its outputs. The resolve job itself is not run with a real record in a test.",
+      "checks": ["AUTOPROD", "BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "Before the production authorization waits for the Approve, the auto-plan job summary gives the exact page that the candidate run published, the candidate run, the same change list, what Approve and Reject do and the checklist.",
+      "automated_scope": "AUTOPROD: the candidate page is taken only from a successful preview deployment status of the same candidate run with a URL on the staging Pages project (other runs, other hosts and unfinished statuses are refused); productionPlan writes the production summary with that page; the candidate workflow's publish job records the deploy step URL as its preview environment URL.",
+      "checks": ["AUTOPROD", "BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Both summaries carry the same short review checklist.",
+      "automated_scope": "AUTOPROD asserts every checklist item in both summaries.",
+      "checks": ["AUTOPROD"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC04",
+      "intent": "The summary never changes the release decision: it only reads, names any part it cannot read, and the planner's outcome and outputs stay the same.",
+      "automated_scope": "AUTOPROD runs productionPlan with each read failing in turn (deployments, statuses, comparison) and with a failing summary write: it returns the same decision and outputs, and the summary names the missing part. candidateResolve calls the same guarded helper.",
+      "checks": ["AUTOPROD"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC05",
+      "intent": "SITE-PRODUCTION says where the owner finds this information for each Approve, and SITE-STAGING states the owner's 2026-12-14 decision that preview has the owner as required reviewer.",
+      "automated_scope": "BASIC runs the fixed local check; the guide record covers the changed workflow guide paths. The wording is reviewed, not tested.",
+      "checks": ["BASIC"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC06",
+      "intent": "Changed workflow and JavaScript code follows CODE-STYLE, and the generated Repository Intelligence views and RI/CI map stay current.",
+      "automated_scope": "BASIC runs the source checks; STYLE runs the current repository code-style guard; CURRENT-RI verifies catalog completeness and fresh generated views; RI-CI verifies the repository map and CI routes.",
+      "checks": ["BASIC", "STYLE", "CURRENT-RI", "RI-CI"],
+      "gates": ["REVIEW", "MERGE"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    },
+    "AUTOPROD": {
+      "kind": "unittest",
+      "test": "test_issue221_acceptance.Issue221AcceptanceTests.test_automatic_production"
+    },
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    },
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "A fresh nonauthor review of the summary module, its wiring into both planner jobs, the candidate environment URL and the guide text before Ready, with findings and dispositions recorded in the PR."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 264 PR after green CI on its head."
+    }
+  }
+}
