@@ -1,0 +1,22 @@
+{
+  "base_sha": "29fbacc699b7a1a2116b89eed700de6f6656b143",
+  "scope_sha256": "d30cfc133ff2df439f5334361dc91f835b4aedeab5974aaca44ebfa3ed7763be",
+  "paths": [
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/issue-acceptance.yml",
+    ".github/workflows/site-release-candidate.yml",
+    "guides/SITE-PRODUCTION.md",
+    "guides/SITE-STAGING.md",
+    "tests/release-auto.test.cjs",
+    "tools/release/approval-summary.cjs",
+    "tools/release/auto.cjs"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current",
+    "Delivery routes and controls"
+  ],
+  "rationale": "The automatic route now writes a run summary before each Approve: the candidate's resolve job before the preview Approve, and the production auto-plan job before the production Approve. Each lists the production tag and source, the main commit to release, main's first-parent commits and changed site paths since production, the staging site or the exact candidate page, and a four-item checklist. The candidate's publish job records its page URL on the preview deployment. The summary is read-only, bounded to one minute, and cannot change a planner decision or output. Delivery routes and controls still says correctly that the two Approves are the only manual steps and links SITE-PRODUCTION for automatic production, which now describes the summary; SITE-STAGING now names manually dispatched candidates among the runs that wait for the preview Approve. No statement in this guide changes. Keeping this guide current is unaffected.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (acd510ca0892920a3) reviewed the first version of this change (a7686efa against base 236bae99). It found two blocking defects: one-line PR merge messages were dropped from the list, and later comparison pages, which carry no files, could make the summary say that no site path changed. Its other items: list commits from main's first parents, soften the preview and staging wording, add a time limit, show a missing candidate page, escape commit text, fall back to the newest PR merge for the release PR, name manually dispatched candidates in SITE-STAGING, and add tests for a one-line merge, first-page files and a run that plans no publication. The authoring agent applied all of them in bf51ac0c; that commit and the merge of main were not re-read by a fresh reviewer. Both sections of this guide were re-read for the disposition by the authoring agent."
+}

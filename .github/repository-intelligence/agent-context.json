@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "b142f0ec8c56d8a242ac21b4a8e69bb4a6106a33116a209a1b579d967cf093dd",
+    "digest": "26ab34a4a91e4b003aae88da7535757cdb20bbb73debc29d1d7bb28d376312ee",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5293,6 +5293,10 @@
       },
       {
         "path": "review/issue-257/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-264/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -28178,6 +28182,17 @@
       "path": "review/issue-257/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue257 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-264/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue264 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -52468,6 +52483,16 @@
       "path": "review/issue-257",
       "kind": "directory",
       "purpose": "Issue257 staging deadlock prevention independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-264",
+      "kind": "directory",
+      "purpose": "Issue264 automatic release Approve summary independent reviews and dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
