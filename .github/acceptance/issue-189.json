@@ -14,7 +14,7 @@
     {
       "id": "AC02",
       "intent": "Full deterministic byte integrity and live/historical instruction safety under unchanged input limits.",
-      "automated_scope": "All existing permanent RI behavioral regressions, actual complete native inventory/CLI freshness, and current coupling validate bytes, path/mode admission, missing/unsafe/tampered inputs, serialization, request binding, limits and instruction scope. This is ordinary candidate-code test execution, not a hostile-code security guarantee or semantic integrity review.",
+      "automated_scope": "All existing permanent RI behavioral regressions, actual complete native inventory/CLI freshness, and current coupling validate bytes, path/mode admission, missing/unsafe/tampered inputs, serialization, request binding, limits and instruction scope. This is ordinary candidate-code test execution, not a hostile-code security guarantee or semantic integrity review. Issue 226 (12 December 2026) replaced per-file byte binding of the committed views with path binding: RI-28 and RI-29 now check that content edits keep the views fresh and that a removed path fails, while scan bounds still read every input.",
       "checks": [
         "RI-01",
         "RI-02",
@@ -193,11 +193,11 @@
     },
     "RI-28": {
       "kind": "unittest",
-      "test": "test_repository_intelligence.NavigationSafetyTests.test_binary_byte_changes_invalidate_freshness"
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_content_changes_keep_freshness_and_publish_no_hashes"
     },
     "RI-29": {
       "kind": "unittest",
-      "test": "test_repository_intelligence.NavigationSafetyTests.test_code_css_html_and_assets_are_all_indexed_and_hashed"
+      "test": "test_repository_intelligence.NavigationSafetyTests.test_code_css_html_and_assets_are_all_indexed_and_edits_stay_fresh"
     },
     "RI-30": {
       "kind": "unittest",

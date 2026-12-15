@@ -619,12 +619,12 @@ definition = {'schema_version': 1, 'review': {'issue': 'controlled fixture'},
   const head = git('rev-parse', 'HEAD');
   const plan = runner.select(f.directory, 'content', { base, head });
   assert.equal(plan.classification.mode, 'content');
-  for (const file of [
-    'site/output-lock.json',
-    '.github/repository-paths.json',
-    '.github/ri-ci-map.json',
-  ])
+  for (const file of ['site/output-lock.json', '.github/repository-paths.json'])
     assert.ok(plan.classification.derived.includes(file), file);
+  // Issue 226: the map binds paths, so a content edit leaves it byte-identical.
+  assert.equal(git('diff', '--name-only', base, head, '--', '.github/ri-ci-map.json'), '');
+  assert.ok(!plan.classification.derived.includes('.github/ri-ci-map.json'));
+  assert.ok(!plan.classification.platform?.includes('.github/ri-ci-map.json'));
   assert.ok(plan.classification.derived.some((file) => file.startsWith('docs/snapshots/')));
 });
 

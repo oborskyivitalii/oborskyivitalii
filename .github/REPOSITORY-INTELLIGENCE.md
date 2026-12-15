@@ -24,7 +24,7 @@ version changed. Site schema v2 is a separate local contract, not UA schema pari
 | Concern-based owners and artifact roles | Explicit query aliases plus per-path purpose, role and editing owner; history/drafts/derived files remain distinguishable. |
 | Instruction discovery | Root and directory-scoped AGENTS are routed for every file/directory. Archived AGENTS.before is evidence, not an instruction surface. |
 | Validation companions | Explicit commands/workflows for RI, site source and release tooling; suggestions never claim execution. |
-| Deterministic source identity | All source, code, asset and historical bytes are hashed or, for unchanged tracked binary review evidence, identified by Git blob; generated RI views are verified as outputs. Live PR/deployment state stays outside the projection. |
+| Deterministic path identity | Every source, code, asset and historical path is listed and scanned within bounds; the committed identity binds paths and catalog metadata, not bytes (issue 226). Generated RI views are verified as outputs. Live PR/deployment state stays outside the projection. |
 | Fail-visible fallback | Missing/stale/unknown paths, unsupported input and bounds fail; direct source reading remains available. |
 
 UA's semantic graph, normative metadata/research-register policy, impact
@@ -48,7 +48,7 @@ the JSON and [coupling validator](../tools/check_ri_ci.py) enforce the routes.
 | Entry, root and guides | [layout contract](repository-layout.json), [maintained guides](../guides/README.md), [archived originals](../review/root-history-20261007/README.md) and provenance manifest. README owns purpose; AGENTS owns rules; bootstrap only routes. | Navigation runs `RootLayoutTests` for bounded entry points, complete dispositions, exact archive identity, active links and current owners. Issue #33 alone selects its frozen public/history snapshot checks; later site work is not frozen to that base. The enduring-suite selector retains every permanent Python module while task modules stay with their owning policy; its regressions run unconditionally in navigation. |
 | Test profiles and dispositions | [profile owner](../guides/SITE-CHECK-PROFILES.md), [complete test registry](../tools/quality/test-profiles.json), conservative source selector and distinct staging runner/gate. The registry declares permanent, targeted diagnostic and owning-policy-only task suites. | Navigation unconditionally runs `node --test tests/test-profile-selection.test.cjs tests/staging-gate.test.cjs tests/staging-regression.test.cjs`: cheap inventory/selection and adversarial completeness, identity and staging-versus-production guard fixtures. The coupling validator watches these explicit control families; conditional hosted matrices still need their own actual run evidence. |
 | Conditional admission | [Trusted selection, single-PR action, control review and protected recovery](../guides/SITE-STAGING.md#trusted-change-admission-and-repository-delivery), existing quality modules and selected regressions. | Protected-base selection retains source/RI/owning checks without website work for repository deltas; bounded technical controls retain exact-head review/source/Python/security while other controls remain full route. Actual App-bound ruleset transition and no-website merge are external #122 gates, distinct from source tests. |
-| Producer and identity | [producer](../tools/repository_intelligence.py), [config](repository-intelligence-config.json), upstream pin and notices; source bytes are data, not automatically accepted meaning. | Navigation's RI regressions exercise byte mutation, bounds, exclusions, unsafe inputs and config/producer invalidation; RI `verify` establishes deterministic freshness. |
+| Producer and identity | [producer](../tools/repository_intelligence.py), [config](repository-intelligence-config.json), upstream pin and notices; source bytes are data, not automatically accepted meaning. | Navigation's RI regressions exercise path changes, bounds, exclusions, unsafe inputs and config/producer invalidation; RI `verify` establishes deterministic path and catalog freshness, not current file contents. |
 | Generated views | [REPOSITORY-MAP](../REPOSITORY-MAP.md) and [agent context](repository-intelligence/agent-context.json), generated from one source projection. | Navigation's `verify` regenerates both and compares them exactly; mutation/missing-output regressions fail. The workflow records checkout/blob/source identity. |
 | Lookup and validation routes | Config owner aliases/routes, this architecture and the checked CI map; `query`, `context-for-task` and `inventory` remain navigation. | RI regressions check unresolved queries, aliases, authority boundaries and scoped owners. `check_ri_ci.py verify` resolves declared test selectors and verifies actual unconditional CI command invocation. `RICICouplingTests` checks broken routes, stale mapping and new controls. |
 | Continuity | [MEMORY](../MEMORY.md) points at the active owning issues. [CONTRIBUTING](../CONTRIBUTING.md#repository-navigation-and-session-memory) owns when it changes and [config](repository-intelligence-config.json) owns bounds. Detailed prior state remains in issues, PRs and dated review files. | Navigation checks the five active sections, 120 lines, 8,192 UTF-8 bytes and RI freshness. [Issue #188's policy](acceptance/issue-188.json) maps the handoff and lifecycle to independent review of live evidence. |
@@ -87,8 +87,9 @@ routes require checking the dependent layer and CI selection in the same PR:
 3. Update this table/config routes and `ri-ci-map.json` where dependencies changed.
    New workflows, catalog-owned RI/acceptance controls and declared test-profile/
    stage-gate and reviewer prompt control families require explicit map entries. Review affected checks before running `check_ri_ci.py refresh`; its
-   digest records exact maintained input bytes and map interpretation, rather
-   than accepting a meaningless edit to the map file as evidence of review.
+   digest records the mapped paths and map interpretation (issue 226), so a
+   refresh is needed when the layer-to-check mapping or a mapped path changes,
+   not after every content edit.
 4. At issue completion review every new/changed test's PR smoke/targeted AC,
    bounded staging, full production or diagnostic assignment. Record duplicate
    removal, obsolete disabled cases, independent failure surfaces and surviving
@@ -116,11 +117,12 @@ include both `opened` and `synchronize` (the default PR types are admitted).
 Mapped-job `needs` is rejected until dependency reachability is supported.
 For a clean committed checkout, optional `--base-sha` and `--head-sha` accept only
 full immutable commit IDs, require the exact head and report changed controls.
-Ordinary verification is content-bound even without that Git comparison.
+Ordinary verification is path-bound: content edits to a mapped file keep the
+map fresh, while a missing or renamed mapped path fails.
 
 The coupling digest excludes generated RI views and its own digest field, so it
-does not recurse. `MEMORY.md` content and dated review logs remain RI freshness
-inputs; their format/protocol controls, rather than each checkpoint's contents,
+does not recurse. `MEMORY.md` and dated review logs remain RI inventory
+paths; their format/protocol controls, rather than each checkpoint's contents,
 are CI-coupling inputs. CI invocation/freshness evidence is separate from a live
 successful GitHub run, independent review, semantic acceptance or publication.
 
@@ -135,7 +137,7 @@ path changes. Missing, stale, blank-purpose and dangling-owner entries fail.
 The derived [REPOSITORY-MAP](../REPOSITORY-MAP.md) is a current entry bounded to
 32,768 UTF-8 bytes: root routes, current areas, configured concern owners, live
 instructions, check entrypoints and retrieval recipes. It omits exhaustive history.
-[agent-context.json](repository-intelligence/agent-context.json) adds exact source
+[agent-context.json](repository-intelligence/agent-context.json) adds the path
 identity, discovered instructions, configured owner aliases and validation routes.
 Both are generated from the same projection; do not edit either by hand.
 
@@ -203,28 +205,26 @@ hidden by exclusions, missing files, symlinks, submodules or unsupported modes.
 Local ignored build/cache packages are excluded; exclusions are explicit in the
 producer. Empty/untracked directories do not become repository artifacts.
 
-Every input's exact bytes are streamed into SHA-256, including JS/CSS/HTML,
-images, compressed logs and archived evidence. Exception ([issue224](https://github.com/oborskyivitalii/oborskyivitalii/issues/224)):
-a tracked file under `review/` that Git stores without text conversion (binary
-in index and worktree under `-text` or `text=auto`), has no assume-unchanged or
-skip-worktree flag, no `filter`, `ident` or
-`working-tree-encoding` attribute and does not differ from
-the index is recorded with `git-blob` identity; its index blob ID is bound into
-the source digest rather than published per file (a bare object name would read
-as a secret candidate). It does not count toward the hash total but keeps the
-per-file bound. Other files, and
-every file when Git is unavailable or `--root` is not the repository top, are
-content-hashed, so `verify` of committed views needs the Git checkout root.
-"Unchanged" follows Git's stat cache, including its same-second racy-entry limit. Bounds: 5000
-files, 32 MB per hashed file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
+Since issue 226 the committed views bind the path inventory and catalog
+metadata, not file contents: `source_identity` lists each path with a `tracked`
+or `derived` mode and digests that list (`sha256-path-inventory-v1`). Editing a
+file's bytes keeps both views fresh, except a change to a Markdown file's first
+`#` title or to a configured glossary heading or registry row, which the views
+project; adding, removing or renaming a path, or a
+catalog, config or producer change, makes them stale. Read the owning source for
+current bytes. The scan still reads every input to enforce the bounds, and a
+tracked `review/` file that Git stores without text conversion (issue 224) is
+measured through its index blob rather than streamed. Bounds: 5000
+files, 32 MB per scanned file, 265 MB total. Parsed navigation text remains bounded at 2 MB per
 file / 50 MB total. These site-specific streaming bounds admit the existing large
 review bundles without loading/parsing them as policy or silently dropping them.
 Unsafe paths, symlinks, unsupported source tables or bounds fail visibly.
 
 The two RI outputs use `derived` identity records to avoid recursive hashing;
 `verify` compares exact regenerated UTF-8 bytes (including final LF) of JSON/map,
-rejecting whitespace-only edits and CRLF changes as well as semantic mutation. Code/config/catalog
-or source edits invalidate freshness. Root AGENTS is bounded to 100 lines and
+rejecting whitespace-only edits and CRLF changes as well as semantic mutation. Config, catalog,
+producer and path changes invalidate freshness; other content edits do not,
+except Markdown `#` titles and configured glossary/registry entries. Root AGENTS is bounded to 100 lines and
 MEMORY to 120 with required sections. Ordinary reviewed local/CI execution is
 implementation evidence, not a target-owned candidate security comparison.
 
