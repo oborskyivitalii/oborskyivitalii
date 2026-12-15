@@ -1,6 +1,6 @@
 {
-  "base_sha": "29fbacc699b7a1a2116b89eed700de6f6656b143",
-  "scope_sha256": "da15a54930171306a46ea8b61c392db3e2f7a1820e478c93e942831d4e8da38f",
+  "base_sha": "8671de1f6ab743d04c016b8b8fb96199a18e778c",
+  "scope_sha256": "303a378bf6c5e573f2478270c24f3151906ec3364276675eabaf07fb3171c776",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
@@ -22,5 +22,5 @@
     "Delivery routes and controls"
   ],
   "rationale": "The covered diff removes four idle diagnostic workflows (the cause, writing and control-runner probes and the manual runtime diagnostics) that last ran in October 2026, the test that only parsed the writing probe and the cause-probe tests that parsed its workflow. None of them produced a required check or was named by Change admission or the staging and production workflow_run chains, and the guide never names them. Delivery routes and controls still lists every workflow that exists, Harness and ownership is unaffected, and Keeping this guide current still describes the guide scope. The candidate-evidence and Pages-migration workflows stay because production verification accepts their runs.",
-  "reviewer_execution": "A fresh nonauthor subagent (a2531f05) reviewed 61822b44 against 29fbacc6, read the whole guide, kept the unchanged verdict and reproduced scope b63b8bd7; it reported one blocker (the issue 36 acceptance policy and its test still ran the removed writing-probe test) and two minor items (a stale nested-checkout sentence and the lost analytics authorization negatives). They were fixed in a0e20059, and a second fresh subagent (a22bd7ae) confirmed all three resolved, reran the issue 36, acceptance, RI/CI and cause-probe tests, validated the issue 36 policy, read the whole guide again, kept the unchanged verdict and reproduced scope da15a549."
+  "reviewer_execution": "A fresh nonauthor subagent (a2531f05) reviewed 61822b44 against 29fbacc6, read the whole guide, kept the unchanged verdict and reproduced scope b63b8bd7; it reported one blocker (the issue 36 acceptance policy and its test still ran the removed writing-probe test) and two minor items (a stale nested-checkout sentence and the lost analytics authorization negatives). They were fixed in a0e20059, and a second fresh subagent (a22bd7ae) confirmed all three resolved, reran the issue 36, acceptance, RI/CI and cause-probe tests, validated the issue 36 policy, read the whole guide again, kept the unchanged verdict and reproduced scope da15a549. After main gained PR 265 (which leaves the guide and the covered paths' content unchanged), the author merged main, reapplied the removals to the regenerated RI/CI map and reproduced scope 303a378b against merge-base 8671de1f; the covered paths and disposition are unchanged."
 }
