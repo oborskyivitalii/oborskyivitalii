@@ -199,7 +199,13 @@ async function publicInputs(github, context, core) {
   proof.validation.reports.push(staging.public, staging.gate, ...staging.reports);
   proof.validation.reportRuns = [proof.validation.run.id, staging.runId];
   save('release-control/request.json', proof);
-  const item = await controller.publicArtifact(github, context, gate);
+  const item = await controller.publicArtifact(github, context, gate, route());
+  // The candidate writes its gate from its own build: one run in both routes.
+  assert.equal(
+    item.workflow_run.id,
+    proof.validation.run.id,
+    'candidate artifact is not from the validated run'
+  );
   save('release-control/public.json', item);
   core.setOutput('id', item.id);
   core.setOutput('run', item.workflow_run.id);

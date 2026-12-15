@@ -248,7 +248,9 @@ async function sourcePR(github, context, record, number) {
   return pr;
 }
 
-async function publicArtifact(github, context, gate) {
+// The publish job passes its route: an automatic run's candidate artifact comes
+// from a workflow_run candidate, exactly as its validation run (issue 221 AC05).
+async function publicArtifact(github, context, gate, route = 'manual') {
   const item = (
     await github.rest.actions.getArtifact({
       ...context.repo,
@@ -268,7 +270,8 @@ async function publicArtifact(github, context, gate) {
       })
     ).data,
     context,
-    ['.github/workflows/site-release-candidate.yml']
+    [candidateWorkflow],
+    route
   );
   assert.equal(item.name, 'site-production-candidate-' + run.id + '-' + run.run_attempt);
   return item;
