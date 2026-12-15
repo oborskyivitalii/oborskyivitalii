@@ -820,24 +820,44 @@ test('both Approve summaries say what the Approve does and carry the checklist',
   assert.equal(summary.checklist.length, 4);
 });
 
-test('an Approve summary that cannot finish in time gives way', async () => {
+test('an Approve summary that cannot finish in time gives way and stops its reads', async () => {
   const warnings = [];
+  const written = [];
   const core = {
     warning: (text) => warnings.push(text),
-    summary: { addRaw: () => assert.fail('nothing to write'), write: async () => {} },
+    summary: { addRaw: (text) => written.push(text), write: async () => {} },
   };
-  const hanging = { rest: { repos: { listDeployments: () => new Promise(() => {}) } } };
-  const pages = require('../tools/pages/controller.cjs');
-  const saved = pages.activeProduction;
-  pages.activeProduction = () => new Promise(() => {});
-  try {
-    assert.equal(
-      await summary.write(core, hanging, summaryContext, 'preview', { main: h('a') }, 5),
-      null
+  const calls = [];
+  // A read that only ends when its request is aborted, as a slow GitHub API would.
+  const slow = (name) => (params) => {
+    calls.push({ name, signal: params.request?.signal });
+    return new Promise((_, reject) =>
+      params.request.signal.addEventListener('abort', () => reject(params.request.signal.reason))
     );
-  } finally {
-    pages.activeProduction = saved;
-  }
+  };
+  const github = {
+    rest: {
+      repos: {
+        listDeployments: slow('listDeployments'),
+        listDeploymentStatuses: slow('listDeploymentStatuses'),
+        getCommit: slow('getCommit'),
+        compareCommitsWithBasehead: slow('compareCommitsWithBasehead'),
+      },
+    },
+    paginate: async (method, params) => (await method(params)).data,
+  };
+  const run = { id: 700, head_sha: h('a') };
+  assert.equal(
+    await summary.write(core, github, summaryContext, 'production', { main: h('a'), run }, 5),
+    null
+  );
+  await new Promise((resolve) => setImmediate(resolve));
+  // The one read in flight was aborted, no later read started and nothing was written.
+  assert.deepEqual(
+    calls.map((call) => [call.name, call.signal.aborted]),
+    [['listDeployments', true]]
+  );
+  assert.deepEqual(written, []);
   assert.deepEqual(warnings, ['Approve summary timed out']);
 });
 

@@ -228,14 +228,42 @@ function render(approve, facts) {
   return lines.join('\n') + '\n';
 }
 
-async function compose(core, github, context, approve, fields) {
+// The reads the summary makes, bound to its deadline: each request carries the
+// abort signal, and none starts once it has fired, so no request outlives the
+// time limit and the job ends on time (AC04). Object.assign keeps the endpoint
+// metadata that paginate reads.
+const reads = [
+  'listDeployments',
+  'listDeploymentStatuses',
+  'getCommit',
+  'compareCommitsWithBasehead',
+];
+function deadlineClient(github, signal) {
+  const withSignal = (params = {}) => {
+    signal.throwIfAborted();
+    return { ...params, request: { ...params.request, signal } };
+  };
+  const repos = {};
+  for (const name of reads) {
+    const method = github.rest.repos[name];
+    if (method) repos[name] = Object.assign((params) => method(withSignal(params)), method);
+  }
+  return {
+    rest: { repos },
+    paginate: async (method, params) => github.paginate(method, withSignal(params)),
+  };
+}
+
+async function compose(core, github, context, approve, fields, signal) {
   try {
-    const facts = await collect(github, context, fields);
+    const facts = await collect(deadlineClient(github, signal), context, fields);
+    // After the deadline nothing is written: the job has already moved on.
+    if (signal.aborted) return null;
     core.summary.addRaw(render(approve, facts));
     await core.summary.write();
     return facts;
   } catch (error) {
-    warn(core, 'Approve summary unavailable: ' + (error?.message || error));
+    if (!signal.aborted) warn(core, 'Approve summary unavailable: ' + (error?.message || error));
     return null;
   }
 }
@@ -250,16 +278,21 @@ function warn(core, message) {
 
 // Writes the summary within a time limit; never throws.
 async function write(core, github, context, approve, fields, limit = summaryTimeout) {
+  const deadline = new AbortController();
   let timer;
   const expired = new Promise((resolve) => {
     timer = setTimeout(() => {
+      deadline.abort(Error('Approve summary timed out'));
       warn(core, 'Approve summary timed out');
       resolve(null);
     }, limit);
     timer.unref?.();
   });
   try {
-    return await Promise.race([compose(core, github, context, approve, fields), expired]);
+    return await Promise.race([
+      compose(core, github, context, approve, fields, deadline.signal),
+      expired,
+    ]);
   } finally {
     clearTimeout(timer);
   }
