@@ -104,6 +104,19 @@ function diagnosticCondition(expression) {
   }
   return (context) => Boolean(value(program.body[0].expression, context));
 }
+test('live diagnostic authorization requires an owner dispatch of the exact collector', () => {
+  const authorize = require('../tools/quality/analytics-live-actions.cjs').authorize;
+  const request = {
+    eventName: 'workflow_dispatch',
+    repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' },
+    actor: 'oborskyivitalii',
+    sha: candidate,
+  };
+  authorize(request, candidate);
+  for (const changed of [{ sha: 'b'.repeat(40) }, { actor: 'outsider' }, { eventName: 'push' }])
+    assert.throws(() => authorize({ ...request, ...changed }, candidate));
+});
+
 test('live target refuses wrong source, public digest, dirty rendition and foreign origin', () => {
   const record = {
     origin: 'https://vitaliioborskyi.ai',

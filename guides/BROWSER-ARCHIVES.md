@@ -64,8 +64,9 @@ consumer verifies exact toolchain/system/revisions, owner/workflow/repository,
 successful run, source ancestry, ZIP and inner digests, bounded safe extraction,
 complete inventory and executable permissions. It sets `PLAYWRIGHT_BROWSERS_PATH`;
 an existing explicit browser directory may be passed with `directory`.
-Nested checkouts use the action at their actual checkout path and pass
-`working-directory`; the five Writing jobs retain `candidate`. Setup report
+No current consumer uses a nested checkout; the guard requires the action
+from the workflow's own checkout (the nested Writing probe jobs were removed in
+issue 226). Setup report
 names include a unique receipt suffix, so parallel cells with the same job ID
 retain their own evidence.
 

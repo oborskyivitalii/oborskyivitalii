@@ -28,14 +28,14 @@
     {
       "id": "AC04",
       "intent": "Measure the exact implementation against paired baseline and unchanged absolute performance budgets in this PR.",
-      "automated_scope": "Maintained paired report validator recomputes raw measurements, enforces fixed Color source/artifact identities, three ordered pairs per profile, absolute budgets and declared before-measurement added-cost limits. Meaningful missing/misbound/incomplete/over-budget/concealed-quality/resource-growth negatives fail. Validator fixtures are not a measured performance result; exact-head opt-in run remains separately reviewed.",
+      "automated_scope": "Maintained paired report validator recomputes raw measurements, enforces fixed Color source/artifact identities, three ordered pairs per profile, absolute budgets and declared before-measurement added-cost limits. Meaningful missing/misbound/incomplete/over-budget/concealed-quality/resource-growth negatives fail. Validator fixtures are not a measured performance result; exact-head opt-in run remains separately reviewed. Issue 226 (15 December 2026) removed the idle opt-in writing probe and its workflow-parsing test; OPT-IN-CI now checks that retirement and the guide note, and Git history keeps the original controls.",
       "checks": ["PERFORMANCE-VALIDATOR", "OPT-IN-CI"],
       "gates": ["G03"]
     },
     {
       "id": "AC05",
       "intent": "Preserve owning-issue/Draft-PR handoff, RI routes and honest pending implementation, then reconcile the original acceptance before closure.",
-      "automated_scope": "Current catalog/views and real CI coupling, owning-issue selection, pending-gate semantics and deliberate opt-in event/source/retention controls. Basic remains owned by existing site-checks; no duplicated full release suite. Joint staging runs the eleven #41 catalog/source checks in this same selected policy, once per unique check. Companion acceptance retains its separate AC IDs, gates and issue mapping.",
+      "automated_scope": "Current catalog/views and real CI coupling, owning-issue selection, pending-gate semantics and deliberate opt-in event/source/retention controls. Basic remains owned by existing site-checks; no duplicated full release suite. Joint staging runs the eleven #41 catalog/source checks in this same selected policy, once per unique check. Companion acceptance retains its separate AC IDs, gates and issue mapping. Issue 226 (15 December 2026) removed the idle opt-in writing probe and its workflow-parsing test; OPT-IN-CI now checks that retirement and the guide note, and Git history keeps the original controls.",
       "checks": [
         "CURRENT-RI",
         "RI-CI",
@@ -104,7 +104,7 @@
     },
     "OPT-IN-CI": {
       "kind": "unittest",
-      "test": "test_issue36_acceptance.Issue36RuntimeTests.test_opt_in_ci_preserves_exact_source_and_failure_evidence"
+      "test": "test_issue36_acceptance.Issue36RuntimeTests.test_opt_in_ci_retired_by_issue_226"
     },
     "I41-INPUTS": {
       "kind": "unittest",

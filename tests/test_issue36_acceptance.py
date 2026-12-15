@@ -168,8 +168,17 @@ class Issue36RuntimeTests(unittest.TestCase):
     def test_source_bound_performance_validator_and_adversarial_reports(self):
         node_checks(["tests/writing-paradigm-quality.test.cjs"], 5)
 
-    def test_opt_in_ci_preserves_exact_source_and_failure_evidence(self):
-        node_checks(["tests/writing-paradigm-ci.test.cjs"], 3)
+    def test_opt_in_ci_retired_by_issue_226(self):
+        # Issue 226 removed the idle opt-in writing probe and the test that parsed it;
+        # Git history keeps both and the guide records the removal.
+        for path in (
+            ".github/workflows/site-writing-probe.yml",
+            "tests/writing-paradigm-ci.test.cjs",
+        ):
+            self.assertFalse((ROOT / path).exists(), path)
+        guide = (ROOT / "guides/SITE-CHECK-PROFILES.md").read_text(encoding="utf-8")
+        self.assertIn("former `site-writing-probe.yml`", guide)
+        self.assertIn("Issue 226 removed the workflow", guide)
 
     def test_browser_validator_rejects_missing_misbound_and_clipped_evidence(self):
         node_checks(["tests/writing-paradigm-browser.test.cjs"], 4)
