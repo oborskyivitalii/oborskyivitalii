@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-content-blob-v3",
-    "digest": "606ee8a2b558de14f6e492aacdbe2ea57b643d5bd4db5c7d06f8eaadc38f3189",
+    "digest": "947dcc89c390bf960dfb67696cc2726241427d7f20c822ec4305699733da85b6",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -395,6 +395,11 @@
         "sha256": "36d42504eef85df9b9d36b2739d06f0ad639cede71512fdf66e23963c959ec0b"
       },
       {
+        "path": ".github/acceptance/issue-264.json",
+        "identity_mode": "content",
+        "sha256": "8fc3087116ee401ad59315945149ee43b272abe62c553fbc95129d590055dd5a"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "identity_mode": "content",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
@@ -521,12 +526,12 @@
       {
         "path": ".github/repository-paths.json",
         "identity_mode": "content",
-        "sha256": "09f11d42ea07aee04e2a50a0351a5b7512ac176bf7dd1a3f1f7b9affbf0fb5c2"
+        "sha256": "e42665d6c0e731a3c6483d34ccc93171e202f17af318f094c0a4abf401e86b13"
       },
       {
         "path": ".github/ri-ci-map.json",
         "identity_mode": "content",
-        "sha256": "5082cd72ef801ce4d2c6e90aaf5ebf6d264419cad635568c3dac993bc08fb2d3"
+        "sha256": "fe0bd631462fd8b456a705dbf80c50bf58abb10f9b4f2527da55a7db2109ed6b"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -556,7 +561,7 @@
       {
         "path": ".github/workflows/issue-acceptance.yml",
         "identity_mode": "content",
-        "sha256": "2b4a820cfa2d2bd20ede5489d1a760c6e9f102bd43604b7854022d5a194a0e7c"
+        "sha256": "202a02c809c2de97198936cdf72d634780bcf12109cb40c3596e9ef7ff051168"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -601,7 +606,7 @@
       {
         "path": ".github/workflows/site-release-candidate.yml",
         "identity_mode": "content",
-        "sha256": "9dc3d5f41cc5613d6323d93b7f2b4a83956a946fdef4dc98ecce160a0c00b92f"
+        "sha256": "f304d2e5407c280f0b5ac44051b871bd2bd72bdd81c008d94a921e02d5fd7d2b"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",
@@ -1775,7 +1780,7 @@
       {
         "path": "guides/SITE-PRODUCTION.md",
         "identity_mode": "content",
-        "sha256": "d6f6a131278a1f8dcd3e2055ce50a2b06c6f7bc02ff8ed1b2f42863a981ce696"
+        "sha256": "7b008b99d0e1643f18468bf71039087c2928ba3829670d702ad1a0c16ee25992"
       },
       {
         "path": "guides/SITE-RELEASE-GATES.md",
@@ -1805,7 +1810,7 @@
       {
         "path": "guides/SITE-STAGING.md",
         "identity_mode": "content",
-        "sha256": "618b4e27894896f5aee5266df2cbdc4d788c07c6c975b91842f5c1add175f702"
+        "sha256": "c28065f3a7025fb6654d6f31a86882f6651cbea091ad39ab1710071b4a301972"
       },
       {
         "path": "guides/WEB-ORCHESTRATION.md",
@@ -14116,7 +14121,7 @@
       {
         "path": "tests/release-auto.test.cjs",
         "identity_mode": "content",
-        "sha256": "c881f18ad756ef683cf36ebb7ad86f7d4a648acecae7a581bcc2ca9a6ba53903"
+        "sha256": "eafc62a3b00af179e5bc5c498e70f048064fcab0abc0a8c9bce85e891a84cc3d"
       },
       {
         "path": "tests/release-controller.test.cjs",
@@ -15379,6 +15384,11 @@
         "sha256": "1879dad04c1c5aecb1593d67011cef88d4330109a7a8d4ff86be6ce225467038"
       },
       {
+        "path": "tools/release/approval-summary.cjs",
+        "identity_mode": "content",
+        "sha256": "92bad3b933561f77bd32ebe2605c426f163276b6e43c21c70dc97b8a32f84b4b"
+      },
+      {
         "path": "tools/release/archive.cjs",
         "identity_mode": "content",
         "sha256": "3c2376eb11085943f83065056ab5650bb701a126865af970ec6d938b5b2dccf6"
@@ -15386,7 +15396,7 @@
       {
         "path": "tools/release/auto.cjs",
         "identity_mode": "content",
-        "sha256": "d17aae9eff9de2f5d84209f41435e0ed6d1204e3e70a5c4be05ffd560a65664b"
+        "sha256": "4ca9146e424ce48705c508f014802449bc045af7e70cbbd8606b355280c10d1b"
       },
       {
         "path": "tools/release/controller.cjs",
@@ -16940,6 +16950,17 @@
         "AGENTS.md"
       ],
       "title": "issue-257.json"
+    },
+    {
+      "path": ".github/acceptance/issue-264.json",
+      "kind": "file",
+      "purpose": "Issue264 acceptance policy mapping the Approve summaries of the automatic production route, their read-only guard and the guide updates to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-264.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -51788,6 +51809,17 @@
         "AGENTS.md"
       ],
       "title": "actions.cjs"
+    },
+    {
+      "path": "tools/release/approval-summary.cjs",
+      "kind": "file",
+      "purpose": "Read-only run summary for each Approve of the automatic production route: current production, merged PRs and site paths since then, the candidate page and a review checklist.",
+      "role": "source",
+      "owner": "guides/SITE-PRODUCTION.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "approval-summary.cjs"
     },
     {
       "path": "tools/release/archive.cjs",

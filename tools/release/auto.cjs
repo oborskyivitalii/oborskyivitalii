@@ -221,6 +221,12 @@ async function candidateResolve(github, context, core, inputs = {}) {
     release_pr: decision.releasePR || '',
     plain_manifest: decision.plainManifest ? JSON.stringify(decision.plainManifest) : '',
   });
+  // Issue 264: before `publish` waits for the preview Approve, show what it releases.
+  if (decision.action === 'publish')
+    await approvalSummary(core, github, context, 'preview', {
+      main: decision.main,
+      releasePR: decision.releasePR,
+    });
   if (decision.action === 'blocked')
     core.setFailed('Automatic production blocked: ' + decision.reason);
   return decision;
@@ -282,7 +288,19 @@ async function productionPlan(github, context, core) {
   core.setOutput('proceed', String(proceed));
   core.setOutput('candidate_run', String(run.id));
   if (!proceed) core.notice('Automatic production: the candidate planned no publication.');
+  // Issue 264: before `authorization` waits for the production Approve, show
+  // the candidate page and what it releases.
+  else await approvalSummary(core, github, context, 'production', { main: run.head_sha, run });
   return proceed;
+}
+
+// Informational only: no error here may change a planner decision or output.
+async function approvalSummary(core, github, context, approve, fields) {
+  try {
+    return await require('./approval-summary.cjs').write(core, github, context, approve, fields);
+  } catch {
+    return null;
+  }
 }
 
 async function rightsBinding(github, context, runId, attempt, download) {

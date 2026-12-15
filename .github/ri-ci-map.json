@@ -196,6 +196,7 @@
         ".github/acceptance/issue-242.json",
         ".github/acceptance/issue-244.json",
         ".github/acceptance/issue-257.json",
+        ".github/acceptance/issue-264.json",
         ".github/acceptance/issue-226.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
@@ -826,7 +827,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-content-map-v1",
-    "digest": "b3b46578df877b5a1ddbf096f8468784d0b6060ec3e2fbc6296106109438f771",
+    "digest": "032731583ea5fa091e59d522b6d5bf9af532de61b13568f5492a96980c62ddc9",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md",
@@ -981,6 +982,10 @@
         "sha256": "36d42504eef85df9b9d36b2739d06f0ad639cede71512fdf66e23963c959ec0b"
       },
       {
+        "path": ".github/acceptance/issue-264.json",
+        "sha256": "8fc3087116ee401ad59315945149ee43b272abe62c553fbc95129d590055dd5a"
+      },
+      {
         "path": ".github/acceptance/issue-31.json",
         "sha256": "fab7c6d73ef4814c40b26f63025b9e9dbc5e6f2435b733bd09480a34076ccef0"
       },
@@ -1070,7 +1075,7 @@
       },
       {
         "path": ".github/repository-paths.json",
-        "sha256": "09f11d42ea07aee04e2a50a0351a5b7512ac176bf7dd1a3f1f7b9affbf0fb5c2"
+        "sha256": "e42665d6c0e731a3c6483d34ccc93171e202f17af318f094c0a4abf401e86b13"
       },
       {
         "path": ".github/workflows/browser-archives.yml",
@@ -1094,7 +1099,7 @@
       },
       {
         "path": ".github/workflows/issue-acceptance.yml",
-        "sha256": "2b4a820cfa2d2bd20ede5489d1a760c6e9f102bd43604b7854022d5a194a0e7c"
+        "sha256": "202a02c809c2de97198936cdf72d634780bcf12109cb40c3596e9ef7ff051168"
       },
       {
         "path": ".github/workflows/navigation.yml",
@@ -1130,7 +1135,7 @@
       },
       {
         "path": ".github/workflows/site-release-candidate.yml",
-        "sha256": "9dc3d5f41cc5613d6323d93b7f2b4a83956a946fdef4dc98ecce160a0c00b92f"
+        "sha256": "f304d2e5407c280f0b5ac44051b871bd2bd72bdd81c008d94a921e02d5fd7d2b"
       },
       {
         "path": ".github/workflows/site-release-checks.yml",

@@ -625,3 +625,259 @@ test('publicInputs passes the run route to the candidate artifact check', async 
       /candidate artifact is not from the validated run/
     );
 });
+
+// Issue 264: each Approve of the automatic route shows what it publishes.
+const summary = require('../tools/release/approval-summary.cjs');
+const summaryContext = { repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' } };
+const merge = (number, title) => ({
+  commit: { message: 'Merge pull request #' + number + ' from oborskyivitalii/b\n\n' + title },
+  parents: [{}, {}],
+});
+function compareFixture(pages, files, total) {
+  const calls = [];
+  const github = {
+    rest: {
+      repos: {
+        compareCommitsWithBasehead: async (params) => {
+          calls.push(params);
+          return { data: { commits: pages[params.page - 1] || [], files, total_commits: total } };
+        },
+      },
+    },
+  };
+  return { github, calls };
+}
+
+test('the Approve summary lists merged PRs and changed site paths since production', async () => {
+  const pages = [
+    [
+      merge(262, 'Write the rights binding outside the checkout'),
+      { commit: { message: 'Merge main after PR 260 into the branch' }, parents: [{}, {}] },
+      { commit: { message: 'Pass the publication route' }, parents: [{}] },
+    ],
+    [merge(263, 'Accept an automatic candidate'), merge(262, 'duplicate')],
+  ];
+  const files = [
+    { filename: 'tools/release/auto.cjs' },
+    { filename: 'site/research/new.md', previous_filename: 'site/research/old.md' },
+    { filename: 'site/index.md' },
+  ];
+  const { github, calls } = compareFixture(pages, files, 5);
+  const result = await summary.changes(github, summaryContext, h('0'), h('a'));
+  assert.equal(calls[0].basehead, h('0') + '...' + h('a'));
+  assert.deepEqual(
+    calls.map((call) => call.page),
+    [1, 2]
+  );
+  assert.deepEqual(result.prs, [
+    { number: 262, title: 'Write the rights binding outside the checkout' },
+    { number: 263, title: 'Accept an automatic candidate' },
+  ]);
+  assert.deepEqual(result.site, ['site/index.md', 'site/research/new.md', 'site/research/old.md']);
+  assert.equal(result.complete, true);
+  const short = await summary.changes(
+    compareFixture([[merge(1, 'x')]], [], 900).github,
+    summaryContext,
+    h('0'),
+    h('a')
+  );
+  assert.equal(short.complete, false);
+});
+
+test('the production Approve summary takes the page its candidate run published', async () => {
+  const run = { id: 700, head_sha: h('a') };
+  const status = (fields) => ({
+    state: 'success',
+    log_url: 'https://github.com/' + repo + '/actions/runs/700/job/1',
+    environment_url: 'https://e32f24d5.oborskyi-author-ci-staging.pages.dev',
+    ...fields,
+  });
+  const fixture = (statuses) => ({
+    rest: {
+      repos: {
+        listDeployments: async (params) => {
+          assert.equal(params.environment, 'preview');
+          assert.equal(params.sha, h('a'));
+          return { data: statuses.map((_, index) => ({ id: index + 1 })) };
+        },
+        listDeploymentStatuses: async ({ deployment_id }) => ({
+          data: [statuses[deployment_id - 1]],
+        }),
+      },
+    },
+  });
+  const page = 'https://e32f24d5.oborskyi-author-ci-staging.pages.dev';
+  assert.equal(
+    await summary.candidatePage(
+      fixture([
+        status({ log_url: 'https://github.com/' + repo + '/actions/runs/701/job/1' }),
+        status(),
+      ]),
+      summaryContext,
+      run
+    ),
+    page
+  );
+  for (const fields of [
+    { state: 'in_progress' },
+    { environment_url: 'https://example.com' },
+    { environment_url: 'https://e32f24d5.other-project.pages.dev' },
+    { environment_url: '' },
+    { log_url: 'https://github.com/' + repo + '/actions/runs/7000/job/1' },
+  ])
+    assert.equal(await summary.candidatePage(fixture([status(fields)]), summaryContext, run), null);
+});
+
+test('both Approve summaries say what the Approve does and carry the checklist', () => {
+  const facts = {
+    main: h('a'),
+    releasePR: 263,
+    current: { tag: 'prod-2026-12-02.1', sourceCommit: h('0') },
+    diff: {
+      prs: [{ number: 263, title: 'Accept an automatic candidate' }],
+      site: [],
+      complete: true,
+    },
+    page: 'https://e32f24d5.oborskyi-author-ci-staging.pages.dev',
+    run: { id: 700 },
+    missing: [],
+  };
+  const preview = summary.render('preview', facts);
+  assert.match(preview, /only to a private preview address/);
+  assert.match(preview, /Production now: `prod-2026-12-02\.1`/);
+  assert.match(preview, /from PR #263/);
+  assert.ok(preview.includes(summary.stagingURL));
+  assert.match(preview, /- #263 Accept an automatic candidate/);
+  assert.match(preview, /No path under `site\/` changed/);
+  assert.doesNotMatch(preview, /Candidate page/);
+  const production = summary.render('production', {
+    ...facts,
+    diff: { ...facts.diff, site: ['site/index.md'], complete: false },
+    missing: ['candidate page (x)'],
+  });
+  assert.match(production, /publishes this candidate to https:\/\/vitaliioborskyi\.ai/);
+  assert.match(production, /Reject leaves production unchanged/);
+  assert.match(production, /Candidate page: https:\/\/e32f24d5\./);
+  assert.match(production, /actions\/runs\/700/);
+  assert.match(production, /1 path\(s\) under `site\/` changed:\n- `site\/index\.md`/);
+  assert.match(production, /may be incomplete/);
+  assert.match(production, /Not available in this summary: candidate page \(x\)\./);
+  for (const text of [preview, production])
+    for (const item of summary.checklist) assert.ok(text.includes('- [ ] ' + item));
+  assert.equal(summary.checklist.length, 4);
+});
+
+test('the production Approve summary never changes the planner decision', async () => {
+  const run = {
+    id: 11,
+    run_attempt: 1,
+    path: auto.candidatePath,
+    head_branch: 'main',
+    repository: { full_name: repo },
+    head_repository: { full_name: repo },
+    event: 'workflow_run',
+    conclusion: 'success',
+    head_sha: h('a'),
+  };
+  const context = { ...summaryContext, payload: { workflow_run: run } };
+  const jobs = Symbol('jobs');
+  const accepted = {
+    id: 9,
+    sha: h('0'),
+    creator: { login: 'github-actions[bot]' },
+    payload: { kind: 'accepted-production', tag: 'prod-2026-12-02.1', sourceCommit: h('0') },
+  };
+  const github = (broken) => {
+    const fail = (name, value) => async (params) => {
+      if (broken === name) throw Error(name + ' failed');
+      return value(params);
+    };
+    const rest = {
+      actions: { listJobsForWorkflowRunAttempt: jobs },
+      repos: {
+        listDeployments: fail('deployments', ({ environment }) => ({
+          data: environment === 'production' ? [accepted] : [{ id: 20 }],
+        })),
+        listDeploymentStatuses: fail('statuses', ({ deployment_id }) => ({
+          data: [
+            deployment_id === 9
+              ? { state: 'success' }
+              : {
+                  state: 'success',
+                  log_url: 'https://github.com/' + repo + '/actions/runs/11/job/2',
+                  environment_url: 'https://e32f24d5.oborskyi-author-ci-staging.pages.dev',
+                },
+          ],
+        })),
+        compareCommitsWithBasehead: fail('compare', () => ({
+          data: { commits: [merge(263, 'Accept')], files: [], total_commits: 1 },
+        })),
+      },
+    };
+    return {
+      rest,
+      paginate: async (endpoint, params) =>
+        endpoint === jobs
+          ? ['resolve', 'build', 'publish', 'http'].map((name) => ({ name, conclusion: 'success' }))
+          : (await endpoint(params)).data,
+    };
+  };
+  const core = () => {
+    const state = { outputs: {}, text: '' };
+    state.core = {
+      setOutput: (key, value) => (state.outputs[key] = value),
+      notice: () => {},
+      warning: () => {},
+      summary: { addRaw: (text) => (state.text += text), write: async () => {} },
+    };
+    return state;
+  };
+  const healthy = core();
+  assert.equal(await auto.productionPlan(github(null), context, healthy.core), true);
+  assert.deepEqual(healthy.outputs, { proceed: 'true', candidate_run: '11' });
+  assert.match(
+    healthy.text,
+    /Candidate page: https:\/\/e32f24d5\.oborskyi-author-ci-staging\.pages\.dev/
+  );
+  assert.match(healthy.text, /Production now: `prod-2026-12-02\.1`/);
+  assert.match(healthy.text, /- #263 Accept/);
+  for (const broken of ['deployments', 'statuses', 'compare']) {
+    const state = core();
+    assert.equal(await auto.productionPlan(github(broken), context, state.core), true);
+    assert.deepEqual(state.outputs, healthy.outputs);
+    assert.match(state.text, /Not available in this summary: /);
+    for (const item of summary.checklist) assert.ok(state.text.includes(item));
+  }
+  const throwing = core();
+  throwing.core.summary.write = async () => {
+    throw Error('summary file unavailable');
+  };
+  assert.equal(await auto.productionPlan(github(null), context, throwing.core), true);
+  assert.deepEqual(throwing.outputs, healthy.outputs);
+});
+
+test('the candidate shows the preview Approve summary and records its page URL', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const yaml = require('../tools/quality/toolchain/node_modules/yaml');
+  const root = path.join(__dirname, '..');
+  const workflow = yaml.parse(
+    fs.readFileSync(path.join(root, '.github/workflows/site-release-candidate.yml'), 'utf8')
+  );
+  assert.deepEqual(workflow.jobs.publish.environment, {
+    name: 'preview',
+    url: '${{ steps.deploy.outputs.deployment-url }}',
+  });
+  assert.ok(workflow.jobs.publish.steps.some((step) => step.id === 'deploy'));
+  // The resolve job writes the summary only for a publish decision, after its outputs.
+  const source = fs.readFileSync(path.join(root, 'tools/release/auto.cjs'), 'utf8');
+  const resolve = source.slice(source.indexOf('async function candidateResolve('));
+  const body = resolve.slice(0, resolve.indexOf('\n}\n'));
+  assert.ok(
+    body.indexOf("route: 'auto'") < body.indexOf("approvalSummary(core, github, context, 'preview'")
+  );
+  assert.match(
+    body,
+    /if \(decision\.action === 'publish'\)\n\s*await approvalSummary\(core, github, context, 'preview'/
+  );
+});
