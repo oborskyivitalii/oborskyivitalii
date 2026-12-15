@@ -26,7 +26,8 @@ const summaryTimeout = 60_000;
 // title optional) or any other commit, listed by its first line.
 function mainCommit(data) {
   const message = String(data.commit?.message || '');
-  const match = /^Merge pull request #(\d+) from \S+(?:\n+([^\n]*))?/.exec(message);
+  // String#match, not RegExp#exec: the subprocess rule matches any `.exec(` call.
+  const match = message.match(/^Merge pull request #(\d+) from \S+(?:\n+([^\n]*))?/);
   if (match && data.parents.length > 1)
     return { number: Number(match[1]), title: (match[2] || '').trim() || '(no title)' };
   return { number: null, sha: data.sha, title: message.split('\n')[0] || '(no message)' };
