@@ -17,42 +17,54 @@ const checklist = [
   'Compare with ' + production + '/.',
 ];
 const listLimit = 30;
-const compareLimit = 3;
+// The planner's first-parent bound (main-restage walkLimit), plus the source.
+const walkLimit = require('../staging/main-restage.cjs').walkLimit;
+const fileLimit = 300;
+const summaryTimeout = 60_000;
 
-// Merged PRs (from GitHub's merge commit messages) and changed site paths
-// between the production source and main. `complete` is false when GitHub
-// cut the commit or file list short.
+// One first-parent commit of main: a PR merge (GitHub's merge commit message,
+// title optional) or any other commit, listed by its first line.
+function mainCommit(data) {
+  const message = String(data.commit?.message || '');
+  const match = /^Merge pull request #(\d+) from \S+(?:\n+([^\n]*))?/.exec(message);
+  if (match && data.parents.length > 1)
+    return { number: Number(match[1]), title: (match[2] || '').trim() || '(no title)' };
+  return { number: null, sha: data.sha, title: message.split('\n')[0] || '(no message)' };
+}
+
+// What main gained since the production source: its first-parent commits,
+// newest first, and the changed site paths (GitHub's comparison lists at most
+// 300 files, on its first page only). `complete` is false when the walk did
+// not reach the source or the file list was cut short.
 async function changes(github, context, base, head) {
-  const commits = [];
-  let data;
-  for (let page = 1; page <= compareLimit; page++) {
-    data = (
-      await github.rest.repos.compareCommitsWithBasehead({
-        ...context.repo,
-        basehead: base + '...' + head,
-        per_page: 100,
-        page,
-      })
-    ).data;
-    commits.push(...data.commits);
-    if (commits.length >= data.total_commits || data.commits.length === 0) break;
+  const prs = [];
+  let current = head;
+  let reached = false;
+  for (let step = 0; step <= walkLimit && current; step++) {
+    if (current === base) {
+      reached = true;
+      break;
+    }
+    const { data } = await github.rest.repos.getCommit({
+      ...context.repo,
+      ref: current,
+      per_page: 1,
+    });
+    prs.push(mainCommit(data));
+    current = data.parents[0]?.sha;
   }
-  const prs = new Map();
-  for (const item of commits) {
-    const match = /^Merge pull request #(\d+) from \S+\n+([^\n]*)/.exec(item.commit.message);
-    if (match && item.parents.length > 1 && !prs.has(Number(match[1])))
-      prs.set(Number(match[1]), match[2].trim() || '(no title)');
-  }
+  const { data } = await github.rest.repos.compareCommitsWithBasehead({
+    ...context.repo,
+    basehead: base + '...' + head,
+    per_page: 1,
+    page: 1,
+  });
   const files = data.files || [];
   const site = new Set();
   for (const file of files)
     for (const name of [file.filename, file.previous_filename])
       if (name?.startsWith('site/')) site.add(name);
-  return {
-    prs: [...prs].map(([number, title]) => ({ number, title })),
-    site: [...site].sort(),
-    complete: commits.length >= data.total_commits && files.length < 300,
-  };
+  return { prs, site: [...site].sort(), complete: reached && files.length < fileLimit };
 }
 
 // The exact page the candidate run published: the URL that its `publish` job
@@ -121,10 +133,18 @@ function bounded(items, format) {
   return lines;
 }
 
+// Text from commit messages goes into Markdown: keep it on one line and
+// stop it from opening HTML elements such as <details>.
+const plain = (text) =>
+  String(text)
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
 function intro(approve) {
   return approve === 'preview'
-    ? 'Approving `preview` publishes this candidate only to a private preview address. ' +
-        'Nothing changes on ' +
+    ? 'Approving `preview` publishes this candidate only to a separate preview address ' +
+        '(not indexed; its link appears on this run page). Nothing changes on ' +
         production +
         '. The next run asks for the `production` Approve.'
     : 'Approving `production` publishes this candidate to ' +
@@ -142,35 +162,51 @@ function identity(approve, facts) {
         commitLink(facts.current.sourceCommit) +
         ')'
     );
+  const releasePR = facts.releasePR || facts.diff?.prs[0]?.number;
   lines.push(
-    '- To release: main ' +
-      commitLink(facts.main) +
-      (facts.releasePR ? ' from PR #' + facts.releasePR : '')
+    '- To release: main ' + commitLink(facts.main) + (releasePR ? ' from PR #' + releasePR : '')
   );
   if (approve === 'preview')
-    lines.push('- The same main commit on staging, available now: ' + stagingURL);
-  if (approve === 'production' && facts.page) lines.push('- Candidate page: ' + facts.page);
+    lines.push(
+      '- Staging site, which showed this main commit after its restage ' +
+        '(a later PR staging may have replaced it): ' +
+        stagingURL
+    );
+  if (approve === 'production')
+    lines.push(
+      facts.page
+        ? '- Candidate page: ' + facts.page
+        : '- Candidate page: not found here; open the `publish` job of the candidate run ' +
+            '(View deployment).'
+    );
   if (approve === 'production' && facts.run)
     lines.push('- Candidate run: ' + repositoryURL + '/actions/runs/' + facts.run.id);
   return lines;
 }
 
+function commitLine(item) {
+  if (item.number) return '- #' + item.number + ' ' + plain(item.title);
+  return '- ' + commitLink(item.sha) + ' ' + plain(item.title) + ' (not a PR merge)';
+}
+
 function changeLines(diff) {
   if (!diff) return [];
-  const lines = ['', '### Merged PRs since production (' + diff.prs.length + ')', ''];
-  if (!diff.prs.length) lines.push('None found in the merge commits.');
-  lines.push(
-    ...bounded(diff.prs, (pr) => '- #' + pr.number + ' ' + pr.title.replace(/[\r\n]+/g, ' ')),
-    '',
-    '### Site content',
-    ''
-  );
+  const lines = ['', '### Commits on main since production (' + diff.prs.length + ')', ''];
+  if (!diff.prs.length) lines.push('None.');
+  lines.push(...bounded(diff.prs, commitLine), '', '### Site content', '');
   if (diff.site.length) {
     lines.push(diff.site.length + ' path(s) under `site/` changed:');
     lines.push(...bounded(diff.site, (name) => '- `' + name + '`'));
-  } else lines.push('No path under `site/` changed, so the site should look the same as now.');
+  } else
+    lines.push(
+      'No path under `site/` changed. Build tools outside `site/` can still change ' +
+        'the output, so check the page.'
+    );
   if (!diff.complete)
-    lines.push('', 'GitHub cut this comparison short; the lists may be incomplete.');
+    lines.push(
+      '',
+      'These lists may be incomplete: there are more commits or files than this summary reads.'
+    );
   return lines;
 }
 
@@ -188,24 +224,44 @@ function render(approve, facts) {
     ...checklist.map((item) => '- [ ] ' + item),
   ];
   if (facts.missing.length)
-    lines.push('', 'Not available in this summary: ' + facts.missing.join('; ') + '.');
+    lines.push('', 'Not available in this summary: ' + plain(facts.missing.join('; ')) + '.');
   return lines.join('\n') + '\n';
 }
 
-// Writes the summary; never throws.
-async function write(core, github, context, approve, fields) {
+async function compose(core, github, context, approve, fields) {
   try {
     const facts = await collect(github, context, fields);
     core.summary.addRaw(render(approve, facts));
     await core.summary.write();
     return facts;
   } catch (error) {
-    try {
-      core.warning?.('Approve summary unavailable: ' + (error?.message || error));
-    } catch {
-      // The summary is informational only.
-    }
+    warn(core, 'Approve summary unavailable: ' + (error?.message || error));
     return null;
+  }
+}
+
+function warn(core, message) {
+  try {
+    core.warning?.(message);
+  } catch {
+    // The summary is informational only.
+  }
+}
+
+// Writes the summary within a time limit; never throws.
+async function write(core, github, context, approve, fields, limit = summaryTimeout) {
+  let timer;
+  const expired = new Promise((resolve) => {
+    timer = setTimeout(() => {
+      warn(core, 'Approve summary timed out');
+      resolve(null);
+    }, limit);
+    timer.unref?.();
+  });
+  try {
+    return await Promise.race([compose(core, github, context, approve, fields), expired]);
+  } finally {
+    clearTimeout(timer);
   }
 }
 

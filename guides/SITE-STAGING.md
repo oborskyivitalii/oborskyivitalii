@@ -542,8 +542,9 @@ preflight passed separately. Every full-stage failure remains evidence.
 2. [GitHub Settings → Environments](https://github.com/oborskyivitalii/oborskyivitalii/settings/environments):
    create `preview` and `staging`, each with secret `CLOUDFLARE_API_TOKEN`.
    Preview has the owner as required reviewer (owner decision of 2026-12-14, issue
-   221), so every PR preview and every automatic production candidate waits for the
-   owner's Approve; it has no wait timer or branch restriction. Staging permits only the
+   221), so every PR preview and every production candidate, automatic or manually
+   dispatched, waits for the owner's Approve; it has no wait timer or branch
+   restriction. Staging permits only the
    `main` branch; no wait timer or extra reviewers are needed for an explicit
    owner command. Additional reviewer rules deliberately require that approval.
 3. [Actions repository variables](https://github.com/oborskyivitalii/oborskyivitalii/settings/variables/actions):

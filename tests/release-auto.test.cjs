@@ -629,59 +629,95 @@ test('publicInputs passes the run route to the candidate artifact check', async 
 // Issue 264: each Approve of the automatic route shows what it publishes.
 const summary = require('../tools/release/approval-summary.cjs');
 const summaryContext = { repo: { owner: 'oborskyivitalii', repo: 'oborskyivitalii' } };
-const merge = (number, title) => ({
-  commit: { message: 'Merge pull request #' + number + ' from oborskyivitalii/b\n\n' + title },
-  parents: [{}, {}],
-});
-function compareFixture(pages, files, total) {
-  const calls = [];
+// Main's first-parent history as GitHub's getCommit returns it, and the
+// comparison's first page of files.
+function historyFixture(commits, files) {
+  const calls = { commits: [], compare: [] };
+  const bySha = new Map(commits.map((item) => [item.sha, item]));
   const github = {
     rest: {
       repos: {
+        getCommit: async (params) => {
+          calls.commits.push(params.ref);
+          const item = bySha.get(params.ref);
+          if (!item) throw Error('no commit ' + params.ref);
+          return {
+            data: {
+              sha: item.sha,
+              commit: { message: item.message },
+              parents: item.parents.map((sha) => ({ sha })),
+            },
+          };
+        },
         compareCommitsWithBasehead: async (params) => {
-          calls.push(params);
-          return { data: { commits: pages[params.page - 1] || [], files, total_commits: total } };
+          calls.compare.push(params);
+          return { data: { files } };
         },
       },
     },
   };
   return { github, calls };
 }
+const merge = (sha, parent, number, title) => ({
+  sha,
+  parents: [parent, h('f')],
+  message:
+    'Merge pull request #' +
+    number +
+    ' from oborskyivitalii/work/x' +
+    (title ? '\n\n' + title : ''),
+});
 
-test('the Approve summary lists merged PRs and changed site paths since production', async () => {
-  const pages = [
-    [
-      merge(262, 'Write the rights binding outside the checkout'),
-      { commit: { message: 'Merge main after PR 260 into the branch' }, parents: [{}, {}] },
-      { commit: { message: 'Pass the publication route' }, parents: [{}] },
-    ],
-    [merge(263, 'Accept an automatic candidate'), merge(262, 'duplicate')],
+test('the Approve summary lists main commits and changed site paths since production', async () => {
+  const history = [
+    merge(h('a'), h('b'), 263, 'Accept an automatic candidate'),
+    merge(h('b'), h('c'), 255),
+    { sha: h('c'), parents: [h('d')], message: 'Pass the publication route\n\nBody' },
+    { sha: h('d'), parents: [h('0')], message: 'Merge pull request #9 from x/y\n\nSquashed' },
   ];
   const files = [
     { filename: 'tools/release/auto.cjs' },
     { filename: 'site/research/new.md', previous_filename: 'site/research/old.md' },
     { filename: 'site/index.md' },
   ];
-  const { github, calls } = compareFixture(pages, files, 5);
+  const { github, calls } = historyFixture(history, files);
   const result = await summary.changes(github, summaryContext, h('0'), h('a'));
-  assert.equal(calls[0].basehead, h('0') + '...' + h('a'));
+  assert.deepEqual(calls.commits, [h('a'), h('b'), h('c'), h('d')]);
+  // Files come from the comparison's first page only: later pages carry none.
   assert.deepEqual(
-    calls.map((call) => call.page),
-    [1, 2]
+    calls.compare.map((call) => [call.basehead, call.page]),
+    [[h('0') + '...' + h('a'), 1]]
   );
   assert.deepEqual(result.prs, [
-    { number: 262, title: 'Write the rights binding outside the checkout' },
     { number: 263, title: 'Accept an automatic candidate' },
+    { number: 255, title: '(no title)' },
+    { number: null, sha: h('c'), title: 'Pass the publication route' },
+    { number: null, sha: h('d'), title: 'Merge pull request #9 from x/y' },
   ]);
   assert.deepEqual(result.site, ['site/index.md', 'site/research/new.md', 'site/research/old.md']);
   assert.equal(result.complete, true);
-  const short = await summary.changes(
-    compareFixture([[merge(1, 'x')]], [], 900).github,
+  const same = await summary.changes(historyFixture([], []).github, summaryContext, h('a'), h('a'));
+  assert.deepEqual(same, { prs: [], site: [], complete: true });
+  // A walk that does not reach the production source within its bound.
+  const { walkLimit } = require('../tools/staging/main-restage.cjs');
+  const long = Array.from({ length: walkLimit + 10 }, (_, index) => ({
+    sha: 'x' + index,
+    parents: ['x' + (index + 1)],
+    message: 'Step ' + index,
+  }));
+  const cut = await summary.changes(historyFixture(long, []).github, summaryContext, h('0'), 'x0');
+  assert.equal(cut.prs.length, walkLimit + 1);
+  assert.equal(cut.complete, false);
+  // GitHub lists at most 300 files: a full list may be cut short.
+  const many = Array.from({ length: 300 }, (_, index) => ({ filename: 'site/p' + index + '.md' }));
+  const full = await summary.changes(
+    historyFixture([merge(h('a'), h('0'), 1, 'x')], many).github,
     summaryContext,
     h('0'),
     h('a')
   );
-  assert.equal(short.complete, false);
+  assert.equal(full.site.length, 300);
+  assert.equal(full.complete, false);
 });
 
 test('the production Approve summary takes the page its candidate run published', async () => {
@@ -734,7 +770,10 @@ test('both Approve summaries say what the Approve does and carry the checklist',
     releasePR: 263,
     current: { tag: 'prod-2026-12-02.1', sourceCommit: h('0') },
     diff: {
-      prs: [{ number: 263, title: 'Accept an automatic candidate' }],
+      prs: [
+        { number: 263, title: 'Accept an automatic candidate' },
+        { number: null, sha: h('c'), title: 'Open <details> early' },
+      ],
       site: [],
       complete: true,
     },
@@ -743,13 +782,20 @@ test('both Approve summaries say what the Approve does and carry the checklist',
     missing: [],
   };
   const preview = summary.render('preview', facts);
-  assert.match(preview, /only to a private preview address/);
+  assert.match(preview, /only to a separate preview address/);
   assert.match(preview, /Production now: `prod-2026-12-02\.1`/);
   assert.match(preview, /from PR #263/);
   assert.ok(preview.includes(summary.stagingURL));
+  assert.match(preview, /Commits on main since production \(2\)/);
   assert.match(preview, /- #263 Accept an automatic candidate/);
+  // Commit text cannot open HTML elements in the summary.
+  assert.match(preview, /`cccccccccccc`.* Open &lt;details&gt; early \(not a PR merge\)/);
+  assert.doesNotMatch(preview, /<details>/);
   assert.match(preview, /No path under `site\/` changed/);
   assert.doesNotMatch(preview, /Candidate page/);
+  assert.doesNotMatch(preview, /may be incomplete/);
+  // Without an explicit release PR, the newest PR merge on main names it.
+  assert.match(summary.render('preview', { ...facts, releasePR: null }), /from PR #263/);
   const production = summary.render('production', {
     ...facts,
     diff: { ...facts.diff, site: ['site/index.md'], complete: false },
@@ -762,9 +808,37 @@ test('both Approve summaries say what the Approve does and carry the checklist',
   assert.match(production, /1 path\(s\) under `site\/` changed:\n- `site\/index\.md`/);
   assert.match(production, /may be incomplete/);
   assert.match(production, /Not available in this summary: candidate page \(x\)\./);
+  const pageless = summary.render('production', { ...facts, page: null });
+  assert.match(pageless, /Candidate page: not found here; open the `publish` job/);
+  const empty = summary.render('preview', {
+    ...facts,
+    diff: { prs: [], site: [], complete: true },
+  });
+  assert.match(empty, /Commits on main since production \(0\)\n\nNone\./);
   for (const text of [preview, production])
     for (const item of summary.checklist) assert.ok(text.includes('- [ ] ' + item));
   assert.equal(summary.checklist.length, 4);
+});
+
+test('an Approve summary that cannot finish in time gives way', async () => {
+  const warnings = [];
+  const core = {
+    warning: (text) => warnings.push(text),
+    summary: { addRaw: () => assert.fail('nothing to write'), write: async () => {} },
+  };
+  const hanging = { rest: { repos: { listDeployments: () => new Promise(() => {}) } } };
+  const pages = require('../tools/pages/controller.cjs');
+  const saved = pages.activeProduction;
+  pages.activeProduction = () => new Promise(() => {});
+  try {
+    assert.equal(
+      await summary.write(core, hanging, summaryContext, 'preview', { main: h('a') }, 5),
+      null
+    );
+  } finally {
+    pages.activeProduction = saved;
+  }
+  assert.deepEqual(warnings, ['Approve summary timed out']);
 });
 
 test('the production Approve summary never changes the planner decision', async () => {
@@ -809,9 +883,17 @@ test('the production Approve summary never changes the planner decision', async 
                 },
           ],
         })),
-        compareCommitsWithBasehead: fail('compare', () => ({
-          data: { commits: [merge(263, 'Accept')], files: [], total_commits: 1 },
-        })),
+        getCommit: fail('commits', ({ ref }) => {
+          assert.equal(ref, h('a'));
+          return {
+            data: {
+              sha: h('a'),
+              commit: { message: 'Merge pull request #263 from oborskyivitalii/work/x\n\nAccept' },
+              parents: [{ sha: h('0') }, { sha: h('f') }],
+            },
+          };
+        }),
+        compareCommitsWithBasehead: fail('compare', () => ({ data: { files: [] } })),
       },
     };
     return {
@@ -841,7 +923,7 @@ test('the production Approve summary never changes the planner decision', async 
   );
   assert.match(healthy.text, /Production now: `prod-2026-12-02\.1`/);
   assert.match(healthy.text, /- #263 Accept/);
-  for (const broken of ['deployments', 'statuses', 'compare']) {
+  for (const broken of ['deployments', 'statuses', 'commits', 'compare']) {
     const state = core();
     assert.equal(await auto.productionPlan(github(broken), context, state.core), true);
     assert.deepEqual(state.outputs, healthy.outputs);
@@ -854,6 +936,13 @@ test('the production Approve summary never changes the planner decision', async 
   };
   assert.equal(await auto.productionPlan(github(null), context, throwing.core), true);
   assert.deepEqual(throwing.outputs, healthy.outputs);
+  // A candidate that planned no publication asks for no Approve: no summary.
+  const idle = core();
+  const quiet = github(null);
+  quiet.paginate = async () => [{ name: 'resolve', conclusion: 'success' }];
+  assert.equal(await auto.productionPlan(quiet, context, idle.core), false);
+  assert.deepEqual(idle.outputs, { proceed: 'false', candidate_run: '11' });
+  assert.equal(idle.text, '');
 });
 
 test('the candidate shows the preview Approve summary and records its page URL', () => {
