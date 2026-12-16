@@ -38,14 +38,14 @@
       "target": {
         "kind": "external",
         "url": "https://aiadvances.org/cheaper-code-does-not-automatically-mean-cheaper-engineers-c0edf702fdcc",
-        "observedAt": "2026-12-16T20:14:31Z",
+        "observedAt": "2026-12-07T14:10:14Z",
         "evidence": {
           "path": "materials/observations/medium-ai-advances.md",
-          "sha256": "602c40b58fd6b50a26a20771e7d735cd45c45f5acfb0e8f3fa47dc023e439b61"
+          "sha256": "201f71b9a9de2b81b997bd6b7536c6fb00cdafc017bd15c33ddb9da33126e269"
         }
       },
       "approval": {
-        "bindingSha256": "b4ce79df8b506c6d98d0d7391039aa441e05a8092512efc812d1a4951f159add",
+        "bindingSha256": "9f9f4d82f0572b8721a033e6a3913e232701d0d519c6a1a3ee06173417a92d9a",
         "reviewedAt": "2026-12-16T20:14:31Z",
         "evidence": {
           "path": "materials/reviews/medium-ai-advances.md",
@@ -63,14 +63,14 @@
       "target": {
         "kind": "external",
         "url": "https://www.linkedin.com/pulse/cheaper-code-does-automatically-mean-engineers-vitalii-oborskyi-0axuf/",
-        "observedAt": "2026-12-16T20:14:31Z",
+        "observedAt": "2026-12-09T11:01:45Z",
         "evidence": {
           "path": "materials/observations/linkedin-article.md",
-          "sha256": "0c49147d0dd134a0824ce83086ec3eb32c05b0eeae64019c32de13b42e308f74"
+          "sha256": "78c69de0987ce658be6139d698bbcdf337d3b94141a8dc28bc8779e04bf3425f"
         }
       },
       "approval": {
-        "bindingSha256": "30396ca8ff3ec344a3a43a7608591ed49012665137cbd718c0bb2a1d7b2aefba",
+        "bindingSha256": "eea5e6aed37f77ba0ff4d842bcc8d3ff5b3da3bbb32691195b25d221d2e545c1",
         "reviewedAt": "2026-12-16T20:14:31Z",
         "evidence": {
           "path": "materials/reviews/linkedin-article.md",

@@ -51,8 +51,9 @@ creating another editing owner. Existing print/platform source images are intact
 
 An external target has `kind: "external"`, `url`, exact UTC `observedAt` and a
 pinned `evidence: {path, sha256}` under `materials/observations/<item-id>.md`.
-Only observed LinkedIn, Medium or supported video-host links match their declared
-channel. Medium also admits `aiadvances.org`, a Medium publication on its own domain. HTTPS, channel-host and public-host checks reject staging/preview URLs,
+LinkedIn, Medium and supported video-host links must match their declared channel;
+Medium also admits `aiadvances.org`, a Medium publication on its own domain. The
+observation note says what was actually checked. HTTPS, channel-host and public-host checks reject staging/preview URLs,
 credentials, IP literals and reserved/private test domains. These checks do not
 make an observation or approve platform admission for the author.
 

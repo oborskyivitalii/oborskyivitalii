@@ -183,8 +183,9 @@ in step 2.
 7. Publish the website through the existing release/controller and verify the
    exact served edition before recording a canonical URL, actual date or event.
 8. The author publishes LinkedIn and Medium manually after website verification,
-   in either order. Observe both actual article URLs/content and website backlinks,
-   then add both reciprocal materials together in one content-only website update.
+   in either order. Record each actual URL in a pinned observation note (what was
+   checked, including the website backlink or why it could not be checked), then add
+   both reciprocal materials together in one content-only website update.
    Preserve prior editions/artifacts; substantive changes need new editions.
 
 ### LinkedIn Article cover
@@ -271,15 +272,17 @@ Observed edition dates take precedence for site-first articles. A migrated recor
 with a dated historical platform edition retains its declared archive year after
 the site date is observed. Without either, the row remains undated.
 After accepted website proof, publish both platforms manually, check actual text,
-images, credits and the website backlink, and record their actual URLs/dates using
-existing source-bound publication events. Opted-in platform events must name the
-real platform host and follow website inspection for the corresponding base
-edition. CI cannot operate or prove the author's native-editor actions.
+images, credits and the website backlink, and record their actual URLs/dates in the
+materials observation notes. Source-bound publication events for platform editions
+are optional since 16 December 2026 (issue 251); when one is recorded it must name
+the real platform host and follow website inspection for the base edition. CI
+cannot operate or prove the author's native-editor actions.
 
 Hold reciprocal items private/unapproved while collecting observations. The
 opted-in materials block admits either no platform pair (initial website release)
-or both reviewed LinkedIn/Medium links together, each bound to an actual matching
-platform-edition event and pinned observation. Add the pair through one existing
+or both reviewed LinkedIn/Medium links together, each with its pinned observation
+note and review record (issue 251). Nothing in code enforces that the website
+edition was verified first; the author keeps that order. Add the pair through one existing
 content release; no manuscript/PDF change or new content edition follows from
 links alone. The later platform dependency never blocks initial website release.
 

@@ -234,9 +234,13 @@ test('site-first reciprocal pair ships together with pinned observation notes', 
     assert.throws(f.load, /channel|host/);
   }
   pair[1].target.url = 'https://aiadvances.org/actual-article-0123abcd';
+  pair[1].visibility = 'private';
+  f.approve(2);
+  assert.throws(f.load, /add LinkedIn and Medium together/);
+  pair[1].visibility = 'public';
   fs.rmSync(path.join(f.root, f.directory, 'materials/observations/medium-edition.md'));
   f.approve(2);
-  assert.throws(f.load);
+  assert.throws(f.load, /ENOENT|evidence|missing/i);
 });
 
 test('working campaign files, traversal, symlinks, wrong MIME and oversized files reject', (t) => {
