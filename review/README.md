@@ -28,8 +28,10 @@ request. The files stay readable in place and in Git history.
 
 The sixteen `review/site-v1-20261004-v11-*.html` preview copies are not frozen.
 `tools/build_site_previews.cjs` regenerates them whenever the principal pages
-change, and the generated-checksums check fails if they are stale. The owner
-took them out of the freeze on 16 December 2026, because the two checks
+change, and `proveGeneratedChecksums` in `tools/quality/generated-checksums.cjs`
+fails if they are stale. The owner
+took them out of the freeze on 16 December 2026 (only these sixteen names;
+the rest of the record is unchanged), because the two checks
 otherwise contradicted each other.
 
 | Group | Files | What it holds |

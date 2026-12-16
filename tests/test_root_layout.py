@@ -344,7 +344,10 @@ REVIEW_LEGACY_DIGEST = "70cWN_p3HPFiybQl"
 # Generated preview copies that tools/build_site_previews.cjs must keep fresh whenever
 # the principal pages change; generated-checksums proves their freshness, so the
 # legacy freeze does not apply to them (owner decision, 16 December 2026).
-GENERATED_REVIEW = re.compile(r"review/site-v1-20261004-v11-[a-z-]+\.html\Z")
+GENERATED_REVIEW = re.compile(
+    r"review/site-v1-20261004-v11-"
+    r"(?:index|(?:(?:research|writing|talks|credits)-)?(?:day|night|interactive))\.html\Z"
+)
 
 
 def short_digest(data):
@@ -445,9 +448,11 @@ class ReviewEvidenceTests(unittest.TestCase):
             (root / "review/site-v1-20261004-v11-day.html").write_bytes(b"p" * 100)
             self.assertEqual(check(), [])
             (root / "review/site-v1-20261004-v11-day.html").unlink()
-            (root / "review/site-v1-20261004-v12-day.html").write_bytes(b"p" * 100)
-            self.assertTrue(any("review/site-v1-20261004-v12-day.html" in item for item in check()))
-            (root / "review/site-v1-20261004-v12-day.html").unlink()
+            for name in ("v12-day", "v11-extra", "v11-research-dawn"):
+                path = "review/site-v1-20261004-" + name + ".html"
+                (root / path).write_bytes(b"p" * 100)
+                self.assertTrue(any(path in item for item in check()), path)
+                (root / path).unlink()
             cases = [
                 ("review/issue-9/shot.png", b"x", "review/issue-9"),
                 ("review/issue-9/log.md", b"y" * 65, "review/issue-9"),
