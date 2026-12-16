@@ -27,6 +27,56 @@
           "sha256": "3baba2d82c467b0b4225de3f572a8cfcfa0b154127ad090e357ab47152323a6d"
         }
       }
+    },
+    {
+      "id": "medium-ai-advances",
+      "kind": "medium",
+      "label": "Read on Medium (AI Advances)",
+      "description": "The same article in the AI Advances publication on Medium.",
+      "credit": "Vitalii Oborskyi. Same article, published on the platform under its own terms.",
+      "visibility": "public",
+      "target": {
+        "kind": "external",
+        "url": "https://aiadvances.org/cheaper-code-does-not-automatically-mean-cheaper-engineers-c0edf702fdcc",
+        "observedAt": "2026-12-16T20:14:31Z",
+        "evidence": {
+          "path": "materials/observations/medium-ai-advances.md",
+          "sha256": "602c40b58fd6b50a26a20771e7d735cd45c45f5acfb0e8f3fa47dc023e439b61"
+        }
+      },
+      "approval": {
+        "bindingSha256": "b4ce79df8b506c6d98d0d7391039aa441e05a8092512efc812d1a4951f159add",
+        "reviewedAt": "2026-12-16T20:14:31Z",
+        "evidence": {
+          "path": "materials/reviews/medium-ai-advances.md",
+          "sha256": "e20c6c6566ef4687092527b8a1d229cadedabc238a1ce14465e21f16c741bdce"
+        }
+      }
+    },
+    {
+      "id": "linkedin-article",
+      "kind": "linkedin",
+      "label": "Read on LinkedIn",
+      "description": "The same article as a native LinkedIn article.",
+      "credit": "Vitalii Oborskyi. Same article, published on the platform under its own terms.",
+      "visibility": "public",
+      "target": {
+        "kind": "external",
+        "url": "https://www.linkedin.com/pulse/cheaper-code-does-automatically-mean-engineers-vitalii-oborskyi-0axuf/",
+        "observedAt": "2026-12-16T20:14:31Z",
+        "evidence": {
+          "path": "materials/observations/linkedin-article.md",
+          "sha256": "0c49147d0dd134a0824ce83086ec3eb32c05b0eeae64019c32de13b42e308f74"
+        }
+      },
+      "approval": {
+        "bindingSha256": "30396ca8ff3ec344a3a43a7608591ed49012665137cbd718c0bb2a1d7b2aefba",
+        "reviewedAt": "2026-12-16T20:14:31Z",
+        "evidence": {
+          "path": "materials/reviews/linkedin-article.md",
+          "sha256": "b27eb722478ac6ad6bcb3670ae34e9fb1d8e3d436be68d3b6641cc4a89de2769"
+        }
+      }
     }
   ]
 }
