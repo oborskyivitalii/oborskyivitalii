@@ -52,6 +52,15 @@ async function createContext(browser, options = {}, receipts = []) {
   }
 }
 
+// Playwright sets navigator.webdriver, which the site adapter treats as an automated
+// visit and skips (issue 253 AC04). Fixtures and deliberate diagnostics that exercise
+// reader behaviour opt back in through this init script.
+function asReader(context) {
+  return context.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })
+  );
+}
+
 function validate(receipts) {
   assert.ok(receipts.length > 0, 'missing QA context isolation receipts');
   for (const receipt of receipts) {
@@ -61,4 +70,4 @@ function validate(receipts) {
   return receipts;
 }
 
-module.exports = { collector, collectorRequest, createContext, validate };
+module.exports = { asReader, collector, collectorRequest, createContext, validate };

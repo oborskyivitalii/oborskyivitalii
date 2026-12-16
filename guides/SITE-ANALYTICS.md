@@ -85,6 +85,15 @@ or emit a second manual page view. Persistent route changes keep one SDK instanc
 a native reload starts a fresh document. SDK load success is not proof of a
 reported visit. Blocked loading causes no retry loop or dependency on rendering.
 
+Automated browsers are not counted. When `navigator.webdriver` is `true` (Playwright,
+Puppeteer, headless CI checks against production and most headless crawlers), the
+adapter returns before loading the SDK. On 9 December 2026 `ChromeHeadless` made about
+820 of 2,200 recorded page views ([issue 253](https://github.com/oborskyivitalii/oborskyivitalii/issues/253),
+AC04). Browser fixtures and the live diagnostics that must exercise the reader path
+call `asReader(context)` from `tools/quality/analytics-isolation.cjs`, which presents
+the context as an ordinary browser. Automation that hides `navigator.webdriver` is
+still counted; Cloudflare's dashboard filters remain the fallback.
+
 The shared loader also admits finite native article URLs from the validated
 `local-article` publication catalog. Accepted metadata alone is insufficient:
 explicit preview-only, draft and technical articles do not enter this public list.
