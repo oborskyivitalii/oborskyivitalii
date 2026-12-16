@@ -26,10 +26,16 @@ not be changed or replaced. The test pins the record itself, so removing legacy
 files means updating both the record and the pinned digest in the same pull
 request. The files stay readable in place and in Git history.
 
+The sixteen `review/site-v1-20261004-v11-*.html` preview copies are not frozen.
+`tools/build_site_previews.cjs` regenerates them whenever the principal pages
+change, and the generated-checksums check fails if they are stale. The owner
+took them out of the freeze on 16 December 2026, because the two checks
+otherwise contradicted each other.
+
 | Group | Files | What it holds |
 | --- | --- | --- |
 | `review/issue-N/` | 624 | Evidence for issue N: checks, screenshots, scan results |
-| `review/site-v1-*` | 353 | Early site previews and offline bundles from October 2026 |
+| `review/site-v1-*` | 337 | Early site previews and offline bundles from October 2026 |
 | `review/site-*-2026MMDD/`, `review/sol-*/` | 108 | Dated site audits, engine and scroll work, visual iterations |
 | Other dated folders | 29 | Staging, SEO, writing and maintenance probes from October 2026 |
 | `review/assets/`, `review/site-visual-*`, `build_visual_proposal.cjs` | 7 | Visual proposal sources |

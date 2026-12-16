@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -339,7 +340,11 @@ class ArchitectureGuideTests(unittest.TestCase):
 
 REVIEW_LEGACY = "review/legacy-evidence.json"
 # Pinned digest of REVIEW_LEGACY. Change both only to record removed legacy files.
-REVIEW_LEGACY_DIGEST = "pngUPLgLOjOITARb"
+REVIEW_LEGACY_DIGEST = "70cWN_p3HPFiybQl"
+# Generated preview copies that tools/build_site_previews.cjs must keep fresh whenever
+# the principal pages change; generated-checksums proves their freshness, so the
+# legacy freeze does not apply to them (owner decision, 16 December 2026).
+GENERATED_REVIEW = re.compile(r"review/site-v1-20261004-v11-[a-z-]+\.html\Z")
 
 
 def short_digest(data):
@@ -382,7 +387,9 @@ def legacy_folders(root=REPO, paths=None, limit=65536, suffixes=(".md", ".json")
     found = {}
     for path in review_files(root) if paths is None else paths:
         file = root / path
-        if path == REVIEW_LEGACY or file.is_symlink() or not file.is_file():
+        if path == REVIEW_LEGACY or GENERATED_REVIEW.match(path):
+            continue
+        if file.is_symlink() or not file.is_file():
             continue
         data = file.read_bytes()
         if is_short_text(data, path, limit, suffixes):
@@ -434,6 +441,13 @@ class ReviewEvidenceTests(unittest.TestCase):
                 return review_evidence_problems(root, pinned=pin)
 
             self.assertEqual(check(), [])
+            # Generated preview copies may be regenerated; a look-alike name may not.
+            (root / "review/site-v1-20261004-v11-day.html").write_bytes(b"p" * 100)
+            self.assertEqual(check(), [])
+            (root / "review/site-v1-20261004-v11-day.html").unlink()
+            (root / "review/site-v1-20261004-v12-day.html").write_bytes(b"p" * 100)
+            self.assertTrue(any("review/site-v1-20261004-v12-day.html" in item for item in check()))
+            (root / "review/site-v1-20261004-v12-day.html").unlink()
             cases = [
                 ("review/issue-9/shot.png", b"x", "review/issue-9"),
                 ("review/issue-9/log.md", b"y" * 65, "review/issue-9"),
