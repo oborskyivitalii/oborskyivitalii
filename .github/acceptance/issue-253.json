@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 253,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/253",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Every article URL in the sitemap is submitted through URL Inspection and its indexing status is recorded with a date.",
+      "automated_scope": "Not automated; Search Console is owner-only.",
+      "checks": [],
+      "gates": ["OWNER"]
+    },
+    {
+      "id": "AC02",
+      "intent": "The article workflow requires publishing on the website first; Medium imports with a canonical or explicit link, and the LinkedIn post leads to the site.",
+      "automated_scope": "Not yet implemented; the workflow guide change is reviewed.",
+      "checks": [],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Each article ends with related articles and a way to subscribe.",
+      "automated_scope": "Not yet implemented.",
+      "checks": [],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC04",
+      "intent": "CI and headless checks do not reach Web Analytics, and the filtering method is documented.",
+      "automated_scope": "BASIC rebuilds the site and checks generated output against sources, including the analytics loader; the webdriver guard is covered by the Node analytics suite in the source shards. The post-release Cloudflare query is a separate gate.",
+      "checks": ["BASIC"],
+      "gates": ["REVIEW", "MERGE", "LIVE"]
+    },
+    {
+      "id": "AC05",
+      "intent": "Four to six weeks after AC01-AC04, weekly human visits, referrers and depth are compared with the baseline.",
+      "automated_scope": "Not automated; measured after release.",
+      "checks": [],
+      "gates": ["OWNER"]
+    }
+  ],
+  "checks": {
+    "BASIC": {
+      "kind": "node-basic"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the issue 253 PR diff and the independent reviewer result."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 253 PR after green CI on its head."
+    },
+    "LIVE": {
+      "kind": "human",
+      "description": "After release, a Cloudflare Web Analytics read shows no ChromeHeadless page views."
+    },
+    "OWNER": {
+      "kind": "human",
+      "description": "Owner-only measurement in Search Console or Cloudflare, recorded on issue 253."
+    }
+  }
+}
