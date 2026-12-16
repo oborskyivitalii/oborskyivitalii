@@ -9343,6 +9343,18 @@
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
+    "review/issue-251": {
+      "kind": "directory",
+      "purpose": "Issue251 independent review dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-251/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue251 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
     "review/issue-257": {
       "kind": "directory",
       "purpose": "Issue257 staging deadlock prevention independent reviews and dispositions.",

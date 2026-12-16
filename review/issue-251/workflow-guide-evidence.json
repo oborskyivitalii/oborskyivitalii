@@ -1,0 +1,14 @@
+{
+  "base_sha": "690dcec3837c719b0a5259d34a0e8d76505a65b2",
+  "scope_sha256": "9849b9c56c72f61007c28c5073f82d3fe496044dab5cb604538e31f5bd315ee9",
+  "paths": [
+    ".github/ri-ci-map.json",
+    "guides/ARTICLE-WORKFLOW.md"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current"
+  ],
+  "rationale": "This PR changes the article materials rule for LinkedIn and Medium links and maps the new issue 251 acceptance policy in the RI/CI map. Neither is a workflow, harness rule, delivery control or orchestration change described in this guide; the materials rule is owned by guides/ARTICLE-MATERIALS.md and guides/ARTICLE-WORKFLOW.md, which this PR updates. No statement in this guide changes.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (aeb6db91f31079eae) reviewed head 380d7ec6 against origin/main and found no blockers. Its two major findings (observedAt times and the old rule text in ARTICLE-WORKFLOW.md) and three minor ones were fixed by the authoring agent in 12f57cd9; the later acceptance-policy, RI catalog and this evidence commits were not re-read by a fresh reviewer. The section of this guide was read for the disposition by the authoring agent."
+}
