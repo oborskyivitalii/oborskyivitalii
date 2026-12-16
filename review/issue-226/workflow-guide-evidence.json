@@ -1,20 +1,19 @@
 {
-  "base_sha": "236bae9915b844438cd2111e5635926e0014229a",
-  "scope_sha256": "1af74cafc29f9a93bcd8b8edd50dfb382d5f6402e9fb4112f8bef32cf3cc1e8a",
+  "base_sha": "8671de1f6ab743d04c016b8b8fb96199a18e778c",
+  "scope_sha256": "303a378bf6c5e573f2478270c24f3151906ec3364276675eabaf07fb3171c776",
   "paths": [
-    ".github/REPOSITORY-INTELLIGENCE.md",
-    "AGENTS.md",
-    "CONTRIBUTING.md",
-    "tests/content-baseline.test.cjs",
-    "tests/test-profile-selection.test.cjs",
-    "tests/test_repository_intelligence.py",
-    "tests/test_ri_ci.py",
-    "tools/check_ri_ci.py",
-    "tools/quality/bandit-policy.json",
-    "tools/quality/delivery-routing.cjs",
-    "tools/quality/scanners.cjs",
-    "tools/quality/secrets-issue226.json",
-    "tools/repository_intelligence.py"
+    ".github/repository-paths.json",
+    ".github/ri-ci-map.json",
+    ".github/workflows/control-runner-probe.yml",
+    ".github/workflows/site-cause-probe.yml",
+    ".github/workflows/site-runtime-checks.yml",
+    ".github/workflows/site-writing-probe.yml",
+    "guides/SITE-CHECK-PROFILES.md",
+    "guides/SITE-CONTROL-CHANGES.md",
+    "tests/cause-probe.test.cjs",
+    "tests/test_issue36_acceptance.py",
+    "tests/writing-paradigm-ci.test.cjs",
+    "tools/quality/test-profiles.json"
   ],
   "disposition": "unchanged",
   "sections": [
@@ -22,6 +21,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "The covered diff makes the committed Repository Intelligence views and the RI/CI map bind paths, catalog metadata and projected Markdown titles instead of per-file content digests, so ordinary content edits no longer need an RI rebuild or map refresh. The guide never claims RI binds file contents: Harness and ownership still holds that the producer verifies the full indexed input set, Keeping this guide current already treats generated RI refreshes as routine, and the Delivery routes row for RI tool edits and the RI/CI map is unaffected because routing reads Git diffs, not RI digests. Delivery routing now accepts the path-only map identity, and the map's own algorithm change takes the conservative control route.",
-  "reviewer_execution": "A fresh nonauthor subagent (ac66f748) reviewed e7f9bd71 against 9b13e9db, read the whole guide, kept the unchanged verdict and reproduced scope 5f47c088; it reported one major finding (Markdown title edits still stale the views, contrary to the docs) and five minor items or nits. They were fixed in 6c1bb401, and a second fresh subagent (a542ffdb) confirmed all six resolved, reran the RI, RI/CI and profile-selection tests, read the whole guide again, kept the unchanged verdict and reproduced scope 653caadf. Its two documentation notes (configured glossary and registry entries, and the AGENTS rebuild trigger) were applied in 9e3b96cb, which changes wording only; the author reproduced the final scope b7326b79. CI then showed that the content-baseline fixture expected a content edit to rewrite the RI/CI map; 16ac9f2c asserts the map stays byte-identical and is not classified. A third fresh subagent (a248b742) accepted that oracle and reran the test. Its suggestion to also check the plan was applied. Its other note, that the derived-map branch in delivery routing is now unreachable for an honest refresh, is left for a follow-up because a forged digest still fails map verification. CI security then required the Bandit review to follow the changed RI sources; 93cc007c moves the same 18 reviewed findings to their new lines and source digests and adds two public-digest ledger rows. A fourth fresh subagent (a8eeb0dd) reran pinned Bandit, matched every finding to one row with unchanged rule, severity, confidence and line bytes, checked both ledger ids and found no new subprocess or exec behaviour. The author reproduced the final scope 2f861a95. Main was later merged in after PRs 260 and 262 (staging retry and emergency route, automatic rights binding), which touch none of this record's paths; only the generated RI files conflicted and were regenerated with this branch's path-only identity, and the base is now that main commit. After PR 263 merged, the authoring agent merged main (236bae99) into the branch again; the guide scope digest did not change, so only the base moved."
+  "rationale": "The covered diff removes four idle diagnostic workflows (the cause, writing and control-runner probes and the manual runtime diagnostics) that last ran in October 2026, the test that only parsed the writing probe and the cause-probe tests that parsed its workflow. None of them produced a required check or was named by Change admission or the staging and production workflow_run chains, and the guide never names them. Delivery routes and controls still lists every workflow that exists, Harness and ownership is unaffected, and Keeping this guide current still describes the guide scope. The candidate-evidence and Pages-migration workflows stay because production verification accepts their runs.",
+  "reviewer_execution": "A fresh nonauthor subagent (a2531f05) reviewed 61822b44 against 29fbacc6, read the whole guide, kept the unchanged verdict and reproduced scope b63b8bd7; it reported one blocker (the issue 36 acceptance policy and its test still ran the removed writing-probe test) and two minor items (a stale nested-checkout sentence and the lost analytics authorization negatives). They were fixed in a0e20059, and a second fresh subagent (a22bd7ae) confirmed all three resolved, reran the issue 36, acceptance, RI/CI and cause-probe tests, validated the issue 36 policy, read the whole guide again, kept the unchanged verdict and reproduced scope da15a549. After main gained PR 265 (which leaves the guide and the covered paths' content unchanged), the author merged main, reapplied the removals to the regenerated RI/CI map and reproduced scope 303a378b against merge-base 8671de1f; the covered paths and disposition are unchanged."
 }

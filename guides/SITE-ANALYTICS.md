@@ -150,8 +150,9 @@ tab hiding and an ad blocker; missing beacon data is a known coverage limit.
 
 ## Bounded ordinary live diagnostics
 
-Issue159's explicit `analytics-live` mode in the existing manual
-`site-cause-probe.yml` observes current production with the real mutable SDK.
+Issue159's explicit `analytics-live` mode in the former manual
+`site-cause-probe.yml` observed current production with the real mutable SDK.
+Issue 226 removed the workflow on 15 December 2026 because it had not run since October; Git history keeps it and its tools remain for local runs.
 Owner dispatch requires the exact collector SHA and current immutable release tag;
 read-only deployment records bind tag/source/public digest/deployment ID before and
 after collection. Production runtime and admission are unchanged. See the

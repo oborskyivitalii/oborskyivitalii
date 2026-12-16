@@ -32,19 +32,6 @@ CONSUMERS = {
         "captures": "chromium",
         "staging": "chromium,firefox",
     },
-    "site-cause-probe.yml": {
-        "analytics-live": "chromium",
-        "writing-attribution": "chromium",
-        "writing-current": "chromium",
-        "diagnose": "chromium,firefox,webkit",
-    },
-    "site-writing-probe.yml": {
-        "reading-clarity": "chromium",
-        "writing": "chromium",
-        "diagnosis": "chromium",
-        "paradigm": "chromium,firefox",
-        "localization": "chromium",
-    },
     "site-color-review.yml": {"smoke": "chromium"},
     "site-pages-migration.yml": {"publish": "chromium"},
     "site-production.yml": {"publish": "chromium"},
@@ -75,17 +62,8 @@ def verify_consumers(workflows):
             if not engines or "continue-on-error:" in restore:
                 raise AssertionError("Missing required browser set or ignored setup failure")
             observed.setdefault(name, {})[match[1]] = engines[1]
-            expected_action = (
-                "./candidate/.github/actions/browser-archive"
-                if name == "site-writing-probe.yml"
-                else "./.github/actions/browser-archive"
-            )
-            if "        uses: " + expected_action + "\n" not in restore:
+            if "        uses: ./.github/actions/browser-archive\n" not in restore:
                 raise AssertionError("Restore does not resolve from the actual checkout")
-            if name == "site-writing-probe.yml" and (
-                "          working-directory: candidate\n" not in restore
-            ):
-                raise AssertionError("Nested checkout reader runs in the wrong directory")
             permission = re.search(r"^    permissions:\n((?:      .+\n)+)", job, re.MULTILINE)
             effective = permission[1] if permission else header
             if not re.search(r"^\s+actions: read$", effective, re.MULTILINE):
@@ -124,11 +102,6 @@ class BrowserConsumerWiringTests(unittest.TestCase):
                 "run: echo missing",
             ),
             (
-                "site-writing-probe.yml",
-                "working-directory: candidate\n",
-                "working-directory: absent\n",
-            ),
-            (
                 "site-production.yml",
                 "browsers: chromium",
                 "browsers: chromium\n        continue-on-error: true",
@@ -144,22 +117,6 @@ class BrowserConsumerWiringTests(unittest.TestCase):
                 changed = copy.deepcopy(workflows)
                 self.assertIn(before, changed[name])
                 changed[name] = changed[name].replace(before, after)
-                with self.assertRaises(AssertionError):
-                    verify_consumers(changed)
-
-    def test_live_consumer_rejects_missing_or_wrong_pinned_browser(self):
-        workflows = self.workflows()
-        live, historical = workflows["site-cause-probe.yml"].split("\n  writing-attribution:", 1)
-        for before, after in [
-            ("browsers: chromium", "browsers: firefox"),
-            ("uses: ./.github/actions/browser-archive", "run: echo missing"),
-        ]:
-            with self.subTest(before=before):
-                changed = copy.deepcopy(workflows)
-                self.assertEqual(live.count(before), 1)
-                changed["site-cause-probe.yml"] = (
-                    live.replace(before, after) + "\n  writing-attribution:" + historical
-                )
                 with self.assertRaises(AssertionError):
                     verify_consumers(changed)
 

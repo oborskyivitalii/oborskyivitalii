@@ -64,8 +64,9 @@ consumer verifies exact toolchain/system/revisions, owner/workflow/repository,
 successful run, source ancestry, ZIP and inner digests, bounded safe extraction,
 complete inventory and executable permissions. It sets `PLAYWRIGHT_BROWSERS_PATH`;
 an existing explicit browser directory may be passed with `directory`.
-Nested checkouts use the action at their actual checkout path and pass
-`working-directory`; the five Writing jobs retain `candidate`. Setup report
+No current consumer uses a nested checkout; the guard requires the action
+from the workflow's own checkout (the nested Writing probe jobs were removed in
+issue 226). Setup report
 names include a unique receipt suffix, so parallel cells with the same job ID
 retain their own evidence.
 
@@ -74,11 +75,10 @@ retain their own evidence.
 | site-release-checks | Linux C/F/W; Windows C/F and macOS W; performance C; captures C; staging C/F |
 | site-production; site-pages-migration | publication navigation C |
 | site-color-review | conditional hosted smoke C |
-| site-cause-probe | three Chromium jobs; three-engine diagnosis |
-| site-writing-probe | four Chromium jobs; Chromium/Firefox paradigm |
 
-C/F/W mean Chromium, Firefox and WebKit. These are 17 existing download-step
-declarations across 6 workflows; matrix declarations retain their original
+C/F/W mean Chromium, Firefox and WebKit. These are the existing download-step
+declarations across 4 workflows (issue 226 removed the idle cause and writing
+probes); matrix declarations retain their original
 platform expansion. The permanent archive suite guards the complete mapping,
 selection, read permissions and failure propagation with negative cases.
 

@@ -87,7 +87,8 @@ Cloudflare is the only staging publisher. Historical Pages package/recovery and
 production archive negatives remain source checks because production consumers
 still use those helpers; they are deferred during Draft packaging.
 
-Issue #36 adds a scoped diagnostic on existing `site-writing-probe.yml`:
+Issue #36 added a scoped diagnostic on the former `site-writing-probe.yml`
+(issue 226 removed the workflow on 15 December 2026 because it had not run since October; Git history keeps it and its tools remain for local runs):
 the exact `site-writing-paradigm-evidence` label event on same-repository PR #38
 runs focused Writing checks in Linux Chromium/Firefox, captures and 18 sequential
 paired Color trials. Its fixed baseline is
@@ -311,7 +312,7 @@ Missing, duplicate, malformed, failed or wrong-source evidence fails. Stable
 staging consumes this distinct gate; a production validator cannot treat it as
 a full hosted/release report.
 
-Issue #45 also has one bounded attribution job in `site-cause-probe.yml`:
+Issue #45 also had one bounded attribution job in the former `site-cause-probe.yml`:
 the exact `site-writing-cause-evidence` label event on same-repository PR #47
 runs four fresh Writing mobile/simulated Lighthouse observations with explicit
 function-level CPU samples. Normal Color and the maintained private no-ribbons,
@@ -365,7 +366,7 @@ retained recovery. Production activation remains outside routine staging.
 
 ## Current-production analytics diagnostic
 
-The existing manual `site-cause-probe.yml` defaults to historical cases. Its explicit
+The former manual `site-cause-probe.yml` defaulted to historical cases. Issue 226 removed the workflow on 15 December 2026 because it had not run since October; Git history keeps it and its tools remain for local runs. Its explicit
 owner-only `analytics-live` scope takes an exact collector candidate SHA and current
 immutable release tag. `analytics-live-actions.cjs` authenticates the archive and
 current accepted production deployment full lease; `analytics-live.cjs` observes two

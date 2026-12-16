@@ -771,12 +771,10 @@ test('invalid candidate registry cannot emit unsafe commands or drop valid base 
   assert.ok(!report.obligations.some((row) => row.owner.includes('..')));
 });
 test('PR-selected diagnostic lifecycle uses actual pr execution dimensions', (t) => {
-  const f = fixture(t, null, (directory) =>
-    write(directory, '.github/workflows/site-cause-probe.yml')
-  );
+  const f = fixture(t, null, (directory) => write(directory, 'tools/quality/cause-probe.cjs'));
   const report = f.run();
   const existing = require('../tools/quality/source-tests.cjs').select(root, 'pr', {
-    changedPaths: ['.github/workflows/site-cause-probe.yml'],
+    changedPaths: ['tools/quality/cause-probe.cjs'],
   });
   assert.ok(existing.modules.includes('tests/cause-probe.test.cjs'));
   const rows = report.obligations.filter((row) =>
