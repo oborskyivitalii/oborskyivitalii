@@ -1,0 +1,15 @@
+{
+  "base_sha": "690dcec3837c719b0a5259d34a0e8d76505a65b2",
+  "scope_sha256": "ac2ebfb7ec1b40c64fc30e0e6605666cbd551b5ce63c25e8b6e9eaa13a423737",
+  "paths": [
+    ".github/ri-ci-map.json",
+    "tests/analytics.test.cjs",
+    "tools/quality/analytics-browser.cjs"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current"
+  ],
+  "rationale": "This PR makes the Cloudflare analytics adapter skip automated browsers, lets the analytics browser fixtures and live diagnostics present as a reader through asReader, and maps the new issue 253 acceptance policy in the RI/CI map. The fixture matrix, vendor counts, gates and delivery routes are unchanged, so no harness rule, check or delivery control described in this guide changes; the analytics method is documented in guides/SITE-ANALYTICS.md.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a641993a21801d047) reviewed head f7cab715 against origin/main and found no blockers or major issues. Its three minor documentation findings were fixed by the authoring agent in 0eee00fa; the later acceptance-policy, RI catalog and this evidence commits were not re-read by a fresh reviewer. The section of this guide was read for the disposition by the authoring agent."
+}

@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "809d313e20d81cd61ec15bed29d3a3e53bc2167015d0f64fc83738b7b1e13aba",
+    "digest": "ca9b540e797af4376f0dd1578d34a4e1614ebfc6aea2640dc081bafa28aa4cd6",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5277,6 +5277,10 @@
       },
       {
         "path": "review/issue-244/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-253/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -28122,6 +28126,17 @@
       "path": "review/issue-244/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue244 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-253/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue253 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -52413,6 +52428,16 @@
       "path": "review/issue-244",
       "kind": "directory",
       "purpose": "Issue244 advisory acceptance scope wording correction independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-253",
+      "kind": "directory",
+      "purpose": "Issue253 independent review dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
