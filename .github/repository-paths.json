@@ -2701,6 +2701,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/snapshots/21d0e6ec2809dd3413f65f5a6a422591f6c2fd0b6e9a1691f57aebc43adc417a": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/21d0e6ec2809dd3413f65f5a6a422591f6c2fd0b6e9a1691f57aebc43adc417a/writing.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/snapshots/240fcb7694cf131efbde1f4fbab8b9e995d885f2cd64b1bbb9caaf00943c1f71": {
       "kind": "directory",
       "purpose": "Generated current article social rendition, document or dependent snapshot; regenerate from canonical site owners.",
@@ -2890,18 +2902,6 @@
     "docs/snapshots/a6599af74d4a6d0e6ee32fffba7efedf00b13cf260b37b086221aed6f12d6700/credits.html": {
       "kind": "file",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/a6f103c4a4997d0d4075134d37da139255df7fe6d6e1ff0b20f4c3f91ce7c710": {
-      "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/a6f103c4a4997d0d4075134d37da139255df7fe6d6e1ff0b20f4c3f91ce7c710/writing.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md"
     },

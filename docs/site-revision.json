@@ -19,7 +19,7 @@
     "vitalii-oborskyi-cutout.webp",
     "writing-paradigm.svg"
   ],
-  "content": "0f2859a33d645444a42cbab78118e3a90c39bb77df1ba546a5b0fab7c9c7a78d",
+  "content": "0ca517fd19c849d44ef357cbcbf568ac422757fff9e7adf7f91b98fab61ef944",
   "routes": {
     "index": {
       "version": "dfd356b12bb2a29fba4fa4aae8bf8c006a9a9824421144d95a8ff851dcc8463e",
@@ -35,9 +35,9 @@
       ]
     },
     "writing": {
-      "version": "a6f103c4a4997d0d4075134d37da139255df7fe6d6e1ff0b20f4c3f91ce7c710",
-      "url": "snapshots/a6f103c4a4997d0d4075134d37da139255df7fe6d6e1ff0b20f4c3f91ce7c710/writing.html",
-      "sha256": "47f9fc995f4ff3c0ce17b73fd7766fa0c3f686a087123135dd4159aa024c941c",
+      "version": "21d0e6ec2809dd3413f65f5a6a422591f6c2fd0b6e9a1691f57aebc43adc417a",
+      "url": "snapshots/21d0e6ec2809dd3413f65f5a6a422591f6c2fd0b6e9a1691f57aebc43adc417a/writing.html",
+      "sha256": "585b3e4cff26d7f9cab342ca38d8c7f6c7004dbef3f4edd06677a6f8f3f7b98c",
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ]
