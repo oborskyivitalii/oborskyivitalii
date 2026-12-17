@@ -1,6 +1,6 @@
 {
   "base_sha": "608172004f3fcb7e1cc9832611ae0b0fa308e841",
-  "scope_sha256": "fdccff5215e0029773d66b3199a58bc68a7754d388eaf84c6838af4a7964ee1d",
+  "scope_sha256": "4f8705f337b00caeec59c58e05bd3945ed50668d4f4163cd141f813cab0ce30c",
   "paths": [
     "tests/article-delivery.test.cjs",
     "tests/color-motion-contract.test.cjs",
