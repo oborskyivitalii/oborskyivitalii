@@ -1069,6 +1069,17 @@ families.issue172CheaperCode = {
   staging: null,
   production: '228e4556992c3e5baa3688f4391a1703b5589dc613fe98c9456ee44f244e5781',
 };
+// Issue253 adds the shared footer RSS link and the production feed. Runtime files
+// and behavior stay in the reviewed Issue183 family; only the document engine
+// identity and the edition identities derived from it change.
+families.issue253Feed = {
+  ...families.issue183LongArticle,
+  id: 'issue253-feed',
+  baseEngine: 'edcbfe22b3ffb0ef28965e800047ceafd6ca7f593812b5b9092050394c1a9e1e',
+  plain: 'eb9c464cd699dd574d1ca4047b16e42972956a7579cfed7ef1f5cfac256c0655',
+  staging: 'd6a2cedca843b9189742585c67052fb27521f2f35e5b889088b4e1a3ffb931e1',
+  production: '7831b565438fd01a8eb22b8ec9a54e22636ddcbefaedb325b3683563de353446',
+};
 // Expand only explicitly reviewed editions; an absent edition is never admitted.
 const runtimes = Object.entries(families).flatMap(([family, value]) =>
   ['plain', 'staging', 'production']
