@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "f5e33872b0a211cfbb64b7be88283a1c80ed145015f9ee8a05f0ea0daa919cf8",
+    "digest": "12972f7dab7cdd89ef0b8cd452d2deed159e474cc2aec9ff349f7d62b5a2266b",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -12857,6 +12857,10 @@
       },
       {
         "path": "tools/quality/secrets-issue236.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "tools/quality/secrets-issue251.json",
         "identity_mode": "tracked"
       },
       {
@@ -48993,6 +48997,17 @@
         "AGENTS.md"
       ],
       "title": "secrets-issue236.json"
+    },
+    {
+      "path": "tools/quality/secrets-issue251.json",
+      "kind": "file",
+      "purpose": "Issue251 checksum-only secret-scan ledger re-recording already reviewed public identifiers at regenerated content-addressed docs paths.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "secrets-issue251.json"
     },
     {
       "path": "tools/quality/secrets-publication.json",

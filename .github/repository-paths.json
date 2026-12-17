@@ -22147,6 +22147,12 @@
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
+    "tools/quality/secrets-issue251.json": {
+      "kind": "file",
+      "purpose": "Issue251 checksum-only secret-scan ledger re-recording already reviewed public identifiers at regenerated content-addressed docs paths.",
+      "role": "configuration",
+      "owner": "guides/SITE-RELEASE-GATES.md"
+    },
     "tools/quality/secrets-publication.json": {
       "kind": "file",
       "purpose": "Exact individually recomputed public generation and reviewed-validator checksum dispositions for the publication controllers; no broad secret exclusion.",
