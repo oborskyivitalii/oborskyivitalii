@@ -232,7 +232,8 @@ function target(root, directory, item, article) {
   const url = publicURL(item.target.url);
   const domains = {
     linkedin: ['linkedin.com'],
-    medium: ['medium.com'],
+    // AI Advances is a Medium publication on its own domain (issue 251).
+    medium: ['medium.com', 'aiadvances.org'],
     video: ['youtube.com', 'youtu.be', 'vimeo.com'],
   };
   if (
@@ -253,37 +254,16 @@ function target(root, directory, item, article) {
 }
 
 function validateReciprocalPair(article, publicItems) {
+  // Issue 251 (author decision, 16 December 2026): a LinkedIn or Medium link needs only
+  // its pinned observation note (URL, date, backlink checked) and review record. The pair
+  // still ships together; publication events and render kits are no longer required.
   if (article.profile?.distribution === undefined) return;
   const reciprocal = publicItems.filter((item) => ['linkedin', 'medium'].includes(item.kind));
-  if (reciprocal.length) {
-    if (!['linkedin', 'medium'].every((kind) => reciprocal.some((item) => item.kind === kind))) {
-      throw Error('Site-first reciprocal materials must add LinkedIn and Medium together');
-    }
-    if (
-      !article.metadata.canonical ||
-      !article.events?.some(
-        (event) =>
-          event.platform === 'site' &&
-          event.editionId === article.edition.id &&
-          event.url === article.metadata.canonical
-      )
-    ) {
-      throw Error('Reciprocal materials require verified website publication first');
-    }
-    for (const item of reciprocal) {
-      const editionId = article.adaptations?.[item.kind]?.edition.id || article.edition.id;
-      if (
-        !article.events.some(
-          (event) =>
-            event.platform === item.kind &&
-            event.editionId === editionId &&
-            event.url === item.target.url &&
-            Date.parse(event.inspection.observedAt) <= Date.parse(item.target.observedAt)
-        )
-      ) {
-        throw Error('Reciprocal material must match an observed platform publication');
-      }
-    }
+  if (
+    reciprocal.length &&
+    !['linkedin', 'medium'].every((kind) => reciprocal.some((item) => item.kind === kind))
+  ) {
+    throw Error('Site-first reciprocal materials must add LinkedIn and Medium together');
   }
 }
 

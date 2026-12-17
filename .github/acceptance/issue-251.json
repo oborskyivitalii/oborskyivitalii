@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 251,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/251",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The published Medium / AI Advances edition is recorded with a pinned observation note.",
+      "automated_scope": "Covered by the site build and Node suites in the PR source shards and site checks, not in this job; reviewed in the PR.",
+      "checks": [],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC05",
+      "intent": "Issue AC01b: the published LinkedIn article is recorded with a pinned observation note.",
+      "automated_scope": "Covered by the site build and Node suites in the PR source shards and site checks, not in this job; reviewed in the PR.",
+      "checks": [],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC02",
+      "intent": "The article's materials block shows the Medium and LinkedIn links together and keeps the reading PDF; manuscript, edition and canonical URL are unchanged.",
+      "automated_scope": "Covered by the site build and Node suites in the PR source shards and site checks, not in this job; reviewed in the PR.",
+      "checks": [],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC03",
+      "intent": "Existing checks pass, and after release the live article opens the expected Medium and LinkedIn URLs.",
+      "automated_scope": "STYLE runs the repository code-style guard here; the site build, generated-output and Node suites that cover this change run in the PR source shards and site checks, not in this job.",
+      "checks": ["STYLE"],
+      "gates": ["MERGE", "LIVE"]
+    }
+  ],
+  "checks": {
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the issue 251 PR diff, the observation notes and the independent reviewer result."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 251 PR after green CI on its head."
+    },
+    "LIVE": {
+      "kind": "human",
+      "description": "After release, the author confirms both links open the articles and that each links back to the website."
+    }
+  }
+}

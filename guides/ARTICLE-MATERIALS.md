@@ -51,8 +51,9 @@ creating another editing owner. Existing print/platform source images are intact
 
 An external target has `kind: "external"`, `url`, exact UTC `observedAt` and a
 pinned `evidence: {path, sha256}` under `materials/observations/<item-id>.md`.
-Only observed LinkedIn, Medium or supported video-host links match their declared
-channel. HTTPS, channel-host and public-host checks reject staging/preview URLs,
+LinkedIn, Medium and supported video-host links must match their declared channel;
+Medium also admits `aiadvances.org`, a Medium publication on its own domain. The
+observation note says what was actually checked. HTTPS, channel-host and public-host checks reject staging/preview URLs,
 credentials, IP literals and reserved/private test domains. These checks do not
 make an observation or approve platform admission for the author.
 
@@ -167,10 +168,10 @@ publication, the author posts both platforms manually and records actual article
 URLs, inspected content and the original-site backlink. Only then publish both
 reviewed reciprocal records together in one materials-only content update.
 
-A selected pair requires the observed site canonical and a matching source-bound
-platform event for each selected URL/edition, with observation after that event's
-inspection. Missing half-pairs, unobserved site state, stale/wrong platform edition,
-wrong URLs and insufficient existing evidence bindings reject compilation. The
-ordinary planned original-site link in distribution copies is separate from the
-observed-only campaign `articleUrl` above. Text/PDF/semantic edition stay unchanged
-for this link-only addition; all existing review/rights/content-release gates remain.
+Since 16 December 2026 (author decision in issue 251), each link of the pair needs
+only its pinned observation note under `materials/observations/<item-id>.md` (URL,
+date, what was checked, including the original-site backlink or why it could not be
+checked) and its review record. Publication events and distribution-kit render
+artifacts are no longer required for these links. Missing half-pairs and wrong
+channel hosts still reject compilation. Text/PDF/semantic edition stay unchanged
+for this link-only addition; the ordinary review and content-release route applies.

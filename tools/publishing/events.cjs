@@ -216,8 +216,10 @@ function requireSiteFirst(root, directory, events) {
         Date.parse(item.inspection.observedAt) <= Date.parse(event.occurredAt)
     );
     const host = new URL(event.url).hostname;
-    const channel = event.platform === 'linkedin' ? 'linkedin.com' : 'medium.com';
-    if (!site || (host !== channel && !host.endsWith('.' + channel))) {
+    // AI Advances is a Medium publication on its own domain (issue 251).
+    const channels =
+      event.platform === 'linkedin' ? ['linkedin.com'] : ['medium.com', 'aiadvances.org'];
+    if (!site || !channels.some((channel) => host === channel || host.endsWith('.' + channel))) {
       throw new Error(
         'Site-first distribution requires prior verified website publication and the actual platform host'
       );
