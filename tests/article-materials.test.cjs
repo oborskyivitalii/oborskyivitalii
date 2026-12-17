@@ -190,10 +190,9 @@ test('only observed safe external publications render and HTML is escaped', (t) 
   assert.throws(f.load, /timestamp/i);
 });
 
-test('site-first reciprocal pair waits for website and both exact platform observations', (t) => {
+test('site-first reciprocal pair ships together with pinned observation notes', (t) => {
   const f = fixture(t);
   f.article.profile = { distribution: { originalLabel: 'Original', materialsLabel: 'PDF' } };
-  f.article.events = [];
   f.approve();
   const initial = f.load().html;
   const pair = ['linkedin', 'medium'].map((kind) => ({
@@ -209,7 +208,7 @@ test('site-first reciprocal pair waits for website and both exact platform obser
       url:
         kind === 'linkedin'
           ? 'https://www.linkedin.com/pulse/actual-article'
-          : 'https://medium.com/@author/actual-article',
+          : 'https://aiadvances.org/actual-article-0123abcd',
       observedAt: '2026-10-19T10:00:00Z',
       evidence: f.write(
         'materials/observations/' + kind + '-edition.md',
@@ -224,42 +223,24 @@ test('site-first reciprocal pair waits for website and both exact platform obser
   assert.throws(f.load, /add LinkedIn and Medium together/);
   pair[1].visibility = 'public';
   f.approve(2);
-  assert.throws(f.load, /verified website publication first/);
-  f.article.events.push({
-    platform: 'site',
-    editionId: f.article.edition.id,
-    url: f.article.metadata.canonical,
-  });
-  assert.throws(f.load, /observed platform publication/);
-  for (const item of pair)
-    f.article.events.push({
-      platform: item.kind,
-      editionId: f.article.edition.id,
-      url: item.target.url,
-      inspection: { observedAt: '2026-10-19T09:00:00Z' },
-    });
   const complete = f.load().html;
   for (const item of pair) assert.ok(complete.includes(item.target.url));
-  for (const change of [
-    (event) => {
-      event.url = 'https://medium.com/@author/different';
-    },
-    (event) => {
-      event.editionId = 'old-edition';
-    },
-    (event) => {
-      event.inspection.observedAt = '2026-10-19T11:00:00Z';
-    },
-  ]) {
-    const original = structuredClone(f.article.events[2]);
-    change(f.article.events[2]);
-    assert.throws(f.load, /observed platform publication/);
-    f.article.events[2] = original;
+  pair[1].target.url = 'https://medium.com/@author/actual-article';
+  f.approve(2);
+  assert.ok(f.load().html.includes('https://medium.com/@author/actual-article'));
+  for (const url of ['https://aiadvances.org.evil.example/x', 'https://example.org/x']) {
+    pair[1].target.url = url;
+    f.approve(2);
+    assert.throws(f.load, /channel|host/);
   }
-  f.article.adaptations = { linkedin: { edition: { id: 'linkedin-adapted' } } };
-  assert.throws(f.load, /observed platform publication/);
-  f.article.events[1].editionId = 'linkedin-adapted';
-  assert.equal(f.load().html, complete);
+  pair[1].target.url = 'https://aiadvances.org/actual-article-0123abcd';
+  pair[1].visibility = 'private';
+  f.approve(2);
+  assert.throws(f.load, /add LinkedIn and Medium together/);
+  pair[1].visibility = 'public';
+  fs.rmSync(path.join(f.root, f.directory, 'materials/observations/medium-edition.md'));
+  f.approve(2);
+  assert.throws(f.load, /ENOENT|evidence|missing/i);
 });
 
 test('working campaign files, traversal, symlinks, wrong MIME and oversized files reject', (t) => {

@@ -993,6 +993,10 @@
         {
           "platform": "Medium",
           "url": "https://aiadvances.org/the-sdlc-is-out-of-balance-beyond-the-ai-code-review-bottleneck-ca64e0b10b99"
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/pulse/sdlc-out-balance-beyond-ai-code-review-bottleneck-vitalii-oborskyi-7qchf/"
         }
       ],
       "edition": {
@@ -1019,6 +1023,16 @@
     "publication-31": {
       "kind": "local-article",
       "article": "cheaper-code-engineers",
+      "platformLinks": [
+        {
+          "platform": "Medium",
+          "url": "https://aiadvances.org/cheaper-code-does-not-automatically-mean-cheaper-engineers-c0edf702fdcc"
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/pulse/cheaper-code-does-automatically-mean-engineers-vitalii-oborskyi-0axuf/"
+        }
+      ],
       "edition": {
         "@type": "Article",
         "name": "Cheaper Code Does Not Automatically Mean Cheaper Engineers",
