@@ -1,8 +1,9 @@
 {
   "base_sha": "608172004f3fcb7e1cc9832611ae0b0fa308e841",
-  "scope_sha256": "c853353b523c1047b1db0175da2010bf77423cf67a4e144ea2eeda44bab41f64",
+  "scope_sha256": "45b06a73f90da68316900520c9f7a932e022bba601a581fc6eaa5bc2fab6b22d",
   "paths": [
-    "tools/quality/color-motion-contract.cjs"
+    "tools/quality/color-motion-contract.cjs",
+    "tools/quality/secrets-issue253.json"
   ],
   "disposition": "unchanged",
   "sections": [
