@@ -85,6 +85,18 @@ or emit a second manual page view. Persistent route changes keep one SDK instanc
 a native reload starts a fresh document. SDK load success is not proof of a
 reported visit. Blocked loading causes no retry loop or dependency on rendering.
 
+Automated browsers are not counted. When `navigator.webdriver` is `true` (Playwright,
+Puppeteer and headless Chrome, which covers CI checks and Lighthouse runs against
+production), the adapter returns before loading the SDK. On 9 December 2026 `ChromeHeadless` made about
+820 of 2,200 recorded page views ([issue 253](https://github.com/oborskyivitalii/oborskyivitalii/issues/253),
+AC04). Browser fixtures and the live diagnostics that must exercise the reader path
+call `asReader(context)` from `tools/quality/analytics-isolation.cjs`, which presents
+the context as an ordinary browser. Stubbed fixtures send nothing; the manual live
+diagnostics are the one deliberate counted exception. Automation that hides
+`navigator.webdriver` is still counted; Cloudflare's dashboard filters remain the
+fallback. This is the single filtering method; the collector isolation below is an
+extra network-level guard for selected QA contexts.
+
 The shared loader also admits finite native article URLs from the validated
 `local-article` publication catalog. Accepted metadata alone is insufficient:
 explicit preview-only, draft and technical articles do not enter this public list.
@@ -237,11 +249,9 @@ does not supply its browser evidence. The sink serves every request locally, inc
 contrast: it never supplies a production receipt. Existing blocked/delayed vendor
 cases remain separate and retain their budgets.
 
-Until their own contexts are wired and observed, optional full functional/
-navigation, motion, Lighthouse/CDP and other diagnostic/owner browsers remain
-possible emitters. Article/Color consumers using the shared helper are isolated
-also when called from those optional suites; that does not cover their sibling
-contexts. No universal zero-QA-traffic claim follows. A new page-level route or
+Since issue 253 AC04, other automated browsers (functional/navigation, motion,
+Lighthouse/CDP) are covered by the `navigator.webdriver` guard above rather than by
+this helper; the exceptions named there still apply. A new page-level route or
 broad context handler must not continue collector requests past the helper; use
 route fallback for unmatched traffic and re-run the contrast after routing edits.
 Provider destination/proxy changes require a reviewed finite predicate update.

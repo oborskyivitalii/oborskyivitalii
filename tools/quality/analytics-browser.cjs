@@ -9,6 +9,7 @@ const assert = require('node:assert/strict'),
 const { root } = require('./common.cjs'),
   { routes } = require('../site/snapshot.cjs');
 const qaIsolation = require('./analytics-isolation.cjs');
+const { asReader } = qaIsolation;
 const model = 'enabled source fixture; vendor stubbed';
 const catalog = require('../site/content.cjs').catalog(root);
 const primaryCount = require('../site/validate-catalog.cjs').writingEntries(catalog).length;
@@ -74,6 +75,7 @@ async function isolationJourney(browser) {
     const fixtureBrowser = {
       async newContext(contextOptions) {
         const context = await browser.newContext(contextOptions);
+        await asReader(context);
         await context.route('**/*', async (route) => {
           const url = new URL(route.request().url());
           if (qaIsolation.collectorRequest(url)) {
@@ -302,10 +304,11 @@ async function articleEntryJourney(page, prefix, vendor, descriptors) {
 }
 async function scenario(browser, dir, producer, s) {
   const ctx = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      reducedMotion: 'reduce',
-    }),
-    page = await ctx.newPage(),
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  await asReader(ctx);
+  const page = await ctx.newPage(),
     errors = [],
     requests = [],
     vendor = [],

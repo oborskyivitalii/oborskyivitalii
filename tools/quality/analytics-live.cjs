@@ -6,7 +6,7 @@ const path = require('node:path');
 const cp = require('node:child_process');
 const { performance } = require('node:perf_hooks');
 const artifact = require('./artifact.cjs');
-const { collectorRequest } = require('./analytics-isolation.cjs');
+const { asReader, collectorRequest } = require('./analytics-isolation.cjs');
 const { toolRequire, launchOptions, environment } = require('./common.cjs');
 const browserIdentity = require('./local-browser.cjs');
 
@@ -422,6 +422,7 @@ async function phase(browser, name, output, manifest) {
     context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
     });
+    await asReader(context);
     await context.addInitScript(instrument, {
       maximum: limits.events,
       transitions: name !== 'sdk-cost',
