@@ -251,6 +251,10 @@ shared. A later address change requires an explicit redirect/continuity decision
 No parallel URL registry or placeholder public page is needed. Historical profiles
 without this opt-in preserve their earlier packaging contract.
 
+Every full platform copy points back to the website edition as its original:
+a Medium canonical link or a LinkedIn opening link. The rule, order and recording
+live in [Platform copies and canonical](SITE-SEO.md#platform-copies-and-canonical).
+
 The ordinary planned backlink and stable `#article-materials` destination are
 added as labelled distribution furniture to all selected HTML, Markdown, TXT
 and copy-ready formats. They are outside manuscript/print/semantic content and
