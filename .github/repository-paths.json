@@ -1849,18 +1849,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/03515e86955af1ee3b74b526b72eb798af5a01dfcdd9386822001b6747209c24": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/03515e86955af1ee3b74b526b72eb798af5a01dfcdd9386822001b6747209c24/beyond-embeddings.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/article-snapshots/055b659ede4dd64a77e712c87a20fd82fdec604d769c8a12c7cb1319f4fe58ba": {
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -1873,61 +1861,49 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/0d1545af677545f1c19bd10592e54ba2472328ada4f043f18e2e47c3ed1355cf": {
+    "docs/article-snapshots/0ca638359ff425d91617491ffcdaf797310cb433ffac63820a861464000ef770": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/0d1545af677545f1c19bd10592e54ba2472328ada4f043f18e2e47c3ed1355cf/cheaper-code-not-cheaper-engineers.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/1887abc6105d36fe5cdb7fdb48e17d23a495158713e8a897a8aa1e93cfb7e928": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/1887abc6105d36fe5cdb7fdb48e17d23a495158713e8a897a8aa1e93cfb7e928/ai-governance-is-control-theory.html": {
+    "docs/article-snapshots/0ca638359ff425d91617491ffcdaf797310cb433ffac63820a861464000ef770/ai-governance-is-control-theory.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/18e3c30b8bdfcf32ddf25ddb47de42b9e6a986877eacb2760b5a3d29a57bd27f": {
+    "docs/article-snapshots/128fee3d495a40eecc4f8787fd3681687c83d7d5b3a9ee5451b6499d83fc1379": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/18e3c30b8bdfcf32ddf25ddb47de42b9e6a986877eacb2760b5a3d29a57bd27f/ai-verification-crisis.html": {
+    "docs/article-snapshots/128fee3d495a40eecc4f8787fd3681687c83d7d5b3a9ee5451b6499d83fc1379/beyond-embeddings.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/288323245b3cf5a3325c5c8c2b0eb164f5bf34d52f6f0812aad1631e88bd0847": {
+    "docs/article-snapshots/234a93e82da81dee9a5277aab38df87d8d2b341c1661189c1e10bc1a40b572e1": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/288323245b3cf5a3325c5c8c2b0eb164f5bf34d52f6f0812aad1631e88bd0847/agentic-loops.html": {
+    "docs/article-snapshots/234a93e82da81dee9a5277aab38df87d8d2b341c1661189c1e10bc1a40b572e1/agentic-loops.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/31916a017740ee4a864b914bb01059df05a584b8fc414c3d553225562a78f0d6": {
+    "docs/article-snapshots/2c657b47bcf2e7be3aed0fb420de203394bf918bf0ab93ce69d39340720458f7": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/31916a017740ee4a864b914bb01059df05a584b8fc414c3d553225562a78f0d6/ai-cost-cutting-fallacy.html": {
+    "docs/article-snapshots/2c657b47bcf2e7be3aed0fb420de203394bf918bf0ab93ce69d39340720458f7/ai-verification-crisis.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -2005,6 +1981,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/9b4b86c9a3a307649177910a6450188c22c30755ae4b1f855458f6cd9e35c02f": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/9b4b86c9a3a307649177910a6450188c22c30755ae4b1f855458f6cd9e35c02f/ai-native-workflows-have-a-moat-problem.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/a46f5b6bd8340d8d84f0ba43e8fe6ee6559a77b74c01bc167e4f6f393fb2e32b": {
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -2029,13 +2017,13 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/a96da0968acdabfa6e357fbced8f5c7a7dfc8cdc9d9421a251fa04f37ef90405": {
+    "docs/article-snapshots/b72900b3a923dfb7317325a74c9b7638b8691f6dec72b4a27310a903920354cb": {
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/a96da0968acdabfa6e357fbced8f5c7a7dfc8cdc9d9421a251fa04f37ef90405/thinking-systems.html": {
+    "docs/article-snapshots/b72900b3a923dfb7317325a74c9b7638b8691f6dec72b4a27310a903920354cb/ai-cost-cutting-fallacy.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
@@ -2077,6 +2065,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/d3a530b1a6758b2620eaf8418c6880530d6171a19a5228a0f8bde729fe444985": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/d3a530b1a6758b2620eaf8418c6880530d6171a19a5228a0f8bde729fe444985/cheaper-code-not-cheaper-engineers.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/df1d5045fee76cc7497436c529b80e5cee53418668ff4dad5e29d0c39eace573": {
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -2089,6 +2089,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/article-snapshots/e1c68a675a7b5385d1a7974136ba7cecd9e48a78aba3c5686181d76767788994": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/article-snapshots/e1c68a675a7b5385d1a7974136ba7cecd9e48a78aba3c5686181d76767788994/the-sdlc-is-out-of-balance.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/article-snapshots/e6c18bd39d79a2be547cb69f15184331569c5a7a1feecb8249d79762d7b28a58": {
       "kind": "directory",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
@@ -2096,18 +2108,6 @@
       "owner": "site/README.md"
     },
     "docs/article-snapshots/e6c18bd39d79a2be547cb69f15184331569c5a7a1feecb8249d79762d7b28a58/ai-native-workflows-have-a-moat-problem.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/e80ac02c24d173afe5751e810161adea37a1fd413e0f5e35e69650a3aab63b81": {
-      "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/article-snapshots/e80ac02c24d173afe5751e810161adea37a1fd413e0f5e35e69650a3aab63b81/ai-native-workflows-have-a-moat-problem.html": {
       "kind": "file",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
@@ -2125,15 +2125,15 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/ed04648b0a9ee56fca7ba3456058b90fb9f967d1bea96d2cce3a48f7b762cc2d": {
+    "docs/article-snapshots/f2a441e0623f55dfdac0fcacbd58936642a669bf2a02090e02fbce93938c73f2": {
       "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/article-snapshots/ed04648b0a9ee56fca7ba3456058b90fb9f967d1bea96d2cce3a48f7b762cc2d/the-sdlc-is-out-of-balance.html": {
+    "docs/article-snapshots/f2a441e0623f55dfdac0fcacbd58936642a669bf2a02090e02fbce93938c73f2/thinking-systems.html": {
       "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -2671,18 +2671,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/1968d29764fef7f73aa9b140e40470f45ac997820a173d45d7b5aa15b7b7c6a1": {
-      "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/1968d29764fef7f73aa9b140e40470f45ac997820a173d45d7b5aa15b7b7c6a1/writing.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/snapshots/216b4b4f401ba7970ebf758c2070fe85306fe0259d7f691c2394009cb8be8e5e": {
       "kind": "directory",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
@@ -2704,30 +2692,6 @@
     "docs/snapshots/240fcb7694cf131efbde1f4fbab8b9e995d885f2cd64b1bbb9caaf00943c1f71/index.html": {
       "kind": "file",
       "purpose": "Generated current article social rendition, document or dependent snapshot; regenerate from canonical site owners.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/2e00f0af2a6860a68cb42149702cdc06891e5fa0cb36c980f4fac697a9ee0a45": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/2e00f0af2a6860a68cb42149702cdc06891e5fa0cb36c980f4fac697a9ee0a45/credits.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/3d2e1a908db30ae9b00eb31b13b70ef4400e88249d437657f79ee7a042e067a5": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/3d2e1a908db30ae9b00eb31b13b70ef4400e88249d437657f79ee7a042e067a5/talks.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -2851,18 +2815,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/88fdaa6317cb943cc663a25c44c8b790569ea4a57debecea4b841277fd4d9552": {
-      "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/88fdaa6317cb943cc663a25c44c8b790569ea4a57debecea4b841277fd4d9552/index.html": {
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/snapshots/89a8dd05a74c78cef5eeeb4b79e4c4527399847e9008eae1004ed49b4b436d68": {
       "kind": "directory",
       "purpose": "Generated immutable runtime or route snapshot directory.",
@@ -2911,6 +2863,18 @@
       "role": "generated",
       "owner": "site/README.md"
     },
+    "docs/snapshots/a550f79f50a63cbff41e1f268874caed96a82c2aab82f1968ed83db995173b1a": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/a550f79f50a63cbff41e1f268874caed96a82c2aab82f1968ed83db995173b1a/writing.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
     "docs/snapshots/a6599af74d4a6d0e6ee32fffba7efedf00b13cf260b37b086221aed6f12d6700": {
       "kind": "directory",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
@@ -2920,6 +2884,18 @@
     "docs/snapshots/a6599af74d4a6d0e6ee32fffba7efedf00b13cf260b37b086221aed6f12d6700/credits.html": {
       "kind": "file",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/a79d661228e4d979f24b112986b0d2f8d4691522bb4ee8427fa6cfee48cb6878": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/a79d661228e4d979f24b112986b0d2f8d4691522bb4ee8427fa6cfee48cb6878/talks.html": {
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
@@ -2959,13 +2935,13 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/bb88fdf4566040d57c4fec5e8e078402740c7a70f9327280301c4d76ce43e5d4": {
+    "docs/snapshots/ba952324017bc49aae26cb0e8063ded80c2eac12b8f3af13957cab3d173afac4": {
       "kind": "directory",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/bb88fdf4566040d57c4fec5e8e078402740c7a70f9327280301c4d76ce43e5d4/research.html": {
+    "docs/snapshots/ba952324017bc49aae26cb0e8063ded80c2eac12b8f3af13957cab3d173afac4/index.html": {
       "kind": "file",
       "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
@@ -3004,6 +2980,30 @@
     "docs/snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html": {
       "kind": "file",
       "purpose": "Verified prior production immutable snapshot retained with its exact published bytes.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/df026a93363540036da8f418cb43ad23c0d654460852a15d27803fece216d8b7": {
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/df026a93363540036da8f418cb43ad23c0d654460852a15d27803fece216d8b7/research.html": {
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/e293c66a60d95e786e50943734b3268d170f198c3f57ab72ca3e1bd44fbc9a57": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/e293c66a60d95e786e50943734b3268d170f198c3f57ab72ca3e1bd44fbc9a57/credits.html": {
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",
       "owner": "site/README.md"
     },
