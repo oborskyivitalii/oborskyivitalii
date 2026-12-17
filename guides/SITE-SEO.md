@@ -240,12 +240,41 @@ describes the structured-data use; eligibility is not a display guarantee.
 4. Use `hreflang` only for genuine equivalent translated pages with their own
    URLs. The EN/UA catalog is not a translation pair. See Google's
    [localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
-5. Keep Medium as a distribution/archive channel. Existing Medium/DOU editions
-   keep their original URLs; no full-body duplicate is imported here. For future
-   site-first articles, consider Medium's [import tool](https://help.medium.com/hc/en-us/articles/214550207-Importing-a-post-to-Medium)
-   and [canonical link setting](https://help.medium.com/hc/en-us/articles/360033930293-Set-a-canonical-link)
-   after the site edition is actually live. Do not silently rewrite the canonical
-   history of existing publications or link the live profile to an undeployed URL.
+5. Platform copies follow [Platform copies and canonical](#platform-copies-and-canonical).
+
+## Platform copies and canonical
+
+Decided 17 December 2026 under [#253](https://github.com/oborskyivitalii/oborskyivitalii/issues/253) AC02.
+The website edition is the original of every article that has one. Each
+production article page already declares a self-referencing canonical, `og:url`,
+`index,follow` and a sitemap entry (`tools/release/edition.cjs`). A full copy on
+another platform must not compete with it:
+
+- **Medium (including Medium publications on their own domain, such as AI Advances,
+  Agile Insider or Towards AI):** set the story's canonical link to the website
+  article URL. For a new story use Import story from the live website URL, which
+  sets it automatically; for an existing story use Story settings → Advanced
+  settings → “This story was originally published elsewhere” and paste the
+  website URL. If a publication editor controls the setting, ask them.
+- **LinkedIn articles:** LinkedIn has no canonical setting. Open the copy with one
+  line that names the website edition as the original and links to it.
+- **DZone, DOU and other syndication:** use the platform's canonical or
+  “originally published” field where it exists, otherwise the same opening link.
+
+This applies to migrated articles too: when an earlier platform edition is
+republished in full on the website, its platform copy is pointed to the website
+URL in the same way. This is an explicit owner decision, made by the author in
+the platform's own editor; agents never edit platform accounts.
+
+Order: publish and verify the website first, then the copies. Keep a few days
+between the website release and the Medium copy when practical, so Google can
+crawl the original first. After a copy is published, request indexing for the
+website URL in Search Console URL Inspection.
+
+Recording: the materials observation note for each platform copy states whether
+its canonical (Medium) or opening link (LinkedIn) points to the website URL, and
+how that was checked. Medium often blocks automated fetches, so an author-reported
+setting is recorded as author-reported, not as independently verified.
 
 Complete Medium profile replacement: [review-only draft](../drafts/medium-profile-revision-20261001.html).
 The draft is not a live Medium edit, deletion, publication decision or approval.

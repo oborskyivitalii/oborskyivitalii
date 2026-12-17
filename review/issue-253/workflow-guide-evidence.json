@@ -1,19 +1,15 @@
 {
-  "base_sha": "a56a59fd01a478745bc9891b96c3d8b9235ae510",
-  "scope_sha256": "4bccb266c406c6a36a97fdccc1761cc712323f052c95a3960f0b8932cda17bdc",
+  "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
+  "scope_sha256": "59905fe519cc174642046ca8e203f5ea727a2cf92b475a45b754ac8729b8b9bc",
   "paths": [
-    ".github/repository-paths.json",
-    ".github/ri-ci-map.json",
-    "tests/analytics.test.cjs",
-    "tests/quality-sources.test.cjs",
-    "tools/quality/analytics-browser.cjs",
-    "tools/quality/scanners.cjs",
-    "tools/quality/secrets-issue253.json"
+    "guides/ARTICLE-WORKFLOW.md"
   ],
   "disposition": "unchanged",
   "sections": [
-    "Keeping this guide current"
+    "Agents and orchestration",
+    "Site architecture",
+    "Evidence from shipped changes"
   ],
-  "rationale": "This PR makes the Cloudflare analytics adapter skip automated browsers, lets the analytics browser fixtures and live diagnostics present as a reader through asReader, and maps the new issue 253 acceptance policy in the RI/CI map. The fixture matrix, vendor counts, gates and delivery routes are unchanged, so no harness rule, check or delivery control described in this guide changes; the analytics method is documented in guides/SITE-ANALYTICS.md. It also adds an exact secret-scan ledger (tools/quality/secrets-issue253.json, registered in scanners.cjs, its test list, the path catalog and the RI/CI map) that re-records already reviewed public identifiers at the regenerated docs paths, following the issue 236 precedent; no gate, detector or bound described here changes.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (a641993a21801d047) reviewed head f7cab715 against origin/main and found no blockers or major issues. Its three minor documentation findings were fixed by the authoring agent in 0eee00fa; the later acceptance-policy, RI catalog and this evidence commits were not re-read by a fresh reviewer. The section of this guide was read for the disposition by the authoring agent. A second fresh nonauthor reviewer subagent (aaa41c1bc60e9d935) checked every ledger row against the detect-secrets findings and found all rows exact and public, with no blocker beyond this receipt refresh."
+  "rationale": "This PR adds a three-line pointer inside the Site-first distribution section of guides/ARTICLE-WORKFLOW.md to the new Platform copies and canonical rule in guides/SITE-SEO.md (Medium canonical link and LinkedIn opening link back to the website edition). No workflow, harness rule, check, agent contract or delivery control changes. The anchors this guide links to (#authoring-and-publication-sequence, #site-first-distribution) still exist, and the statement that the site-first sequence verifies the canonical site edition before external publication remains accurate.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a8adc35b1e70ff9ea) read the diff of head 23156cdd against origin/main and the sections listed here, and found no high or medium issues; the guide stays unchanged. Its four low findings concern SITE-SEO wording and were not required for this disposition."
 }
