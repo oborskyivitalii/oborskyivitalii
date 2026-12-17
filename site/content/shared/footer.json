@@ -6,13 +6,15 @@
     "T002": "About",
     "T003": "Contact",
     "T004": "Reuse & credits",
-    "T005": "Back to top ↑"
+    "T005": "Back to top ↑",
+    "T006": "RSS"
   },
   "attributes": {},
   "urls": {
     "U001": "./#about",
     "U002": "./#contact",
     "U003": "credits.html",
-    "U004": "#main"
+    "U004": "#main",
+    "U005": "https://vitaliioborskyi.ai/feed.xml"
   }
 }

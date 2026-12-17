@@ -205,7 +205,14 @@ function publicBasis(name, bytes, manifest, hostedFiles = {}) {
     /^runtime\/[a-f0-9]{64}\/(?:styles\.css|theme\.js|space\.js|archive\.js|navigation\.js|analytics\.js)$/.test(
       name
     ) ||
-    ['.nojekyll', 'site-revision.json', '404.html', 'robots.txt', 'sitemap.xml'].includes(name)
+    [
+      '.nojekyll',
+      'site-revision.json',
+      '404.html',
+      'feed.xml',
+      'robots.txt',
+      'sitemap.xml',
+    ].includes(name)
   )
     return { bases: ['original-code'], retained: false };
   throw Error('uncovered public rights input: ' + name);

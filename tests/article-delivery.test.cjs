@@ -355,6 +355,56 @@ test('explicit candidate preview cannot enter a production edition or its sitema
   assert.ok(!sitemap.includes('article-snapshots/'), 'sitemap names native canonical documents');
 });
 
+test('production feed lists hosted articles newest first and every page advertises it', () => {
+  const articles = {
+    older: { alias: 'articles/older.html', candidate: false },
+    newer: { alias: 'articles/newer.html', candidate: false },
+    unindexed: { alias: 'articles/unindexed.html', candidate: false },
+  };
+  const page = (title, description) =>
+    '<meta property="og:title" content="' +
+    title +
+    ' — Vitalii Oborskyi"><meta name="description" content="' +
+    description +
+    '">';
+  const files = {
+    'publication-index.json': JSON.stringify({
+      articles: [
+        { id: 'publication-02', url: 'articles/older.html' },
+        { id: 'publication-10', url: 'articles/newer.html' },
+        { id: 'publication-03', url: 'https://example.com/external' },
+      ],
+    }),
+    'articles/older.html': page('Older &amp; &quot;quoted&quot;', 'Old &quot;one&quot; &amp; more'),
+    'articles/newer.html': page('Newer &lt;title&gt;', 'New one'),
+    'articles/unindexed.html': page('Fixture', 'Fixture article'),
+  };
+  const feed = production.feedFor(articles, (name) => files[name]);
+  const links = [...feed.matchAll(/<item><title>[^<]*<\/title><link>([^<]+)<\/link>/g)].map(
+    (match) => match[1]
+  );
+  assert.deepEqual(
+    links,
+    ['newer', 'older', 'unindexed'].map((name) => production.origin + '/articles/' + name + '.html')
+  );
+  assert.ok(feed.includes('<title>Older &amp; &quot;quoted&quot;</title>'));
+  assert.ok(feed.includes('<title>Newer &lt;title&gt;</title>'));
+  assert.ok(feed.includes('<description>Old &quot;one&quot; &amp; more</description>'));
+  assert.ok(!feed.includes('Vitalii Oborskyi</title><link>' + production.origin + '/articles'));
+  assert.ok(!feed.includes('example.com'), 'external publications stay out of the feed');
+  assert.ok(feed.includes('<atom:link href="' + production.feedURL + '" rel="self"'));
+  assert.throws(
+    () => production.feedFor(articles, (name) => (name.endsWith('.json') ? '{}' : '<p></p>')),
+    /feed article metadata missing/
+  );
+  const html = production.render(
+    '<html><head><title>x</title>' + production.feedLink + '</head><body></body></html>',
+    'index',
+    articles
+  );
+  assert.equal(html.split(production.feedLink).length, 2, 'one feed link per page');
+});
+
 test('staging package admits article inventory and enforces immutable PNG/HTML cache policy', async (t) => {
   const { directory, article } = fixture(t);
   const record = stageEdition.build(directory);

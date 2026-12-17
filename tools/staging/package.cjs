@@ -210,12 +210,18 @@ function build(input, out, expected = {}, options = {}) {
   assert.ok(options && typeof options === 'object' && !Array.isArray(options));
   assert.ok(
     Object.keys(options).every((key) =>
-      ['hostPolicy', 'publication', 'requireCheckout'].includes(key)
+      ['hostPolicy', 'publication', 'requireCheckout', 'sourceRoot'].includes(key)
     ),
     'unknown host policy option'
   );
   for (const key of ['publication', 'requireCheckout'])
     if (Object.hasOwn(options, key)) assert.equal(typeof options[key], 'boolean');
+  // An explicit retained source checkout verifies rights for an archived source.
+  if (Object.hasOwn(options, 'sourceRoot'))
+    assert.ok(
+      typeof options.sourceRoot === 'string' && path.isAbsolute(options.sourceRoot),
+      'source root must be an absolute path'
+    );
   const hostPolicy = selectedHostPolicy(
     Object.hasOwn(options, 'hostPolicy') ? options.hostPolicy : hostPolicies.legacy
   );
@@ -231,6 +237,7 @@ function build(input, out, expected = {}, options = {}) {
       ? require('../release/rights.cjs').readPublication(input, source, undefined, {
           verifySource: true,
           requireCheckout: options.requireCheckout === true,
+          ...(options.sourceRoot ? { sourceRoot: options.sourceRoot } : {}),
         })
       : publicationRights(
           path.join(input, 'public'),

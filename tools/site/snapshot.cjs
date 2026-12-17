@@ -58,7 +58,8 @@ function inventory(names, requiredMedia = legacyMediaFiles, edition = null, arti
     .filter((name) => !name.startsWith('assets/'))
     .concat(requiredMedia.map((name) => 'assets/' + name)))
     assert.ok(names.includes(name), 'missing public file ' + name);
-  const hostFiles = edition === 'production' ? ['404.html', 'robots.txt', 'sitemap.xml'] : [];
+  const hostFiles =
+    edition === 'production' ? ['404.html', 'feed.xml', 'robots.txt', 'sitemap.xml'] : [];
   for (const name of hostFiles) assert.ok(names.includes(name), 'missing production input ' + name);
   const aliases = Object.values(articles).map((article) => article.alias);
   for (const name of aliases) assert.ok(names.includes(name), 'missing article alias ' + name);

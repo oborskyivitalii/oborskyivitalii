@@ -57,6 +57,83 @@ function sitemapFor(articles = {}) {
   );
 }
 
+// RSS 2.0 feed of hosted articles, built from each article's own title and
+// description. Publication-index ids order it newest first. No item dates are
+// invented: the catalog has no reliable first site-publication date.
+const feedURL = origin + '/feed.xml';
+const feedTitle = 'Vitalii Oborskyi — Writing';
+const feedLink =
+  '<link rel="alternate" type="application/rss+xml" title="' +
+  feedTitle +
+  '" href="' +
+  feedURL +
+  '">\n';
+const xml = (text) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const htmlText = (text) =>
+  text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+
+function feedFor(articles, read) {
+  let index = [];
+  try {
+    index = JSON.parse(read('publication-index.json')).articles || [];
+  } catch {}
+  const order = new Map(
+    index
+      .filter((entry) => /^publication-\d+$/.test(entry.id))
+      .map((entry) => [entry.url, Number(entry.id.slice('publication-'.length))])
+  );
+  const items = Object.keys(articles)
+    .sort()
+    .map((key) => {
+      const alias = articles[key].alias;
+      const html = read(alias);
+      const title = html.match(
+        /<meta property="og:title" content="([^"]+?)(?: — Vitalii Oborskyi)?"/
+      );
+      const description = html.match(/<meta name="description" content="([^"]+)"/);
+      assert.ok(title && description, 'feed article metadata missing: ' + alias);
+      return {
+        order: order.get(alias) || 0,
+        url: documentURL('article:' + key, articles),
+        title: htmlText(title[1]),
+        description: htmlText(description[1]),
+      };
+    })
+    .sort((a, b) => b.order - a.order || a.url.localeCompare(b.url));
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>' +
+    xml(feedTitle) +
+    '</title><link>' +
+    routeURL('writing') +
+    '</link><description>Articles by Vitalii Oborskyi on AI-assisted software delivery, ' +
+    'verification and control.</description><language>en</language><atom:link href="' +
+    feedURL +
+    '" rel="self" type="application/rss+xml"/>' +
+    items
+      .map(
+        (item) =>
+          '<item><title>' +
+          xml(item.title) +
+          '</title><link>' +
+          item.url +
+          '</link><guid isPermaLink="true">' +
+          item.url +
+          '</guid><description>' +
+          xml(item.description) +
+          '</description></item>'
+      )
+      .join('') +
+    '</channel></rss>\n'
+  );
+}
+
 function render(html, id, articles = {}) {
   assert.doesNotMatch(html, /name="site-environment"/, 'edition already applied');
   assert.doesNotMatch(html, /class="site-environment"/);
@@ -65,10 +142,12 @@ function render(html, id, articles = {}) {
   html = html.replace(/<meta name="robots"[^>]*>/g, '');
   html = html.replace(/<link rel="canonical"[^>]*>/g, '');
   html = html.replace(/<meta property="og:url"[^>]*>/g, '');
+  html = html.replace(/<link rel="alternate" type="application\/rss\+xml"[^>]*>\n?/g, '');
   const canonical = documentURL(id, articles);
   return html.replace(
     '</head>',
     '<meta name="robots" content="index,follow">\n' +
+      feedLink +
       '<meta name="site-environment" content="production">\n' +
       '<link rel="canonical" href="' +
       canonical +
@@ -101,6 +180,9 @@ function build(
   );
   const articles = record.components.articles || {};
   const productionSitemap = sitemapFor(articles);
+  const feed = feedFor(articles, (name) =>
+    fs.readFileSync(path.join(directory, 'public', name), 'utf8')
+  );
   return edition.build(directory, {
     edition: { id: 'production', indexable: true, origin },
     css: '',
@@ -109,7 +191,12 @@ function build(
     ),
     inputs: { origin, robots, sitemap: productionSitemap, notFound, social },
     render: (html, id) => render(html, id, articles),
-    files: { 'robots.txt': robots, 'sitemap.xml': productionSitemap, '404.html': notFound },
+    files: {
+      'robots.txt': robots,
+      'sitemap.xml': productionSitemap,
+      'feed.xml': feed,
+      '404.html': notFound,
+    },
   });
 }
 
@@ -136,9 +223,11 @@ function verify(directory, record) {
     'production social image differs from the artifact manifest'
   );
   assert.notEqual(record.components.preview, true, 'preview in production');
+  const read = (name) => fs.readFileSync(path.join(directory, 'public', name), 'utf8');
   for (const [name, bytes] of Object.entries({
     'robots.txt': robots,
     'sitemap.xml': sitemapFor(record.components.articles || {}),
+    'feed.xml': feedFor(record.components.articles || {}, read),
     '404.html': notFound,
   }))
     assert.equal(fs.readFileSync(path.join(directory, 'public', name), 'utf8'), bytes);
@@ -150,6 +239,7 @@ function verify(directory, record) {
       assert.ok(html.includes(socialMetadata), 'missing production social image metadata');
       assert.equal((html.match(/property="og:image"/g) || []).length, 1);
       assert.equal((html.match(/name="twitter:image"/g) || []).length, 1);
+      assert.ok(html.includes(feedLink), 'missing production feed link');
       assert.doesNotMatch(html, /class="site-environment"|name="robots" content="noindex/);
     }
   }
@@ -163,6 +253,7 @@ function verify(directory, record) {
         'missing article social image metadata'
       );
       assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'));
+      assert.ok(html.includes(feedLink), 'missing production feed link');
       assert.doesNotMatch(html, /class="site-environment"|name="robots" content="noindex/);
     }
   }
@@ -184,6 +275,9 @@ module.exports = {
   routeURL,
   documentURL,
   sitemapFor,
+  feedFor,
+  feedURL,
+  feedLink,
   social,
   notFound,
   robots,
