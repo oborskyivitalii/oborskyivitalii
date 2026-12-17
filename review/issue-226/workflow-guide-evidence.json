@@ -1,26 +1,13 @@
 {
-  "base_sha": "8671de1f6ab743d04c016b8b8fb96199a18e778c",
-  "scope_sha256": "303a378bf6c5e573f2478270c24f3151906ec3364276675eabaf07fb3171c776",
+  "base_sha": "690dcec3837c719b0a5259d34a0e8d76505a65b2",
+  "scope_sha256": "96f66ba1d196b0ede1f160dbcb05d2f88c98118ae967a03b36fe73f1dfc50dc8",
   "paths": [
-    ".github/repository-paths.json",
-    ".github/ri-ci-map.json",
-    ".github/workflows/control-runner-probe.yml",
-    ".github/workflows/site-cause-probe.yml",
-    ".github/workflows/site-runtime-checks.yml",
-    ".github/workflows/site-writing-probe.yml",
-    "guides/SITE-CHECK-PROFILES.md",
-    "guides/SITE-CONTROL-CHANGES.md",
-    "tests/cause-probe.test.cjs",
-    "tests/test_issue36_acceptance.py",
-    "tests/writing-paradigm-ci.test.cjs",
-    "tools/quality/test-profiles.json"
+    "tests/test_root_layout.py"
   ],
   "disposition": "unchanged",
   "sections": [
-    "Harness and ownership",
-    "Keeping this guide current",
-    "Delivery routes and controls"
+    "Keeping this guide current"
   ],
-  "rationale": "The covered diff removes four idle diagnostic workflows (the cause, writing and control-runner probes and the manual runtime diagnostics) that last ran in October 2026, the test that only parsed the writing probe and the cause-probe tests that parsed its workflow. None of them produced a required check or was named by Change admission or the staging and production workflow_run chains, and the guide never names them. Delivery routes and controls still lists every workflow that exists, Harness and ownership is unaffected, and Keeping this guide current still describes the guide scope. The candidate-evidence and Pages-migration workflows stay because production verification accepts their runs.",
-  "reviewer_execution": "A fresh nonauthor subagent (a2531f05) reviewed 61822b44 against 29fbacc6, read the whole guide, kept the unchanged verdict and reproduced scope b63b8bd7; it reported one blocker (the issue 36 acceptance policy and its test still ran the removed writing-probe test) and two minor items (a stale nested-checkout sentence and the lost analytics authorization negatives). They were fixed in a0e20059, and a second fresh subagent (a22bd7ae) confirmed all three resolved, reran the issue 36, acceptance, RI/CI and cause-probe tests, validated the issue 36 policy, read the whole guide again, kept the unchanged verdict and reproduced scope da15a549. After main gained PR 265 (which leaves the guide and the covered paths' content unchanged), the author merged main, reapplied the removals to the regenerated RI/CI map and reproduced scope 303a378b against merge-base 8671de1f; the covered paths and disposition are unchanged."
+  "rationale": "This PR changes only the legacy review freeze in tests/test_root_layout.py so that the sixteen generated v11 preview copies, which tools/build_site_previews.cjs must regenerate, are no longer frozen, and it drops them from the legacy record. No workflow, harness rule, delivery control or orchestration described in this guide changes.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a3221ee39e23c9224) reviewed head 51844517 against origin/main and found no blockers; its major finding (the exemption pattern also matched unknown v11 names) and both minor findings were fixed by the authoring agent in the next commit. That fix and this evidence commit were not re-read by a fresh reviewer. The section of this guide was read for the disposition by the authoring agent."
 }
