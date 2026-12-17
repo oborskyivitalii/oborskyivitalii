@@ -1,9 +1,12 @@
 {
   "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
-  "scope_sha256": "530860bc5ab85ec8bbf7a64cd606fe3900c492a400447a3e71239724fc17afba",
+  "scope_sha256": "f2c6b79d50c494acbf6f3e009801f936b9c86b86c6c83c8b12fa38f19295bf1c",
   "paths": [
     "tests/article-delivery.test.cjs",
     "tests/color-motion-contract.test.cjs",
+    "tests/fixtures/delivery.cjs",
+    "tests/fixtures/publication-records.cjs",
+    "tests/publication-records.test.cjs",
     "tests/reader-controller.test.cjs",
     "tests/release-controller.test.cjs",
     "tests/staging-regression.test.cjs",
