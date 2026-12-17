@@ -249,13 +249,17 @@ function publicationEvents(root, directory, editionId, archives) {
     events.push(event);
   }
   requireSiteFirst(root, directory, events);
-  const selected = events
-    .filter((event) => event.platform === 'site' && event.editionId === editionId)
+  // The article was first published when any of its editions was first observed on
+  // the site; a later edition keeps that date. Modification stays bound to the
+  // observed current edition.
+  const site = events
+    .filter((event) => event.platform === 'site')
     .sort((left, right) => left.occurredAt.localeCompare(right.occurredAt));
+  const selected = site.filter((event) => event.editionId === editionId);
   return {
     events,
     inputs,
-    published: selected[0]?.occurredAt || null,
+    published: site[0]?.occurredAt || null,
     modified: selected.at(-1)?.occurredAt || null,
   };
 }
