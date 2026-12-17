@@ -64,10 +64,11 @@ A reviewed draft or green check does not establish publication or search impact.
 
 The production edition also writes `feed.xml`, an RSS 2.0 feed of the hosted
 articles (`tools/release/edition.cjs`, `feedFor`). Each item takes its title and
-summary from the article's own metadata; publication ids order the feed newest
-first. Items carry no dates because the catalog has no reliable first
-site-publication date. External editions (Medium, DOU and others) stay out of
-the feed, so subscribers land on the site.
+summary from the article's own metadata. The catalog's `structuredOrder`, the
+Writing order with the newest articles first, orders the feed. Items carry no
+dates: the catalog's dates belong to the original platform editions, not to the
+site. External editions (Medium, DOU and others) stay out of the feed, so
+subscribers land on the site.
 
 Every production page advertises the feed with one
 `<link rel="alternate" type="application/rss+xml">` in its head. The shared

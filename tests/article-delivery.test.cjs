@@ -355,11 +355,11 @@ test('explicit candidate preview cannot enter a production edition or its sitema
   assert.ok(!sitemap.includes('article-snapshots/'), 'sitemap names native canonical documents');
 });
 
-test('production feed lists hosted articles newest first and every page advertises it', () => {
+test('production feed follows the Writing order and every page advertises it once', () => {
   const articles = {
     older: { alias: 'articles/older.html', candidate: false },
     newer: { alias: 'articles/newer.html', candidate: false },
-    unindexed: { alias: 'articles/unindexed.html', candidate: false },
+    unordered: { alias: 'articles/unordered.html', candidate: false },
   };
   const page = (title, description) =>
     '<meta property="og:title" content="' +
@@ -368,34 +368,39 @@ test('production feed lists hosted articles newest first and every page advertis
     description +
     '">';
   const files = {
-    'publication-index.json': JSON.stringify({
-      articles: [
-        { id: 'publication-02', url: 'articles/older.html' },
-        { id: 'publication-10', url: 'articles/newer.html' },
-        { id: 'publication-03', url: 'https://example.com/external' },
-      ],
-    }),
-    'articles/older.html': page('Older &amp; &quot;quoted&quot;', 'Old &quot;one&quot; &amp; more'),
+    'articles/older.html': page(
+      'Older &amp; &quot;quoted&quot;',
+      'Old &#8217;one&#x2019; &mdash; more'
+    ),
     'articles/newer.html': page('Newer &lt;title&gt;', 'New one'),
-    'articles/unindexed.html': page('Fixture', 'Fixture article'),
+    'articles/unordered.html': page('Fixture', 'Fixture article'),
   };
-  const feed = production.feedFor(articles, (name) => files[name]);
+  // The Writing order is not alphabetical and not the key order.
+  const order = ['articles/newer.html', 'https://example.com/external', 'articles/older.html'];
+  const feed = production.feedFor(articles, (name) => files[name], order);
   const links = [...feed.matchAll(/<item><title>[^<]*<\/title><link>([^<]+)<\/link>/g)].map(
     (match) => match[1]
   );
   assert.deepEqual(
     links,
-    ['newer', 'older', 'unindexed'].map((name) => production.origin + '/articles/' + name + '.html')
+    ['newer', 'older', 'unordered'].map((name) => production.origin + '/articles/' + name + '.html')
   );
   assert.ok(feed.includes('<title>Older &amp; &quot;quoted&quot;</title>'));
   assert.ok(feed.includes('<title>Newer &lt;title&gt;</title>'));
-  assert.ok(feed.includes('<description>Old &quot;one&quot; &amp; more</description>'));
-  assert.ok(!feed.includes('Vitalii Oborskyi</title><link>' + production.origin + '/articles'));
+  assert.ok(feed.includes('<description>Old ’one’ — more</description>'));
   assert.ok(!feed.includes('example.com'), 'external publications stay out of the feed');
   assert.ok(feed.includes('<atom:link href="' + production.feedURL + '" rel="self"'));
   assert.throws(
-    () => production.feedFor(articles, (name) => (name.endsWith('.json') ? '{}' : '<p></p>')),
+    () => production.feedFor(articles, () => '<p></p>', order),
     /feed article metadata missing/
+  );
+  assert.throws(
+    () => production.feedFor({ older: articles.older }, () => page('A &copy; B', 'x'), order),
+    /unsupported feed entity/
+  );
+  const current = production.feedOrder(path.resolve(__dirname, '..'));
+  assert.ok(
+    current.length > 0 && current.every((alias) => /^articles\/[a-z0-9-]+\.html$/.test(alias))
   );
   const html = production.render(
     '<html><head><title>x</title>' + production.feedLink + '</head><body></body></html>',

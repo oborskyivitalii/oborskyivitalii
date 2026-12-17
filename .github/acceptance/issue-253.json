@@ -21,7 +21,7 @@
     {
       "id": "AC03",
       "intent": "Each article ends with related articles and a way to subscribe.",
-      "automated_scope": "Related reading already ends each article. The RSS feed, its head link and the footer link are covered by the release, edition and color-contract Node suites in the PR source shards; STYLE runs the code-style guard here.",
+      "automated_scope": "Related reading already ends each article. tests/article-delivery.test.cjs covers the RSS feed and its head link; the production edition verify and the SEO guard check the head and footer links on built pages. These run in the PR source shards; STYLE runs the code-style guard here.",
       "checks": ["STYLE"],
       "gates": ["REVIEW", "MERGE", "FEED"]
     },

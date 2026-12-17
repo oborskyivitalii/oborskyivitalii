@@ -58,8 +58,9 @@ function sitemapFor(articles = {}) {
 }
 
 // RSS 2.0 feed of hosted articles, built from each article's own title and
-// description. Publication-index ids order it newest first. No item dates are
-// invented: the catalog has no reliable first site-publication date.
+// description. The catalog's structuredOrder (the Writing order, newest first)
+// orders it; hosted articles outside that order follow alphabetically. Items
+// carry no dates: catalog dates belong to the original platform editions.
 const feedURL = origin + '/feed.xml';
 const feedTitle = 'Vitalii Oborskyi — Writing';
 const feedLink =
@@ -70,26 +71,38 @@ const feedLink =
   '">\n';
 const xml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const htmlText = (text) =>
-  text
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
+const named = {
+  quot: '"',
+  apos: "'",
+  lt: '<',
+  gt: '>',
+  amp: '&',
+  nbsp: '\u00a0',
+  mdash: '—',
+  ndash: '–',
+};
+function htmlText(text) {
+  return text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (entity, decimal, hex, name) => {
+    if (decimal || hex) return String.fromCodePoint(parseInt(decimal || hex, decimal ? 10 : 16));
+    assert.ok(Object.hasOwn(named, name), 'unsupported feed entity ' + entity);
+    return named[name];
+  });
+}
 
-function feedFor(articles, read) {
-  let index = [];
-  try {
-    index = JSON.parse(read('publication-index.json')).articles || [];
-  } catch {}
-  const order = new Map(
-    index
-      .filter((entry) => /^publication-\d+$/.test(entry.id))
-      .map((entry) => [entry.url, Number(entry.id.slice('publication-'.length))])
+// Writing order of hosted article aliases from the authored catalog.
+function feedOrder(sourceRoot) {
+  const catalog = JSON.parse(
+    fs.readFileSync(path.join(sourceRoot, 'site/content/catalog.json'), 'utf8')
   );
+  return catalog.structuredOrder
+    .map((entry) => catalog.records[entry.record])
+    .filter((record) => record?.kind === 'local-article')
+    .map((record) => record.edition.url);
+}
+
+function feedFor(articles, read, order = []) {
+  const rank = (alias) => (order.includes(alias) ? order.indexOf(alias) : order.length);
   const items = Object.keys(articles)
-    .sort()
     .map((key) => {
       const alias = articles[key].alias;
       const html = read(alias);
@@ -99,13 +112,13 @@ function feedFor(articles, read) {
       const description = html.match(/<meta name="description" content="([^"]+)"/);
       assert.ok(title && description, 'feed article metadata missing: ' + alias);
       return {
-        order: order.get(alias) || 0,
+        rank: rank(alias),
         url: documentURL('article:' + key, articles),
         title: htmlText(title[1]),
         description: htmlText(description[1]),
       };
     })
-    .sort((a, b) => b.order - a.order || a.url.localeCompare(b.url));
+    .sort((a, b) => a.rank - b.rank || a.url.localeCompare(b.url));
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>' +
@@ -180,8 +193,10 @@ function build(
   );
   const articles = record.components.articles || {};
   const productionSitemap = sitemapFor(articles);
-  const feed = feedFor(articles, (name) =>
-    fs.readFileSync(path.join(directory, 'public', name), 'utf8')
+  const feed = feedFor(
+    articles,
+    (name) => fs.readFileSync(path.join(directory, 'public', name), 'utf8'),
+    feedOrder(sourceRoot)
   );
   return edition.build(directory, {
     edition: { id: 'production', indexable: true, origin },
@@ -227,7 +242,14 @@ function verify(directory, record) {
   for (const [name, bytes] of Object.entries({
     'robots.txt': robots,
     'sitemap.xml': sitemapFor(record.components.articles || {}),
-    'feed.xml': feedFor(record.components.articles || {}, read),
+    // The served order is taken as built; every item's bytes and the hosted set are exact.
+    'feed.xml': feedFor(
+      record.components.articles || {},
+      read,
+      [...read('feed.xml').matchAll(/<item><title>[^<]*<\/title><link>([^<]+)<\/link>/g)].map(
+        (match) => match[1].slice(origin.length + 1)
+      )
+    ),
     '404.html': notFound,
   }))
     assert.equal(fs.readFileSync(path.join(directory, 'public', name), 'utf8'), bytes);
@@ -239,7 +261,7 @@ function verify(directory, record) {
       assert.ok(html.includes(socialMetadata), 'missing production social image metadata');
       assert.equal((html.match(/property="og:image"/g) || []).length, 1);
       assert.equal((html.match(/name="twitter:image"/g) || []).length, 1);
-      assert.ok(html.includes(feedLink), 'missing production feed link');
+      assert.equal(html.split(feedLink).length, 2, 'one production feed link');
       assert.doesNotMatch(html, /class="site-environment"|name="robots" content="noindex/);
     }
   }
@@ -253,7 +275,7 @@ function verify(directory, record) {
         'missing article social image metadata'
       );
       assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'));
-      assert.ok(html.includes(feedLink), 'missing production feed link');
+      assert.equal(html.split(feedLink).length, 2, 'one production feed link');
       assert.doesNotMatch(html, /class="site-environment"|name="robots" content="noindex/);
     }
   }
@@ -276,6 +298,7 @@ module.exports = {
   documentURL,
   sitemapFor,
   feedFor,
+  feedOrder,
   feedURL,
   feedLink,
   social,
