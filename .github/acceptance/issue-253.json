@@ -9,49 +9,35 @@
       "intent": "Every article URL in the sitemap is submitted through URL Inspection and its indexing status is recorded with a date.",
       "automated_scope": "Not automated; Search Console is owner-only.",
       "checks": [],
-      "gates": [
-        "OWNER"
-      ]
+      "gates": ["OWNER"]
     },
     {
       "id": "AC02",
       "intent": "The article workflow requires publishing on the website first; Medium imports with a canonical or explicit link, and the LinkedIn post leads to the site.",
       "automated_scope": "Not yet implemented; the workflow guide change is reviewed.",
       "checks": [],
-      "gates": [
-        "REVIEW"
-      ]
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC03",
       "intent": "Each article ends with related articles and a way to subscribe.",
       "automated_scope": "Not yet implemented.",
       "checks": [],
-      "gates": [
-        "REVIEW"
-      ]
+      "gates": ["REVIEW"]
     },
     {
       "id": "AC04",
       "intent": "CI and headless checks do not reach Web Analytics, and the filtering method is documented.",
       "automated_scope": "STYLE runs the repository code-style guard here; the site build, generated-output and Node suites that cover this change run in the PR source shards and site checks, not in this job.",
-      "checks": [
-        "STYLE"
-      ],
-      "gates": [
-        "REVIEW",
-        "MERGE",
-        "LIVE"
-      ]
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "MERGE", "LIVE"]
     },
     {
       "id": "AC05",
       "intent": "Four to six weeks after AC01-AC04, weekly human visits, referrers and depth are compared with the baseline.",
       "automated_scope": "Not automated; measured after release.",
       "checks": [],
-      "gates": [
-        "OWNER"
-      ]
+      "gates": ["OWNER"]
     }
   ],
   "checks": {

@@ -80,7 +80,9 @@ function browser(bytes, url, appendThrows = false, navigator) {
       },
     },
   };
-  const context = vm.createContext(navigator ? { location, document, navigator } : { location, document });
+  const context = vm.createContext(
+    navigator ? { location, document, navigator } : { location, document }
+  );
   const run = () => vm.runInContext(bytes, context);
   run();
   return { elements, listeners, run };
