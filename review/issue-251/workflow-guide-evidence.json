@@ -1,19 +1,18 @@
 {
-  "base_sha": "a56a59fd01a478745bc9891b96c3d8b9235ae510",
-  "scope_sha256": "fd8540e2914a9b33a754c93b5bee39aa5691ccdfee29dd3743d69141513fa75b",
+  "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
+  "scope_sha256": "653dc651dc28fcf252e3d1ebaf9dc9b938ce1520bfd9e3aa4a793a8d21dfbffa",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
     "guides/ARTICLE-WORKFLOW.md",
     "tests/quality-sources.test.cjs",
     "tools/quality/scanners.cjs",
-    "tools/quality/secrets-issue172.json",
     "tools/quality/secrets-issue251.json"
   ],
   "disposition": "unchanged",
   "sections": [
     "Keeping this guide current"
   ],
-  "rationale": "This PR changes the article materials rule for LinkedIn and Medium links and maps the new issue 251 acceptance policy in the RI/CI map. Neither is a workflow, harness rule, delivery control or orchestration change described in this guide; the materials rule is owned by guides/ARTICLE-MATERIALS.md and guides/ARTICLE-WORKFLOW.md, which this PR updates. No statement in this guide changes. It also adds an exact secret-scan ledger (tools/quality/secrets-issue251.json, registered in scanners.cjs, its test list and the RI/CI map) and four issue-172 catalog rows for public identifiers in the new materials and regenerated docs paths, following the issue 236 and 172 precedents; no gate, detector or bound described here changes.",
+  "rationale": "This PR changes the article materials rule for LinkedIn and Medium links and maps the new issue 251 acceptance policy in the RI/CI map. Neither is a workflow, harness rule, delivery control or orchestration change described in this guide; the materials rule is owned by guides/ARTICLE-MATERIALS.md and guides/ARTICLE-WORKFLOW.md, which this PR updates. No statement in this guide changes. It also adds an exact secret-scan ledger (tools/quality/secrets-issue251.json, registered in scanners.cjs, its test list and the RI/CI map) for public identifiers in the new materials and regenerated docs paths, following the issue 236 precedent; no gate, detector or bound described here changes.",
   "reviewer_execution": "A fresh nonauthor reviewer subagent (aeb6db91f31079eae) reviewed head 380d7ec6 against origin/main and found no blockers. Its two major findings (observedAt times and the old rule text in ARTICLE-WORKFLOW.md) and three minor ones were fixed by the authoring agent in 12f57cd9; the later acceptance-policy, RI catalog and this evidence commits were not re-read by a fresh reviewer. The section of this guide was read for the disposition by the authoring agent. A second fresh nonauthor reviewer subagent (aaa41c1bc60e9d935) checked every ledger row against the detect-secrets findings and found all rows exact and public, with no blocker beyond this receipt refresh; its two scope-wording findings were fixed in the preceding commit."
 }
