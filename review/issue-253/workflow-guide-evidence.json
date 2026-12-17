@@ -1,8 +1,8 @@
 {
-  "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
-  "scope_sha256": "59905fe519cc174642046ca8e203f5ea727a2cf92b475a45b754ac8729b8b9bc",
+  "base_sha": "608172004f3fcb7e1cc9832611ae0b0fa308e841",
+  "scope_sha256": "c853353b523c1047b1db0175da2010bf77423cf67a4e144ea2eeda44bab41f64",
   "paths": [
-    "guides/ARTICLE-WORKFLOW.md"
+    "tools/quality/color-motion-contract.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
