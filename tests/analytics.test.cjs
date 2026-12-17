@@ -57,7 +57,7 @@ function retainedAnalytics(dir) {
   const retained = JSON.parse(fs.readFileSync(path.join(dir, 'site/retained/manifest.json')));
   return Object.keys(retained.files).filter((name) => name.endsWith('/analytics.js'));
 }
-function browser(bytes, url, appendThrows = false) {
+function browser(bytes, url, appendThrows = false, navigator) {
   const elements = [],
     location = new URL(url),
     listeners = new Map();
@@ -80,7 +80,9 @@ function browser(bytes, url, appendThrows = false) {
       },
     },
   };
-  const context = vm.createContext({ location, document });
+  const context = vm.createContext(
+    navigator ? { location, document, navigator } : { location, document }
+  );
   const run = () => vm.runInContext(bytes, context);
   run();
   return { elements, listeners, run };
@@ -294,6 +296,11 @@ test('the vendor loads once at canonical and extensionless declared routes with 
     'https://analytics.example.com/author/snapshots/version/writing',
   ])
     assert.equal(browser(bytes, url).elements.length, 0, url);
+  // Automated browsers (navigator.webdriver) are not readers: no vendor load (issue 253 AC04).
+  const declared = 'https://analytics.example.com/author/writing.html';
+  assert.equal(browser(bytes, declared, false, { webdriver: true }).elements.length, 0);
+  assert.equal(browser(bytes, declared, false, { webdriver: false }).elements.length, 1);
+  assert.equal(browser(bytes, declared, false, {}).elements.length, 1);
   configure(dir, { ...enabled(), siteURL: 'https://analytics.example.com/' });
   const rootBytes = Object.values(
     analytics.compile(
@@ -470,6 +477,7 @@ test('analytics browser cold preparation owns the complete five-route offline de
       contexts++;
       return {
         newPage: async () => page,
+        async addInitScript() {},
         async route() {},
         async close() {
           closed++;

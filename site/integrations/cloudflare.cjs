@@ -2,6 +2,9 @@
 // Serialized by the producer only for an explicitly enabled production config.
 module.exports = function cloudflare(config) {
   if (
+    // Automated browsers (CI checks, headless crawlers) set navigator.webdriver; their
+    // page views are not readers (issue 253 AC04).
+    globalThis.navigator?.webdriver === true ||
     location.protocol !== 'https:' ||
     location.origin !== config.origin ||
     !config.pathnames.some(
