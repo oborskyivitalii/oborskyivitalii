@@ -512,6 +512,10 @@ const reviewedInventoryPaths = new Set([
   '.github/repository-paths.json:Base64 High Entropy String:8b7ec4faa6d266947c0220cfa910ccbfe58117b1',
   '.github/repository-intelligence/agent-context.json:Base64 High Entropy String:6a1c3ff0db3c8cfab54cd054e12b5b25e7866058',
   '.github/repository-paths.json:Base64 High Entropy String:6a1c3ff0db3c8cfab54cd054e12b5b25e7866058',
+  '.github/repository-intelligence/agent-context.json:Base64 High Entropy String:3949856ef415b9e7e250e6b632a1136b99bfb93a',
+  '.github/repository-intelligence/agent-context.json:Base64 High Entropy String:e3562b73d63dcb7337f8fa2d6823186623d576f7',
+  '.github/repository-paths.json:Base64 High Entropy String:3949856ef415b9e7e250e6b632a1136b99bfb93a',
+  '.github/repository-paths.json:Base64 High Entropy String:e3562b73d63dcb7337f8fa2d6823186623d576f7',
 ]);
 function secretReviewEntry(entry, file) {
   const checksumOnly =
