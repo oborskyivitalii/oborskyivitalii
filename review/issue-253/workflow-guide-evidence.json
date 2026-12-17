@@ -1,6 +1,6 @@
 {
   "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
-  "scope_sha256": "2dde28a5650b263e9ff277f76ff916f610f6311e8569a4b4262552b9f1bf7c44",
+  "scope_sha256": "8ac7480d7e8a5673e7b97276f623501c9cceccb082ca6575b7dbcd985e6d30e2",
   "paths": [
     "tests/article-delivery.test.cjs",
     "tests/color-motion-contract.test.cjs",
@@ -19,6 +19,6 @@
   "sections": [
     "Keeping this guide current"
   ],
-  "rationale": "This PR adds the production RSS feed (issue 253 AC03): tools/release/edition.cjs writes feed.xml and one head feed link, tools/site/snapshot.cjs and tools/release/rights.cjs admit the new production host file, and the shared footer links the feed. The footer template change gives the document engine a new reviewed identity, registered in tools/quality/color-motion-contract.cjs with the Issue183 runtime files unchanged; tests that name the current identity follow it. tools/staging/package.cjs gains an opt-in absolute sourceRoot used only for rights verification, which only the archived-source consumer test passes, and that test now packages with the current packager. The secret ledgers record the new public hashes. This guide lists no production host files and does not describe packager options, so no harness rule, check or delivery control it describes changes; the feed is documented in guides/SITE-SEO.md.",
+  "rationale": "This PR adds the production RSS feed (issue 253 AC03): tools/release/edition.cjs writes feed.xml and one head feed link, tools/site/snapshot.cjs and tools/release/rights.cjs admit the new production host file without requiring it from archived pre-feed releases (an automated Codex review finding), and the shared footer links the feed. The footer template change gives the document engine a new reviewed identity, registered in tools/quality/color-motion-contract.cjs with the Issue183 runtime files unchanged; tests that name the current identity follow it. tools/staging/package.cjs gains an opt-in absolute sourceRoot used only for rights verification, which only the archived-source consumer test passes, and that test now packages with the current packager. The secret ledgers record the new public hashes. This guide lists no production host files and does not describe packager options, so no harness rule, check or delivery control it describes changes; the feed is documented in guides/SITE-SEO.md.",
   "reviewer_execution": "A fresh nonauthor reviewer subagent (a27533312f4df0e36) reviewed the branch against origin/main, found no weakened gate, and confirmed this guide's disposition is unchanged. Its major finding (feed order) and minor findings (silent index fallback, entity decoding, single feed link check, acceptance scope text) were fixed by the authoring agent in the following commit; its duplicated-ledger note was checked and the Base64 rows exist only where the scanner requires them. The fixes and this receipt were not re-read by a fresh reviewer."
 }
