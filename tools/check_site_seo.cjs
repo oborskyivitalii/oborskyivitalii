@@ -269,7 +269,7 @@ function socialCarrierProducer(name, expected, projectRoot = root, record = soci
     'tools/site/snapshot.cjs': [
       '8d280c374a52229bd0b9d88f695e0d692714cba995c5f685b480a5b508b5b7d1',
       // #253 admits the production RSS feed host file; carrier proofs stay exact.
-      'f18fd18d92221145c4d7a414a9e74676fd8864ce5ddaa6caf43a2da5eaafc1c2',
+      'b9ea4f505dee41460ac302f99f6c000da390c4772b1c90fa0eb192d9abbf4e05',
     ],
   };
   assert.ok(

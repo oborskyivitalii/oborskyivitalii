@@ -410,6 +410,31 @@ test('production feed follows the Writing order and every page advertises it onc
   assert.equal(html.split(production.feedLink).length, 2, 'one feed link per page');
 });
 
+test('production inventory admits feed.xml without requiring it from pre-feed archives', () => {
+  const base = snapshot.baseFiles
+    .filter((name) => !name.startsWith('assets/'))
+    .concat(snapshot.legacyMediaFiles.map((name) => 'assets/' + name));
+  const preFeed = base.concat(['404.html', 'robots.txt', 'sitemap.xml']);
+  assert.equal(snapshot.inventory(preFeed, snapshot.legacyMediaFiles, 'production'), true);
+  assert.equal(
+    snapshot.inventory(preFeed.concat('feed.xml'), snapshot.legacyMediaFiles, 'production'),
+    true
+  );
+  assert.throws(
+    () => snapshot.inventory(base.concat('feed.xml'), snapshot.legacyMediaFiles, 'staging'),
+    /unexpected public input feed.xml/
+  );
+  assert.throws(
+    () =>
+      snapshot.inventory(
+        base.concat('feed.xml', 'robots.txt'),
+        snapshot.legacyMediaFiles,
+        'production'
+      ),
+    /missing production input 404.html/
+  );
+});
+
 test('staging package admits article inventory and enforces immutable PNG/HTML cache policy', async (t) => {
   const { directory, article } = fixture(t);
   const record = stageEdition.build(directory);
