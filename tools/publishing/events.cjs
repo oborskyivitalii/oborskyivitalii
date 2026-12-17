@@ -219,10 +219,7 @@ function requireSiteFirst(root, directory, events) {
     // AI Advances is a Medium publication on its own domain (issue 251).
     const channels =
       event.platform === 'linkedin' ? ['linkedin.com'] : ['medium.com', 'aiadvances.org'];
-    if (
-      !site ||
-      !channels.some((channel) => host === channel || host.endsWith('.' + channel))
-    ) {
+    if (!site || !channels.some((channel) => host === channel || host.endsWith('.' + channel))) {
       throw new Error(
         'Site-first distribution requires prior verified website publication and the actual platform host'
       );
