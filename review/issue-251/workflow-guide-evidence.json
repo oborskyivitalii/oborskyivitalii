@@ -1,10 +1,11 @@
 {
   "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
-  "scope_sha256": "63abc34babc5db03747f8b822292f3ce97cd6fbd1ae5d662d1a698f90985437d",
+  "scope_sha256": "fdab770200d0d85d03239e84b4bb5e81f04c9b19d19361eac0e38e80a373f7f4",
   "paths": [
     ".github/repository-paths.json",
     ".github/ri-ci-map.json",
     "guides/ARTICLE-WORKFLOW.md",
+    "tests/content.test.cjs",
     "tests/quality-sources.test.cjs",
     "tools/quality/scanners.cjs",
     "tools/quality/secrets-issue251.json"
