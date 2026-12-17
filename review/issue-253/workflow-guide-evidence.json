@@ -1,6 +1,6 @@
 {
-  "base_sha": "608172004f3fcb7e1cc9832611ae0b0fa308e841",
-  "scope_sha256": "4f8705f337b00caeec59c58e05bd3945ed50668d4f4163cd141f813cab0ce30c",
+  "base_sha": "dd71b0a45532bd1763dd338c0390d2fca88c18df",
+  "scope_sha256": "3b5509e05315a019a4f7e2b46b2a40fee7a6c51e5b1a8910c74e199025825044",
   "paths": [
     "tests/article-delivery.test.cjs",
     "tests/color-motion-contract.test.cjs",
@@ -10,7 +10,6 @@
     "tests/reader-controller.test.cjs",
     "tests/release-controller.test.cjs",
     "tests/staging-regression.test.cjs",
-    "tools/quality/color-motion-contract.cjs",
     "tools/quality/scanners.cjs",
     "tools/quality/secrets-issue172.json",
     "tools/quality/secrets-issue253.json",
