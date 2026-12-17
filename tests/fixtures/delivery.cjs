@@ -279,11 +279,21 @@ function rightsInventory(source, confirmed = false, compilerRoot = null) {
     manifest.policy.decision = null;
     fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
   }
-  const report = require(
+  const compiler = require(
     compilerRoot
       ? path.join(compilerRoot, 'tools/release/rights.cjs')
       : '../../tools/release/rights.cjs'
-  ).compile(path.join(source.directory, 'public'), source.record, { sourceRoot });
+  );
+  // The archived compiler resolves its encoder beside itself, where no venv exists.
+  const previous = process.env.SITE_MEDIA_PYTHON;
+  if (compilerRoot) process.env.SITE_MEDIA_PYTHON = mediaEnvironment().SITE_MEDIA_PYTHON;
+  let report;
+  try {
+    report = compiler.compile(path.join(source.directory, 'public'), source.record, { sourceRoot });
+  } finally {
+    if (previous === undefined) delete process.env.SITE_MEDIA_PYTHON;
+    else process.env.SITE_MEDIA_PYTHON = previous;
+  }
   fs.writeFileSync(
     path.join(source.directory, 'rights.json'),
     JSON.stringify(report, null, 2) + '\n'
