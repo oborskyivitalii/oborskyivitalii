@@ -355,7 +355,7 @@ test('explicit candidate preview cannot enter a production edition or its sitema
   assert.ok(!sitemap.includes('article-snapshots/'), 'sitemap names native canonical documents');
 });
 
-test('production feed follows the Writing order and every page advertises it once', () => {
+test('production feed is newest first by first-publication date and every page advertises it once', () => {
   const articles = {
     older: { alias: 'articles/older.html', candidate: false },
     newer: { alias: 'articles/newer.html', candidate: false },
@@ -378,6 +378,29 @@ test('production feed follows the Writing order and every page advertises it onc
   // The Writing order is not alphabetical and not the key order.
   const order = ['articles/newer.html', 'https://example.com/external', 'articles/older.html'];
   const feed = production.feedFor(articles, (name) => files[name], order);
+  // Dates come first: newest first, undated leads, the Writing order breaks ties.
+  const dated = production.feedFor(articles, (name) => files[name], order, {
+    'articles/newer.html': '2026-01-02',
+    'articles/older.html': '2026-06-10',
+  });
+  assert.deepEqual(
+    [...dated.matchAll(/<link>([^<]+)<\/link>/g)].map((match) => match[1]).slice(1),
+    ['unordered', 'older', 'newer'].map((name) => production.origin + '/articles/' + name + '.html')
+  );
+  assert.ok(dated.includes('</guid><pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>'));
+  assert.equal((dated.match(/<pubDate>/g) || []).length, 2);
+  assert.throws(
+    () =>
+      production.feedFor(articles, (name) => files[name], order, {
+        'articles/newer.html': '2026-02-30',
+      }),
+    /invalid feed date/
+  );
+  const entries = production.feedEntries(path.resolve(__dirname, '..'));
+  assert.equal(
+    entries.find((entry) => entry.alias === 'articles/the-sdlc-is-out-of-balance.html').date,
+    '2026-11-08'
+  );
   const links = [...feed.matchAll(/<item><title>[^<]*<\/title><link>([^<]+)<\/link>/g)].map(
     (match) => match[1]
   );

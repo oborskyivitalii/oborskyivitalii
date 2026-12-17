@@ -58,9 +58,10 @@ function sitemapFor(articles = {}) {
 }
 
 // RSS 2.0 feed of hosted articles, built from each article's own title and
-// description. The catalog's structuredOrder (the Writing order, newest first)
-// orders it; hosted articles outside that order follow alphabetically. Items
-// carry no dates: catalog dates belong to the original platform editions.
+// description. Each item's date is the earliest date of its linked platform
+// editions, the article's first publication. Items run newest first; an article
+// without a dated edition has no date and leads. The catalog's structuredOrder
+// (the Writing order) breaks ties, then the URL.
 const feedURL = origin + '/feed.xml';
 const feedTitle = 'Vitalii Oborskyi — Writing';
 const feedLink =
@@ -91,16 +92,48 @@ function htmlText(text) {
 
 // Writing order of hosted article aliases from the authored catalog.
 function feedOrder(sourceRoot) {
+  return feedEntries(sourceRoot).map((entry) => entry.alias);
+}
+
+// First-publication dates of hosted articles whose catalog record carries no dated
+// platform edition (their Medium/LinkedIn links are undated platformLinks).
+// Sources: issue 169 comment of 2026-11-08 (SDLC on AI Advances) and the issue 251
+// observation of 2026-12-07 (Cheaper Code on AI Advances).
+const firstPublished = Object.freeze({
+  'articles/the-sdlc-is-out-of-balance.html': '2026-11-08',
+  'articles/cheaper-code-not-cheaper-engineers.html': '2026-12-07',
+});
+
+// Writing order and first-publication date of hosted articles from the catalog.
+function feedEntries(sourceRoot) {
   const catalog = JSON.parse(
     fs.readFileSync(path.join(sourceRoot, 'site/content/catalog.json'), 'utf8')
   );
   return catalog.structuredOrder
     .map((entry) => catalog.records[entry.record])
     .filter((record) => record?.kind === 'local-article')
-    .map((record) => record.edition.url);
+    .map((record) => ({
+      alias: record.edition.url,
+      date:
+        [...(record.editions || []), ...(record.platformLinks || [])]
+          .map((edition) => edition.datePublished)
+          .filter((date) => /^\d{4}-\d\d-\d\d$/.test(date || ''))
+          .sort()[0] ||
+        firstPublished[record.edition.url] ||
+        null,
+    }));
 }
 
-function feedFor(articles, read, order = []) {
+const rfc822 = (date) => {
+  const value = new Date(date + 'T00:00:00Z');
+  assert.ok(
+    Number.isFinite(value.getTime()) && value.toISOString().slice(0, 10) === date,
+    'invalid feed date ' + date
+  );
+  return value.toUTCString();
+};
+
+function feedFor(articles, read, order = [], dates = {}) {
   const rank = (alias) => (order.includes(alias) ? order.indexOf(alias) : order.length);
   const items = Object.keys(articles)
     .map((key) => {
@@ -113,12 +146,21 @@ function feedFor(articles, read, order = []) {
       assert.ok(title && description, 'feed article metadata missing: ' + alias);
       return {
         rank: rank(alias),
+        date: dates[alias] ? rfc822(dates[alias]) : null,
         url: documentURL('article:' + key, articles),
         title: htmlText(title[1]),
         description: htmlText(description[1]),
       };
     })
-    .sort((a, b) => a.rank - b.rank || a.url.localeCompare(b.url));
+    // Newest first: undated items (not yet dated on a platform) lead, then dates
+    // descending; the Writing order breaks ties.
+    .sort(
+      (a, b) =>
+        Number(Boolean(a.date)) - Number(Boolean(b.date)) ||
+        (b.date ? Date.parse(b.date) : 0) - (a.date ? Date.parse(a.date) : 0) ||
+        a.rank - b.rank ||
+        a.url.localeCompare(b.url)
+    );
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>' +
@@ -138,7 +180,9 @@ function feedFor(articles, read, order = []) {
           item.url +
           '</link><guid isPermaLink="true">' +
           item.url +
-          '</guid><description>' +
+          '</guid>' +
+          (item.date ? '<pubDate>' + item.date + '</pubDate>' : '') +
+          '<description>' +
           xml(item.description) +
           '</description></item>'
       )
@@ -196,7 +240,12 @@ function build(
   const feed = feedFor(
     articles,
     (name) => fs.readFileSync(path.join(directory, 'public', name), 'utf8'),
-    feedOrder(sourceRoot)
+    feedOrder(sourceRoot),
+    Object.fromEntries(
+      feedEntries(sourceRoot)
+        .filter((entry) => entry.date)
+        .map((entry) => [entry.alias, entry.date])
+    )
   );
   return edition.build(directory, {
     edition: { id: 'production', indexable: true, origin },
@@ -239,16 +288,24 @@ function verify(directory, record) {
   );
   assert.notEqual(record.components.preview, true, 'preview in production');
   const read = (name) => fs.readFileSync(path.join(directory, 'public', name), 'utf8');
+  // The served order and dates are taken as built; every item's bytes and the
+  // hosted set are exact.
+  const served = [
+    ...read('feed.xml').matchAll(
+      /<item><title>[^<]*<\/title><link>([^<]+)<\/link><guid[^>]*>[^<]*<\/guid>(?:<pubDate>([^<]+)<\/pubDate>)?/g
+    ),
+  ].map((match) => ({
+    alias: match[1].slice(origin.length + 1),
+    date: match[2] ? new Date(match[2]).toISOString().slice(0, 10) : null,
+  }));
   for (const [name, bytes] of Object.entries({
     'robots.txt': robots,
     'sitemap.xml': sitemapFor(record.components.articles || {}),
-    // The served order is taken as built; every item's bytes and the hosted set are exact.
     'feed.xml': feedFor(
       record.components.articles || {},
       read,
-      [...read('feed.xml').matchAll(/<item><title>[^<]*<\/title><link>([^<]+)<\/link>/g)].map(
-        (match) => match[1].slice(origin.length + 1)
-      )
+      served.map((item) => item.alias),
+      Object.fromEntries(served.filter((item) => item.date).map((item) => [item.alias, item.date]))
     ),
     '404.html': notFound,
   }))
@@ -299,6 +356,7 @@ module.exports = {
   sitemapFor,
   feedFor,
   feedOrder,
+  feedEntries,
   feedURL,
   feedLink,
   social,
