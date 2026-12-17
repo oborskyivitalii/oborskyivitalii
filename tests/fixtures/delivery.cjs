@@ -182,15 +182,26 @@ function staging(parent, color = false, authoredRoot = root) {
   return result;
 }
 
-function production(parent, name = 'production', commit = 'a'.repeat(40)) {
+function production(
+  parent,
+  name = 'production',
+  commit = 'a'.repeat(40),
+  { archivedBuilder = false } = {}
+) {
   const authoredRoot = releasedSourceRoot();
   const seed = sourceSeed(authoredRoot);
-  const build = require('../../tools/release/edition.cjs').build;
+  // A caller that runs the archived checkout's own tools on these bytes builds
+  // them with that checkout's edition builder, as one release commit would.
+  const build = require(
+    archivedBuilder
+      ? path.join(authoredRoot, 'tools/release/edition.cjs')
+      : '../../tools/release/edition.cjs'
+  ).build;
   const retention = artifact.digest(
     fs.readFileSync(path.join(authoredRoot, 'site/retained/manifest.json'))
   );
   const expectedPublicDigest = process.env.SITE_EXPECTED_PUBLIC_DIGEST;
-  const prepared = productionSeeds.get(commit);
+  const prepared = productionSeeds.get(commit + (archivedBuilder ? ':archived' : ''));
   let result;
   if (
     prepared?.seed === seed &&
@@ -206,7 +217,7 @@ function production(parent, name = 'production', commit = 'a'.repeat(40)) {
   } else {
     result = copySource(parent, name, commit, seed);
     result.record = build(result.directory, 'base', { sourceRoot: authoredRoot });
-    productionSeeds.set(commit, {
+    productionSeeds.set(commit + (archivedBuilder ? ':archived' : ''), {
       seed,
       build,
       retention,
@@ -217,7 +228,7 @@ function production(parent, name = 'production', commit = 'a'.repeat(40)) {
     });
   }
   // Rights still compile against each caller's freshly materialized public and authored files.
-  rightsInventory(result, true);
+  rightsInventory(result, true, archivedBuilder ? authoredRoot : null);
   return result;
 }
 function response(url, bytes, status = 200) {
@@ -232,7 +243,7 @@ function response(url, bytes, status = 200) {
     arrayBuffer: async () => Buffer.from(bytes),
   };
 }
-function rightsInventory(source, confirmed = false) {
+function rightsInventory(source, confirmed = false, compilerRoot = null) {
   const sourceRoot = source.directory + '-rights-source';
   if (!fs.existsSync(path.join(sourceRoot, '.git'))) {
     require('node:child_process').execFileSync('git', [
@@ -268,11 +279,11 @@ function rightsInventory(source, confirmed = false) {
     manifest.policy.decision = null;
     fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
   }
-  const report = require('../../tools/release/rights.cjs').compile(
-    path.join(source.directory, 'public'),
-    source.record,
-    { sourceRoot }
-  );
+  const report = require(
+    compilerRoot
+      ? path.join(compilerRoot, 'tools/release/rights.cjs')
+      : '../../tools/release/rights.cjs'
+  ).compile(path.join(source.directory, 'public'), source.record, { sourceRoot });
   fs.writeFileSync(
     path.join(source.directory, 'rights.json'),
     JSON.stringify(report, null, 2) + '\n'

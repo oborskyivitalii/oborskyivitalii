@@ -105,7 +105,9 @@ const firstPublished = Object.freeze({
 });
 
 // Writing order and first-publication date of hosted articles from the catalog.
-function feedEntries(sourceRoot) {
+// Like origin and social policy, the feed policy is module-owned; an explicit
+// sourceRoot selects only retained source bytes.
+function feedEntries(sourceRoot = path.resolve(__dirname, '../..')) {
   const catalog = JSON.parse(
     fs.readFileSync(path.join(sourceRoot, 'site/content/catalog.json'), 'utf8')
   );
@@ -240,9 +242,9 @@ function build(
   const feed = feedFor(
     articles,
     (name) => fs.readFileSync(path.join(directory, 'public', name), 'utf8'),
-    feedOrder(sourceRoot),
+    feedOrder(),
     Object.fromEntries(
-      feedEntries(sourceRoot)
+      feedEntries()
         .filter((entry) => entry.date)
         .map((entry) => [entry.alias, entry.date])
     )

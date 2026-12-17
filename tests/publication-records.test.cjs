@@ -549,7 +549,11 @@ test('prepublication preserves inner source timeout evidence before its distinct
 
 test('preflight edition guard accepts production bytes on either host profile and rejects coverage-edition mismatches', (t) => {
   const directory = delivery.temporary(t);
-  const production = delivery.production(directory);
+  // The preflight command runs the archived checkout's tools, so its bytes come
+  // from that checkout's builder.
+  const production = delivery.production(directory, 'production', 'a'.repeat(40), {
+    archivedBuilder: true,
+  });
   const stage = delivery.staging(directory);
   for (const [level, source] of [
     ['production', production],
