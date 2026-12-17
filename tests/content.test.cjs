@@ -109,13 +109,19 @@ test('neutral platform links stay in the original Writing row without inventing 
   const { catalogCounts } = require('../tools/site/validate-catalog.cjs');
   const catalog = content.catalog(projectRoot);
   const record = catalog.records['publication-30'];
-  const link = record.platformLinks[0];
   const row = articleRows(pages.writing).find((item) =>
     item[2].includes('href="' + record.edition.url + '"')
   );
   assert.ok(row);
-  assert.ok(row[2].includes('href="' + link.url + '"'));
-  assert.match(row[2], />Medium<\/a>/);
+  // Issue 270: the SDLC row carries Medium and LinkedIn platform links.
+  assert.deepEqual(
+    record.platformLinks.map((link) => link.platform),
+    ['Medium', 'LinkedIn']
+  );
+  for (const link of record.platformLinks) {
+    assert.ok(row[2].includes('href="' + link.url + '"'));
+    assert.match(row[2], new RegExp('>' + link.platform + '</a>'));
+  }
   assert.equal(record.editions.length, 0);
   assert.equal(record.edition.datePublished, undefined);
   assert.doesNotMatch(row[2], /equivalent rendition/);
@@ -125,8 +131,14 @@ test('neutral platform links stay in the original Writing row without inventing 
   const route = require('../site/routes.json').routes.find((entry) => entry.id === 'writing');
   const baseline = normalizeHTML(content.routeInput(projectRoot, route, without).main);
   const candidate = normalizeHTML(content.routeInput(projectRoot, route, catalog).main);
-  const extra = row[2].match(/<p class="edition-link">[\s\S]*?Medium<\/a><\/p>/)[0];
-  assert.equal(candidate.replace(extra, ''), baseline);
+  const extras = row[2].match(
+    /<p class="edition-link">(?:(?!<\/p>)[\s\S])*?(?:Medium|LinkedIn)<\/a><\/p>/g
+  );
+  assert.equal(extras.length, record.platformLinks.length);
+  assert.equal(
+    extras.reduce((html, extra) => html.replace(extra, ''), candidate),
+    baseline
+  );
 });
 
 test('local platform links reject unsafe channels, duplicate destinations and unproved metadata', () => {
