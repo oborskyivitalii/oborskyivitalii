@@ -22149,7 +22149,7 @@
     },
     "tools/quality/secrets-issue251.json": {
       "kind": "file",
-      "purpose": "Issue251 checksum-only secret-scan ledger re-recording already reviewed public identifiers at regenerated content-addressed docs paths.",
+      "purpose": "Issue251 checksum-only secret-scan ledger for the Medium and LinkedIn material evidence and approval checksums, the regenerated materials binding, and already reviewed public identifiers at regenerated content-addressed docs paths.",
       "role": "configuration",
       "owner": "guides/SITE-RELEASE-GATES.md"
     },
