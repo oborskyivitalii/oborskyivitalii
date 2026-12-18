@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "75270fd0d0905e91c39bdcda9c2ce0c2cb2c49ed423ac883103b28d3e792d434",
+    "digest": "3c03dfae15389bd3550fe44437c098da9429c7b43d3a5a0a8692174d05fe0e6f",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1244,10 +1244,6 @@
         "identity_mode": "tracked"
       },
       {
-        "path": "docs/snapshots/0cb349e61a9f895ca1839ad179ecd9d86e8a289315bc0ecf18303026624ffecc/writing.html",
-        "identity_mode": "tracked"
-      },
-      {
         "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c/credits.html",
         "identity_mode": "tracked"
       },
@@ -1281,6 +1277,10 @@
       },
       {
         "path": "docs/snapshots/686b383ce47c2b07eb6d45aab9e567353c5c9b7b9811100b8503ce7f2ff555ed/research.html",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "docs/snapshots/7627b7ea6457e1a17e47fb7bd603c659fe43975595c4103cb7a7c9d6753ece09/writing.html",
         "identity_mode": "tracked"
       },
       {
@@ -17087,17 +17087,6 @@
       "title": "talks.html"
     },
     {
-      "path": "docs/snapshots/0cb349e61a9f895ca1839ad179ecd9d86e8a289315bc0ecf18303026624ffecc/writing.html",
-      "kind": "file",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "writing.html"
-    },
-    {
       "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c/credits.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -17195,6 +17184,17 @@
         "AGENTS.md"
       ],
       "title": "research.html"
+    },
+    {
+      "path": "docs/snapshots/7627b7ea6457e1a17e47fb7bd603c659fe43975595c4103cb7a7c9d6753ece09/writing.html",
+      "kind": "file",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "writing.html"
     },
     {
       "path": "docs/snapshots/7ad903a55d2c4086b7ced07e6c984ac070df4d569332870c5fa7ce08c01ee4e1/talks.html",
@@ -51670,16 +51670,6 @@
       ]
     },
     {
-      "path": "docs/snapshots/0cb349e61a9f895ca1839ad179ecd9d86e8a289315bc0ecf18303026624ffecc",
-      "kind": "directory",
-      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
       "path": "docs/snapshots/10d6abf1c911d0567ef6f555a667afd00283df5a565e6873ecce4ae782183b4c",
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -51763,6 +51753,16 @@
       "path": "docs/snapshots/686b383ce47c2b07eb6d45aab9e567353c5c9b7b9811100b8503ce7f2ff555ed",
       "kind": "directory",
       "purpose": "Generated public rendition; regenerate from canonical site sources.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "docs/snapshots/7627b7ea6457e1a17e47fb7bd603c659fe43975595c4103cb7a7c9d6753ece09",
+      "kind": "directory",
+      "purpose": "Current immutable generated room/article snapshot and complete runtime/resource closure.",
       "role": "generated",
       "owner": "site/README.md",
       "instructions": [
