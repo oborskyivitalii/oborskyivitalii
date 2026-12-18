@@ -27,10 +27,12 @@ Once the actual platform date is known, record a platform copy as a dated editio
 instead: an `editions` entry with `name`, `url`, `inLanguage` (the record's
 language), `author` (the article's authors), `datePublished`, `platform`,
 relationship `same-topic-platform-edition` and `bodyEquivalenceVerified: false`.
-It needs no publication event or evidence file. The card then shows
-"Medium edition · 7 Dec 2026". For site-first articles, platform editions belong
-on the Writing card, not in the article's materials block (issue 280). The
-Cheaper Code record (`publication-31`) is the reference example.
+It takes no `publicationEvent` or evidence file; an optional platform event lives
+in the article source. `platform` is exactly `Medium` or `LinkedIn` and must match
+the URL host. The card then shows "Medium edition · 7 Dec 2026". For site-first
+articles, platform editions belong on the Writing card, not in the article's
+materials block (issue 280). The Cheaper Code record (`publication-31`) is the
+reference example.
 
 An accepted local article can belong to this collection with a validated local
 edition target. An accepted but unpublished local edition does not acquire an

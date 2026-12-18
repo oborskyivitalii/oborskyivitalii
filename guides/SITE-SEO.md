@@ -291,10 +291,12 @@ crawl the original first. After a copy is published, request indexing for the
 website URL in Search Console URL Inspection.
 
 Recording: the article's owning issue records, for each platform copy, its URL,
-date, whether its canonical (Medium) or opening link (LinkedIn) points to the
-website URL, and how that was checked (as issue 274 does). The URL and date also
-go into the dated catalog edition on the Writing card (issue 280). Medium often blocks automated fetches, so an author-reported
-setting is recorded as author-reported, not as independently verified.
+whether its canonical (Medium) or opening link (LinkedIn) points to the website
+URL, and how and when that was checked (as issue 274 does for Medium copies).
+The URL and publication date also go into the dated catalog edition on the
+Writing card (issue 280). Medium often blocks automated fetches, so an
+author-reported setting is recorded as author-reported, not as independently
+verified.
 
 Complete Medium profile replacement: [review-only draft](../drafts/medium-profile-revision-20261001.html).
 The draft is not a live Medium edit, deletion, publication decision or approval.

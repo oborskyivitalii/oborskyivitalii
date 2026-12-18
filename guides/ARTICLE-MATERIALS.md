@@ -160,9 +160,10 @@ separate and the real PMDay campaign is not published by this feature.
 
 ## Platform editions live on the Writing card
 
-Since 18 December 2026 (owner decision, issue 280), an article's materials block
-carries no LinkedIn/Medium items. After verified website publication, the author
-posts both platforms manually, following the canonical
+Since 18 December 2026 (owner decision, issue 280), the materials block of a
+site-first article (one with `profile.distribution`) carries no LinkedIn/Medium
+items. After verified website publication, the author posts both platforms
+manually, following the canonical
 [site-first sequence](ARTICLE-WORKFLOW.md#site-first-distribution). Record each
 actual URL and date as a dated catalog edition of the article in
 `site/content/catalog.json`, following
