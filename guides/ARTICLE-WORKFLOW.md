@@ -184,7 +184,8 @@ in step 2.
    exact served edition before recording a canonical URL, actual date or event.
 8. The author publishes LinkedIn and Medium manually after website verification,
    in either order. Record each actual URL and date as a dated catalog edition
-   (the Writing card). The article page carries no platform links (issue 280).
+   (the Writing card), and what was checked in the owning issue. The article's
+   materials block carries no platform-edition links (issue 280).
    Preserve prior editions/artifacts; substantive changes need new editions.
 
 ### LinkedIn Article cover
@@ -276,8 +277,10 @@ with a dated historical platform edition retains its declared archive year after
 the site date is observed. Without either, the row remains undated.
 After accepted website proof, publish both platforms manually, check actual text,
 images, credits and the website backlink, and record their actual URLs and dates as
-dated catalog editions shown on the Writing card. Since 18 December 2026 (issue 280)
-the article page carries no LinkedIn/Medium links; see
+dated catalog editions shown on the Writing card. Record what was checked in the
+owning issue ([recording](SITE-SEO.md#platform-copies-and-canonical)). Since
+18 December 2026 (issue 280) the materials block of a site-first article carries
+no LinkedIn/Medium links; see
 [Platform editions live on the Writing card](ARTICLE-MATERIALS.md#platform-editions-live-on-the-writing-card).
 Source-bound publication events for platform editions are optional (issue 251);
 when one is recorded it must name the real platform host and follow website

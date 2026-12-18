@@ -160,17 +160,20 @@ separate and the real PMDay campaign is not published by this feature.
 
 ## Platform editions live on the Writing card
 
-Since 18 December 2026 (owner decision, issue 280), the article page carries no
-LinkedIn/Medium items. After verified website publication, the author posts both
-platforms manually, following the canonical
+Since 18 December 2026 (owner decision, issue 280), an article's materials block
+carries no LinkedIn/Medium items. After verified website publication, the author
+posts both platforms manually, following the canonical
 [site-first sequence](ARTICLE-WORKFLOW.md#site-first-distribution). Record each
 actual URL and date as a dated catalog edition of the article in
 `site/content/catalog.json`, following
-[Writing records](SITE-CONTENT-RELEASE.md#writing-records). The Writing card
-shows it as, for example, "Medium edition · 7 Dec 2026".
+[Writing records](SITE-CONTENT-RELEASE.md#writing-records), and what was checked
+in the owning issue. The Writing card shows it as, for example,
+"Medium edition · 7 Dec 2026".
 
 The reasons: every article's Writing card already lists its platform editions,
 and an end-of-article link to a platform copy sends readers away from the
 canonical website edition. The materials block keeps the reading PDF and other
-reader materials. The `linkedin` and `medium` material kinds and their pair check
-remain in code for history only; do not add new platform items to an article page.
+reader materials. This is an editorial rule: the `linkedin` and `medium` material
+kinds and their pair check still work in code, and no check rejects a new pair.
+Do not add one. A migrated article's header may still name its earlier platform
+source edition; that is provenance, not a materials item.

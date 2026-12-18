@@ -20,15 +20,17 @@ A local record may also declare up to two neutral `platformLinks` with `platform
 and `url`: Medium (including the observed AI Advances custom domain) or LinkedIn.
 These ordinary outbound links do not declare a content edition, publication date,
 body equivalence or canonical URL, and do not change edition counts or ItemList.
-Formal `editions`, publication events and reciprocal reader materials keep their
-existing independent evidence requirements.
+Local content editions and publication events keep their existing independent
+evidence requirements.
 
 Once the actual platform date is known, record a platform copy as a dated edition
-instead: an `editions` entry with `platform`, `url`, `datePublished`, relationship
-`same-topic-platform-edition` and `bodyEquivalenceVerified: false`. The card then
-shows "Medium edition · 7 Dec 2026". Platform editions belong on the Writing card
-only; the article page carries no platform links (issue 280). The Cheaper Code
-record (`publication-31`) is the reference example.
+instead: an `editions` entry with `name`, `url`, `inLanguage` (the record's
+language), `author` (the article's authors), `datePublished`, `platform`,
+relationship `same-topic-platform-edition` and `bodyEquivalenceVerified: false`.
+It needs no publication event or evidence file. The card then shows
+"Medium edition · 7 Dec 2026". For site-first articles, platform editions belong
+on the Writing card, not in the article's materials block (issue 280). The
+Cheaper Code record (`publication-31`) is the reference example.
 
 An accepted local article can belong to this collection with a validated local
 edition target. An accepted but unpublished local edition does not acquire an
