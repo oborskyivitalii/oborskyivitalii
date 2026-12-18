@@ -13,7 +13,7 @@
     },
     {
       "id": "AC02",
-      "intent": "The article guides record platform editions as dated catalog editions on the Writing card and no longer ask for a reciprocal materials pair on the article page.",
+      "intent": "The article guides and the Writing records guide record platform editions as dated catalog editions on the Writing card and no longer ask for a reciprocal materials pair on the article page.",
       "automated_scope": "STYLE runs the repository code-style guard; the guide wording is checked by review.",
       "checks": ["STYLE"],
       "gates": ["REVIEW", "MERGE"]

@@ -23,6 +23,13 @@ body equivalence or canonical URL, and do not change edition counts or ItemList.
 Formal `editions`, publication events and reciprocal reader materials keep their
 existing independent evidence requirements.
 
+Once the actual platform date is known, record a platform copy as a dated edition
+instead: an `editions` entry with `platform`, `url`, `datePublished`, relationship
+`same-topic-platform-edition` and `bodyEquivalenceVerified: false`. The card then
+shows "Medium edition · 7 Dec 2026". Platform editions belong on the Writing card
+only; the article page carries no platform links (issue 280). The Cheaper Code
+record (`publication-31`) is the reference example.
+
 An accepted local article can belong to this collection with a validated local
 edition target. An accepted but unpublished local edition does not acquire an
 invented date; the undated group remains explicit. Draft candidates are selected

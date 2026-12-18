@@ -164,9 +164,10 @@ Since 18 December 2026 (owner decision, issue 280), the article page carries no
 LinkedIn/Medium items. After verified website publication, the author posts both
 platforms manually, following the canonical
 [site-first sequence](ARTICLE-WORKFLOW.md#site-first-distribution). Record each
-actual URL and date as a dated catalog edition of the article (relationship
-`same-topic-platform-edition`, `datePublished`) in `site/content/catalog.json`.
-The Writing card shows it as, for example, "Medium edition · 7 Dec 2026".
+actual URL and date as a dated catalog edition of the article in
+`site/content/catalog.json`, following
+[Writing records](SITE-CONTENT-RELEASE.md#writing-records). The Writing card
+shows it as, for example, "Medium edition · 7 Dec 2026".
 
 The reasons: every article's Writing card already lists its platform editions,
 and an end-of-article link to a platform copy sends readers away from the
