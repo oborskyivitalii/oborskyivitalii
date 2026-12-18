@@ -150,6 +150,19 @@ test('neutral platform links stay in the original Writing row without inventing 
   );
 });
 
+test('SDLC and Cheaper Code Writing rows show dated Medium and LinkedIn editions', () => {
+  const expected = {
+    'articles/the-sdlc-is-out-of-balance.html': ['8 Nov 2026', '11 Nov 2026'],
+    'articles/cheaper-code-not-cheaper-engineers.html': ['7 Dec 2026', '9 Dec 2026'],
+  };
+  for (const [url, [medium, linkedin]] of Object.entries(expected)) {
+    const row = articleRows(pages.writing).find((item) => item[2].includes('href="' + url + '"'));
+    assert.ok(row, url);
+    assert.match(row[2], new RegExp('Medium edition · ' + medium));
+    assert.match(row[2], new RegExp('LinkedIn edition · ' + linkedin));
+  }
+});
+
 test('local platform links reject unsafe channels, duplicate destinations and unproved metadata', () => {
   const { validateCatalog } = require('../tools/site/validate-catalog.cjs');
   const original = withPlatformLinks(
