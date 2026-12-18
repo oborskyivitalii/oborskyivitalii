@@ -828,7 +828,7 @@
   ],
   "reviewed_source_identity": {
     "algorithm": "sha256-path-map-v2",
-    "digest": "cfc70481faae5fafe45f5a755f2aa1e0ba1a149119b605dbfc5de5bb1ca5727f",
+    "digest": "56913ae63c49ae6c981707cdf33ac918a4441f766dec6ea62696485c97d92595",
     "inputs": [
       {
         "path": ".github/ACCEPTANCE.md"
