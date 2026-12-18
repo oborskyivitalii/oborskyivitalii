@@ -103,34 +103,43 @@ test('the accepted Cheaper Code and SDLC articles lead the 2026 delivery archive
   });
 });
 
+// Synthetic neutral links: the published SDLC copies are now dated editions, so the
+// neutral-link contract is exercised on a clone that declares them as links instead.
+function withPlatformLinks(catalog) {
+  const clone = structuredClone(catalog);
+  const record = clone.records['publication-30'];
+  record.platformLinks = record.editions.map(({ platform, url }) => ({ platform, url }));
+  record.editions = [];
+  return clone;
+}
+
 test('neutral platform links stay in the original Writing row without inventing edition metadata', () => {
   const projectRoot = path.resolve(root, '..');
   const content = require('../tools/site/content.cjs');
-  const { catalogCounts } = require('../tools/site/validate-catalog.cjs');
-  const catalog = content.catalog(projectRoot);
+  const { catalogCounts, validateCatalog } = require('../tools/site/validate-catalog.cjs');
+  const catalog = withPlatformLinks(content.catalog(projectRoot));
+  validateCatalog(catalog);
   const record = catalog.records['publication-30'];
-  const row = articleRows(pages.writing).find((item) =>
-    item[2].includes('href="' + record.edition.url + '"')
-  );
-  assert.ok(row);
-  // Issue 270: the SDLC row carries Medium and LinkedIn platform links.
   assert.deepEqual(
     record.platformLinks.map((link) => link.platform),
     ['Medium', 'LinkedIn']
   );
-  for (const link of record.platformLinks) {
-    assert.ok(row[2].includes('href="' + link.url + '"'));
-    assert.match(row[2], new RegExp('>' + link.platform + '</a>'));
-  }
-  assert.equal(record.editions.length, 0);
-  assert.equal(record.edition.datePublished, undefined);
-  assert.doesNotMatch(row[2], /equivalent rendition/);
   const without = structuredClone(catalog);
   delete without.records['publication-30'].platformLinks;
   assert.deepEqual(catalogCounts(catalog), catalogCounts(without));
   const route = require('../site/routes.json').routes.find((entry) => entry.id === 'writing');
   const baseline = normalizeHTML(content.routeInput(projectRoot, route, without).main);
   const candidate = normalizeHTML(content.routeInput(projectRoot, route, catalog).main);
+  const row = articleRows(candidate).find((item) =>
+    item[2].includes('href="' + record.edition.url + '"')
+  );
+  assert.ok(row);
+  for (const link of record.platformLinks) {
+    assert.ok(row[2].includes('href="' + link.url + '"'));
+    assert.match(row[2], new RegExp('>' + link.platform + '</a>'));
+  }
+  assert.equal(record.edition.datePublished, undefined);
+  assert.doesNotMatch(row[2], /equivalent rendition/);
   const extras = row[2].match(
     /<p class="edition-link">(?:(?!<\/p>)[\s\S])*?(?:Medium|LinkedIn)<\/a><\/p>/g
   );
@@ -141,10 +150,23 @@ test('neutral platform links stay in the original Writing row without inventing 
   );
 });
 
+test('SDLC and Cheaper Code Writing rows show dated Medium and LinkedIn editions', () => {
+  const expected = {
+    'articles/the-sdlc-is-out-of-balance.html': ['8 Nov 2026', '11 Nov 2026'],
+    'articles/cheaper-code-not-cheaper-engineers.html': ['7 Dec 2026', '9 Dec 2026'],
+  };
+  for (const [url, [medium, linkedin]] of Object.entries(expected)) {
+    const row = articleRows(pages.writing).find((item) => item[2].includes('href="' + url + '"'));
+    assert.ok(row, url);
+    assert.match(row[2], new RegExp('Medium edition · ' + medium));
+    assert.match(row[2], new RegExp('LinkedIn edition · ' + linkedin));
+  }
+});
+
 test('local platform links reject unsafe channels, duplicate destinations and unproved metadata', () => {
   const { validateCatalog } = require('../tools/site/validate-catalog.cjs');
-  const original = JSON.parse(
-    fs.readFileSync(path.resolve(root, '../site/content/catalog.json'), 'utf8')
+  const original = withPlatformLinks(
+    JSON.parse(fs.readFileSync(path.resolve(root, '../site/content/catalog.json'), 'utf8'))
   );
   const valid = original.records['publication-30'].platformLinks[0];
   const invalid = [

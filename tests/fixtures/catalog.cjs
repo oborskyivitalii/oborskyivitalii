@@ -127,7 +127,10 @@ function isolateLegacyCatalog(root, sourceRoot) {
       );
       if (!match) continue;
       const [id, record] = match;
-      const source = legacy.records[id]?.edition.url || record.platformLinks?.[0]?.url;
+      const source =
+        legacy.records[id]?.edition.url ||
+        record.platformLinks?.[0]?.url ||
+        record.editions?.find((edition) => edition.platform)?.url;
       if (!source) throw Error('Synthetic catalog requires an external source for ' + id);
       data.urls[key] = source;
     }

@@ -1,19 +1,14 @@
 {
-  "base_sha": "8ec6df7a68429bd4ae9424b4b80c1c463c00a494",
-  "scope_sha256": "fdab770200d0d85d03239e84b4bb5e81f04c9b19d19361eac0e38e80a373f7f4",
+  "base_sha": "3ddc39b225636a83a2a762bfc26efee30e3e089f",
+  "scope_sha256": "5a02334b1b59423ee08693762ca3d1fe2345f922e2bdce819c7c93cdb85008ff",
   "paths": [
-    ".github/repository-paths.json",
-    ".github/ri-ci-map.json",
-    "guides/ARTICLE-WORKFLOW.md",
     "tests/content.test.cjs",
-    "tests/quality-sources.test.cjs",
-    "tools/quality/scanners.cjs",
-    "tools/quality/secrets-issue251.json"
+    "tests/fixtures/catalog.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
     "Keeping this guide current"
   ],
-  "rationale": "This PR changes the article materials rule for LinkedIn and Medium links and maps the new issue 251 acceptance policy in the RI/CI map. Neither is a workflow, harness rule, delivery control or orchestration change described in this guide; the materials rule is owned by guides/ARTICLE-MATERIALS.md and guides/ARTICLE-WORKFLOW.md, which this PR updates. No statement in this guide changes. It also adds an exact secret-scan ledger (tools/quality/secrets-issue251.json, registered in scanners.cjs, its test list and the RI/CI map) for public identifiers in the new materials and regenerated docs paths, following the issue 236 precedent; no gate, detector or bound described here changes.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (aeb6db91f31079eae) reviewed head 380d7ec6 against origin/main and found no blockers. Its two major findings (observedAt times and the old rule text in ARTICLE-WORKFLOW.md) and three minor ones were fixed by the authoring agent in 12f57cd9; the later acceptance-policy, RI catalog and this evidence commits were not re-read by a fresh reviewer. The section of this guide was read for the disposition by the authoring agent. A second fresh nonauthor reviewer subagent (aaa41c1bc60e9d935) checked every ledger row against the detect-secrets findings and found all rows exact and public, with no blocker beyond this receipt refresh; its two scope-wording findings were fixed in the preceding commit."
+  "rationale": "This PR turns the Medium and LinkedIn copies of the SDLC and Cheaper Code articles from undated neutral platformLinks into dated same-topic platform editions in site/content/catalog.json, matching the other articles, so the Writing cards show their publication dates. tests/content.test.cjs now exercises the neutral platform-link contract on a synthetic clone and asserts the dated live rows; tests/fixtures/catalog.cjs falls back to an edition URL. No workflow, agent or review rule, architecture boundary or delivery control changes.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a05b3e97bf175bfb3) reviewed work/platform-dates against origin/main. It confirmed the edition objects match publication-02 exactly, that no test assertion was weakened, that feedEntries still dates SDLC 2026-11-08 and Cheaper Code 2026-12-07, and that guides/REPOSITORY-WORKFLOW.md stays unchanged. It found no blocking or medium issues. Its low finding about missing live-row coverage was fixed by a new test. Its other low finding, the now-redundant firstPublished fallback in tools/release/edition.cjs, is left as a follow-up because that module is part of the reviewed release identity."
 }
