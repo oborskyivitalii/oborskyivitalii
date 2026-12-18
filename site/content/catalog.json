@@ -989,12 +989,6 @@
     "publication-30": {
       "kind": "local-article",
       "article": "sdlc-out-of-balance",
-      "platformLinks": [
-        {
-          "platform": "LinkedIn",
-          "url": "https://www.linkedin.com/pulse/sdlc-out-balance-beyond-ai-code-review-bottleneck-vitalii-oborskyi-7qchf/"
-        }
-      ],
       "edition": {
         "@type": "Article",
         "name": "The SDLC Is Out of Balance: Beyond the AI Code Review Bottleneck",
@@ -1021,6 +1015,20 @@
           "platform": "Medium",
           "relationship": "same-topic-platform-edition",
           "bodyEquivalenceVerified": false
+        },
+        {
+          "platform": "LinkedIn",
+          "name": "The SDLC Is Out of Balance: Beyond the AI Code Review Bottleneck",
+          "url": "https://www.linkedin.com/pulse/sdlc-out-balance-beyond-ai-code-review-bottleneck-vitalii-oborskyi-7qchf/",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "name": "Vitalii Oborskyi",
+            "url": "https://vitaliioborskyi.ai/"
+          },
+          "datePublished": "2026-11-11",
+          "relationship": "same-topic-platform-edition",
+          "bodyEquivalenceVerified": false
         }
       ],
       "discussions": [],
@@ -1035,12 +1043,6 @@
     "publication-31": {
       "kind": "local-article",
       "article": "cheaper-code-engineers",
-      "platformLinks": [
-        {
-          "platform": "LinkedIn",
-          "url": "https://www.linkedin.com/pulse/cheaper-code-does-automatically-mean-engineers-vitalii-oborskyi-0axuf/"
-        }
-      ],
       "edition": {
         "@type": "Article",
         "name": "Cheaper Code Does Not Automatically Mean Cheaper Engineers",
@@ -1065,6 +1067,20 @@
           },
           "datePublished": "2026-12-07",
           "platform": "Medium",
+          "relationship": "same-topic-platform-edition",
+          "bodyEquivalenceVerified": false
+        },
+        {
+          "platform": "LinkedIn",
+          "name": "Cheaper Code Does Not Automatically Mean Cheaper Engineers",
+          "url": "https://www.linkedin.com/pulse/cheaper-code-does-automatically-mean-engineers-vitalii-oborskyi-0axuf/",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "name": "Vitalii Oborskyi",
+            "url": "https://vitaliioborskyi.ai/"
+          },
+          "datePublished": "2026-12-09",
           "relationship": "same-topic-platform-edition",
           "bodyEquivalenceVerified": false
         }
