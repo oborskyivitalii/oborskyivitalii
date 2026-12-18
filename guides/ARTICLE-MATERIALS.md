@@ -158,20 +158,18 @@ closure and unchanged public bytes after working-campaign edits. Synthetic revie
 fixtures establish behavior only; author/mobile/rights/production gates remain
 separate and the real PMDay campaign is not published by this feature.
 
-## Site-first reciprocal pair
+## Platform editions live on the Writing card
 
-For articles opting into `profile.distribution`, follow the canonical
-[site-first sequence](ARTICLE-WORKFLOW.md#site-first-distribution). Initial website
-publication needs no LinkedIn/Medium item. Stage prospective external records as
-private or unapproved; these do not affect public output. After verified website
-publication, the author posts both platforms manually and records actual article
-URLs, inspected content and the original-site backlink. Only then publish both
-reviewed reciprocal records together in one materials-only content update.
+Since 18 December 2026 (owner decision, issue 280), the article page carries no
+LinkedIn/Medium items. After verified website publication, the author posts both
+platforms manually, following the canonical
+[site-first sequence](ARTICLE-WORKFLOW.md#site-first-distribution). Record each
+actual URL and date as a dated catalog edition of the article (relationship
+`same-topic-platform-edition`, `datePublished`) in `site/content/catalog.json`.
+The Writing card shows it as, for example, "Medium edition · 7 Dec 2026".
 
-Since 16 December 2026 (author decision in issue 251), each link of the pair needs
-only its pinned observation note under `materials/observations/<item-id>.md` (URL,
-date, what was checked, including the original-site backlink or why it could not be
-checked) and its review record. Publication events and distribution-kit render
-artifacts are no longer required for these links. Missing half-pairs and wrong
-channel hosts still reject compilation. Text/PDF/semantic edition stay unchanged
-for this link-only addition; the ordinary review and content-release route applies.
+The reasons: every article's Writing card already lists its platform editions,
+and an end-of-article link to a platform copy sends readers away from the
+canonical website edition. The materials block keeps the reading PDF and other
+reader materials. The `linkedin` and `medium` material kinds and their pair check
+remain in code for history only; do not add new platform items to an article page.

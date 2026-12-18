@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 280,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/280",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The Cheaper Code article page no longer lists Medium or LinkedIn links; its reading PDF is unchanged and its Writing card still shows the dated Medium and LinkedIn editions.",
+      "automated_scope": "STYLE runs the repository code-style guard here; tests/content.test.cjs covers the dated Writing editions and the article-materials suites cover the materials block in the PR source shards, not in this job.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "MERGE", "LIVE"]
+    },
+    {
+      "id": "AC02",
+      "intent": "The article guides record platform editions as dated catalog editions on the Writing card and no longer ask for a reciprocal materials pair on the article page.",
+      "automated_scope": "STYLE runs the repository code-style guard; the guide wording is checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "MERGE"]
+    }
+  ],
+  "checks": {
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the issue 280 PR diff and the independent reviewer result."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 280 PR after green CI on its head."
+    },
+    "LIVE": {
+      "kind": "human",
+      "description": "After the next production release, the live Cheaper Code page shows no Medium or LinkedIn links and its Writing card keeps both dated editions."
+    }
+  }
+}

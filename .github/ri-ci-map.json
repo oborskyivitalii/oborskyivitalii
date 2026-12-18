@@ -200,7 +200,8 @@
         ".github/acceptance/issue-226.json",
         ".github/acceptance/issue-253.json",
         ".github/acceptance/issue-251.json",
-        ".github/acceptance/issue-277.json"
+        ".github/acceptance/issue-277.json",
+        ".github/acceptance/issue-280.json"
       ],
       "checks": ["acceptance-policy", "acceptance-policy-selection", "ri-ci-regressions"]
     },
@@ -954,6 +955,9 @@
       },
       {
         "path": ".github/acceptance/issue-277.json"
+      },
+      {
+        "path": ".github/acceptance/issue-280.json"
       },
       {
         "path": ".github/acceptance/issue-31.json"
