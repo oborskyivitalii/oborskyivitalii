@@ -266,7 +266,11 @@ function socialCarrierProducer(name, expected, projectRoot = root, record = soci
       // #213 changes native reading inputs; Research/Writing carrier proofs stay exact.
       '6832551602bee5d7281595e07bec7006cf9ccb97f3305638d0fe2bfe2879039b',
     ],
-    'tools/site/snapshot.cjs': ['8d280c374a52229bd0b9d88f695e0d692714cba995c5f685b480a5b508b5b7d1'],
+    'tools/site/snapshot.cjs': [
+      '8d280c374a52229bd0b9d88f695e0d692714cba995c5f685b480a5b508b5b7d1',
+      // #253 admits the production RSS feed host file; carrier proofs stay exact.
+      'b9ea4f505dee41460ac302f99f6c000da390c4772b1c90fa0eb192d9abbf4e05',
+    ],
   };
   assert.ok(
     current === change.afterSHA256 || successors[name]?.includes(current),
@@ -1457,6 +1461,11 @@ function restore(html, page) {
       .replace(/<meta name="site-variant" content="base"> ?/g, '')
   );
   let result = html.replace('>vo<span class="monogram-dot">.</span></span>', '>vo.</span>');
+  // #253 adds one shared footer RSS link; only that exact link is reversible.
+  const feedLink =
+    '<a href="https://vitaliioborskyi.ai/feed.xml" type="application/rss+xml">RSS</a>';
+  assert.equal(result.split(feedLink).length, 2, 'one declared footer feed link');
+  result = result.replace(feedLink, '');
   assert.equal(
     result.split('<script src="navigation.js" defer></script>').length,
     2,

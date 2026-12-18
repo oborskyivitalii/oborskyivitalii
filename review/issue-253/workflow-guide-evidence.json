@@ -1,16 +1,26 @@
 {
-  "base_sha": "608172004f3fcb7e1cc9832611ae0b0fa308e841",
-  "scope_sha256": "45b06a73f90da68316900520c9f7a932e022bba601a581fc6eaa5bc2fab6b22d",
+  "base_sha": "dd71b0a45532bd1763dd338c0390d2fca88c18df",
+  "scope_sha256": "3b5509e05315a019a4f7e2b46b2a40fee7a6c51e5b1a8910c74e199025825044",
   "paths": [
-    "tools/quality/color-motion-contract.cjs",
-    "tools/quality/secrets-issue253.json"
+    "tests/article-delivery.test.cjs",
+    "tests/color-motion-contract.test.cjs",
+    "tests/fixtures/delivery.cjs",
+    "tests/fixtures/publication-records.cjs",
+    "tests/publication-records.test.cjs",
+    "tests/reader-controller.test.cjs",
+    "tests/release-controller.test.cjs",
+    "tests/staging-regression.test.cjs",
+    "tools/quality/scanners.cjs",
+    "tools/quality/secrets-issue172.json",
+    "tools/quality/secrets-issue253.json",
+    "tools/release/edition.cjs",
+    "tools/release/rights.cjs",
+    "tools/staging/package.cjs"
   ],
   "disposition": "unchanged",
   "sections": [
-    "Agents and orchestration",
-    "Site architecture",
-    "Evidence from shipped changes"
+    "Keeping this guide current"
   ],
-  "rationale": "This PR registers one more reviewed Color runtime (families.issue253Feed: the RSS footer engine edcbfe22 and its plain, staging and production edition fingerprints, inheriting the Issue183 runtime files) in the existing closed list in tools/quality/color-motion-contract.cjs, and adds four exact path/rule/hashed-value rows to tools/quality/secrets-issue253.json. The staging controller reads that list from protected main, so the entry must land before PR 273 stages. No workflow, agent or review rule, architecture boundary or delivery control changes; runtime registration is owned by guides/SITE-STAGING.md. Site output on main is unchanged because the contract is not a site build input.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (afe19b2de395397e3) reviewed head d726849b against origin/main 60817200. It confirmed the entry is byte-identical to PR 273 and recomputed the plain, staging and production fingerprints from the PR 273 tree. It found that select admits only that exact identity with the inherited runtime file hashes, so trust is not widened, that the four ledger rows are exact, and that guides/REPOSITORY-WORKFLOW.md stays unchanged. Its one medium finding was this stale rationale and execution text, fixed here. Its low finding is out of scope for this PR."
+  "rationale": "This PR adds the production RSS feed (issue 253 AC03): tools/release/edition.cjs writes feed.xml and one head feed link, tools/site/snapshot.cjs and tools/release/rights.cjs admit the new production host file without requiring it from archived pre-feed releases (an automated Codex review finding), and the shared footer links the feed. The footer template change gives the document engine a new reviewed identity, registered in tools/quality/color-motion-contract.cjs with the Issue183 runtime files unchanged; tests that name the current identity follow it. tools/staging/package.cjs gains an opt-in absolute sourceRoot used only for rights verification, which only the archived-source consumer test passes, and that test now packages with the current packager. The secret ledgers record the new public hashes. This guide lists no production host files and does not describe packager options, so no harness rule, check or delivery control it describes changes; the feed is documented in guides/SITE-SEO.md.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a27533312f4df0e36) reviewed the branch against origin/main, found no weakened gate, and confirmed this guide's disposition is unchanged. Its major finding (feed order) and minor findings (silent index fallback, entity decoding, single feed link check, acceptance scope text) were fixed by the authoring agent in the following commit; its duplicated-ledger note was checked and the Base64 rows exist only where the scanner requires them. The fixes and this receipt were not re-read by a fresh reviewer."
 }

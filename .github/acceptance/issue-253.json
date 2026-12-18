@@ -21,9 +21,9 @@
     {
       "id": "AC03",
       "intent": "Each article ends with related articles and a way to subscribe.",
-      "automated_scope": "Not yet implemented.",
-      "checks": [],
-      "gates": ["REVIEW"]
+      "automated_scope": "Related reading already ends each article. tests/article-delivery.test.cjs covers the RSS feed and its head link; the production edition verify and the SEO guard check the head and footer links on built pages. These run in the PR source shards; STYLE runs the code-style guard here.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "MERGE", "FEED"]
     },
     {
       "id": "AC04",
@@ -62,6 +62,10 @@
     "OWNER": {
       "kind": "human",
       "description": "Owner-only measurement in Search Console or Cloudflare, recorded on issue 253."
+    },
+    "FEED": {
+      "kind": "human",
+      "description": "After release, https://vitaliioborskyi.ai/feed.xml lists the hosted articles and the footer RSS link opens it."
     }
   }
 }

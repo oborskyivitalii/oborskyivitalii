@@ -355,6 +355,109 @@ test('explicit candidate preview cannot enter a production edition or its sitema
   assert.ok(!sitemap.includes('article-snapshots/'), 'sitemap names native canonical documents');
 });
 
+test('production feed is newest first by first-publication date and every page advertises it once', () => {
+  const articles = {
+    older: { alias: 'articles/older.html', candidate: false },
+    newer: { alias: 'articles/newer.html', candidate: false },
+    unordered: { alias: 'articles/unordered.html', candidate: false },
+  };
+  const page = (title, description) =>
+    '<meta property="og:title" content="' +
+    title +
+    ' — Vitalii Oborskyi"><meta name="description" content="' +
+    description +
+    '">';
+  const files = {
+    'articles/older.html': page(
+      'Older &amp; &quot;quoted&quot;',
+      'Old &#8217;one&#x2019; &mdash; more'
+    ),
+    'articles/newer.html': page('Newer &lt;title&gt;', 'New one'),
+    'articles/unordered.html': page('Fixture', 'Fixture article'),
+  };
+  // The Writing order is not alphabetical and not the key order.
+  const order = ['articles/newer.html', 'https://example.com/external', 'articles/older.html'];
+  const feed = production.feedFor(articles, (name) => files[name], order);
+  // Dates come first: newest first, undated leads, the Writing order breaks ties.
+  const dated = production.feedFor(articles, (name) => files[name], order, {
+    'articles/newer.html': '2026-01-02',
+    'articles/older.html': '2026-06-10',
+  });
+  assert.deepEqual(
+    [...dated.matchAll(/<link>([^<]+)<\/link>/g)].map((match) => match[1]).slice(1),
+    ['unordered', 'older', 'newer'].map((name) => production.origin + '/articles/' + name + '.html')
+  );
+  assert.ok(dated.includes('</guid><pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>'));
+  assert.equal((dated.match(/<pubDate>/g) || []).length, 2);
+  assert.throws(
+    () =>
+      production.feedFor(articles, (name) => files[name], order, {
+        'articles/newer.html': '2026-02-30',
+      }),
+    /invalid feed date/
+  );
+  const entries = production.feedEntries(path.resolve(__dirname, '..'));
+  assert.equal(
+    entries.find((entry) => entry.alias === 'articles/the-sdlc-is-out-of-balance.html').date,
+    '2026-11-08'
+  );
+  const links = [...feed.matchAll(/<item><title>[^<]*<\/title><link>([^<]+)<\/link>/g)].map(
+    (match) => match[1]
+  );
+  assert.deepEqual(
+    links,
+    ['newer', 'older', 'unordered'].map((name) => production.origin + '/articles/' + name + '.html')
+  );
+  assert.ok(feed.includes('<title>Older &amp; &quot;quoted&quot;</title>'));
+  assert.ok(feed.includes('<title>Newer &lt;title&gt;</title>'));
+  assert.ok(feed.includes('<description>Old ’one’ — more</description>'));
+  assert.ok(!feed.includes('example.com'), 'external publications stay out of the feed');
+  assert.ok(feed.includes('<atom:link href="' + production.feedURL + '" rel="self"'));
+  assert.throws(
+    () => production.feedFor(articles, () => '<p></p>', order),
+    /feed article metadata missing/
+  );
+  assert.throws(
+    () => production.feedFor({ older: articles.older }, () => page('A &copy; B', 'x'), order),
+    /unsupported feed entity/
+  );
+  const current = production.feedOrder(path.resolve(__dirname, '..'));
+  assert.ok(
+    current.length > 0 && current.every((alias) => /^articles\/[a-z0-9-]+\.html$/.test(alias))
+  );
+  const html = production.render(
+    '<html><head><title>x</title>' + production.feedLink + '</head><body></body></html>',
+    'index',
+    articles
+  );
+  assert.equal(html.split(production.feedLink).length, 2, 'one feed link per page');
+});
+
+test('production inventory admits feed.xml without requiring it from pre-feed archives', () => {
+  const base = snapshot.baseFiles
+    .filter((name) => !name.startsWith('assets/'))
+    .concat(snapshot.legacyMediaFiles.map((name) => 'assets/' + name));
+  const preFeed = base.concat(['404.html', 'robots.txt', 'sitemap.xml']);
+  assert.equal(snapshot.inventory(preFeed, snapshot.legacyMediaFiles, 'production'), true);
+  assert.equal(
+    snapshot.inventory(preFeed.concat('feed.xml'), snapshot.legacyMediaFiles, 'production'),
+    true
+  );
+  assert.throws(
+    () => snapshot.inventory(base.concat('feed.xml'), snapshot.legacyMediaFiles, 'staging'),
+    /unexpected public input feed.xml/
+  );
+  assert.throws(
+    () =>
+      snapshot.inventory(
+        base.concat('feed.xml', 'robots.txt'),
+        snapshot.legacyMediaFiles,
+        'production'
+      ),
+    /missing production input 404.html/
+  );
+});
+
 test('staging package admits article inventory and enforces immutable PNG/HTML cache policy', async (t) => {
   const { directory, article } = fixture(t);
   const record = stageEdition.build(directory);

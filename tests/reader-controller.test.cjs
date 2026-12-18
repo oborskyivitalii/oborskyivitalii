@@ -425,9 +425,12 @@ test('current generated editions cross the selected controller consumers', async
               process.execPath,
               [
                 '-e',
-                'console.log(JSON.stringify(require("./tools/staging/package.cjs").build(process.argv[1],process.argv[2])));',
+                'console.log(JSON.stringify(require(process.argv[3]).build(process.argv[1],process.argv[2],{},{sourceRoot:process.cwd()})));',
                 source.directory,
                 packaged,
+                // The current packager owns current production host files such as feed.xml;
+                // rights still verify against the archived source checkout.
+                path.join(producer, 'tools/staging/package.cjs'),
               ],
               { cwd: source.authoredRoot, encoding: 'utf8', env: delivery.mediaEnvironment() }
             )

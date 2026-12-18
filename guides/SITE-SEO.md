@@ -60,6 +60,25 @@ The [implementation record](../review/issue-159/2026-10-28-seo-implementation.md
 tracks actual checks and remaining human/editorial/rights and release gates.
 A reviewed draft or green check does not establish publication or search impact.
 
+## RSS feed — issue 253
+
+The production edition also writes `feed.xml`, an RSS 2.0 feed of the hosted
+articles (`tools/release/edition.cjs`, `feedFor`). Each item takes its title and
+summary from the article's own metadata. Its `pubDate` is the article's first
+publication: the earliest `datePublished` of its catalog `editions`. Articles
+linked only through undated `platformLinks` take the date from the reviewed
+`firstPublished` list in `tools/release/edition.cjs`; add a new article there when
+it is first published on a platform. Items run newest first; an article without
+any date leads the feed.
+The Writing order (`structuredOrder`) breaks ties. External editions (Medium,
+DOU and others) stay out of the feed, so subscribers land on the site.
+
+Every production page advertises the feed with one
+`<link rel="alternate" type="application/rss+xml">` in its head. The shared
+footer links the absolute production feed URL in every edition, so staging shows
+the link before the first release that serves the file. A new hosted article
+enters the feed with the next production release; no manual step is needed.
+
 ## Production preservation audit — 2026-10-15
 
 [PR40's launch issue audit](../review/issue-39/2026-10-15-release-issue-audit.md)
