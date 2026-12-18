@@ -1,7 +1,8 @@
 {
   "base_sha": "aa93730c9c654ccb857d6e7b5f00c2c65701b2b6",
-  "scope_sha256": "8617a3bd73894e608a94d1f2cc3e4dd9c74f4dd0d6e5d54170cb19c022a3819e",
+  "scope_sha256": "3269f9bcd93d7116765865b179e5291a924c55747f7c6c6d5c84ec71522a55f0",
   "paths": [
+    ".github/ri-ci-map.json",
     "guides/SITE-PRODUCTION.md",
     "tests/pages-delivery.test.cjs",
     "tools/pages/http.cjs"
