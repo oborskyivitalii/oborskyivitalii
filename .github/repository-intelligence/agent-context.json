@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "7eb1c3d12dda743b85769f33906e11dacda2465396b690e88f34fd4196d59504",
+    "digest": "13e3db7b069dfba80c84bd98dc8cf1cdcb0adc0c46afe7e8387f4400b8d3f759",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5329,6 +5329,10 @@
       },
       {
         "path": "review/issue-277/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-280/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -28317,6 +28321,17 @@
       "path": "review/issue-277/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue277 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-280/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue280 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -52668,6 +52683,16 @@
       "path": "review/issue-277",
       "kind": "directory",
       "purpose": "Issue277 independent review dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-280",
+      "kind": "directory",
+      "purpose": "Issue280 independent review dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
