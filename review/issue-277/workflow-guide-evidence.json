@@ -1,0 +1,16 @@
+{
+  "base_sha": "aa93730c9c654ccb857d6e7b5f00c2c65701b2b6",
+  "scope_sha256": "3269f9bcd93d7116765865b179e5291a924c55747f7c6c6d5c84ec71522a55f0",
+  "paths": [
+    ".github/ri-ci-map.json",
+    "guides/SITE-PRODUCTION.md",
+    "tests/pages-delivery.test.cjs",
+    "tools/pages/http.cjs"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current"
+  ],
+  "rationale": "This PR makes the post-deploy GitHub Pages readiness check in tools/pages/http.cjs treat a transient 502, 503 or 504 like a stale 200/404: it is retried within the existing bounded 60-second window. The exact status, MIME, byte digest, redirect and origin checks are unchanged, other statuses still stop immediately, and a persistent 5xx still fails at the deadline and invokes the existing rollback. guides/SITE-PRODUCTION.md documents the rule. No workflow, agent or review rule or architecture boundary changes; the readiness detail is owned by SITE-PRODUCTION, not this guide.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (afa10bde4b7cf1ff7) reviewed work/pages-5xx-retry against origin/main aa93730c. It confirmed that a retried 5xx only marks the attempt pending and can never pass: the exact status, MIME and bytes are still required, and redirect and origin checks are not retryable. It confirmed the deadline and the rollback verification are unchanged, the switch of the immediate-failure test to 500 keeps that coverage, and guides/REPOSITORY-WORKFLOW.md stays unchanged. Its medium finding was this copied receipt, fixed here. Its low finding about path-catalog escaping noise was also fixed."
+}

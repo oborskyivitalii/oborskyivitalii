@@ -619,6 +619,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-277.json": {
+      "kind": "file",
+      "purpose": "Issue277 acceptance policy mapping the transient Pages 5xx readiness retry to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -9430,6 +9436,18 @@
     "review/issue-264/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue264 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md"
+    },
+    "review/issue-277": {
+      "kind": "directory",
+      "purpose": "Issue277 independent review dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-277/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue277 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },

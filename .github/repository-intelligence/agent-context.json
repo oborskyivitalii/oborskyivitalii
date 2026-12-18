@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "2d4fa32ae747f97daddcf1cee5cc53415bec8f83c03b41cebb64c42311d5d79a",
+    "digest": "eaa312ae5d1edb3f2b3695ee3630d5fee7eb6f3fe0b54ca1c295c41b04c3768d",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -329,6 +329,10 @@
       },
       {
         "path": ".github/acceptance/issue-264.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-277.json",
         "identity_mode": "tracked"
       },
       {
@@ -5317,6 +5321,10 @@
       },
       {
         "path": "review/issue-264/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-277/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -14577,6 +14585,17 @@
         "AGENTS.md"
       ],
       "title": "issue-264.json"
+    },
+    {
+      "path": ".github/acceptance/issue-277.json",
+      "kind": "file",
+      "purpose": "Issue277 acceptance policy mapping the transient Pages 5xx readiness retry to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-277.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -28288,6 +28307,17 @@
       "path": "review/issue-264/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue264 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-277/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue277 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -52673,6 +52703,16 @@
       "path": "review/issue-264",
       "kind": "directory",
       "purpose": "Issue264 automatic release Approve summary independent reviews and dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-277",
+      "kind": "directory",
+      "purpose": "Issue277 independent review dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [

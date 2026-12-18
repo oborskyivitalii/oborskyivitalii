@@ -85,7 +85,9 @@ async function check(directory, value, fetcher = fetch, observe = () => {}) {
       status === 200
         ? 'Pages file unavailable: ' + file
         : 'Pages converted a missing route to Home',
-      [200, 404].includes(result.response.status)
+      // GitHub Pages briefly answers 502/503/504 while a new deployment propagates;
+      // those wait within the bounded readiness deadline like a stale 200/404.
+      [200, 404, 502, 503, 504].includes(result.response.status)
     );
     assertContentType(file, result.response.headers.get('content-type'));
     same(artifact.digest(result.bytes), record.files[file].sha256, 'wrong Pages bytes: ' + file);
