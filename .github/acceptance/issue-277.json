@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 277,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/277",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "The post-deploy Pages readiness check retries a transient 502, 503 or 504 within its bounded deadline; other statuses, redirects, origin, MIME and transport failures still stop immediately, and a persistent 5xx still fails at the deadline.",
+      "automated_scope": "STYLE runs the repository code-style guard here; tests/pages-delivery.test.cjs covers the retry and the unchanged immediate failures in the PR source shards, not in this job.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "MERGE", "LIVE"]
+    }
+  ],
+  "checks": {
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the issue 277 PR diff and the independent reviewer result."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 277 PR after green CI on its head."
+    },
+    "LIVE": {
+      "kind": "human",
+      "description": "The next production release passes the post-deploy readiness check."
+    }
+  }
+}

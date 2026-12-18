@@ -139,8 +139,10 @@ is silently removed to promise closure at the first deployment.
 The post-deploy Pages HTTP verifier first waits up to 60 seconds, polling every
 two seconds, for one complete observation of the exact frozen package, root,
 query routes and owned 404s. Old bytes or a transitional 200/404 status cannot
-pass; all prior attempts remain in the report. TLS/origin, MIME, transport and
-other HTTP status failures stop immediately. Policy/browser smoke starts only
+pass; all prior attempts remain in the report. A transient GitHub Pages 502, 503
+or 504 is also retried within the same bound: two December 2026 releases rolled
+back on a single 503 right after deploy. TLS/origin, MIME, transport and other
+HTTP status failures stop immediately. Policy/browser smoke starts only
 after readiness passes. Exhaustion fails the publication and invokes the existing
 rollback; restored-byte verification uses the same bounded wait. No readiness
 attempt dispatches staging or repeats a full regression.

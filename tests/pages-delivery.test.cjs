@@ -207,6 +207,55 @@ test('production readiness waits for exact complete bytes and retains stale and 
   }
 });
 
+test('production readiness waits out transient Pages 5xx within the deadline', async (t) => {
+  const temp = fixture.temporary(t),
+    production = fixture.production(temp),
+    directory = path.join(temp, 'pages'),
+    rights = JSON.parse(fs.readFileSync(path.join(production.directory, 'rights.json')));
+  pkg.build(null, directory, production.directory, 'prod-2026-10-17.2', null, '/', {
+    productionRightsDigest: rights.inventoryDigest,
+  });
+  const good = hosted(directory);
+  for (const status of [502, 503, 504]) {
+    let failing = 3;
+    const result = await http.ready(
+      directory,
+      'https://author.invalid/',
+      async (url) => {
+        const response = await good(url);
+        if (failing > 0) {
+          failing -= 1;
+          response.status = status;
+        }
+        return response;
+      },
+      { deadlineMs: 1000, pollMs: 1, wait: async () => {} }
+    );
+    assert.equal(result.pass, true, String(status));
+    assert.ok(result.readiness.attempts.length > 1);
+    assert.ok(
+      result.readiness.attempts.slice(0, -1).every((attempt) => !attempt.pass && attempt.retryable)
+    );
+  }
+  let now = 0;
+  const persistent = await http.ready(
+    directory,
+    'https://author.invalid/',
+    async (url) => {
+      now += 10;
+      const response = await good(url);
+      response.status = 503;
+      return response;
+    },
+    { deadlineMs: 100, pollMs: 1, clock: () => now, wait: async () => {} }
+  );
+  // A 5xx that never clears still fails once the bounded deadline is spent.
+  assert.equal(persistent.pass, false);
+  assert.ok(persistent.readiness.attempts.length > 1);
+  assert.ok(persistent.readiness.attempts.every((attempt) => !attempt.pass));
+  assert.ok(persistent.readiness.attempts.slice(0, -1).every((attempt) => attempt.retryable));
+});
+
 test('production readiness rejects unsafe responses without polling and bounds stalled body reads', async (t) => {
   const temp = fixture.temporary(t),
     production = fixture.production(temp),
@@ -227,7 +276,7 @@ test('production readiness rejects unsafe responses without polling and bounds s
         if (mode === 'redirect') response.status = 301;
         if (mode === 'origin') response.url = 'https://outside.invalid/';
         if (mode === 'mime') response.headers.set('content-type', 'application/octet-stream');
-        if (mode === 'status') response.status = 503;
+        if (mode === 'status') response.status = 500;
         return response;
       },
       {

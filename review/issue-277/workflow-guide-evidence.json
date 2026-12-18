@@ -1,0 +1,14 @@
+{
+  "base_sha": "3ddc39b225636a83a2a762bfc26efee30e3e089f",
+  "scope_sha256": "5a02334b1b59423ee08693762ca3d1fe2345f922e2bdce819c7c93cdb85008ff",
+  "paths": [
+    "tests/content.test.cjs",
+    "tests/fixtures/catalog.cjs"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current"
+  ],
+  "rationale": "This PR turns the Medium and LinkedIn copies of the SDLC and Cheaper Code articles from undated neutral platformLinks into dated same-topic platform editions in site/content/catalog.json, matching the other articles, so the Writing cards show their publication dates. tests/content.test.cjs now exercises the neutral platform-link contract on a synthetic clone and asserts the dated live rows; tests/fixtures/catalog.cjs falls back to an edition URL. No workflow, agent or review rule, architecture boundary or delivery control changes.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a05b3e97bf175bfb3) reviewed work/platform-dates against origin/main. It confirmed the edition objects match publication-02 exactly, that no test assertion was weakened, that feedEntries still dates SDLC 2026-11-08 and Cheaper Code 2026-12-07, and that guides/REPOSITORY-WORKFLOW.md stays unchanged. It found no blocking or medium issues. Its low finding about missing live-row coverage was fixed by a new test. Its other low finding, the now-redundant firstPublished fallback in tools/release/edition.cjs, is left as a follow-up because that module is part of the reviewed release identity."
+}
