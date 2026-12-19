@@ -1,0 +1,17 @@
+{
+  "base_sha": "4fe4f65a7cd307970cf29300839e776ce0ea8de5",
+  "scope_sha256": "a0667b5e53e40a90ad203d60b3123242d0e60fde45c026211c56573736fd59a8",
+  "paths": [
+    ".github/ri-ci-map.json",
+    "guides/ARTICLE-WORKFLOW.md",
+    "guides/SITE-CONTENT-RELEASE.md",
+    "tools/quality/secrets-issue253.json"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current",
+    "Evidence from shipped changes"
+  ],
+  "rationale": "This PR removes the Medium and LinkedIn items from the Cheaper Code article materials block and records the owner's rule that platform editions of site-first articles live on the Writing card as dated catalog editions. The covered paths only add the issue-280 acceptance policy to the existing acceptance-policy check group in .github/ri-ci-map.json, append two false-positive rows for regenerated public hashes to tools/quality/secrets-issue253.json, and edit article and Writing-record guidance in guides/ARTICLE-WORKFLOW.md and guides/SITE-CONTENT-RELEASE.md. No workflow, check, route, harness rule or delivery control changes. Keeping this guide current already routes ordinary issue-specific acceptance policies and site content to their existing checks, and Evidence from shipped changes still correctly says the site-first sequence records observed external URLs after publication.",
+  "reviewer_execution": "Two fresh nonauthor reviewer subagents reviewed work/article-page-platform-links against origin/main 4fe4f65a. The first (a02373af080b8389e) reviewed commit 8ea9e773: it confirmed the Cheaper Code page has no platform links, the generated output matches a fresh build, the deleted notes are unreferenced and both ledger rows are true and needed. Its high finding was this missing receipt; its medium finding (SITE-SEO still recorded platform checks in materials notes) and low wording findings were fixed, and the kit.cjs text was deferred to issue 281. The second (a3b0eb7c549fb4168) reviewed the follow-up guide delta at d97a0302: it found no high or medium issues, confirmed the edition fields, anchors and code claims, and confirmed guides/REPOSITORY-WORKFLOW.md stays unchanged after checking all its sections. Its four low wording findings were applied in the next commit."
+}
