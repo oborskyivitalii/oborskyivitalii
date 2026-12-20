@@ -28,6 +28,13 @@ const completeResponses = [
   'Michael Risch',
   'Matthew Skelton',
 ];
+// Issue278: cited or discussing works after #external-references, in page order.
+const externalReferences = [
+  'Unified Architecture Metamodel of Information Systems Developed by Generative AI',
+  'AI System Design Advisor: What It Gets Right, What It Gets Confidently Wrong, and How to Tell the Difference',
+  'Nikolai Sandved',
+  'AI “Subprime Code”: Avoiding the Debt Trap of Rapid Development',
+];
 const hash = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 function analyticsRequest(value, base, manifest, settings = require('../../site/analytics.json')) {
   const edition = manifest.edition;
@@ -418,21 +425,46 @@ async function responseNames(page, route) {
       ? '#acknowledgements .ack-leads article'
       : '#acknowledgements .ack-grid article';
   // Topic-first cards put the public identity in attribution rather than the heading.
-  const entries = await page.locator(selector).evaluateAll((cards) =>
-    cards.map((card) => {
-      const profiles = card.querySelectorAll('a[href^="https://www.linkedin.com/in/"]');
-      return { name: profiles[0]?.textContent?.trim() || null, profiles: profiles.length };
-    })
-  );
+  // Issue278: works that cite or discuss a publication follow #external-references;
+  // they are citations, not responses, and carry no profile identity.
+  const entries = await page.locator(selector).evaluateAll((cards) => {
+    const boundary = document.querySelector('#acknowledgements #external-references');
+    return cards
+      .filter(
+        (card) =>
+          !boundary || boundary.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_PRECEDING
+      )
+      .map((card) => {
+        const profiles = card.querySelectorAll('a[href^="https://www.linkedin.com/in/"]');
+        return { name: profiles[0]?.textContent?.trim() || null, profiles: profiles.length };
+      });
+  });
   const expected = route === 'index' ? selectedResponses : completeResponses;
   assert.equal(entries.length, expected.length, route + ' response count');
   for (const entry of entries)
     assert.equal(entry.profiles, 1, route + ' one public profile per response');
   const names = entries.map((entry) => entry.name);
   assert.deepEqual(names, expected, route + ' public-response names and order');
+  const external = await page.locator('#acknowledgements article').evaluateAll((cards) => {
+    const boundary = document.querySelector('#acknowledgements #external-references');
+    return cards
+      .filter(
+        (card) =>
+          boundary && boundary.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING
+      )
+      .map((card) => ({
+        title: card.querySelector('h3')?.textContent?.trim() || null,
+        profiles: card.querySelectorAll('a[href^="https://www.linkedin.com/in/"]').length,
+      }));
+  });
+  assert.deepEqual(
+    external,
+    route === 'index' ? [] : externalReferences.map((title) => ({ title, profiles: 0 })),
+    route + ' external references are citations without profile identities'
+  );
   assert.equal(
     await page.locator('#acknowledgements article').count(),
-    names.length,
+    names.length + external.length,
     route + ' no additional discussion cards'
   );
   return names;
