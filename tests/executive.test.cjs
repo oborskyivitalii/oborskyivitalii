@@ -365,28 +365,45 @@ test('external references reversal preserves its immutable predecessors and reje
     assert.equal(seo.restoreExternalReferences(after, 'credits'), after);
   }
   const forged = record.changes[1].after.replace('arxiv.org/abs/', 'example.test/abs/');
-  for (const mutate of [
-    (copy) => {
-      copy.baseline = '0'.repeat(40);
-    },
-    (copy) => {
-      copy.issue = 213;
-    },
-    (copy) => {
-      copy.changes.push(copy.changes[0]);
-    },
-    (copy) => {
-      copy.changes[1].after += outside;
-    },
-    (copy) => {
-      copy.changes[1].after = forged;
-      copy.changes[1].afterSHA256 = crypto.createHash('sha256').update(forged).digest('hex');
-    },
+  for (const [mutate, reason] of [
+    [
+      (copy) => {
+        copy.baseline = '0'.repeat(40);
+      },
+      /External references amendment baseline/,
+    ],
+    [
+      (copy) => {
+        copy.issue = 213;
+      },
+      /External references amendment owner/,
+    ],
+    [
+      (copy) => {
+        copy.changes.push(copy.changes[0]);
+      },
+      /Exact external references predecessor and successor/,
+    ],
+    [
+      (copy) => {
+        copy.changes[1].after += outside;
+      },
+      /amendment snapshot integrity/,
+    ],
+    [
+      (copy) => {
+        copy.changes[1].after = forged;
+        copy.changes[1].afterSHA256 = crypto.createHash('sha256').update(forged).digest('hex');
+      },
+      /Exact external references predecessor and successor/,
+    ],
   ]) {
     const copy = structuredClone(record);
     mutate(copy);
-    assert.throws(() =>
-      seo.restoreExternalReferences(seo.normalizeHTML(record.changes[1].after), 'research', copy)
+    assert.throws(
+      () =>
+        seo.restoreExternalReferences(seo.normalizeHTML(record.changes[1].after), 'research', copy),
+      reason
     );
   }
 });

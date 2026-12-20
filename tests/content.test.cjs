@@ -284,6 +284,7 @@ test('selected Home responses link to the complete Research inventory with prese
   const articles = (html) => [...html.matchAll(/<article>[\s\S]*?<\/article>/g)].map((m) => m[0]);
   const links = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(!section('research').includes('id="external-references"'));
+  assert.doesNotMatch(section('research'), /Steering the Talking Probability Machine/);
   for (const page of ['index', 'research']) {
     const entries = articles(section(page)).map((card) => {
       const identity = card.match(/<a href="(https:\/\/www.linkedin.com\/in\/[^"]+)">([^<]+)<\/a>/);
@@ -478,9 +479,13 @@ test('canonical topic-first public records preserve bounded copy, source bylines
   assert.match(preprint, /This is one citation in one preprint/);
   assert.match(preprint, /does not indicate peer review/);
   assert.match(preprint, /implies no endorsement or adoption by EPAM/);
-  const notes = external.slice(external.indexOf('<details class="section-note">'));
-  assert.ok(notes.length < external.length && !cards(notes).length, 'notes are not cards');
-  for (const source of notes.match(/href="https:\/\/github\.com\/[^"]+"/g))
+  const notesAt = external.indexOf('<details class="section-note">');
+  assert.ok(notesAt > external.lastIndexOf('</article>'), 'working notes follow the citations');
+  const notes = external.slice(notesAt);
+  assert.equal(cards(notes).length, 0, 'notes are not cards');
+  const sources = notes.match(/href="https:\/\/github\.com\/[^"]+"/g) ?? [];
+  assert.equal(sources.length, 2);
+  for (const source of sources)
     assert.match(source, /\/blob\/[0-9a-f]{40}\//, 'GitHub sources are pinned');
   assert.ok(!advisors.includes(profile));
   assert.equal(cards(advisors).length, 2);

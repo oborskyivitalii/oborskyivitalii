@@ -1359,7 +1359,11 @@ function restoreExternalReferences(html, page, record = issue278) {
   if (page !== 'research') return html;
   assert.equal(record.schema, 1, 'External references amendment schema');
   assert.equal(record.issue, 278, 'External references amendment owner');
-  assert.equal(record.baseline, 'fdce45047c5d5d1ddf5a2ab6b00a1f2a7e0fbfba');
+  assert.equal(
+    record.baseline,
+    'fdce45047c5d5d1ddf5a2ab6b00a1f2a7e0fbfba',
+    'External references amendment baseline'
+  );
   // Only the two bounded Research acknowledgement insertions may reverse.
   assert.deepEqual(
     record.changes.map((change) => [
