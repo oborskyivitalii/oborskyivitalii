@@ -1,7 +1,8 @@
 {
   "base_sha": "fdce45047c5d5d1ddf5a2ab6b00a1f2a7e0fbfba",
-  "scope_sha256": "7d08c43818119604d2ba1350816e6a13cb4828777e5c0ba6e050b9b59d66bebd",
+  "scope_sha256": "37d5b8ed6bcde88ede16df5aa0a7d356e13e57ef1b30f88b8817747f880d3637",
   "paths": [
+    ".github/ri-ci-map.json",
     "tools/quality/color-motion-contract.cjs",
     "tools/quality/secrets-issue253.json"
   ],
@@ -10,6 +11,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "This PR only registers, ahead of the issue 278 content PR, the reviewed Color runtime family for the Research external-references document engine. tools/quality/color-motion-contract.cjs gains families.issue278ExternalReferences, which spreads the reviewed Issue183 long-article family and changes only the engine identity and the plain, staging and production edition fingerprints derived from it; tools/quality/secrets-issue253.json gains the four matching public identity rows. No runtime file, check, route, gate or delivery control changes, and site output is unchanged. The same pre-registration was used for issue 253 (PR #275), so Keeping this guide current and Delivery routes and controls stay accurate.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (a381561ea16409d4b) reviewed the issue 278 branch against origin/main fdce4504 at commit 286ed13b, which contains this family entry and these four ledger rows byte for byte. It confirmed the registration matches the issue253 pattern, the runtime files are pure renames, and the plain, staging and production fingerprints reproduce, and that each ledger row is a real scan finding with a true reason. Its staging finding asked for exactly this registration PR on main first. This registration-only split was not re-read by a fresh reviewer."
+  "rationale": "This PR registers, ahead of the issue 278 content PR, the reviewed Color runtime family for the Research external-references document engine and the issue 278 acceptance policy. tools/quality/color-motion-contract.cjs gains families.issue278ExternalReferences, which spreads the reviewed Issue183 long-article family and changes only the engine identity and the plain, staging and production edition fingerprints derived from it; tools/quality/secrets-issue253.json gains the four matching public identity rows; .github/ri-ci-map.json only adds .github/acceptance/issue-278.json to the existing acceptance-policy check group and refreshes the reviewed source identity. No runtime file, check, route, gate or delivery control changes, and site output is unchanged. The same pre-registration was used for issue 253 (PR #275), so Keeping this guide current and Delivery routes and controls stay accurate.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a381561ea16409d4b) reviewed the issue 278 branch against origin/main fdce4504 at commit 286ed13b, which contains this family entry, these four ledger rows and this acceptance policy and map entry. It confirmed the registration matches the issue253 pattern, the runtime files are pure renames and the plain, staging and production fingerprints reproduce, that each ledger row is a real scan finding with a true reason, and that the acceptance mapping is honest and consistent with issue 280. Its staging finding asked for this registration PR on main first; its low finding added the LIVE gate to AC01 and AC09, applied here. This registration-only split was not re-read by a fresh reviewer."
 }
