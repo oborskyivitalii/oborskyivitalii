@@ -24,8 +24,8 @@
 
 
 
-  <meta name="site-engine" content="edcbfe22b3ffb0ef28965e800047ceafd6ca7f593812b5b9092050394c1a9e1e">
-  <meta name="site-route" content="851dfdef7ed00e7287fe6a61c2810442d441c53e17b0c61dbf473720fee91880">
+  <meta name="site-engine" content="37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489">
+  <meta name="site-route" content="f787b8284a32f3509faf37a1f3811afa64c84a516f54def71902b48acb4b9b76">
   <meta name="site-contract" content="1">
   <meta name="site-article-renderer" content="1">
   <meta name="site-variant" content="base">
@@ -793,6 +793,33 @@ h2 {
 }
 .mention-links a {
   padding-block: 6px;
+}
+/* Source detail stays one keyboard-reachable step below the summary entry. */
+.source-details {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.source-details > summary {
+  cursor: pointer;
+  padding-block: 8px;
+  color: var(--muted);
+}
+.source-details > summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.source-details > :not(summary) {
+  margin-top: 10px;
+}
+.ack-grid .source-details p,
+.working-notes p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.working-notes {
+  margin-top: 18px;
 }
 .writing-summary {
   color: var(--muted);
