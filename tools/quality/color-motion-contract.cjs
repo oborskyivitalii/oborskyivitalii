@@ -1080,6 +1080,17 @@ families.issue253Feed = {
   staging: 'd6a2cedca843b9189742585c67052fb27521f2f35e5b889088b4e1a3ffb931e1',
   production: '7831b565438fd01a8eb22b8ec9a54e22636ddcbefaedb325b3683563de353446',
 };
+// Issue278 adds external references to the Research acknowledgements template.
+// Runtime files and behavior stay in the reviewed Issue183 family; only the
+// document engine identity and the edition identities derived from it change.
+families.issue278ExternalReferences = {
+  ...families.issue183LongArticle,
+  id: 'issue278-external-references',
+  baseEngine: 'bf41e67b41c7c5cdf969c15a523543f3f46c059452bfe2992b8f57371b097eef',
+  plain: 'd2c389390493252558bd0d6a1f2edc4f3696feb8300fdc516103076e65ce29aa',
+  staging: '3e56fc1d4f470d0fd79cbc21d2ca5f51067d8e737358b9ce0376f1e6824ff1d5',
+  production: '075b98704067d31c4fc3ad3e8fe354676284023d6b283104b3c4efe8ca747d9e',
+};
 // Expand only explicitly reviewed editions; an absent edition is never admitted.
 const runtimes = Object.entries(families).flatMap(([family, value]) =>
   ['plain', 'staging', 'production']
