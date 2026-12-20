@@ -1,15 +1,13 @@
 {
-  "base_sha": "fdce45047c5d5d1ddf5a2ab6b00a1f2a7e0fbfba",
-  "scope_sha256": "0d9683d3c8c247e19e4d3336eaed12fd22349fa6b9d9f70a565cff34aef1324d",
+  "base_sha": "e5bca677534b9f619614b2915a24352bf1f640c0",
+  "scope_sha256": "8a6e1def66b8b63fba576691995f6d13c5ef65966f656d38934cf9c7f71f15a2",
   "paths": [
-    ".github/ri-ci-map.json",
     "tests/color-motion-contract.test.cjs",
     "tests/content.test.cjs",
     "tests/executive.test.cjs",
     "tests/fixtures/publication-records.cjs",
     "tests/release-controller.test.cjs",
     "tests/staging-regression.test.cjs",
-    "tools/quality/color-motion-contract.cjs",
     "tools/quality/secrets-issue253.json"
   ],
   "disposition": "unchanged",
@@ -17,6 +15,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "This PR adds the issue 278 external references and the extended Taller response to the Research acknowledgements content and template. The template change gives the document engine a new reviewed identity, registered as families.issue278ExternalReferences in tools/quality/color-motion-contract.cjs with the Issue183 runtime files unchanged (also landed on main first by the registration PR); tests that name the current Color family follow it. tests/content.test.cjs checks the Research response inventory as it stood before the hash-bound issue 278 amendment and asserts the new citation group separately; tests/executive.test.cjs proves the amendment reversal rejects forged records. .github/ri-ci-map.json only adds the issue 278 acceptance policy to the existing acceptance-policy group, and tools/quality/secrets-issue253.json records the regenerated public hashes. No check, route, gate or delivery control changes, so Keeping this guide current and Delivery routes and controls stay accurate.",
+  "rationale": "This PR adds the issue 278 external references and the extended Taller response to the Research acknowledgements content and template. The template change gives the document engine a new identity, whose Color family and acceptance policy were registered on main by PR #284; the tests that name the current Color family follow it. tests/content.test.cjs checks the Research response inventory as it stood before the hash-bound issue 278 amendment and asserts the new citation group separately; tests/executive.test.cjs proves the amendment reversal rejects forged records. tools/quality/secrets-issue253.json records the regenerated public hashes. No check, route, gate or delivery control changes, so Keeping this guide current and Delivery routes and controls stay accurate.",
   "reviewer_execution": "A fresh nonauthor reviewer subagent (a381561ea16409d4b) reviewed the branch against origin/main fdce4504 at 286ed13b. It confirmed the copy, sources, amendment, runtime registration, ledger and acceptance mapping. Its high findings (two failing content tests; staging needs the runtime on main first) and medium finding (no negative test for the amendment) were fixed in 56727c65 and by the registration PR, and its low copy and gate findings were applied. A second fresh reviewer subagent (a2bd23f0fe3c435f3) rechecked the 286ed13b..56727c65 delta, ran each mutation, approved it with no high or medium findings, and its three low test-oracle findings were applied in a9883354, which was not re-read by a fresh reviewer."
 }
