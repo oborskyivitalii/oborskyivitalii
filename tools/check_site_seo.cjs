@@ -205,6 +205,9 @@ const issue159 = JSON.parse(
 const issue213 = JSON.parse(
   fs.readFileSync(path.join(root, 'review/issue-213/content-amendment.json'), 'utf8')
 );
+const issue278 = JSON.parse(
+  fs.readFileSync(path.join(root, 'review/issue-278/content-amendment.json'), 'utf8')
+);
 const issue159ProducerPaths = [
   'site/templates/components/archive-reading-link.html',
   'site/templates/components/archive-topic-landing.html',
@@ -1352,6 +1355,37 @@ function restoreResearchNavigation(html, page) {
   }
   return html.replace(researchNavigation.separated, () => researchNavigation.original);
 }
+function restoreExternalReferences(html, page, record = issue278) {
+  if (page !== 'research') return html;
+  assert.equal(record.schema, 1, 'External references amendment schema');
+  assert.equal(record.issue, 278, 'External references amendment owner');
+  assert.equal(record.baseline, 'fdce45047c5d5d1ddf5a2ab6b00a1f2a7e0fbfba');
+  // Only the two bounded Research acknowledgement insertions may reverse.
+  assert.deepEqual(
+    record.changes.map((change) => [
+      change.page,
+      change.id,
+      change.beforeSHA256,
+      change.afterSHA256,
+    ]),
+    [
+      [
+        'research',
+        'taller-primer',
+        'f2e87aadb991e3b22e98b33ac48a93cbfec97b836e702abf50df49c8f6a36d98',
+        '894b0b5855d8cd309324057ac074b9e8f9b4a359c18cd722bbdf58342c87ced9',
+      ],
+      [
+        'research',
+        'external-references',
+        '695f35da083cfb4cc265d956315fc902cc1369c7cc01c69e8b7e3f5c2a51d5e4',
+        '8a2fb0d05dc116ad55f4c51554692299d977be670c4b0abc760ead1b893d45c6',
+      ],
+    ],
+    'Exact external references predecessor and successor'
+  );
+  return restoreContentAmendment(html, page, record);
+}
 function restoreDiscoveryLink(html, page, record = issue213) {
   if (page !== 'research') return html;
   assert.equal(record.schema, 1, 'Discovery amendment schema');
@@ -1377,6 +1411,8 @@ function restoreDiscoveryLink(html, page, record = issue213) {
 }
 
 function restoreApprovedContent(html, page) {
+  // Newest declared amendments reverse first.
+  html = restoreExternalReferences(html, page);
   html = restoreDiscoveryLink(html, page);
   if (page === 'talks') html = restoreEventsCatalog(html);
   if (page === 'writing') html = restoreWritingCatalog(html);
@@ -1543,6 +1579,7 @@ function verify() {
           ...issue118.changes,
           ...issue159.changes,
           ...issue213.changes,
+          ...issue278.changes,
           ...positioning.changes,
           ...sitecase.changes,
           ...arkadiy.changes,
