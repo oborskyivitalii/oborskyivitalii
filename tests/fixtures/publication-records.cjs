@@ -123,7 +123,7 @@ function fixture(parent, modern = true, staging = true) {
     } else source.report = JSON.parse(fs.readFileSync(path.join(source.directory, 'rights.json')));
     assert.equal(
       motion.select(source.record).id,
-      'issue253-feed-' + (staging ? 'staging' : 'plain')
+      'issue278-external-references-' + (staging ? 'staging' : 'plain')
     );
     save(source);
     return source;

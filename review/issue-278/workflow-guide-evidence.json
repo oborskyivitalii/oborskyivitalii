@@ -1,9 +1,14 @@
 {
-  "base_sha": "fdce45047c5d5d1ddf5a2ab6b00a1f2a7e0fbfba",
-  "scope_sha256": "37d5b8ed6bcde88ede16df5aa0a7d356e13e57ef1b30f88b8817747f880d3637",
+  "base_sha": "e5bca677534b9f619614b2915a24352bf1f640c0",
+  "scope_sha256": "f6bb2a3d80298598089398b90af16470b1ae7a1c04160df691f9d6a2c4d90dc6",
   "paths": [
-    ".github/ri-ci-map.json",
-    "tools/quality/color-motion-contract.cjs",
+    "tests/color-motion-contract.test.cjs",
+    "tests/content.test.cjs",
+    "tests/executive.test.cjs",
+    "tests/fixtures/publication-records.cjs",
+    "tests/release-controller.test.cjs",
+    "tests/staging-regression.test.cjs",
+    "tools/quality/local-browser.cjs",
     "tools/quality/secrets-issue253.json"
   ],
   "disposition": "unchanged",
@@ -11,6 +16,6 @@
     "Keeping this guide current",
     "Delivery routes and controls"
   ],
-  "rationale": "This PR registers, ahead of the issue 278 content PR, the reviewed Color runtime family for the Research external-references document engine and the issue 278 acceptance policy. tools/quality/color-motion-contract.cjs gains families.issue278ExternalReferences, which spreads the reviewed Issue183 long-article family and changes only the engine identity and the plain, staging and production edition fingerprints derived from it; tools/quality/secrets-issue253.json gains the four matching public identity rows; .github/ri-ci-map.json only adds .github/acceptance/issue-278.json to the existing acceptance-policy check group and refreshes the reviewed source identity. No runtime file, check, route, gate or delivery control changes, and site output is unchanged. The same pre-registration was used for issue 253 (PR #275), so Keeping this guide current and Delivery routes and controls stay accurate.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (a381561ea16409d4b) reviewed the issue 278 branch against origin/main fdce4504 at commit 286ed13b, which contains this family entry, these four ledger rows and this acceptance policy and map entry. It confirmed the registration matches the issue253 pattern, the runtime files are pure renames and the plain, staging and production fingerprints reproduce, that each ledger row is a real scan finding with a true reason, and that the acceptance mapping is honest and consistent with issue 280. Its staging finding asked for this registration PR on main first; its low finding added the LIVE gate to AC01 and AC09, applied here. This registration-only split was not re-read by a fresh reviewer."
+  "rationale": "This PR adds the issue 278 external references and the extended Taller response to the Research acknowledgements content and template. The template change gives the document engine a new identity, whose Color family and acceptance policy were registered on main by PR #284; the tests that name the current Color family follow it. tests/content.test.cjs checks the Research response inventory as it stood before the hash-bound issue 278 amendment and asserts the new citation group separately; tests/executive.test.cjs proves the amendment reversal rejects forged records. tools/quality/local-browser.cjs, the staging browser oracle, now counts as public responses only the cards before #external-references and asserts the four cited or discussing works after it by title with no profile identity. tools/quality/secrets-issue253.json records the regenerated public hashes. No check, route, gate or delivery control changes, so Keeping this guide current and Delivery routes and controls stay accurate.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (a381561ea16409d4b) reviewed the branch against origin/main fdce4504 at 286ed13b. It confirmed the copy, sources, amendment, runtime registration, ledger and acceptance mapping. Its high findings (two failing content tests; staging needs the runtime on main first) and medium finding (no negative test for the amendment) were fixed in 56727c65 and by the registration PR, and its low copy and gate findings were applied. A second fresh reviewer subagent (a2bd23f0fe3c435f3) rechecked the 286ed13b..56727c65 delta, ran each mutation, approved it with no high or medium findings, and its three low test-oracle findings were applied in a9883354, which was not re-read by a fresh reviewer. After the first stable staging run failed its response count, a third fresh reviewer subagent (ac3f599dad147ac59) reviewed the local-browser.cjs oracle change, confirmed the old guarantees for the eight responses and Home hold and that compareDocumentPosition is used correctly, and approved; its three low findings (assert titles, named constant, scoped boundary) were applied in 104afbab, which was not re-read."
 }
