@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "195e700febf86757b142b8c8e37eb0dfe176d71922460c2b4a57a08f844a25db",
+    "digest": "4dbd28baad45d641aea33642f802f56242ce011dc7ba463e26226281d65d634c",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -5337,6 +5337,10 @@
       },
       {
         "path": "review/issue-278/content-amendment.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-278/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -28357,6 +28361,17 @@
         "AGENTS.md"
       ],
       "title": "content-amendment.json"
+    },
+    {
+      "path": "review/issue-278/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue278 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-280/workflow-guide-evidence.json",
