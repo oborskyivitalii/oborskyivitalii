@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "9bac6cc7b8532395d50e49b0525c9e62716a993f07a32c1d93b23ca49206de74",
+    "digest": "6656439d4fbce23d113572a7d27f1666d1db1e9c486443b492073918574e4787",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -333,6 +333,10 @@
       },
       {
         "path": ".github/acceptance/issue-277.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-278.json",
         "identity_mode": "tracked"
       },
       {
@@ -14592,6 +14596,17 @@
         "AGENTS.md"
       ],
       "title": "issue-277.json"
+    },
+    {
+      "path": ".github/acceptance/issue-278.json",
+      "kind": "file",
+      "purpose": "Issue278 acceptance policy mapping the Research external references, the extended Taller response and the working-notes block to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-278.json"
     },
     {
       "path": ".github/acceptance/issue-280.json",

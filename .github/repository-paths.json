@@ -625,6 +625,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-278.json": {
+      "kind": "file",
+      "purpose": "Issue278 acceptance policy mapping the Research external references, the extended Taller response and the working-notes block to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-280.json": {
       "kind": "file",
       "purpose": "Issue280 acceptance policy mapping the removal of platform-edition links from article pages and the Writing-card rule to checks and gates.",

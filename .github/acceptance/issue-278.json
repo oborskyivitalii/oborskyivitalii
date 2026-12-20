@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 278,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/278",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "Research shows a distinct citation entry for the Grynets and Lyashkevych preprint near the public responses, separate from advisors and testimonials.",
+      "automated_scope": "STYLE runs the repository code-style guard here; the site build, content-rendering and SEO amendment checks that cover the Research page run in the PR source shards, not in this job.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW", "MERGE"]
+    },
+    {
+      "id": "AC02",
+      "intent": "The preprint title links to arXiv, the article title to the original Medium edition, and descriptive links name the passage on p. 3 and reference 13 on p. 22.",
+      "automated_scope": "STYLE runs the code-style guard; link destinations and page numbers are checked by review against arXiv v1.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW"]
+    },
+    {
+      "id": "AC03",
+      "intent": "The entry identifies the work as a preprint by its two authors and makes no claim of peer review, EPAM endorsement or adoption, or validation of later work.",
+      "automated_scope": "STYLE runs the code-style guard; the wording is checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC04",
+      "intent": "The rendered entry is checked on desktop and mobile, its destinations and citation context are verified against v1, and the site content and link checks pass.",
+      "automated_scope": "STYLE runs the code-style guard here; the site checks run in the PR source shards and the rendered entry is checked on the PR preview.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW", "MERGE"]
+    },
+    {
+      "id": "AC05",
+      "intent": "Both authors appear by name with EPAM Systems and the affiliations printed on p. 1; each role links to its dated source and the university affiliation is attributed separately.",
+      "automated_scope": "STYLE runs the code-style guard; role sources are checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC06",
+      "intent": "Readers can tell the literature-review point attributed to Oborskyi from the authors' own experiment; the entry counts one citation in one preprint of the 2025 article.",
+      "automated_scope": "STYLE runs the code-style guard; the wording is checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC07",
+      "intent": "Role sources and the arXiv, article and PDF links are verified in the rendered entry, and long titles and author notes wrap cleanly on mobile with meaningful link labels.",
+      "automated_scope": "STYLE runs the code-style guard; rendering is checked on the PR preview.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW"]
+    },
+    {
+      "id": "AC08",
+      "intent": "Tian Pan's reference links to the cited 2025 edition and the English and Chinese editions resolve to one record.",
+      "automated_scope": "STYLE runs the code-style guard; the record is checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW"]
+    },
+    {
+      "id": "AC09",
+      "intent": "The existing Christophe Kolb and Taller item gains the primer, its four named contributors and the relevant UA edition without a duplicate card or loss of earlier responses.",
+      "automated_scope": "STYLE runs the code-style guard here; the hashed SEO amendment bounds the change in the PR source shards.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW"]
+    },
+    {
+      "id": "AC10",
+      "intent": "Sandved and Nahornyi appear separately with direct links, accurate source types and the Subprime report as the work discussed.",
+      "automated_scope": "STYLE runs the code-style guard; the source types are checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW"]
+    },
+    {
+      "id": "AC11",
+      "intent": "Repository notes and source lists sit apart from published citations, GitHub links are pinned to recorded revisions, and omitted sources are documented in the PR.",
+      "automated_scope": "STYLE runs the code-style guard; pins and omissions are checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC12",
+      "intent": "The editorial log stays out of the main list, cards and metadata reflect the same distinctions, and no new advisor or collaborator status is assigned.",
+      "automated_scope": "STYLE runs the code-style guard; the distinctions are checked by review.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW"]
+    },
+    {
+      "id": "AC13",
+      "intent": "The change follows the Research content and template contract, and each outbound link's edition, attribution and destination, including LinkedIn sign-in limits, is confirmed.",
+      "automated_scope": "STYLE runs the code-style guard here; the site build enforces the slot contract in the PR source shards.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "MERGE"]
+    },
+    {
+      "id": "AC14",
+      "intent": "Mobile wrapping, desktop layout, keyboard access to source details, meaningful link text and existing Research anchors are verified, with checks and visual evidence recorded in the PR.",
+      "automated_scope": "STYLE runs the code-style guard; layout and keyboard access are checked on the PR preview.",
+      "checks": ["STYLE"],
+      "gates": ["REVIEW", "PREVIEW", "LIVE"]
+    }
+  ],
+  "checks": {
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "REVIEW": {
+      "kind": "human",
+      "description": "Owner review of the issue 278 PR diff, its source notes and the independent reviewer result."
+    },
+    "PREVIEW": {
+      "kind": "human",
+      "description": "Owner check of the Research page on the issue 278 PR preview on desktop and mobile."
+    },
+    "MERGE": {
+      "kind": "merge",
+      "description": "Maintainer-approved merge of the issue 278 PR after green CI on its head."
+    },
+    "LIVE": {
+      "kind": "human",
+      "description": "After the next production release, the live Research page shows the external references block and the extended Taller item."
+    }
+  }
+}
