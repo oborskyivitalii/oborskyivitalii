@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "13e3db7b069dfba80c84bd98dc8cf1cdcb0adc0c46afe7e8387f4400b8d3f759",
+    "digest": "8f2448db4079bad08175df2891811dc9010fa7ee5f23af3c090913f63ecf0bed",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -333,6 +333,10 @@
       },
       {
         "path": ".github/acceptance/issue-277.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-278.json",
         "identity_mode": "tracked"
       },
       {
@@ -5329,6 +5333,10 @@
       },
       {
         "path": "review/issue-277/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-278/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -14588,6 +14596,17 @@
         "AGENTS.md"
       ],
       "title": "issue-277.json"
+    },
+    {
+      "path": ".github/acceptance/issue-278.json",
+      "kind": "file",
+      "purpose": "Issue278 acceptance policy mapping the Research external references, the extended Taller response and the working-notes block to checks and gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-278.json"
     },
     {
       "path": ".github/acceptance/issue-280.json",
@@ -28321,6 +28340,17 @@
       "path": "review/issue-277/workflow-guide-evidence.json",
       "kind": "file",
       "purpose": "Issue277 source-bound independent workflow-guide review disposition for covered control changes.",
+      "role": "history",
+      "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-278/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue278 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
       "instructions": [
@@ -52683,6 +52713,16 @@
       "path": "review/issue-277",
       "kind": "directory",
       "purpose": "Issue277 independent review dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-278",
+      "kind": "directory",
+      "purpose": "Issue278 independent review dispositions.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
