@@ -2767,18 +2767,6 @@
       "role": "generated",
       "owner": "site/README.md"
     },
-    "docs/snapshots/497d8c458beebe07490b5b79f796536388df23d7309124c753d055b065570a84": {
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
-    "docs/snapshots/497d8c458beebe07490b5b79f796536388df23d7309124c753d055b065570a84/research.html": {
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md"
-    },
     "docs/snapshots/4f2a4c2c9cf12de88be4c7c62fe5d7af01545068e1f78c479e130703c7d64aa5": {
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -3062,6 +3050,18 @@
       "owner": "site/README.md"
     },
     "docs/snapshots/e0f680ed976395843e39552808d5d2f4b12ed804ccd163515ce30328b7cae38b/talks.html": {
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/e6e3094139d52b04f743f9fa69c8e408ebfd091a6014b442ad856e8a4494495f": {
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md"
+    },
+    "docs/snapshots/e6e3094139d52b04f743f9fa69c8e408ebfd091a6014b442ad856e8a4494495f/research.html": {
       "kind": "file",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",

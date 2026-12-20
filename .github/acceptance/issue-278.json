@@ -9,7 +9,7 @@
       "intent": "Research shows a distinct citation entry for the Grynets and Lyashkevych preprint near the public responses, separate from advisors and testimonials.",
       "automated_scope": "STYLE runs the repository code-style guard here; the site build, content-rendering and SEO amendment checks that cover the Research page run in the PR source shards, not in this job.",
       "checks": ["STYLE"],
-      "gates": ["REVIEW", "PREVIEW", "MERGE"]
+      "gates": ["REVIEW", "PREVIEW", "MERGE", "LIVE"]
     },
     {
       "id": "AC02",
@@ -63,9 +63,9 @@
     {
       "id": "AC09",
       "intent": "The existing Christophe Kolb and Taller item gains the primer, its four named contributors and the relevant UA edition without a duplicate card or loss of earlier responses.",
-      "automated_scope": "STYLE runs the code-style guard here; the hashed SEO amendment bounds the change in the PR source shards.",
+      "automated_scope": "STYLE runs the code-style guard here; in the PR source shards the hashed SEO amendment bounds the change and tests/content.test.cjs checks that earlier responses survive.",
       "checks": ["STYLE"],
-      "gates": ["REVIEW", "PREVIEW"]
+      "gates": ["REVIEW", "PREVIEW", "LIVE"]
     },
     {
       "id": "AC10",

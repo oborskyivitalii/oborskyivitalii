@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "6656439d4fbce23d113572a7d27f1666d1db1e9c486443b492073918574e4787",
+    "digest": "195e700febf86757b142b8c8e37eb0dfe176d71922460c2b4a57a08f844a25db",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -1268,10 +1268,6 @@
         "identity_mode": "tracked"
       },
       {
-        "path": "docs/snapshots/497d8c458beebe07490b5b79f796536388df23d7309124c753d055b065570a84/research.html",
-        "identity_mode": "tracked"
-      },
-      {
         "path": "docs/snapshots/4f2a4c2c9cf12de88be4c7c62fe5d7af01545068e1f78c479e130703c7d64aa5/talks.html",
         "identity_mode": "tracked"
       },
@@ -1365,6 +1361,10 @@
       },
       {
         "path": "docs/snapshots/e0f680ed976395843e39552808d5d2f4b12ed804ccd163515ce30328b7cae38b/talks.html",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "docs/snapshots/e6e3094139d52b04f743f9fa69c8e408ebfd091a6014b442ad856e8a4494495f/research.html",
         "identity_mode": "tracked"
       },
       {
@@ -17161,17 +17161,6 @@
       "title": "index.html"
     },
     {
-      "path": "docs/snapshots/497d8c458beebe07490b5b79f796536388df23d7309124c753d055b065570a84/research.html",
-      "kind": "file",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ],
-      "title": "research.html"
-    },
-    {
       "path": "docs/snapshots/4f2a4c2c9cf12de88be4c7c62fe5d7af01545068e1f78c479e130703c7d64aa5/talks.html",
       "kind": "file",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -17434,6 +17423,17 @@
         "AGENTS.md"
       ],
       "title": "talks.html"
+    },
+    {
+      "path": "docs/snapshots/e6e3094139d52b04f743f9fa69c8e408ebfd091a6014b442ad856e8a4494495f/research.html",
+      "kind": "file",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "research.html"
     },
     {
       "path": "docs/space.js",
@@ -51730,16 +51730,6 @@
       ]
     },
     {
-      "path": "docs/snapshots/497d8c458beebe07490b5b79f796536388df23d7309124c753d055b065570a84",
-      "kind": "directory",
-      "purpose": "Generated public rendition or preserved immutable resource.",
-      "role": "generated",
-      "owner": "site/README.md",
-      "instructions": [
-        "AGENTS.md"
-      ]
-    },
-    {
       "path": "docs/snapshots/4f2a4c2c9cf12de88be4c7c62fe5d7af01545068e1f78c479e130703c7d64aa5",
       "kind": "directory",
       "purpose": "Generated current native site snapshots derived from authored sources and retained-edition contract.",
@@ -51971,6 +51961,16 @@
     },
     {
       "path": "docs/snapshots/e0f680ed976395843e39552808d5d2f4b12ed804ccd163515ce30328b7cae38b",
+      "kind": "directory",
+      "purpose": "Generated public rendition or preserved immutable resource.",
+      "role": "generated",
+      "owner": "site/README.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "docs/snapshots/e6e3094139d52b04f743f9fa69c8e408ebfd091a6014b442ad856e8a4494495f",
       "kind": "directory",
       "purpose": "Generated public rendition or preserved immutable resource.",
       "role": "generated",

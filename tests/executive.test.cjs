@@ -338,6 +338,59 @@ test('discovery link reversal preserves its immutable predecessor and rejects un
   }
 });
 
+test('external references reversal preserves its immutable predecessors and rejects unrelated or forged changes', () => {
+  const path = require('node:path');
+  const cp = require('node:child_process');
+  const crypto = require('node:crypto');
+  const seo = require('../tools/check_site_seo.cjs');
+  const record = require('../review/issue-278/content-amendment.json');
+  const baseline = seo.normalizeHTML(
+    cp.execFileSync('git', ['show', record.baseline + ':docs/research.html'], {
+      cwd: path.resolve(__dirname, '..'),
+      encoding: 'utf8',
+    })
+  );
+  const current = readHTML(path.join(__dirname, '../docs/research.html'));
+  const outside = '<a href="https://example.test/unapproved">Unreviewed claim</a>';
+  for (const change of record.changes) {
+    const before = seo.normalizeHTML(change.before);
+    const after = seo.normalizeHTML(change.after);
+    assert.equal(baseline.split(before).length - 1, 1, change.id + ' predecessor is unique');
+    assert.equal(current.split(after).length - 1, 1, change.id + ' successor is unique');
+    assert.ok(!current.includes(before), change.id + ' predecessor is replaced explicitly');
+    assert.equal(seo.restoreExternalReferences(after, 'research'), before);
+    assert.equal(seo.restoreExternalReferences(after + outside, 'research'), before + outside);
+    const forged = after.replace('https://', 'https://unreviewed.example/');
+    assert.notEqual(seo.restoreExternalReferences(forged, 'research'), before);
+    assert.equal(seo.restoreExternalReferences(after, 'credits'), after);
+  }
+  const forged = record.changes[1].after.replace('arxiv.org/abs/', 'example.test/abs/');
+  for (const mutate of [
+    (copy) => {
+      copy.baseline = '0'.repeat(40);
+    },
+    (copy) => {
+      copy.issue = 213;
+    },
+    (copy) => {
+      copy.changes.push(copy.changes[0]);
+    },
+    (copy) => {
+      copy.changes[1].after += outside;
+    },
+    (copy) => {
+      copy.changes[1].after = forged;
+      copy.changes[1].afterSHA256 = crypto.createHash('sha256').update(forged).digest('hex');
+    },
+  ]) {
+    const copy = structuredClone(record);
+    mutate(copy);
+    assert.throws(() =>
+      seo.restoreExternalReferences(seo.normalizeHTML(record.changes[1].after), 'research', copy)
+    );
+  }
+});
+
 test('issue159 successor producer pins retain their prior inventory and reject changed current bytes', (t) => {
   const path = require('node:path');
   const seo = require('../tools/check_site_seo.cjs');

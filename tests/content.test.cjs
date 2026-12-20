@@ -273,10 +273,17 @@ test('selected Home responses link to the complete Research inventory with prese
       'Matthew Skelton',
     ],
   };
-  const section = (page) =>
-    pages[page].match(/<section[^>]*\bid="acknowledgements"[\s\S]*?<\/section>/)[0];
+  // Issue278 adds citing authors and the Taller primer as one hash-bound amendment.
+  // The response inventory is checked as it stood before that amendment.
+  const section = (page) => {
+    const html = pages[page].match(/<section[^>]*\bid="acknowledgements"[\s\S]*?<\/section>/)[0];
+    return page === 'research'
+      ? require('../tools/check_site_seo.cjs').restoreExternalReferences(html, page)
+      : html;
+  };
   const articles = (html) => [...html.matchAll(/<article>[\s\S]*?<\/article>/g)].map((m) => m[0]);
   const links = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(!section('research').includes('id="external-references"'));
   for (const page of ['index', 'research']) {
     const entries = articles(section(page)).map((card) => {
       const identity = card.match(/<a href="(https:\/\/www.linkedin.com\/in\/[^"]+)">([^<]+)<\/a>/);
@@ -408,7 +415,7 @@ test('canonical topic-first public records preserve bounded copy, source bylines
     const sourcePath = `site/content/pages/${page}/acknowledgements.json`;
     const html = normalizeHTML(fragment(projectRoot, sourcePath, currentCatalog).html);
     sections[page] = html;
-    assert.equal(cards(html).length, page === 'index' ? 3 : 8);
+    assert.equal(cards(html).length, page === 'index' ? 3 : 12);
     assert.equal(
       html,
       pages[page].match(/<section[^>]*\bid="acknowledgements"[\s\S]*?<\/section>/)[0]
@@ -437,9 +444,44 @@ test('canonical topic-first public records preserve bounded copy, source bylines
       'In his public response to <em>Thinking Systems</em>, Arkadiy recommended reading the article and added two propositions: a broader market for model-mediated software and differentiation through domain-specific runtime control architectures.'
     )
   );
-  const [advisors, responses] = sections.research.split(
+  const [inventory, external] = sections.research.split(
+    '<h3 id="external-references" class="context-heading">'
+  );
+  assert.equal(cards(inventory).length, 8);
+  const [advisors, responses] = inventory.split(
     '<h3 class="context-heading">Public responses</h3>'
   );
+  // Issue278: citing authors form their own group, never advisors or responses.
+  assert.equal(cards(external).length, 4);
+  assert.doesNotMatch(
+    external,
+    /advisor-role|linkedin\.com\/in\/|Public response by|endorsed|validated|backed by|partner|approved/i
+  );
+  const preprint = cards(external)[0];
+  assert.ok(preprint.includes('<h3><a href="https://arxiv.org/abs/2604.00171">'));
+  assert.ok(
+    preprint.includes(
+      'href="https://medium.com/data-science-collective/architecting-uncertainty-a-modern-guide-to-llm-based-software-504695a82567">Architecting Uncertainty: A Modern Guide to LLM-Based Software</a>'
+    )
+  );
+  assert.ok(
+    preprint.includes(
+      'href="https://arxiv.org/pdf/2604.00171#page=3">Read the discussion on p. 3 ↗</a>'
+    )
+  );
+  assert.ok(
+    preprint.includes(
+      'href="https://arxiv.org/pdf/2604.00171#page=22">See reference 13 on p. 22 ↗</a>'
+    )
+  );
+  assert.match(preprint, /That experiment and its results are the authors’ own\./);
+  assert.match(preprint, /This is one citation in one preprint/);
+  assert.match(preprint, /does not indicate peer review/);
+  assert.match(preprint, /implies no endorsement or adoption by EPAM/);
+  const notes = external.slice(external.indexOf('<details class="section-note">'));
+  assert.ok(notes.length < external.length && !cards(notes).length, 'notes are not cards');
+  for (const source of notes.match(/href="https:\/\/github\.com\/[^"]+"/g))
+    assert.match(source, /\/blob\/[0-9a-f]{40}\//, 'GitHub sources are pinned');
   assert.ok(!advisors.includes(profile));
   assert.equal(cards(advisors).length, 2);
   assert.equal(cards(responses).length, 6);

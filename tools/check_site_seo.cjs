@@ -1373,13 +1373,13 @@ function restoreExternalReferences(html, page, record = issue278) {
         'research',
         'taller-primer',
         'f2e87aadb991e3b22e98b33ac48a93cbfec97b836e702abf50df49c8f6a36d98',
-        '894b0b5855d8cd309324057ac074b9e8f9b4a359c18cd722bbdf58342c87ced9',
+        'e56cf5dc3eaeeed02a0bd6de527df2221edfbd2b54eda6a4477eaac62cd56e49',
       ],
       [
         'research',
         'external-references',
         '695f35da083cfb4cc265d956315fc902cc1369c7cc01c69e8b7e3f5c2a51d5e4',
-        '8a2fb0d05dc116ad55f4c51554692299d977be670c4b0abc760ead1b893d45c6',
+        'cb2d009cf1265f686e04bbe199d6d7eb6408a59dd9ec332ef1c47a5b01e06631',
       ],
     ],
     'Exact external references predecessor and successor'
@@ -1646,6 +1646,7 @@ module.exports = {
   restore,
   restoreApprovedContent,
   restoreDiscoveryLink,
+  restoreExternalReferences,
   restoreResearchNavigation,
   restoreContentAmendment,
   restoreRefactorPresentation,
