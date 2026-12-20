@@ -4,18 +4,18 @@
     "contract": 1,
     "variant": "48153b94fbae4f314eaa11b156df8a20227dec429abfee9e45c14fda4a1f1b2a",
     "producer": "5a3577ebd1d276c055b7bb5f005c186e6519744b16a6a8e90e3cedec671b56e0",
-    "engine": "dd2014785f4e8941ad467d2b8a9a79bc75fa78e029ca17e544018183314424f3",
+    "engine": "0e137493b3d979a27f9722dbd21ef973b7c3ef9d0fac0ccbd6d02d1741f1f2ee",
     "scenes": "0375c50289484250c0d44f693b1f9e3fb20ad4085701d09a1449c46403a0b1f7",
     "assets": "9cd6654775f7265c8f8b89bff1b440546fe6ae7e1c001837e0c18f60d4040cdc",
     "templates": "3b4e0c9030793ca7c4a8c6c8495600031b6f52931bc71dcba8979c051fcabfcd",
-    "pageTemplates": "4ec50d300015ba404b03c84d3505ff6407677f033dbd77c7e8e31b6fc169e938",
+    "pageTemplates": "1148863b4e15b78e8237b010753b3bdfa5ef6b12435f0d0b31240d734c94da36",
     "analytics": "31d9697eac3f8451ae8f6f94d725f35b7b0eea5c4afe61e9b531c661ebb94e8f",
     "routes": "d6caa59aa69462f83115642a602aea669f48316765b487c09b01f721c933c7fe",
-    "client": "37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489"
+    "client": "d71bafa834f87d4c13721009134c466fdc0cff7e37ef951fb1494faed79389a2"
   },
   "routes": {
     "index": {
-      "version": "18865b9411126985d981e88947c25b51937a551088e446761411432422e65d25",
+      "version": "4549d0ae4e4c486c28c3f38e5999b59e1478255be23cdafd3e68870feb1841bf",
       "url": "index.html",
       "inputs": [
         "site/content/pages/index/about.json",
@@ -44,10 +44,10 @@
         "publication-07",
         "publication-08"
       ],
-      "snapshotSHA": "a665655f37cf5c07038a3130630fc76453e540b036cd4d489955cc8b6a5e21ce"
+      "snapshotSHA": "f37f1b924305481de2b2a307bf9514678d4ba4581b87a82c49367c423a0c7546"
     },
     "research": {
-      "version": "510af8514a48a977a6738871dc2b326f8fd53ec2ed627294cba2badaefa8fc55",
+      "version": "02569070dad6e9d3ddc866dc2d92bc942b5fc5a1773aa1ef41a6e416a65231d3",
       "url": "research.html",
       "inputs": [
         "site/content/pages/research/acknowledgements.json",
@@ -68,10 +68,10 @@
       "assets": [
         "article-media/1259bc8ed7fc67542d03370fdf9291ddb30cbdcffbdea93f20ef4ee43b41c618/research-fallback.svg"
       ],
-      "snapshotSHA": "d29abe88c2ea049ba26993a5ecaf526b21b448b71d0192dc06612f322cba18b7"
+      "snapshotSHA": "875be4c68488aeca0fe0ef176b2530667e0c3895d26851c49cd6307cdd367931"
     },
     "writing": {
-      "version": "f787b8284a32f3509faf37a1f3811afa64c84a516f54def71902b48acb4b9b76",
+      "version": "ff1bfa8838c02c9170a8cf7ae65ee3abcaf6c0f8d99ea93a834850f7b8a715fe",
       "url": "writing.html",
       "inputs": [
         "site/content/pages/writing/main.json",
@@ -116,10 +116,10 @@
       "assets": [
         "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg"
       ],
-      "snapshotSHA": "b6682ba773fe67f27fe05bba394ce3edf7165272b0ee66c0f51988fa7d7befca"
+      "snapshotSHA": "bcfd27d025e6e95d55c71ca8aebabe3fccbfd91bb530aae080f231215d5f7ce8"
     },
     "talks": {
-      "version": "1459624a4027391972489fa7801501bd11d6d271589c654a040f3979de2088dd",
+      "version": "14222301752cd4dd1929a1eb312cdfc09123ef65d41e4bd78e7e78899cf7efe1",
       "url": "talks.html",
       "inputs": [
         "site/content/events.json",
@@ -132,10 +132,10 @@
         "site/templates/pages/talks/talks.html"
       ],
       "records": [],
-      "snapshotSHA": "776ef72378ff2d9d8aebea0c4fda711a0b0e446e292ff43da63f660300af298b"
+      "snapshotSHA": "142991fec9d619ffcafb26be591eb725d9603a134ce730951a76487b611ea71c"
     },
     "credits": {
-      "version": "41854511d3f186e7a2a8e89d750c8dc470d6247b01812abd17deac08b2707eb1",
+      "version": "d2dc006a6d5355e355b061cddb368689f3b1059e5daa6e4e99a57abc8409657e",
       "url": "credits.html",
       "inputs": [
         "LICENSE-CODE.md",
@@ -148,15 +148,15 @@
         "site/templates/pages/credits/main.html"
       ],
       "records": [],
-      "snapshotSHA": "5fdb75cd7fdffd18568e87c02d6215542f91a5a5471653396439e2f437f6235e"
+      "snapshotSHA": "7d798e1b130900544bb92491747577b0bb7bcc60479b501850cb3792417f5099"
     }
   },
   "articles": {
     "agentic-loops:en": {
-      "version": "bcb484d7387fb8faec9bc1a2f4e38b3de5e6500f2bfa4c0874a8e11b9a0042aa",
+      "version": "dc4d3d2c94efa6363571b50b6689c23ba88ea001bd4dc5821f196e072207d06e",
       "url": "articles/agentic-loops.html",
-      "snapshot": "article-snapshots/bcb484d7387fb8faec9bc1a2f4e38b3de5e6500f2bfa4c0874a8e11b9a0042aa/agentic-loops.html",
-      "sha256": "5962fa2be86ae60f56c22bf81ca6796b74fd99e64974a271291a4b3225b65251",
+      "snapshot": "article-snapshots/dc4d3d2c94efa6363571b50b6689c23ba88ea001bd4dc5821f196e072207d06e/agentic-loops.html",
+      "sha256": "6604aadd770f96b3b6a0138fe819b5d37864280683ec29c117a4022e8e17b5ba",
       "inputs": [
         "site/assets/publications/agentic-loops/cover-web.jpg",
         "site/assets/publications/agentic-loops/cover.png",
@@ -339,10 +339,10 @@
       "semanticSha256": "0ca679688b4af36115aeede5ffcc9dff8e54e9789badef48b58e582464b2fd25"
     },
     "ai-cost-cutting-fallacy:en": {
-      "version": "ddbbac3779c8beae026e02034f273df98d7230d1e61b44194ec995399916de60",
+      "version": "78e1b27dfd22e1aa8b71e4de5eaa3a8f1b7cc22bf102b8a7dfe65a3020b24182",
       "url": "articles/ai-cost-cutting-fallacy.html",
-      "snapshot": "article-snapshots/ddbbac3779c8beae026e02034f273df98d7230d1e61b44194ec995399916de60/ai-cost-cutting-fallacy.html",
-      "sha256": "4250a70c30479020a784aa7127578a54d7155472d79452b9361f0e16703fa3a7",
+      "snapshot": "article-snapshots/78e1b27dfd22e1aa8b71e4de5eaa3a8f1b7cc22bf102b8a7dfe65a3020b24182/ai-cost-cutting-fallacy.html",
+      "sha256": "6c6c257fd4fb593c074d4194ca48994e9e64b0860f99cad8bd299cc8e74595c3",
       "inputs": [
         "site/assets/publications/ai-cost-cutting-fallacy/cover-web.jpg",
         "site/assets/publications/ai-cost-cutting-fallacy/cover.png",
@@ -528,10 +528,10 @@
       "semanticSha256": "9a2ccc619b6b0a773f7b0af7a9b91fa119e239f64338c752bdf3fd35a2899ae3"
     },
     "ai-governance-is-control-theory:en": {
-      "version": "359cdbd1faeb9d02179651559b3e490aeb566c5d882ede572493434db8d13b9e",
+      "version": "3ba56b7827e130deada6f9d99594e39971254765f8e197770af9ce88eca4e2b4",
       "url": "articles/ai-governance-is-control-theory.html",
-      "snapshot": "article-snapshots/359cdbd1faeb9d02179651559b3e490aeb566c5d882ede572493434db8d13b9e/ai-governance-is-control-theory.html",
-      "sha256": "acaf884ed737e5202f621052c2a0027a37315fede1753009dd3311e3779621ae",
+      "snapshot": "article-snapshots/3ba56b7827e130deada6f9d99594e39971254765f8e197770af9ce88eca4e2b4/ai-governance-is-control-theory.html",
+      "sha256": "11231c0e203fb3b51d1885428fd05253c0fe208373661b5b7f1294bd1435ecfc",
       "inputs": [
         "site/assets/publications/ai-governance-is-control-theory/cover-web.jpg",
         "site/assets/publications/ai-governance-is-control-theory/cover.png",
@@ -716,10 +716,10 @@
       "semanticSha256": "dc71ab3e09a044a3b2a06f0b787c244c182440540ad236b6fd881a28560b08b7"
     },
     "ai-native-workflows-have-a-moat-problem:en": {
-      "version": "2a4debfd1a43345036877e9177239ee3cc9a42090e581f1c73a8c5445aa6cc07",
+      "version": "e4d3295cfb0a989e70a8e5b30913d27b16710af72e7a6a95e6371e38b8976416",
       "url": "articles/ai-native-workflows-have-a-moat-problem.html",
-      "snapshot": "article-snapshots/2a4debfd1a43345036877e9177239ee3cc9a42090e581f1c73a8c5445aa6cc07/ai-native-workflows-have-a-moat-problem.html",
-      "sha256": "4045a95226a1239990dcfb8681d82e4ee40291838d42cc0e17b5d33220a322b3",
+      "snapshot": "article-snapshots/e4d3295cfb0a989e70a8e5b30913d27b16710af72e7a6a95e6371e38b8976416/ai-native-workflows-have-a-moat-problem.html",
+      "sha256": "f318442458f0e6fb243d34fe9afd3f19c9eda5ac5c0c36728fa115f2460ead18",
       "inputs": [
         "site/assets/publications/ai-native-workflows-have-a-moat-problem/cover-web.jpg",
         "site/assets/publications/ai-native-workflows-have-a-moat-problem/cover.png",
@@ -903,10 +903,10 @@
       "semanticSha256": "d284f10ae2167e2be1446ec0f0fc38f868e006ddbd95240df64c4149381a2af6"
     },
     "ai-verification-crisis:en": {
-      "version": "5ebc4e3b3fce347c64b25e10933bf1104775d77fccc65eac819b62d71e4be00c",
+      "version": "1b1eaabe1523df25d5ecc29f769ccf5e8c4c897e57aab4c990347274a6d4e001",
       "url": "articles/ai-verification-crisis.html",
-      "snapshot": "article-snapshots/5ebc4e3b3fce347c64b25e10933bf1104775d77fccc65eac819b62d71e4be00c/ai-verification-crisis.html",
-      "sha256": "8a5cb4d106cc0e8a72dd8df4646d2db7abae5eb28febc5d2f7a4cae16ff3ee5f",
+      "snapshot": "article-snapshots/1b1eaabe1523df25d5ecc29f769ccf5e8c4c897e57aab4c990347274a6d4e001/ai-verification-crisis.html",
+      "sha256": "fdf609ce782b561c68c082a49a9f8014f14ffb3b11b641cb63824122cc8464eb",
       "inputs": [
         "site/assets/publications/ai-verification-crisis/cover-web.jpg",
         "site/assets/publications/ai-verification-crisis/cover.png",
@@ -1090,10 +1090,10 @@
       "semanticSha256": "8143e5d3ef47357708aef28cd78225ac5f03611615ed1fa9461e760890355aba"
     },
     "beyond-embeddings:en": {
-      "version": "a4962042f496895a29d51f3c2583eebde8c1dd10d33541243e63a8356893bb51",
+      "version": "a2919f1944be7bc961e45f931ea127b3178191f9bbf6c778c7eeba587833605f",
       "url": "articles/beyond-embeddings.html",
-      "snapshot": "article-snapshots/a4962042f496895a29d51f3c2583eebde8c1dd10d33541243e63a8356893bb51/beyond-embeddings.html",
-      "sha256": "1317e83eefe1e15901b3592c3d9d6ec9961a7181f88a6bdd1b5b846746ac139c",
+      "snapshot": "article-snapshots/a2919f1944be7bc961e45f931ea127b3178191f9bbf6c778c7eeba587833605f/beyond-embeddings.html",
+      "sha256": "34a60c80b687c1a033109a6c70e02ac062693ebf909461559a29692ac89ad02f",
       "inputs": [
         "site/assets/publications/beyond-embeddings/circuit-breaker.png",
         "site/assets/publications/beyond-embeddings/control-boundary.png",
@@ -1296,10 +1296,10 @@
       "semanticSha256": "e3359d129e8939d15f90d508ae3acb2b4130b871f9367751b2d2d83b0f6088eb"
     },
     "cheaper-code-engineers:en": {
-      "version": "651cd1ae7bbbd7e47495ad448add1f05233f55705901e322e1681b7dd8945fd8",
+      "version": "104974a2c7f9bf6ae1203550e75c36d5e5248dbcd3e0e6bb33fb67b01f7dbd5b",
       "url": "articles/cheaper-code-not-cheaper-engineers.html",
-      "snapshot": "article-snapshots/651cd1ae7bbbd7e47495ad448add1f05233f55705901e322e1681b7dd8945fd8/cheaper-code-not-cheaper-engineers.html",
-      "sha256": "4a688952fe94b584ca4f0473df0cbd233914fd85121c01293bbb39ecb657e303",
+      "snapshot": "article-snapshots/104974a2c7f9bf6ae1203550e75c36d5e5248dbcd3e0e6bb33fb67b01f7dbd5b/cheaper-code-not-cheaper-engineers.html",
+      "sha256": "76896e7aa6c8f04a7b939d8b015f0c3f0ffc7c5ae6450fc7fb0c37892e60ebdc",
       "inputs": [
         "site/assets/publications/cheaper-code-engineers/cover.png",
         "site/assets/publications/cheaper-code-engineers/fig02-two-prices.png",
@@ -1351,10 +1351,10 @@
       "semanticSha256": "93175025cfe8d468c2b6b3d2202a1f84f666a95d4aedc104c2eb09aba8c6452a"
     },
     "sdlc-out-of-balance:en": {
-      "version": "26572ba00db727d1f91780a1d0ebc28db75b75485b00cf3cb3d857b48b8b5c55",
+      "version": "d363553481118901a5c079822f5b5a9482ef5ff595ca881c33f3480569d9eaca",
       "url": "articles/the-sdlc-is-out-of-balance.html",
-      "snapshot": "article-snapshots/26572ba00db727d1f91780a1d0ebc28db75b75485b00cf3cb3d857b48b8b5c55/the-sdlc-is-out-of-balance.html",
-      "sha256": "2a143d4a03d2d6a0e9e772a529236f70d3fc616381240adb13e2c66cadcb581a",
+      "snapshot": "article-snapshots/d363553481118901a5c079822f5b5a9482ef5ff595ca881c33f3480569d9eaca/the-sdlc-is-out-of-balance.html",
+      "sha256": "1e765211a796dde813499a729d3311fd8ef46fbc9cb8bcd9513e207992a171b6",
       "inputs": [
         "site/assets/publications/sdlc-out-of-balance/asymmetry-r9.png",
         "site/assets/publications/sdlc-out-of-balance/comprehension-gap-r7.png",
@@ -1403,10 +1403,10 @@
       "semanticSha256": "a83bdb8aebf911bdcda7a17489283170bdb16f5706f50e34ff9669d366c9b21d"
     },
     "thinking-systems:en": {
-      "version": "b61ad86f68f217b4faca78f93b34f35034bbf10a3d70430589bbac02ee5c8c71",
+      "version": "7575867c9dd36aeeb697e9aa0d4f167491a10aa1fdc7ca781afb12855f984d2d",
       "url": "articles/thinking-systems.html",
-      "snapshot": "article-snapshots/b61ad86f68f217b4faca78f93b34f35034bbf10a3d70430589bbac02ee5c8c71/thinking-systems.html",
-      "sha256": "2fc756fc8ec976449f80869778190f85403b05a8b7543260fa78374ebc11177b",
+      "snapshot": "article-snapshots/7575867c9dd36aeeb697e9aa0d4f167491a10aa1fdc7ca781afb12855f984d2d/thinking-systems.html",
+      "sha256": "1d1cb1e28179dc83f332891fa22cdca40e001a0c47fe035b6042dd983d7ccbc7",
       "inputs": [
         "site/assets/publications/thinking-systems/cover-web.jpg",
         "site/assets/publications/thinking-systems/cover.png",
@@ -1608,42 +1608,42 @@
     }
   },
   "files": {
-    "index.html": "fc8e1219093750911ccc396be9fd5cd8f4a1b37b501252a3ead1f6bc173d0f08",
-    "snapshots/18865b9411126985d981e88947c25b51937a551088e446761411432422e65d25/index.html": "a665655f37cf5c07038a3130630fc76453e540b036cd4d489955cc8b6a5e21ce",
+    "index.html": "3489b88adf958c499c0d55738de041496a43d960d45f8d009ae0e479b0ad0bcc",
+    "snapshots/4549d0ae4e4c486c28c3f38e5999b59e1478255be23cdafd3e68870feb1841bf/index.html": "f37f1b924305481de2b2a307bf9514678d4ba4581b87a82c49367c423a0c7546",
     "article-media/1259bc8ed7fc67542d03370fdf9291ddb30cbdcffbdea93f20ef4ee43b41c618/research-fallback.svg": "1259bc8ed7fc67542d03370fdf9291ddb30cbdcffbdea93f20ef4ee43b41c618",
-    "research.html": "39aefb72d51301071457a86058b8bf2a3b8ada974c1173faa70bc09e3e1af207",
-    "snapshots/510af8514a48a977a6738871dc2b326f8fd53ec2ed627294cba2badaefa8fc55/research.html": "d29abe88c2ea049ba26993a5ecaf526b21b448b71d0192dc06612f322cba18b7",
+    "research.html": "fd40d4e1c2de015db83957575df1a58e9390835888c71fde1f08844b3baf1451",
+    "snapshots/02569070dad6e9d3ddc866dc2d92bc942b5fc5a1773aa1ef41a6e416a65231d3/research.html": "875be4c68488aeca0fe0ef176b2530667e0c3895d26851c49cd6307cdd367931",
     "article-media/2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16/writing-fallback.svg": "2a45122d0120d0edcc7164427cf7b088c8e5e0566a5060055410961d32706b16",
-    "writing.html": "a1aad0990382a59779469ca750385bb5c487cd044f79753665c8ddc3435cf39a",
-    "snapshots/f787b8284a32f3509faf37a1f3811afa64c84a516f54def71902b48acb4b9b76/writing.html": "b6682ba773fe67f27fe05bba394ce3edf7165272b0ee66c0f51988fa7d7befca",
-    "talks.html": "04bf3ad5576c5effccb45046dae58f108cb39776459d19bc06f3e1c812f7be0b",
-    "snapshots/1459624a4027391972489fa7801501bd11d6d271589c654a040f3979de2088dd/talks.html": "776ef72378ff2d9d8aebea0c4fda711a0b0e446e292ff43da63f660300af298b",
-    "credits.html": "27fefbc266d1c846bc01dda8970743b64d991117ea5f69d77e262829113c449b",
-    "snapshots/41854511d3f186e7a2a8e89d750c8dc470d6247b01812abd17deac08b2707eb1/credits.html": "5fdb75cd7fdffd18568e87c02d6215542f91a5a5471653396439e2f437f6235e",
-    "articles/agentic-loops.html": "0c75e504000bccbb5f48f9520ee2c98e227a26cf4788df27db20ec55215f9d2d",
-    "article-snapshots/bcb484d7387fb8faec9bc1a2f4e38b3de5e6500f2bfa4c0874a8e11b9a0042aa/agentic-loops.html": "5962fa2be86ae60f56c22bf81ca6796b74fd99e64974a271291a4b3225b65251",
+    "writing.html": "0434410e7ec23d6aeb40fb31eacfd8e2179b7839275a963cf441401895e463d7",
+    "snapshots/ff1bfa8838c02c9170a8cf7ae65ee3abcaf6c0f8d99ea93a834850f7b8a715fe/writing.html": "bcfd27d025e6e95d55c71ca8aebabe3fccbfd91bb530aae080f231215d5f7ce8",
+    "talks.html": "4c33c985524987d6aee9c0c059da08f3742a483518f253c3e2293d01295809f7",
+    "snapshots/14222301752cd4dd1929a1eb312cdfc09123ef65d41e4bd78e7e78899cf7efe1/talks.html": "142991fec9d619ffcafb26be591eb725d9603a134ce730951a76487b611ea71c",
+    "credits.html": "adc35c03011ca80e27c673242f1b2e3a8be17ca8d93a7b8d0d5cca0c126d6290",
+    "snapshots/d2dc006a6d5355e355b061cddb368689f3b1059e5daa6e4e99a57abc8409657e/credits.html": "7d798e1b130900544bb92491747577b0bb7bcc60479b501850cb3792417f5099",
+    "articles/agentic-loops.html": "23f8e1bd2a5440299ba92bdaf3755139e21370169de106a77e47926414d21868",
+    "article-snapshots/dc4d3d2c94efa6363571b50b6689c23ba88ea001bd4dc5821f196e072207d06e/agentic-loops.html": "6604aadd770f96b3b6a0138fe819b5d37864280683ec29c117a4022e8e17b5ba",
     "article-media/5f8490fc28edf22e1a224c2adc10f6aa814d091ce620c059e86e4a64c7843360/cover.jpg": "5f8490fc28edf22e1a224c2adc10f6aa814d091ce620c059e86e4a64c7843360",
     "article-media/fe4ca5dc397894e9c267484abb9606022abfdb6ab31560ce988efddf21c4438d/cover-social.jpg": "fe4ca5dc397894e9c267484abb9606022abfdb6ab31560ce988efddf21c4438d",
-    "articles/ai-cost-cutting-fallacy.html": "aebe7e111608a9913171cf3230443bc44b78ae19ddac567ae7f123c38fd28287",
-    "article-snapshots/ddbbac3779c8beae026e02034f273df98d7230d1e61b44194ec995399916de60/ai-cost-cutting-fallacy.html": "4250a70c30479020a784aa7127578a54d7155472d79452b9361f0e16703fa3a7",
+    "articles/ai-cost-cutting-fallacy.html": "468c19d1f25dc35da4ae3de7593dbc8de507bafc549d9a8a3d836a3077073215",
+    "article-snapshots/78e1b27dfd22e1aa8b71e4de5eaa3a8f1b7cc22bf102b8a7dfe65a3020b24182/ai-cost-cutting-fallacy.html": "6c6c257fd4fb593c074d4194ca48994e9e64b0860f99cad8bd299cc8e74595c3",
     "article-media/6bdc82b434812230e6a7a21b2fd2ed52473deaa39b531933ffccafd46bc17168/cover.jpg": "6bdc82b434812230e6a7a21b2fd2ed52473deaa39b531933ffccafd46bc17168",
     "article-media/9e48e39e141a2775794af0f17a94275705d475ae4d3a97b327d9fdaf6992e0fa/transformation-j-curve.webp": "9e48e39e141a2775794af0f17a94275705d475ae4d3a97b327d9fdaf6992e0fa",
     "article-media/9acaf96c7008839610c8b9d3efdcb45a8046cde2c792f6f0dfe1951ba8a92048/cover-social.jpg": "9acaf96c7008839610c8b9d3efdcb45a8046cde2c792f6f0dfe1951ba8a92048",
-    "articles/ai-governance-is-control-theory.html": "b1a9485a3a455b26d9ca2bcbd9ecf8e769e273056b7d230535626a68a808b2dc",
-    "article-snapshots/359cdbd1faeb9d02179651559b3e490aeb566c5d882ede572493434db8d13b9e/ai-governance-is-control-theory.html": "acaf884ed737e5202f621052c2a0027a37315fede1753009dd3311e3779621ae",
+    "articles/ai-governance-is-control-theory.html": "8ce563daac7363b39cc847f344f4eaca68da7a21f68ff42f961981ad20a7cc95",
+    "article-snapshots/3ba56b7827e130deada6f9d99594e39971254765f8e197770af9ce88eca4e2b4/ai-governance-is-control-theory.html": "11231c0e203fb3b51d1885428fd05253c0fe208373661b5b7f1294bd1435ecfc",
     "article-media/4fb99c0a32cfe808956a13bc2caaec71ed7adea83de79df4c5bfa08592d0b871/cover.jpg": "4fb99c0a32cfe808956a13bc2caaec71ed7adea83de79df4c5bfa08592d0b871",
     "article-media/29527faa8c99529dfa1a7beb3ea1068d4f93a9ba9a30d86b4a1f8eac30583c54/normal-distribution.webp": "29527faa8c99529dfa1a7beb3ea1068d4f93a9ba9a30d86b4a1f8eac30583c54",
     "article-media/d125ba3950bf0b8cd725d9197957a152ca404bff51c3cb87c9ee6460a8ddad88/cover-social.jpg": "d125ba3950bf0b8cd725d9197957a152ca404bff51c3cb87c9ee6460a8ddad88",
-    "articles/ai-native-workflows-have-a-moat-problem.html": "92ac7daa6cde84205ba6f85c018684c595d59eb1e0a15a08266590b8df090b25",
-    "article-snapshots/2a4debfd1a43345036877e9177239ee3cc9a42090e581f1c73a8c5445aa6cc07/ai-native-workflows-have-a-moat-problem.html": "4045a95226a1239990dcfb8681d82e4ee40291838d42cc0e17b5d33220a322b3",
+    "articles/ai-native-workflows-have-a-moat-problem.html": "993346640619967e94fd1e54ed26729ca59f473a888fe079e94a45fce8d135e2",
+    "article-snapshots/e4d3295cfb0a989e70a8e5b30913d27b16710af72e7a6a95e6371e38b8976416/ai-native-workflows-have-a-moat-problem.html": "f318442458f0e6fb243d34fe9afd3f19c9eda5ac5c0c36728fa115f2460ead18",
     "article-media/11b50b3b2a4dd035b4b975444d87a37ceed0e68d8c983f4acc3b57b9d7dc1833/cover.jpg": "11b50b3b2a4dd035b4b975444d87a37ceed0e68d8c983f4acc3b57b9d7dc1833",
     "article-media/3415712316948afcc30c00607f7f2fb475b2ca0939c108481bfdcd4fe3676a93/cover-social.jpg": "3415712316948afcc30c00607f7f2fb475b2ca0939c108481bfdcd4fe3676a93",
-    "articles/ai-verification-crisis.html": "d9096271f86c8687c371d7cb97f9c24dd7dbfb6b9ec20423c4ee782071cbe3a0",
-    "article-snapshots/5ebc4e3b3fce347c64b25e10933bf1104775d77fccc65eac819b62d71e4be00c/ai-verification-crisis.html": "8a5cb4d106cc0e8a72dd8df4646d2db7abae5eb28febc5d2f7a4cae16ff3ee5f",
+    "articles/ai-verification-crisis.html": "df5863eb534665ea0ccbdeb68a8f92dc308a2e399b27654fe80d5379002b88d7",
+    "article-snapshots/1b1eaabe1523df25d5ecc29f769ccf5e8c4c897e57aab4c990347274a6d4e001/ai-verification-crisis.html": "fdf609ce782b561c68c082a49a9f8014f14ffb3b11b641cb63824122cc8464eb",
     "article-media/2d4e237d21021bcb6c62b5ce9ab10daffc4e93b521a20f3b6a707a3531781739/cover.jpg": "2d4e237d21021bcb6c62b5ce9ab10daffc4e93b521a20f3b6a707a3531781739",
     "article-media/5ba399aa0ca2dc3e492e58292358870926fb5acd7fdd958c63e2e71541d6994d/cover-social.jpg": "5ba399aa0ca2dc3e492e58292358870926fb5acd7fdd958c63e2e71541d6994d",
-    "articles/beyond-embeddings.html": "e0432e8e60d1c96d04a91d4fe2f1ba94f7e7c1a360eebf752727c849fbd443c7",
-    "article-snapshots/a4962042f496895a29d51f3c2583eebde8c1dd10d33541243e63a8356893bb51/beyond-embeddings.html": "1317e83eefe1e15901b3592c3d9d6ec9961a7181f88a6bdd1b5b846746ac139c",
+    "articles/beyond-embeddings.html": "4d62cf01a2f4bf33ca6e18e5118ccf0ac43247b2cfff07d81f4174d2e77c97de",
+    "article-snapshots/a2919f1944be7bc961e45f931ea127b3178191f9bbf6c778c7eeba587833605f/beyond-embeddings.html": "34a60c80b687c1a033109a6c70e02ac062693ebf909461559a29692ac89ad02f",
     "article-media/c1f333b5145b75b144562e218b73946ba77083fba5c1d30a8a8b43ef2659fc5a/cover.jpg": "c1f333b5145b75b144562e218b73946ba77083fba5c1d30a8a8b43ef2659fc5a",
     "article-media/7d220ce3249c461ada25c5b12dd825283362eef960822a58ad95b1f38a4db62b/traditional-and-behavioral.webp": "7d220ce3249c461ada25c5b12dd825283362eef960822a58ad95b1f38a4db62b",
     "article-media/38e49d4bb130df44098c0b70e3e6ac952b51d1b8822822a429ae15ed930402ea/llm-as-judge.webp": "38e49d4bb130df44098c0b70e3e6ac952b51d1b8822822a429ae15ed930402ea",
@@ -1656,8 +1656,8 @@
     "article-media/c3b69024bc558f1b246c0135e7fceb55cbf77e4a8984e286285b57c13aaeaa37/drift-response-tiers.webp": "c3b69024bc558f1b246c0135e7fceb55cbf77e4a8984e286285b57c13aaeaa37",
     "article-media/e09b0fc781b0930aa9671ef0ca728d286828e0e9c8d47e6696d1976b0b1381ee/end-to-end-control.webp": "e09b0fc781b0930aa9671ef0ca728d286828e0e9c8d47e6696d1976b0b1381ee",
     "article-media/943cc2b0ba6d097701efdd5c358e26e007a66b5d1077d71f672dcc040baf4936/cover-social.jpg": "943cc2b0ba6d097701efdd5c358e26e007a66b5d1077d71f672dcc040baf4936",
-    "articles/cheaper-code-not-cheaper-engineers.html": "bee76a41773c73b5e9a37c2b1bb6533ffd20045e986dace12d414a4b3df98a62",
-    "article-snapshots/651cd1ae7bbbd7e47495ad448add1f05233f55705901e322e1681b7dd8945fd8/cheaper-code-not-cheaper-engineers.html": "4a688952fe94b584ca4f0473df0cbd233914fd85121c01293bbb39ecb657e303",
+    "articles/cheaper-code-not-cheaper-engineers.html": "558bf4514c0d16431ca651e0279a9d72c2ee3c15c1969186a191cb22a942fc29",
+    "article-snapshots/104974a2c7f9bf6ae1203550e75c36d5e5248dbcd3e0e6bb33fb67b01f7dbd5b/cheaper-code-not-cheaper-engineers.html": "76896e7aa6c8f04a7b939d8b015f0c3f0ffc7c5ae6450fc7fb0c37892e60ebdc",
     "article-media/30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada/cover.webp": "30cf9ca54d1cc723544254912c73e54eb5934125cfb35064a7878d1930c33ada",
     "article-media/641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d/fig02-two-prices.webp": "641404d2cf139220826d2c0b4e039d69bbd63732b5dd0b755ab69d9cef13f61d",
     "article-media/8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf/fig03-task-to-delivery.webp": "8ab47d0d1b77f97501358dd91c0560f7e0c3ac8c2d5a71067ac26d2aadef2aaf",
@@ -1667,8 +1667,8 @@
     "article-media/eaecc6bb167b45f7065220aab30849b3fa60191a35c69a332f15fb934651d185/fig12-pay-by-level.webp": "eaecc6bb167b45f7065220aab30849b3fa60191a35c69a332f15fb934651d185",
     "article-media/765df582e50bddefa0fe06438f505077cc8fff01e71b13edcac1538be701d182/cover-social.jpg": "765df582e50bddefa0fe06438f505077cc8fff01e71b13edcac1538be701d182",
     "article-media/e0f2d0596bfa66ecc2335150b55dfa6cfc1b640f75057acc44b5e8ad58791a2d/reading-r4.pdf": "e0f2d0596bfa66ecc2335150b55dfa6cfc1b640f75057acc44b5e8ad58791a2d",
-    "articles/the-sdlc-is-out-of-balance.html": "a7cd6589dad9536c579fa0a06267dad12ef895550f42c46c38f3dcc134d6a254",
-    "article-snapshots/26572ba00db727d1f91780a1d0ebc28db75b75485b00cf3cb3d857b48b8b5c55/the-sdlc-is-out-of-balance.html": "2a143d4a03d2d6a0e9e772a529236f70d3fc616381240adb13e2c66cadcb581a",
+    "articles/the-sdlc-is-out-of-balance.html": "38d9f6ccefecaf4bb528de1070e2554ab590478f02972a8ca2fc2b7d7168bbe2",
+    "article-snapshots/d363553481118901a5c079822f5b5a9482ef5ff595ca881c33f3480569d9eaca/the-sdlc-is-out-of-balance.html": "1e765211a796dde813499a729d3311fd8ef46fbc9cb8bcd9513e207992a171b6",
     "article-media/fe76db95cbedba54934895fa21139654399b41b7c820c1974ad3fef410223e5f/hero-web.jpg": "fe76db95cbedba54934895fa21139654399b41b7c820c1974ad3fef410223e5f",
     "article-media/e9c3a80d51e554bc46719133faa73fec2d11fae3e80bee5eba2969b9472deac7/delivery-capacity-r6.webp": "e9c3a80d51e554bc46719133faa73fec2d11fae3e80bee5eba2969b9472deac7",
     "article-media/a2e3bbf68aff502306ba2ada61e75690eb81a3fffdf200a1034223983827097a/review-learning-r7.webp": "a2e3bbf68aff502306ba2ada61e75690eb81a3fffdf200a1034223983827097a",
@@ -1676,8 +1676,8 @@
     "article-media/8082d70ee11d652202f57db57cb427c704de971ba734b26905febc1ee000526f/asymmetry-r9.webp": "8082d70ee11d652202f57db57cb427c704de971ba734b26905febc1ee000526f",
     "article-media/7144d8165842a07ac8194e88a7301b777f11dac41ca1dcf8d88f6ba4cbecb27f/hero-web-social.jpg": "7144d8165842a07ac8194e88a7301b777f11dac41ca1dcf8d88f6ba4cbecb27f",
     "article-media/60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e/reading-r14.pdf": "60820857da0464e8b7ec76796fe197c2f8c2c55ac05584c0bc01b95714f50c0e",
-    "articles/thinking-systems.html": "2106a5ed4f2863c5e9d73d3d76afe473f7033f87b1fa094e5f2e9298fb6cc8fe",
-    "article-snapshots/b61ad86f68f217b4faca78f93b34f35034bbf10a3d70430589bbac02ee5c8c71/thinking-systems.html": "2fc756fc8ec976449f80869778190f85403b05a8b7543260fa78374ebc11177b",
+    "articles/thinking-systems.html": "82442ceb81895e909582ae9ec7a57be5bd55dc6ce54676e60b2e1e25b6da1307",
+    "article-snapshots/7575867c9dd36aeeb697e9aa0d4f167491a10aa1fdc7ca781afb12855f984d2d/thinking-systems.html": "1d1cb1e28179dc83f332891fa22cdca40e001a0c47fe035b6042dd983d7ccbc7",
     "article-media/b68b465d8f611f72c8f4d9e95eaad457c1e40761154d90112ed128d7ecd47dd2/cover.jpg": "b68b465d8f611f72c8f4d9e95eaad457c1e40761154d90112ed128d7ecd47dd2",
     "article-media/bb70b4d0907ed3672055b0aacd58ca6bb35ef9154aecfb151705de58127eb2ae/diagram-1.webp": "bb70b4d0907ed3672055b0aacd58ca6bb35ef9154aecfb151705de58127eb2ae",
     "article-media/593e5212280ebabadb49ddc4c56e0bc4ba6908f659a9b466b462e7331680e27d/diagram-2.webp": "593e5212280ebabadb49ddc4c56e0bc4ba6908f659a9b466b462e7331680e27d",
@@ -1692,7 +1692,7 @@
     "theme.js": "6500c6baeb508580d979b799fe8f2db5a031bc8cec6461da6c5598d28275de5a",
     "archive.js": "bf1b9e42356b282f3c08f7763a7a59263241c752df5dd9ee776a6b0bf86b0caa",
     "navigation.js": "f2220ac1e699cd32ce6501b829cda27f976160a56efa2d73d578cededc04dd8f",
-    "styles.css": "0870a05971cea4bd0cef5f7b4a110d1d31f76eeabb840224705727076dded77d",
+    "styles.css": "c78a92fc66a6dc59b0449e1fc0501d85cc07b79d9380a868d853a5301d7240da",
     "space.js": "c8b91326e9a1206e8fbd219ebadc7160fa2a639ffc58fa0f6063ed86e53f2d23",
     "assets/favicon.svg": "a27a6f79b42bfa41fa8a8d3fe39e3c9570bcd992410c91a17d021de4dc28636e",
     ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
@@ -1701,11 +1701,11 @@
     "assets/writing-paradigm.svg": "02def4e19d34b76462f5e74bbe916323ff56a50d3e97a02834b3adf92723b31f",
     "runtime/4a2b54d2e0259ae05b330437c99637066b29f5a89227647a85901b0976dece84/analytics.js": "4a2b54d2e0259ae05b330437c99637066b29f5a89227647a85901b0976dece84",
     "publication-index.json": "07a48dd12e058854bf1eb4ea8149dbc0587a3e3ef4e8d00e57a1e09065be5d65",
-    "runtime/37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489/theme.js": "6500c6baeb508580d979b799fe8f2db5a031bc8cec6461da6c5598d28275de5a",
-    "runtime/37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489/space.js": "c8b91326e9a1206e8fbd219ebadc7160fa2a639ffc58fa0f6063ed86e53f2d23",
-    "runtime/37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489/archive.js": "bf1b9e42356b282f3c08f7763a7a59263241c752df5dd9ee776a6b0bf86b0caa",
-    "runtime/37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489/navigation.js": "f2220ac1e699cd32ce6501b829cda27f976160a56efa2d73d578cededc04dd8f",
-    "runtime/37411fce6ed352016c682a10ca6c3099bd2522b14d7fcc47235a1a0b9724c489/styles.css": "0870a05971cea4bd0cef5f7b4a110d1d31f76eeabb840224705727076dded77d",
+    "runtime/d71bafa834f87d4c13721009134c466fdc0cff7e37ef951fb1494faed79389a2/theme.js": "6500c6baeb508580d979b799fe8f2db5a031bc8cec6461da6c5598d28275de5a",
+    "runtime/d71bafa834f87d4c13721009134c466fdc0cff7e37ef951fb1494faed79389a2/space.js": "c8b91326e9a1206e8fbd219ebadc7160fa2a639ffc58fa0f6063ed86e53f2d23",
+    "runtime/d71bafa834f87d4c13721009134c466fdc0cff7e37ef951fb1494faed79389a2/archive.js": "bf1b9e42356b282f3c08f7763a7a59263241c752df5dd9ee776a6b0bf86b0caa",
+    "runtime/d71bafa834f87d4c13721009134c466fdc0cff7e37ef951fb1494faed79389a2/navigation.js": "f2220ac1e699cd32ce6501b829cda27f976160a56efa2d73d578cededc04dd8f",
+    "runtime/d71bafa834f87d4c13721009134c466fdc0cff7e37ef951fb1494faed79389a2/styles.css": "c78a92fc66a6dc59b0449e1fc0501d85cc07b79d9380a868d853a5301d7240da",
     "media/9cd6654775f7265c8f8b89bff1b440546fe6ae7e1c001837e0c18f60d4040cdc/favicon.svg": "a27a6f79b42bfa41fa8a8d3fe39e3c9570bcd992410c91a17d021de4dc28636e",
     "media/9cd6654775f7265c8f8b89bff1b440546fe6ae7e1c001837e0c18f60d4040cdc/vitalii-oborskyi-cutout.webp": "4fa21ced928b1e79db5e0f8105fecb2a1052a9e27c40e3eba97fd7cbb72181ae",
     "media/9cd6654775f7265c8f8b89bff1b440546fe6ae7e1c001837e0c18f60d4040cdc/vitalii-oborskyi.jpg": "5321e48f08b075cb1cbd522d0f36bc01276aece65d1a04cf09102aa5dd2b59bc",
@@ -1802,6 +1802,6 @@
     "snapshots/bd58d1e1ee4250149c2c193cbfcefa1f65ba663279fd9c1a983aea810bfd0920/index.html": "e4bbf6e735ef6b9d3c89d7412e12a1288f2b73b9d47e3097c71419f518b29fd2",
     "snapshots/bed37cc707c2ab1626565d25a47ffc285ee0999e1b7cf9a781085902e44bfd46/research.html": "2df8c90711ca2e92ad8f3139dafd2a8f4ed8d038d78c115da1f92594386cd124",
     "snapshots/d01db7e0413c8492a9bc7e1f37eca13de3fe901585c7a1ce8db237c89320f647/writing.html": "eef3b91329720bf60b4aaf9e08208bd9ce75790be77b21c2757638c7af7a6fb4",
-    "site-revision.json": "bdfa15deebb6345ef64505b191cc6b24430e22cbc030ac9d8ac2e02f23943cb2"
+    "site-revision.json": "4990c12d875bd6fbf4cc2298852298ccd0457690a67fd0f6b9672bc0a98546bd"
   }
 }

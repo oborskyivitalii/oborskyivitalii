@@ -758,33 +758,6 @@ h2 {
 .mention-links a {
   padding-block: 6px;
 }
-/* Source detail stays one keyboard-reachable step below the summary entry. */
-.source-details {
-  margin-top: 12px;
-  font-size: 14px;
-}
-.source-details > summary {
-  cursor: pointer;
-  padding-block: 8px;
-  color: var(--muted);
-}
-.source-details > summary:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-.source-details > :not(summary) {
-  margin-top: 10px;
-}
-.ack-grid .source-details p,
-.working-notes p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0 0 10px;
-}
-.working-notes {
-  margin-top: 18px;
-}
 .writing-summary {
   color: var(--muted);
   font-size: 14px;
