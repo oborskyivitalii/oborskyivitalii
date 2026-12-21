@@ -1,8 +1,9 @@
 {
   "base_sha": "67d0a0fe2fae27460df807d022755f0bc16535a5",
-  "scope_sha256": "5558eb9daed51c08f8820e0df1389b03cfd14091d3dd3c28702b1e50ed07bd24",
+  "scope_sha256": "e66b47d27abf9c2f312d9e1952f4386c11e34f3de865f37b48297650641ddc17",
   "paths": [
     "tests/color-motion-contract.test.cjs",
+    "tests/fixtures/publication-records.cjs",
     "tests/release-controller.test.cjs",
     "tests/staging-regression.test.cjs",
     "tools/quality/analytics-browser.cjs",
@@ -14,6 +15,6 @@
   "sections": [
     "Keeping this guide current"
   ],
-  "rationale": "This PR ships the issue 253 site change on top of the already merged runtime registration (PR 289). tools/quality/analytics-browser.cjs adds an automated-browser journey (unmodified context, navigator.webdriver true) that must render no beacon and make no vendor request across direct entry, history navigation, reload and a new document (AC04); the tests that name the current Color runtime now name issue253-related-reading; tools/quality/scanners.cjs admits the regenerated snapshot directory name for two reviewed inventory files, recorded as checksum-only rows in secrets-issue172.json, and secrets-issue253.json records the regenerated public hashes. This guide does not describe the analytics journeys, runtime-identity families or secret-ledger rows, so no harness rule, check or delivery control it describes changes.",
+  "rationale": "This PR ships the issue 253 site change on top of the already merged runtime registration (PR 289). tools/quality/analytics-browser.cjs adds an automated-browser journey (unmodified context, navigator.webdriver true) that must render no beacon and make no vendor request across direct entry, history navigation, reload and a new document (AC04); the tests and the publication-records fixture that name the current Color runtime now name issue253-related-reading; tools/quality/scanners.cjs admits the regenerated snapshot directory name for two reviewed inventory files, recorded as checksum-only rows in secrets-issue172.json, and secrets-issue253.json records the regenerated public hashes. This guide does not describe the analytics journeys, runtime-identity families or secret-ledger rows, so no harness rule, check or delivery control it describes changes.",
   "reviewer_execution": "A fresh nonauthor reviewer subagent (afe3b3a6eae9237f1) reviewed this site change byte-identically on its earlier branch, reproduced the engine identity, archive hash and edition fingerprints, confirmed the ledger rows, found no weakened gate and confirmed this guide's disposition is unchanged after checking Keeping this guide current and Delivery routes and controls. Its low findings (production smoke does not assert its own analytics requests, history step adds little over direct entry, duplicated hosted regex) are recorded on issue 253 and not addressed. Moving the change onto the new main and this receipt were not re-read by a fresh reviewer."
 }
