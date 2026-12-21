@@ -1,26 +1,14 @@
 {
-  "base_sha": "dd71b0a45532bd1763dd338c0390d2fca88c18df",
-  "scope_sha256": "3b5509e05315a019a4f7e2b46b2a40fee7a6c51e5b1a8910c74e199025825044",
+  "base_sha": "00fd6535c1c55923b49e288cbe4d2cad0f91bd14",
+  "scope_sha256": "b173a871a4add6e1c7c1855dfe455094648963e36a0cfea3eb2574f418516a6f",
   "paths": [
-    "tests/article-delivery.test.cjs",
-    "tests/color-motion-contract.test.cjs",
-    "tests/fixtures/delivery.cjs",
-    "tests/fixtures/publication-records.cjs",
-    "tests/publication-records.test.cjs",
-    "tests/reader-controller.test.cjs",
-    "tests/release-controller.test.cjs",
-    "tests/staging-regression.test.cjs",
-    "tools/quality/scanners.cjs",
-    "tools/quality/secrets-issue172.json",
-    "tools/quality/secrets-issue253.json",
-    "tools/release/edition.cjs",
-    "tools/release/rights.cjs",
-    "tools/staging/package.cjs"
+    "tools/quality/color-motion-contract.cjs",
+    "tools/quality/secrets-issue253.json"
   ],
   "disposition": "unchanged",
   "sections": [
     "Keeping this guide current"
   ],
-  "rationale": "This PR adds the production RSS feed (issue 253 AC03): tools/release/edition.cjs writes feed.xml and one head feed link, tools/site/snapshot.cjs and tools/release/rights.cjs admit the new production host file without requiring it from archived pre-feed releases (an automated Codex review finding), and the shared footer links the feed. The footer template change gives the document engine a new reviewed identity, registered in tools/quality/color-motion-contract.cjs with the Issue183 runtime files unchanged; tests that name the current identity follow it. tools/staging/package.cjs gains an opt-in absolute sourceRoot used only for rights verification, which only the archived-source consumer test passes, and that test now packages with the current packager. The secret ledgers record the new public hashes. This guide lists no production host files and does not describe packager options, so no harness rule, check or delivery control it describes changes; the feed is documented in guides/SITE-SEO.md.",
-  "reviewer_execution": "A fresh nonauthor reviewer subagent (a27533312f4df0e36) reviewed the branch against origin/main, found no weakened gate, and confirmed this guide's disposition is unchanged. Its major finding (feed order) and minor findings (silent index fallback, entity decoding, single feed link check, acceptance scope text) were fixed by the authoring agent in the following commit; its duplicated-ledger note was checked and the Base64 rows exist only where the scanner requires them. The fixes and this receipt were not re-read by a fresh reviewer."
+  "rationale": "This PR registers, on protected main and before the site change itself, the reviewed Color runtime family issue253RelatedReading in tools/quality/color-motion-contract.cjs (new document engine identity, archive.js hash and the plain, staging and production fingerprints derived from them) and records those five public hashes in tools/quality/secrets-issue253.json. It is a data-only allowlist entry following the existing family pattern. This guide does not describe runtime-identity families or secret-ledger rows, so no harness rule, check or delivery control it describes changes.",
+  "reviewer_execution": "A fresh nonauthor reviewer subagent (afe3b3a6eae9237f1) reviewed the full site branch that contains this family entry and these ledger rows byte-identically, reproduced the engine identity, archive hash and edition fingerprints, confirmed every ledger row's SHA-1 matches its value, found no weakened gate, and confirmed this guide's disposition is unchanged after checking the sections Keeping this guide current and Delivery routes and controls."
 }
