@@ -83,6 +83,7 @@
       "verification",
       "operating-models"
     ],
-    "cheaper-code-engineers": ["ai-delivery", "software-economics", "career", "human-ai"]
+    "cheaper-code-engineers": ["ai-delivery", "software-economics", "career", "human-ai"],
+    "who-verifies-the-specification": ["verification", "ai-delivery", "software-economics", "agents"]
   }
 }

@@ -1040,6 +1040,30 @@
         "summary": "The AI code crisis is more than a code review bottleneck. Explore verification capacity, comprehension debt and changes needed for sustainable software delivery."
       }
     },
+    "publication-32": {
+      "kind": "local-article",
+      "article": "who-verifies-the-specification",
+      "edition": {
+        "@type": "Article",
+        "name": "Who Verifies the Specification?",
+        "url": "articles/who-verifies-the-specification.html",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Vitalii Oborskyi",
+          "url": "https://vitaliioborskyi.ai/"
+        }
+      },
+      "editions": [],
+      "discussions": [],
+      "presentation": {
+        "topic": "delivery",
+        "kind": "Article",
+        "publisher": "Author site",
+        "archiveYear": "2026",
+        "summary": "Rattle makes reading proofs unnecessary, but someone still has to review the contracts. Where verification work moves when proof generation gets cheap, and when it disappears."
+      }
+    },
     "publication-31": {
       "kind": "local-article",
       "article": "cheaper-code-engineers",
@@ -1096,6 +1120,9 @@
     }
   },
   "structuredOrder": [
+    {
+      "record": "publication-32"
+    },
     {
       "record": "publication-31"
     },
