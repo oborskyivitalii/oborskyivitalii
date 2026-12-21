@@ -3,6 +3,7 @@ window.SiteArticleTags=(function articleTags() {
   const limit = 200000;
   const id = /^[a-z][a-z0-9-]{0,79}$/;
   const key = /^[a-z][a-z0-9-]{0,79}:(en|uk)$/;
+  const hosted = /^articles\/[a-z][a-z0-9-]{0,79}\.html$/;
   let cached = null,
     cachedKey = '';
   function exact(value, keys) {
@@ -96,6 +97,8 @@ window.SiteArticleTags=(function articleTags() {
   }
   function related(data, reader) {
     tags(reader.tags, data.vocabulary);
+    // Articles hosted on this site lead, so the next step keeps the reader here;
+    // platform-only publications fill the remaining places (issue 253 AC03).
     return data.articles
       .filter((article) => article.id !== reader.publication)
       .map((article) => {
@@ -109,6 +112,7 @@ window.SiteArticleTags=(function articleTags() {
       .filter((row) => row.overlap > 0)
       .sort(
         (a, b) =>
+          Number(hosted.test(b.article.url)) - Number(hosted.test(a.article.url)) ||
           b.score - a.score ||
           b.overlap - a.overlap ||
           (a.article.id < b.article.id ? -1 : a.article.id > b.article.id ? 1 : 0)
