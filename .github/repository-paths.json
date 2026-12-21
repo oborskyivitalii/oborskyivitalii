@@ -9499,6 +9499,18 @@
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md"
     },
+    "review/issue-283": {
+      "kind": "directory",
+      "purpose": "Issue 283 article figure master and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-283/workflow-guide-evidence.json": {
+      "kind": "file",
+      "purpose": "Issue 283 article figure master and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
     "review/issue-31": {
       "kind": "directory",
       "purpose": "Dated issue 31 implementation analysis and review evidence linked from its owning issue and PR.",
