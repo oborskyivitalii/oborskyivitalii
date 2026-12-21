@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "repository": "oborskyivitalii/oborskyivitalii",
+  "issue": 283,
+  "issue_url": "https://github.com/oborskyivitalii/oborskyivitalii/issues/283",
+  "criteria": [
+    {
+      "id": "AC01",
+      "intent": "An original draft, short summary and source-linked claim review that separate documented capabilities, assumptions, illustrative scenarios and empirical findings, with the preview status rechecked at editorial review.",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI"],
+      "gates": ["EDITORIAL", "EVIDENCE"]
+    },
+    {
+      "id": "AC02",
+      "intent": "The worked refund counterexample, the stable-specification countercase and an accessible figure of which guarantees extend from business intent through code to external effects, with untested pseudocode and synthetic figures labelled.",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["STYLE"],
+      "gates": ["EDITORIAL", "VISUAL"]
+    },
+    {
+      "id": "AC03",
+      "intent": "A small comparison table of effort, quality and recovery measures with a falsification condition, and no claims of zero-cost verification, inevitable constraint migration or independent validation of UA.",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["STYLE"],
+      "gates": ["EDITORIAL", "INDEPENDENT"]
+    },
+    {
+      "id": "AC04",
+      "intent": "The existing editorial workflow, provenance checks, canonical article metadata and Writing catalog are used; internal links, citations, accessible rendering and mobile layout are checked in preview; author review and unresolved issues are recorded.",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["CURRENT-RI", "RI-CI"],
+      "gates": ["VISUAL", "INDEPENDENT", "DELIVERY"]
+    },
+    {
+      "id": "AC05",
+      "intent": "A site-first distribution plan that keeps later Medium and LinkedIn editions separate, with dated links on the Writing card once available; publication and external posting remain separate decisions.",
+      "automated_scope": "Existing RI, RI-CI and bounded style checks establish inventory, freshness and routing only. Native publisher, Basic and reader checks, human review, hosted staging and actual deployment remain explicit external gates; no editorial or delivery acceptance is inferred from metadata.",
+      "checks": ["STYLE"],
+      "gates": ["EDITORIAL", "DELIVERY"]
+    }
+  ],
+  "checks": {
+    "CURRENT-RI": {
+      "kind": "unittest",
+      "test": "test_issue31_acceptance.Issue31AcceptanceTests.test_complete_catalog_and_fresh_generated_views"
+    },
+    "RI-CI": {
+      "kind": "unittest",
+      "test": "test_ri_ci.RICICouplingTests.test_current_repository_map_and_ci_routes"
+    },
+    "STYLE": {
+      "kind": "unittest",
+      "test": "test_code_style.CodeStyleRepositoryTests.test_current_repository_guard"
+    }
+  },
+  "gates": {
+    "EDITORIAL": {
+      "kind": "human",
+      "description": "The author accepted the thesis on 21 December 2026 and reviews the manuscript on the PR preview. Record the author's manuscript decision, the publication date and any successor edition. No merge, production or platform authority is supplied."
+    },
+    "EVIDENCE": {
+      "kind": "human",
+      "description": "Every quote and number was checked against the pinned Rattle sources (commit 3237c149) and the Anthropic study by the reference-checker role on 21 December 2026; the author's own articles were confirmed from the catalog. Recheck Rattle's preview status before publication."
+    },
+    "VISUAL": {
+      "kind": "human",
+      "description": "Inspect the actual desktop and mobile reader on the PR preview: figure, caption, pseudocode blocks, table, references and the social preview remain readable and match the text."
+    },
+    "INDEPENDENT": {
+      "kind": "human",
+      "description": "Fresh nonauthor reviewer results and dispositions are recorded in the PR before Ready."
+    },
+    "DELIVERY": {
+      "kind": "human",
+      "description": "Exact-source native checks, staging, the owner's own merge of the admitted head, production rights and verification of the served article. Agents never merge."
+    }
+  }
+}

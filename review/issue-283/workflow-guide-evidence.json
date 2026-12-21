@@ -1,0 +1,13 @@
+{
+  "base_sha": "00fd6535c1c55923b49e288cbe4d2cad0f91bd14",
+  "scope_sha256": "43015455d0098e943b24e6d08efc7584bf82711d36196be59fcbb8d226f031ac",
+  "paths": [
+    ".github/ri-ci-map.json",
+    "tools/quality/color-motion-contract.cjs",
+    "tools/quality/secrets-issue253.json"
+  ],
+  "disposition": "unchanged",
+  "sections": ["Keeping this guide current", "Delivery routes and controls"],
+  "rationale": "This PR registers, ahead of the issue 283 content PR, the production Color edition identity that the new Rattle verification article sitemap entry produces, and the issue 283 acceptance policy. tools/quality/color-motion-contract.cjs gains families.issue283RattleVerification, which spreads the reviewed Issue278 family and sets only the production fingerprint, with plain and staging null as in the issue 172 precedent; tools/quality/secrets-issue253.json gains the one matching public identity row; .github/ri-ci-map.json only adds .github/acceptance/issue-283.json to the existing acceptance-policy check group and refreshes the reviewed source identity. No runtime file, check, route, gate or delivery control changes, and site output is unchanged, so Keeping this guide current and Delivery routes and controls stay accurate.",
+  "reviewer_execution": "Pending: no fresh nonauthor reviewer has run on this registration yet. The implementing session derived the production fingerprint by building the production Color edition from the issue 283 content branch with tools/release/edition.cjs (the same route as tests/release-controller.test.cjs). An independent reviewer must reproduce it and record its result in the PR before Ready."
+}

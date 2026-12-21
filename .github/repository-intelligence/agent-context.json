@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "4dbd28baad45d641aea33642f802f56242ce011dc7ba463e26226281d65d634c",
+    "digest": "badeb63559e5ca9de2a3b3bc26945399cdf07fb0bd6198742113ff6b7bdb5231",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -341,6 +341,10 @@
       },
       {
         "path": ".github/acceptance/issue-280.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-283.json",
         "identity_mode": "tracked"
       },
       {
@@ -5345,6 +5349,10 @@
       },
       {
         "path": "review/issue-280/workflow-guide-evidence.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-283/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -14622,6 +14630,17 @@
         "AGENTS.md"
       ],
       "title": "issue-280.json"
+    },
+    {
+      "path": ".github/acceptance/issue-283.json",
+      "kind": "file",
+      "purpose": "Issue283 acceptance policy for the native Rattle verification article and its production runtime registration.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-283.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -28379,6 +28398,17 @@
       "purpose": "Issue280 source-bound independent workflow-guide review disposition for covered control changes.",
       "role": "history",
       "owner": "review/REVIEW-TEMPLATE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
+    },
+    {
+      "path": "review/issue-283/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue 283 article figure master and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
       "instructions": [
         "AGENTS.md"
       ],
@@ -52748,6 +52778,16 @@
       "path": "review/issue-280",
       "kind": "directory",
       "purpose": "Issue280 independent review dispositions.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "path": "review/issue-283",
+      "kind": "directory",
+      "purpose": "Issue 283 article figure master and source-bound review evidence.",
       "role": "history",
       "owner": "CONTRIBUTING.md",
       "instructions": [
