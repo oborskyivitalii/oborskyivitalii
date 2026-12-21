@@ -35,6 +35,8 @@ const reviewedDocumentClients = new Set([
   'edcbfe22b3ffb0ef28965e800047ceafd6ca7f593812b5b9092050394c1a9e1e',
   // Issue278 adds Research external references; client runtime bytes are unchanged.
   'bf41e67b41c7c5cdf969c15a523543f3f46c059452bfe2992b8f57371b097eef',
+  // Issue253 ranks hosted articles first in related reading; only archive.js changes.
+  'fbaca7762dcba8d17e7618bf42a496b23e9b03fe261688a4219d85b1da6c1ff6',
 ]);
 
 function fingerprint(components, files) {

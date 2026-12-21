@@ -176,8 +176,56 @@ async function isolationJourney(browser) {
     model: 'actual adapter; vendor stub and local network sink',
     pass: true,
     observations,
+    automation: await automationJourney(browser, origin, adapter, documents),
     liveTelemetryValidated: false,
   };
+}
+
+// The same adapter in an unmodified automated context (navigator.webdriver, as in CI
+// checks and production smoke) loads no SDK on direct entry, client navigation,
+// reload or a new document (issue 253 AC04).
+async function automationJourney(browser, origin, adapter, documents) {
+  let vendors = 0;
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  try {
+    await context.route('**/*', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.href === 'https://static.cloudflareinsights.com/beacon.min.js') {
+        vendors++;
+        await route.fulfill({ contentType: 'text/javascript', body: '' });
+      } else if (url.origin === origin && documents.has(url.pathname)) {
+        await route.fulfill({
+          contentType: 'text/html',
+          body:
+            '<!doctype html><title>Automation fixture</title><h1>Fixture</h1>' +
+            '<script>' +
+            adapter +
+            '</script>',
+        });
+      } else await route.abort('blockedbyclient');
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(6000);
+    page.setDefaultNavigationTimeout(30000);
+    const steps = [];
+    const observe = async (step) => {
+      assert.equal(await page.evaluate(() => navigator.webdriver), true, 'automated context');
+      assert.equal(await page.locator('#site-cloudflare-beacon').count(), 0, step);
+      steps.push(step);
+    };
+    await page.goto(origin + '/author/articles/fixture.html?entry=direct#content');
+    await observe('direct');
+    await page.evaluate(() => history.pushState({}, '', '../writing.html'));
+    await observe('history');
+    await page.reload();
+    await observe('reload');
+    await page.goto(origin + '/author/');
+    await observe('document');
+    assert.equal(vendors, 0, 'an automated browser never requests the SDK');
+    return { steps, vendors };
+  } finally {
+    await context.close();
+  }
 }
 function cases(engine) {
   return [

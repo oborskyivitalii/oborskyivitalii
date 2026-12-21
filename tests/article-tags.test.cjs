@@ -258,6 +258,39 @@ test('related reading ranks overlap, excludes self, uses stable ties and returns
   assert.equal(api.related(data, { tags: ['society'], publication: null }).length, 1);
 });
 
+test('related reading puts articles hosted on this site before platform-only publications', () => {
+  const data = index();
+  data.articles = [
+    {
+      id: 'platform-best',
+      title: 'Platform best match',
+      url: 'https://example.com/platform-best',
+      language: 'en',
+      tags: ['architecture', 'verification'],
+    },
+    {
+      id: 'hosted-partial',
+      title: 'Hosted partial match',
+      url: 'articles/hosted-partial.html',
+      language: 'en',
+      tags: ['architecture', 'society'],
+    },
+    {
+      id: 'hosted-unrelated',
+      title: 'Hosted without shared tags',
+      url: 'articles/hosted-unrelated.html',
+      language: 'en',
+      tags: ['society'],
+    },
+  ];
+  const reader = { tags: ['architecture', 'verification'], publication: null };
+  // A hosted match leads even with a lower score; relevance is still required.
+  assert.deepEqual(
+    api.related(data, reader).map((article) => article.id),
+    ['hosted-partial', 'platform-best']
+  );
+});
+
 test('stream reader rejects wrong MIME, malformed UTF8, byte overflow and cancellation', async () => {
   const signal = new AbortController().signal;
   assert.equal(
