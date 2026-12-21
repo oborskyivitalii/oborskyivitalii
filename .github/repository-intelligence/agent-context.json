@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "4dbd28baad45d641aea33642f802f56242ce011dc7ba463e26226281d65d634c",
+    "digest": "5ba85c724dcaa4c2d64981ab72b8276c5c48363ad6210ef64e183a59c910aafe",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -341,6 +341,10 @@
       },
       {
         "path": ".github/acceptance/issue-280.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-283.json",
         "identity_mode": "tracked"
       },
       {
@@ -14622,6 +14626,17 @@
         "AGENTS.md"
       ],
       "title": "issue-280.json"
+    },
+    {
+      "path": ".github/acceptance/issue-283.json",
+      "kind": "file",
+      "purpose": "Issue102 analytics AC policy: bounded source checks and explicit browser/live gates.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-283.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
