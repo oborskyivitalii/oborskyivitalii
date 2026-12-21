@@ -17,7 +17,7 @@
   ],
   "source_identity": {
     "algorithm": "sha256-path-inventory-v1",
-    "digest": "8f36e07d1ced754aebd65fdaa81604cfe779a7a8a2979e95709a759159fae8d1",
+    "digest": "ff879b84b4097fa9e906eff308c7c61ff7ffc79d5376d0f86e76299b616eeef1",
     "inputs": [
       {
         "path": ".agents/skills/EDITORIAL-SOURCES.md",
@@ -341,6 +341,10 @@
       },
       {
         "path": ".github/acceptance/issue-280.json",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": ".github/acceptance/issue-283.json",
         "identity_mode": "tracked"
       },
       {
@@ -5365,6 +5369,10 @@
       },
       {
         "path": "review/issue-283/figures/fig01-guarantee-chain.svg",
+        "identity_mode": "tracked"
+      },
+      {
+        "path": "review/issue-283/workflow-guide-evidence.json",
         "identity_mode": "tracked"
       },
       {
@@ -14678,6 +14686,17 @@
         "AGENTS.md"
       ],
       "title": "issue-280.json"
+    },
+    {
+      "path": ".github/acceptance/issue-283.json",
+      "kind": "file",
+      "purpose": "Issue283 acceptance policy for the native Rattle verification article and its production runtime registration.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "issue-283.json"
     },
     {
       "path": ".github/acceptance/issue-31.json",
@@ -28494,6 +28513,17 @@
         "AGENTS.md"
       ],
       "title": "fig01-guarantee-chain.svg"
+    },
+    {
+      "path": "review/issue-283/workflow-guide-evidence.json",
+      "kind": "file",
+      "purpose": "Issue 283 article figure master and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "title": "workflow-guide-evidence.json"
     },
     {
       "path": "review/issue-31/2026-10-07-analysis.md",

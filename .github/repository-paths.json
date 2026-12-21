@@ -637,6 +637,12 @@
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
+    ".github/acceptance/issue-283.json": {
+      "kind": "file",
+      "purpose": "Issue283 acceptance policy for the native Rattle verification article and its production runtime registration.",
+      "role": "configuration",
+      "owner": ".github/ACCEPTANCE.md"
+    },
     ".github/acceptance/issue-31.json": {
       "kind": "file",
       "purpose": "Cleanup AC01\u2013AC11 mapped to source-bound deterministic tests and separate readiness gates.",
@@ -9548,6 +9554,12 @@
       "owner": "CONTRIBUTING.md"
     },
     "review/issue-283/figures/fig01-guarantee-chain.svg": {
+      "kind": "file",
+      "purpose": "Issue 283 article figure master and source-bound review evidence.",
+      "role": "history",
+      "owner": "CONTRIBUTING.md"
+    },
+    "review/issue-283/workflow-guide-evidence.json": {
       "kind": "file",
       "purpose": "Issue 283 article figure master and source-bound review evidence.",
       "role": "history",

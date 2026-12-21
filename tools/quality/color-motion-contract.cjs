@@ -1091,6 +1091,16 @@ families.issue278ExternalReferences = {
   staging: '3e56fc1d4f470d0fd79cbc21d2ca5f51067d8e737358b9ce0376f1e6824ff1d5',
   production: '075b98704067d31c4fc3ad3e8fe354676284023d6b283104b3c4efe8ca747d9e',
 };
+// Issue283 adds a native article sitemap entry. The production edition identity
+// changes; every runtime byte and behavior remains in the reviewed Issue278 family.
+// Plain/staging identities retain their original unique lookups.
+families.issue283RattleVerification = {
+  ...families.issue278ExternalReferences,
+  id: 'issue283-rattle-verification',
+  plain: null,
+  staging: null,
+  production: 'cdc13e0d7e03a93b60bd9804f6626bdcd0b6fd27ec90953ff7192150ae3a66fa',
+};
 // Expand only explicitly reviewed editions; an absent edition is never admitted.
 const runtimes = Object.entries(families).flatMap(([family, value]) =>
   ['plain', 'staging', 'production']
