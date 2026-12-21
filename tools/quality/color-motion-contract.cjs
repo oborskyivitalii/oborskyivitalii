@@ -1091,6 +1091,18 @@ families.issue278ExternalReferences = {
   staging: '3e56fc1d4f470d0fd79cbc21d2ca5f51067d8e737358b9ce0376f1e6824ff1d5',
   production: '075b98704067d31c4fc3ad3e8fe354676284023d6b283104b3c4efe8ca747d9e',
 };
+// Issue253 ranks hosted articles first in related reading. Only the archive runtime
+// changes inside the reviewed Issue278 family, with the document engine identity and
+// the edition identities derived from it.
+families.issue253RelatedReading = {
+  ...families.issue278ExternalReferences,
+  id: 'issue253-related-reading',
+  baseEngine: 'fbaca7762dcba8d17e7618bf42a496b23e9b03fe261688a4219d85b1da6c1ff6',
+  archive: '029e2d3d2e7c40ad960b448be700f846a6161d09c7f6c0407a7ee0a51296fd72',
+  plain: '737d711aa2c346d5450e58a9e24df58df75f59420ceba33a5c5bd12175389831',
+  staging: '18cfaadb59efeab5dd60e491eab0d4c9d9a2a23b22e0672494f193241a6cbf02',
+  production: '5a5e8b870f7faa16fcad5c6990c92eeb90c74068a71e936474719b07c39e43b2',
+};
 // Expand only explicitly reviewed editions; an absent edition is never admitted.
 const runtimes = Object.entries(families).flatMap(([family, value]) =>
   ['plain', 'staging', 'production']
