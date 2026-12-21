@@ -83,11 +83,12 @@ function assertWritingCollection(catalog, html, collection) {
   return { rows, items };
 }
 
-test('the accepted Cheaper Code and SDLC articles lead the 2026 delivery archive without invented publication dates', () => {
+test('the accepted Rattle verification, Cheaper Code and SDLC articles lead the 2026 delivery archive without invented publication dates', () => {
   const catalog = require('../tools/site/content.cjs').catalog(path.resolve(root, '..'));
   const html = pages.writing;
   const { rows, items } = assertWritingCollection(catalog, html, schema(html).mainEntity);
   const destinations = [
+    'articles/who-verifies-the-specification.html',
     'articles/cheaper-code-not-cheaper-engineers.html',
     'articles/the-sdlc-is-out-of-balance.html',
   ];

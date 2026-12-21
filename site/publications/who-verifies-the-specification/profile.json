@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "who-verifies-the-specification",
+  "platforms": {
+    "linkedin": {
+      "formats": ["html", "md", "txt", "copy-ready"],
+      "relationship": "equivalent-rendition"
+    },
+    "medium": {
+      "formats": ["html", "md", "txt", "copy-ready"],
+      "relationship": "equivalent-rendition"
+    }
+  },
+  "launch": {
+    "source": "launch-post.en.md",
+    "sha256": "b273dc670aaf980d5ba8a62bb163c4eefae77398c416edc2e82d3a08c83b89fe"
+  },
+  "seo": {
+    "title": "Who Verifies the Specification? What Rattle Can and Cannot Prove",
+    "summary": "Rattle can check proofs by machine, but someone still has to read the contracts. See where verification work moves, when it vanishes (zlib) and how to test it."
+  },
+  "assets": {
+    "cover": {
+      "id": "fig01-guarantee-chain"
+    },
+    "hero": {
+      "id": "fig01-guarantee-chain"
+    }
+  },
+  "limits": {},
+  "reader": {
+    "references": "inline",
+    "images": "webp-lossless",
+    "sections": {
+      "references": "references",
+      "appendices": ["references", "about-the-author"]
+    }
+  },
+  "distribution": {
+    "originalLabel": "Original article and updates",
+    "materialsLabel": "PDF and other formats"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "base_sha": "00fd6535c1c55923b49e288cbe4d2cad0f91bd14",
+  "scope_sha256": "7757be861b44366f00c8168325d9bbf7459d0a73d68383a8cd9abc00ffc0c7de",
+  "paths": [
+    ".github/ri-ci-map.json",
+    "tests/color-motion-contract.test.cjs",
+    "tests/content.test.cjs",
+    "tests/release-controller.test.cjs",
+    "tools/quality/color-motion-contract.cjs",
+    "tools/quality/secrets-issue253.json"
+  ],
+  "disposition": "unchanged",
+  "sections": [
+    "Keeping this guide current",
+    "Delivery routes and controls"
+  ],
+  "rationale": "This content PR adds the native Rattle verification article (issue 283) through the existing publisher and carries the production identity registration from Draft PR #287. tools/quality/color-motion-contract.cjs gains families.issue283RattleVerification, which spreads the reviewed Issue278 family and sets only the production fingerprint; tools/quality/secrets-issue253.json gains the matching public identity row; .github/ri-ci-map.json adds .github/acceptance/issue-283.json to the existing acceptance-policy group. The test edits only move the current production-select expectation to issue283-rattle-verification-production, and add the new article to the expected archive order in tests/content.test.cjs. No check, route, gate or delivery control changes, so Keeping this guide current and Delivery routes and controls stay accurate.",
+  "reviewer_execution": "Pending: no fresh nonauthor reviewer has run on this PR yet. The implementing session derived the production fingerprint by building the production Color edition with tools/release/edition.cjs and ran the affected tests. An independent reviewer must reproduce it and record its result in the PR before Ready."
+}
