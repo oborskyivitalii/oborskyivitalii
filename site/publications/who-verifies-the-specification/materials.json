@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "articleId": "who-verifies-the-specification",
+  "source": {
+    "editionId": "who-verifies-the-specification-en-20261221",
+    "semanticSha256": "f2fa0ee8674fb0dd84ec674833ecef7b3eaa93b54cddc0670ef7d5663dd06a95"
+  },
+  "items": [
+    {
+      "id": "reading-pdf",
+      "kind": "pdf",
+      "label": "Download the illustrated PDF — review draft",
+      "description": "7-page reading edition with the guarantee-chain diagram, numbered references and source links.",
+      "credit": "Vitalii Oborskyi. Original text and diagram: CC BY 4.0. Embedded fonts and third-party sources retain their own terms.",
+      "visibility": "public",
+      "target": {
+        "kind": "file",
+        "path": "materials/reading.pdf",
+        "sha256": "fb2bf3f2f3a177ff205be575c1450697a1f6566e584492fc16bd3c1707d5c104",
+        "mime": "application/pdf"
+      },
+      "approval": null
+    }
+  ]
+}

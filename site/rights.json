@@ -88,7 +88,8 @@
         "site/publications/sdlc-out-of-balance/PROVENANCE.md",
         "site/publications/ai-governance-is-control-theory/PROVENANCE.md",
         "site/publications/ai-cost-cutting-fallacy/PROVENANCE.md",
-        "site/publications/cheaper-code-engineers/PROVENANCE.md"
+        "site/publications/cheaper-code-engineers/PROVENANCE.md",
+        "site/publications/who-verifies-the-specification/PROVENANCE.md"
       ],
       "scope": "Original non-brand diagram artwork, including writing-paradigm.svg. Rendering implementation remains original code; identity artwork is excluded."
     },
@@ -588,6 +589,14 @@
     "publications/cheaper-code-engineers/cover.png": {
       "sha256": "459f5fe014556504a56961eb8dde2811e51efcfbeba611e85185da054088dc50",
       "bases": ["original-diagram"]
+    },
+    "publications/who-verifies-the-specification/fig01-guarantee-chain.png": {
+      "sha256": "ac61052741528e56b6fd87fdbe93d7948489dbf9dc8a09d31224ebbb4dd8e632",
+      "bases": ["original-diagram"]
+    },
+    "publications/who-verifies-the-specification/materials/reading.pdf": {
+      "sha256": "fb2bf3f2f3a177ff205be575c1450697a1f6566e584492fc16bd3c1707d5c104",
+      "bases": ["original-text", "original-diagram"]
     }
   },
   "retained": {

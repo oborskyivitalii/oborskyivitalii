@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "who-verifies-the-specification-en-20261221",
+  "articleId": "who-verifies-the-specification",
+  "language": "en",
+  "kind": "full-article",
+  "source": {
+    "path": "manuscript.en.md",
+    "sha256": "5900da2695a466887cf69d8f9046d709b80c74a16b7df97575e825ec22771deb",
+    "commit": "bec73fd4555b812208d9ec7928d15e5cef33c00e",
+    "blob": "d7748aaa71e516afbd93d6f3881b90ad43f91438"
+  },
+  "owner": "site",
+  "derivation": null,
+  "rights": "accepted",
+  "semanticSha256": "f2fa0ee8674fb0dd84ec674833ecef7b3eaa93b54cddc0670ef7d5663dd06a95"
+}
