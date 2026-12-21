@@ -639,7 +639,7 @@
     },
     ".github/acceptance/issue-283.json": {
       "kind": "file",
-      "purpose": "Issue102 analytics AC policy: bounded source checks and explicit browser/live gates.",
+      "purpose": "Issue283 acceptance policy for the native Rattle verification article and its production runtime registration.",
       "role": "configuration",
       "owner": ".github/ACCEPTANCE.md"
     },
