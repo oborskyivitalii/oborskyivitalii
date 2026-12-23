@@ -96,6 +96,10 @@ diagnostics are the one deliberate counted exception. Automation that hides
 `navigator.webdriver` is still counted; Cloudflare's dashboard filters remain the
 fallback. This is the single filtering method; the collector isolation below is an
 extra network-level guard for selected QA contexts.
+The preview and production smoke run `isolationJourney` from
+`tools/quality/analytics-browser.cjs`; its unmodified automated context loads the
+actual adapter on direct entry, history navigation, reload and a new document and
+must request no SDK.
 
 The shared loader also admits finite native article URLs from the validated
 `local-article` publication catalog. Accepted metadata alone is insufficient:

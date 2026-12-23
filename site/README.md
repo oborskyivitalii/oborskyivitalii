@@ -518,7 +518,8 @@ admitted production lanes still belong to #5 AC16–AC20.
 One shared `engine/article-tags.cjs` factory assembles into the existing archive
 runtime. It loads a current schema1 index from the same origin on each mount,
 validates finite bytes/data/URLs, creates text-safe tag/related DOM, and disposes
-requests/listeners on navigation. Related reading uses Jaccard overlap, deterministic
+requests/listeners on navigation. Related reading lists articles hosted on this site
+before platform-only works (issue 253 AC03), then uses Jaccard overlap, deterministic
 ID ties, up to three distinct published catalogue works and no unrelated filler.
 Alternate platform links stay inside the same logical catalogue record.
 The last validated snapshot is kept only in tab memory and hydrates synchronously
